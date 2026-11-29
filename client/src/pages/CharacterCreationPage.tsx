@@ -3,7 +3,6 @@
 // =============================================================================
 
 import { UserPlus } from "lucide-react";
-
 const ABILITY_SCORES = [
   { score: "6–7", mod: "−2" },
   { score: "8–9", mod: "−1" },
@@ -22,7 +21,6 @@ const PROFICIENCY_BONUS = [
   { levels: "13–16", bonus: "+5" },
   { levels: "17–18", bonus: "+6" },
 ];
-
 const SKILLS = [
   { ability: "Strength", skills: ["Athletics"] },
   { ability: "Dexterity", skills: ["Piloting", "Sleight of Hand", "Stealth"] },
@@ -30,7 +28,6 @@ const SKILLS = [
   { ability: "Wisdom", skills: ["Animal Handling", "Insight", "Medicine", "Survival"] },
   { ability: "Charisma", skills: ["Deception", "Intimidation", "Performance", "Persuasion"] },
 ];
-
 const STARTING_EQUIPMENT: { cls: string; items: string[]; note: string }[] = [
   {
     cls: "Jedi Knight",
@@ -77,7 +74,7 @@ const STARTING_EQUIPMENT: { cls: string; items: string[]; note: string }[] = [
   {
     cls: "Agent",
     items: [
-      "1 set of Advanced Combat Suit armor",
+      "1 set of Fiber Armor",
       "1 Blaster Pistol",
       "1 Vibroknife",
       "1 Field Kit",
@@ -119,7 +116,6 @@ const STARTING_EQUIPMENT: { cls: string; items: string[]; note: string }[] = [
     note: "The Sith Inquisitor begins with lighter protection than the Sith Warrior, relying more heavily on Force abilities and offensive power. The Portable Holoprojector provides general utility, while the Forgery Kit favors manipulation and infiltration.",
   },
 ];
-
 function Section({ number, title, children }: { number?: string; title: string; children: React.ReactNode }) {
   return (
     <section className="mb-10">
@@ -131,7 +127,6 @@ function Section({ number, title, children }: { number?: string; title: string; 
     </section>
   );
 }
-
 function Note({ children }: { children: React.ReactNode }) {
   return (
     <div className="border-l-2 border-blue-400/40 pl-4 py-1 text-sm text-muted-foreground italic my-3">
@@ -139,7 +134,6 @@ function Note({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
-
 export default function CharacterCreationPage() {
   return (
     <div className="p-6 lg:p-8 max-w-3xl">
@@ -157,7 +151,6 @@ export default function CharacterCreationPage() {
         <p className="text-muted-foreground mt-2 text-sm">Characters normally begin at Level 1, unless the GM decides otherwise.</p>
         <div className="section-divider mt-5" />
       </div>
-
       {/* Step 1 — Ability Scores */}
       <Section number="1" title="Roll Your Ability Scores">
         <p className="text-muted-foreground mb-4">Every character has six Ability Scores:</p>
@@ -181,7 +174,6 @@ export default function CharacterCreationPage() {
           <p className="text-sm text-muted-foreground">Roll 4d6 and discard the lowest die. Add the remaining three dice together. Repeat six times, then assign the six results to your Ability Scores however you choose.</p>
         </div>
         <Note>Check your intended Class before assigning your scores. Different Classes benefit heavily from different Ability Scores, particularly Force-using Classes whose Force abilities are governed by a specific Ability Score.</Note>
-
         <h3 className="text-lg font-semibold text-foreground mt-6 mb-3" style={{ fontFamily: "Rajdhani, sans-serif" }}>Ability Modifiers</h3>
         <p className="text-sm text-muted-foreground mb-3">To determine an Ability Modifier, subtract 10 from the Ability Score, divide the result by 2, and round down.</p>
         <div className="grid grid-cols-4 gap-1 max-w-xs">
@@ -195,7 +187,6 @@ export default function CharacterCreationPage() {
           ))}
         </div>
       </Section>
-
       {/* Step 2 — Class */}
       <Section number="2" title="Choose a Class">
         <p className="text-muted-foreground mb-3">Your Class determines your:</p>
@@ -207,13 +198,12 @@ export default function CharacterCreationPage() {
         <Note>Read through the first few levels of a Class before making your choice. Classes that appear to occupy similar roles may play very differently because of their resources and abilities.</Note>
         <p className="text-sm text-muted-foreground mt-3">At Level 3, your Class allows you to choose a Subclass, which further specializes your character.</p>
       </Section>
-
       {/* Step 3 — Proficiency Bonus */}
       <Section number="3" title="Record Your Proficiency Bonus">
         <p className="text-sm text-muted-foreground mb-4">Every character has a Proficiency Bonus determined by their total character level. Add it whenever a rule says you are Proficient with the roll being made.</p>
         <div className="grid grid-cols-2 gap-1 max-w-xs mb-4">
-          <div className="text-xs font-semibold text-muted-foreground pb-1">Levels</div>
-          <div className="text-xs font-semibold text-muted-foreground pb-1">Bonus</div>
+          <div className="text-xs font-semibold text-muted-foreground col-span-2 pb-1">Levels</div>
+          <div className="text-xs font-semibold text-muted-foreground col-span-2 pb-1">Bonus</div>
           {PROFICIENCY_BONUS.map(({ levels, bonus }) => (
             <>
               <div key={levels + "l"} className="text-sm text-foreground mono py-0.5">{levels}</div>
@@ -224,7 +214,6 @@ export default function CharacterCreationPage() {
         <p className="text-sm text-muted-foreground">This commonly applies to: weapon attacks (if proficient), Saving Throws granted by your Class, Proficient skills, Force and Gadget attacks, and Class features that specifically use your Proficiency Bonus.</p>
         <Note>Your Proficiency Bonus is added once to a roll unless a rule specifically states otherwise.</Note>
       </Section>
-
       {/* Step 4 — Hit Points */}
       <Section number="4" title="Determine Your Hit Points">
         <p className="text-sm text-muted-foreground mb-3">At Level 1, your maximum HP equals the highest possible result of your Class's Hit Die + your Constitution modifier.</p>
@@ -241,13 +230,11 @@ export default function CharacterCreationPage() {
         <p className="text-sm text-muted-foreground">When you gain a level after Level 1, either roll your Hit Die or take its rounded-up average, then add your Constitution modifier.</p>
         <Note>If your Constitution modifier changes later, adjust your maximum HP as though you had possessed the new modifier at every level.</Note>
       </Section>
-
       {/* Step 5 — Movement */}
       <Section number="5" title="Record Your Movement Speed">
         <p className="text-sm text-muted-foreground mb-2">Characters have a default Movement Speed of <span className="text-foreground font-semibold">30 feet</span>. During your turn you may move up to your Movement Speed, split before, between, and after your actions as normal.</p>
         <p className="text-sm text-muted-foreground">Record 30 ft as your Movement Speed during character creation unless another feature changes it.</p>
       </Section>
-
       {/* Step 6 — Skills */}
       <Section number="6" title="Choose Your Skills">
         <p className="text-sm text-muted-foreground mb-4">Your Class tells you how many Skill Proficiencies you receive and which skills you may choose from. When Proficient in a skill, add your Proficiency Bonus to checks with that skill.</p>
@@ -265,12 +252,10 @@ export default function CharacterCreationPage() {
         </div>
         <p className="text-sm text-muted-foreground mt-2">Some Class features may allow you to use a different Ability Score for particular skill checks.</p>
       </Section>
-
       {/* Step 7 — Proficiencies */}
       <Section number="7" title="Record Your Proficiencies">
         <p className="text-sm text-muted-foreground">Your Class grants proficiency with certain armor, weapons, and Saving Throws. When making a Saving Throw in which your Class grants proficiency, add your Proficiency Bonus in addition to the relevant Ability Modifier. Weapon and armor proficiencies determine what equipment your character is trained to use effectively.</p>
       </Section>
-
       {/* Step 8 — Resources */}
       <Section number="8" title="Record Your Class Resources">
         <p className="text-sm text-muted-foreground mb-3">Each Class has one or more resources used to power its abilities. Record any resources your Class receives at your current level, including their maximum values and how they are recovered.</p>
@@ -281,7 +266,6 @@ export default function CharacterCreationPage() {
         </div>
         <Note>Some resources are gained only after reaching a particular level. You do not need to track a resource until you gain the feature that uses it.</Note>
       </Section>
-
       {/* Step 9 — Level 1 Choices */}
       <Section number="9" title="Make Your Level 1 Choices">
         <p className="text-sm text-muted-foreground mb-3">Apply every feature your Class grants at Level 1. If one of those features requires you to make a choice, make that choice now.</p>
@@ -291,15 +275,12 @@ export default function CharacterCreationPage() {
           <li>If your Class knows Force Abilities at Level 1, choose your starting Force Abilities.</li>
         </ul>
         <Note>You do not select your Subclass until Level 3, and you cannot select Talents until you have gained the necessary Talent Points.</Note>
-
         <h3 className="text-lg font-semibold text-foreground mt-6 mb-3" style={{ fontFamily: "Rajdhani, sans-serif" }}>Gadgets</h3>
         <p className="text-sm text-muted-foreground mb-2">Gadgets are not purchased with credits. If your Class grants Gadget Slots, choose any Gadgets you are eligible to equip up to your available Gadget Slots. A Gadget's number of Slots represents how much of your available Gadget capacity it occupies, not its monetary value.</p>
       </Section>
-
       {/* Starting Equipment */}
       <Section title="Starting Equipment">
         <p className="text-sm text-muted-foreground mb-2">At Level 1, your Class grants you a Starting Equipment package. You do not need to purchase this equipment.</p>
-
         <div className="glass-card rounded-lg p-4 border border-border/50 mb-5">
           <div className="font-semibold text-foreground mb-2">Field Kit</div>
           <p className="text-sm text-muted-foreground mb-2">Every character begins with a basic Field Kit containing:</p>
@@ -312,7 +293,6 @@ export default function CharacterCreationPage() {
           </ul>
           <Note>The Field Kit is shorthand for these individual items — it is not a single item.</Note>
         </div>
-
         <div className="space-y-3">
           {STARTING_EQUIPMENT.map(({ cls, items, note }) => (
             <div key={cls} className="glass-card rounded-lg p-4 border border-border/50">
@@ -325,7 +305,6 @@ export default function CharacterCreationPage() {
           ))}
         </div>
       </Section>
-
       {/* Starting Credits */}
       <Section title="Starting Credits">
         <div className="glass-card rounded-lg p-4 border border-border/50 mb-3">
@@ -334,13 +313,11 @@ export default function CharacterCreationPage() {
         </div>
         <Note>Gadgets cannot be purchased with credits. The equipment provided by your Class's Starting Equipment package does not reduce your starting credits.</Note>
       </Section>
-
       {/* Starting Ship */}
       <Section title="Starting Ship">
         <p className="text-sm text-muted-foreground mb-2">At the GM's discretion, the party may begin the campaign with a bare Light Freighter. This ship belongs to the party as a whole and begins with only its standard chassis — no additional purchased Modules unless the GM decides otherwise.</p>
         <Note>Providing a starting ship is entirely optional. Some campaigns may begin with the characters already owning a battered freighter, while others may make acquiring a ship an early goal or adventure reward.</Note>
       </Section>
-
       {/* Finishing */}
       <Section title="Finishing Your Character">
         <p className="text-sm text-muted-foreground mb-3">Once your major choices are complete, fill out the remaining values on your character sheet:</p>
@@ -350,7 +327,6 @@ export default function CharacterCreationPage() {
           ))}
         </div>
       </Section>
-
       {/* Starting Above Level 1 */}
       <Section title="Starting Above Level 1">
         <p className="text-sm text-muted-foreground mb-3">If a campaign begins above Level 1, create your character normally and then advance one level at a time until reaching the campaign's starting level.</p>

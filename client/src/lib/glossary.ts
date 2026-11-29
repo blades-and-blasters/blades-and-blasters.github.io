@@ -1,4 +1,4 @@
-import { classes, conditions, weaponProperties, enemyTraits, forceAbilities, gadgets, lightsaberStances, fightingStyles, shipWeaponMounts, coreRules } from "./gameData";
+import { classes, conditions, weaponProperties, enemyTraits, forceAbilities, gadgets, lightsaberStances, fightingStyles, shipWeaponMounts, coreRules, weaponModifications, armorModifications, speederModules } from "./gameData";
 export interface GlossaryEntry { id:string; term:string; definition:string; category:string; href:string; aliases?:string[] }
 const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const entry=(term:string,definition:string,category:string,href:string,aliases:string[]=[]):GlossaryEntry=>({id:slug(term),term,definition,category,href,aliases});
@@ -42,6 +42,9 @@ const manual:GlossaryEntry[]=[
 const generated:GlossaryEntry[]=[
  ...conditions.map(x=>entry(x.name,x.description+(x.name==="Stunned"?" Bosses instead grant Advantage on incoming attacks while Stunned.":""),"Conditions","/rules")),
  ...weaponProperties.map(x=>entry(x.name,x.description,"Weapon properties","/weapons")),
+ ...weaponModifications.map(x=>entry(x.name,`${x.slots} slot(s) · ${x.compatibility}\n${x.description}`,"Weapon modifications","/weapons")),
+ ...armorModifications.map(x=>entry(x.name,`${x.slots} slot(s) · ${x.compatibility}\n${x.description}`,"Armor modifications","/armor")),
+ ...speederModules.map(x=>entry(`Speeder ${x.name}`,`${x.slots} slot(s) · ${x.description}`,"Speeder modules","/speeders")),
  ...enemyTraits.map(x=>entry(x.name,x.description,"Enemy traits","/enemies")),
  ...coreRules.map(x=>entry(x.title,x.description,"Core rules","/rules")),
  ...shipWeaponMounts.map(x=>entry(x.name,x.description,"Starships","/ships")),

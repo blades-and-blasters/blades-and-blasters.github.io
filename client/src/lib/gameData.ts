@@ -3381,7 +3381,7 @@ export const weaponProperties: WeaponProperty[] = [
   },
   {
     name: "High Recoil",
-    description: "This weapon uses Strength instead of Dexterity as its primary attribute.",
+    description: "This weapon uses Strength instead of Dexterity as its primary attribute. When an attack with this weapon misses a target benefiting from physical Cover, deal normal weapon damage to the object providing that Cover instead. This does not count as hitting the target, trigger additional hit effects, or cause Blast splash damage. A weapon with Spread Shot instead deals its normal weapon damage once to each destructible Cover object within its cone. Modifiers to damage against terrain and objects apply normally.",
   },
   {
     name: "Blast",
@@ -3425,6 +3425,7 @@ export interface Weapon {
   damage: string;
   range?: string;
   properties: string[];
+  modificationSlots: number;
   notes?: string;
   price?: number;
 }
@@ -3438,6 +3439,7 @@ export const weapons: Weapon[] = [
     damage: "1d8 (1d10 Versatile)",
     properties: ["Versatile", "Melting", "Finesse", "Luminous"],
     price: 9000,
+    modificationSlots: 4,
 
   },
 
@@ -3448,6 +3450,7 @@ export const weapons: Weapon[] = [
     damage: "1d6",
     properties: ["Melting", "Finesse", "Luminous", "Double Strike"],
     price: 11000,
+    modificationSlots: 4,
 
   },
 
@@ -3458,6 +3461,7 @@ export const weapons: Weapon[] = [
     damage: "1d10",
     properties: ["Melting", "Finesse", "Luminous", "Heavy", "Reach", "Two-Handed"],
     price: 10000,
+    modificationSlots: 4,
 
   },
 
@@ -3468,6 +3472,7 @@ export const weapons: Weapon[] = [
     damage: "1d6",
     properties: ["Melting", "Finesse", "Luminous", "Light"],
     price: 7500,
+    modificationSlots: 2,
 
   },
 
@@ -3478,6 +3483,7 @@ export const weapons: Weapon[] = [
     damage: "1d12",
     properties: ["Melting", "Luminous", "Heavy", "Two-Handed"],
     price: 12000,
+    modificationSlots: 4,
 
   },
 
@@ -3490,6 +3496,7 @@ export const weapons: Weapon[] = [
     range: "30/60 ft",
     properties: ["Light", "Stun Rounds"],
     price: 3500,
+    modificationSlots: 2,
   },
   {
     id: "shatter-pistol",
@@ -3499,6 +3506,7 @@ export const weapons: Weapon[] = [
     range: "15/30 ft",
     properties: ["Light"],
     price: 4000,
+    modificationSlots: 2,
   },
   {
     id: "blaster-rifle",
@@ -3508,6 +3516,7 @@ export const weapons: Weapon[] = [
     range: "150/600 ft",
     properties: ["Stun Rounds"],
     price: 6000,
+    modificationSlots: 4,
   },
 
   {
@@ -3519,6 +3528,7 @@ export const weapons: Weapon[] = [
     properties: ["Clumsy", "Disintegrator"],
     notes: "Heavy long-range precision weapon.",
     price: 11000,
+    modificationSlots: 4,
 
   },
 
@@ -3531,6 +3541,7 @@ export const weapons: Weapon[] = [
     properties: [],
     notes: "Shotgun-style weapon.",
     price: 5500,
+    modificationSlots: 4,
 
   },
 
@@ -3543,6 +3554,7 @@ export const weapons: Weapon[] = [
     properties: ["High Recoil"],
     notes: "Medium machine gun equivalent.",
     price: 13000,
+    modificationSlots: 6,
 
   },
 
@@ -3554,6 +3566,7 @@ export const weapons: Weapon[] = [
     range: "60/100 ft",
     properties: ["Blast (5 ft)", "High Recoil"],
     price: 12000,
+    modificationSlots: 6,
 
   },
 
@@ -3565,6 +3578,7 @@ export const weapons: Weapon[] = [
     range: "50/80 ft",
     properties: ["Blast (5 ft)"],
     price: 7500,
+    modificationSlots: 4,
 
   },
 
@@ -3577,6 +3591,7 @@ export const weapons: Weapon[] = [
     properties: ["High Recoil", "Spread Shot (20 ft)"],
     notes: "Giga-shotgun. Forces a saving throw rather than an attack roll.",
     price: 15000,
+    modificationSlots: 6,
 
   },
 
@@ -3588,6 +3603,7 @@ export const weapons: Weapon[] = [
     range: "60/100 ft",
     properties: ["High Recoil", "Loading"],
     price: 14000,
+    modificationSlots: 6,
   },
   // ── Vibroweapons ─────────────────────────────────────────────────────────
   {
@@ -3597,6 +3613,7 @@ export const weapons: Weapon[] = [
     damage: "1d6",
     properties: ["Finesse", "Light", "Vibrocutter"],
     price: 800,
+    modificationSlots: 2,
 
   },
 
@@ -3607,6 +3624,7 @@ export const weapons: Weapon[] = [
     damage: "1d12",
     properties: ["Heavy", "Two-Handed", "Vibrocutter"],
     price: 1800,
+    modificationSlots: 4,
 
   },
 
@@ -3617,6 +3635,7 @@ export const weapons: Weapon[] = [
     damage: "1d8 (1d10 Versatile)",
     properties: ["Versatile", "Vibrocutter"],
     price: 2200,
+    modificationSlots: 4,
 
   },
 
@@ -3627,6 +3646,7 @@ export const weapons: Weapon[] = [
     damage: "1d10",
     properties: ["Heavy", "Reach", "Two-Handed", "Vibrocutter"],
     price: 2500,
+    modificationSlots: 4,
 
   },
 
@@ -3637,6 +3657,7 @@ export const weapons: Weapon[] = [
     damage: "1d8",
     properties: ["Reach", "Electrified"],
     price: 3000,
+    modificationSlots: 4,
 
   },
 
@@ -3647,6 +3668,7 @@ export const weapons: Weapon[] = [
     damage: "1d10",
     properties: ["Electrowave (5 ft)"],
     price: 3800,
+    modificationSlots: 4,
 
   },
 
@@ -3657,6 +3679,7 @@ export const weapons: Weapon[] = [
     damage: "1d4",
     properties: ["Finesse", "Light", "Electrified"],
     price: 1200,
+    modificationSlots: 2,
 
   },
 
@@ -3667,9 +3690,110 @@ export const weapons: Weapon[] = [
     damage: "1d6",
     properties: ["Finesse", "Light", "Electrified"],
     price: 1500,
+    modificationSlots: 2,
 
   },
 
+];
+
+// WEAPON MODIFICATIONS
+export interface WeaponModification {
+  id: string;
+  name: string;
+  slots: number;
+  cost: number;
+  category: string;
+  compatibility: string;
+  description: string;
+  weaponCategory?: WeaponCategory;
+  requiresAny?: string[];
+  excludes?: string[];
+}
+export const weaponModifications: WeaponModification[] = [
+  {"id": "demolition-bolts", "name": "Demolition Bolts", "slots": 2, "cost": 6000, "category": "Blaster ammunition and emitters", "compatibility": "Blasters", "description": "Double damage dealt to terrain and objects, including Cover damaged on a miss through High Recoil.", "weaponCategory": "blaster"},
+  {"id": "explosive-bolts", "name": "Explosive Bolts", "slots": 2, "cost": 8000, "category": "Blaster ammunition and emitters", "compatibility": "Blasters without Blast or Spread Shot", "description": "On a hit, all other creatures within 5ft of the target take 1d4 damage, including allies. If this weapon has Loading, they instead take its normal weapon damage.", "excludes": ["Blast", "Spread Shot"], "weaponCategory": "blaster"},
+  {"id": "ion-converter", "name": "Ion Converter", "slots": 2, "cost": 6000, "category": "Blaster ammunition and emitters", "compatibility": "Blasters", "description": "Deal an additional 1d6 damage against Droids and Shields. Bonus damage against Shields does not carry over to HP unless the target is a Droid.", "weaponCategory": "blaster"},
+  {"id": "stun-converter", "name": "Stun Converter", "slots": 1, "cost": 2000, "category": "Blaster ammunition and emitters", "compatibility": "Blasters without Stun Rounds, Blast, Spread Shot or Disintegrator", "description": "Grants the Stun Rounds property.", "excludes": ["Stun Rounds", "Blast", "Spread Shot", "Disintegrator"], "weaponCategory": "blaster"},
+  {"id": "concussive-bolts", "name": "Concussive Bolts", "slots": 2, "cost": 5000, "category": "Blaster ammunition and emitters", "compatibility": "Blasters that make attack rolls", "description": "On a Critical Hit, push the target 10ft away from you.", "excludes": ["Spread Shot"], "weaponCategory": "blaster"},
+  {"id": "incendiary-bolts", "name": "Incendiary Bolts", "slots": 1, "cost": 3000, "category": "Blaster ammunition and emitters", "compatibility": "Blasters", "description": "Ignite flammable objects and surfaces struck by this weapon. The GM determines resulting environmental hazards.", "weaponCategory": "blaster"},
+  {"id": "disruptive-bolts", "name": "Disruptive Bolts", "slots": 3, "cost": 10000, "category": "Blaster ammunition and emitters", "compatibility": "Blasters that make attack rolls", "description": "On a Critical Hit against a Droid, it becomes Jammed until the start of your next turn.", "excludes": ["Spread Shot"], "weaponCategory": "blaster"},
+  {"id": "extended-barrel", "name": "Extended Barrel", "slots": 1, "cost": 3000, "category": "Blaster hardware", "compatibility": "Blasters without Spread Shot", "description": "Increase normal and maximum range by 50%. This does not change the minimum range imposed by Clumsy or the area of Spread Shot.", "excludes": ["Spread Shot"], "weaponCategory": "blaster"},
+  {"id": "suppressor", "name": "Suppressor", "slots": 1, "cost": 4000, "category": "Blaster hardware", "compatibility": "Blasters", "description": "Impose Disadvantage on auditory Perception checks made to detect this weapon being fired.", "weaponCategory": "blaster"},
+  {"id": "expanded-dispersal", "name": "Expanded Dispersal", "slots": 3, "cost": 8000, "category": "Blaster hardware", "compatibility": "Blasters with Blast or Spread Shot", "description": "Increase the radius of Blast or length of Spread Shot by 5ft.", "requiresAny": ["Blast", "Spread Shot"], "weaponCategory": "blaster"},
+  {"id": "fragmentation-emitter", "name": "Fragmentation Emitter", "slots": 1, "cost": 4000, "category": "Blaster hardware", "compatibility": "Blasters with Blast", "description": "Blast damage also affects destructible objects within its radius.", "requiresAny": ["Blast"], "weaponCategory": "blaster"},
+  {"id": "repulsor-discharge", "name": "Repulsor Discharge", "slots": 2, "cost": 7000, "category": "Blaster hardware", "compatibility": "Blasters with Spread Shot", "description": "Creatures that fail their saving throw against Spread Shot are pushed 5ft away from you.", "requiresAny": ["Spread Shot"], "weaponCategory": "blaster"},
+  {"id": "heavy-payload", "name": "Heavy Payload", "slots": 2, "cost": 7000, "category": "Blaster hardware", "compatibility": "Blasters with Loading", "description": "Deal an additional 1d8 damage against vehicles.", "requiresAny": ["Loading"], "weaponCategory": "blaster"},
+  {"id": "containment-emitter", "name": "Containment Emitter", "slots": 1, "cost": 3000, "category": "Blaster hardware", "compatibility": "Blasters with Stun Rounds (native or from Stun Converter)", "description": "Double the normal duration of Unconsciousness inflicted through Stun Rounds.", "weaponCategory": "blaster"},
+  {"id": "excavation-emitter", "name": "Excavation Emitter", "slots": 2, "cost": 6000, "category": "Lightsaber modifications", "compatibility": "Lightsabers with Melting", "description": "Increase Melting’s damage multiplier against terrain and objects from ×2 to ×3.", "requiresAny": ["Melting"], "weaponCategory": "lightsaber"},
+  {"id": "phasing-emitter", "name": "Phasing Emitter", "slots": 2, "cost": 8000, "category": "Lightsaber modifications", "compatibility": "Lightsabers", "description": "As a Bonus Action, increase this Lightsaber’s melee reach by 5ft until the start of your next turn.", "weaponCategory": "lightsaber"},
+  {"id": "concealed-emitter", "name": "Concealed Emitter", "slots": 1, "cost": 3000, "category": "Lightsaber modifications", "compatibility": "Lightsabers with Luminous", "description": "Reduce the radius of dim light emitted by Luminous from 15ft to 5ft.", "requiresAny": ["Luminous"], "weaponCategory": "lightsaber"},
+  {"id": "magnetic-hilt", "name": "Magnetic Hilt", "slots": 1, "cost": 2000, "category": "Lightsaber modifications", "compatibility": "Lightsabers", "description": "Recall this Lightsaber into your hand from within 15ft as a Bonus Action, provided its path is unobstructed.", "weaponCategory": "lightsaber"},
+  {"id": "unstable-crystal", "name": "Unstable Crystal", "slots": 2, "cost": 7000, "category": "Lightsaber modifications", "compatibility": "Lightsabers", "description": "On a Critical Hit, you may deal 1d6 damage to all other creatures within 5ft of the target, including allies.", "weaponCategory": "lightsaber"},
+  {"id": "inhibiting-crystal", "name": "Inhibiting Crystal", "slots": 2, "cost": 8000, "category": "Lightsaber modifications", "compatibility": "Lightsabers", "description": "Creatures damaged by this Lightsaber regain half as much HP until the start of your next turn.", "weaponCategory": "lightsaber"},
+  {"id": "bifurcating-emitter", "name": "Bifurcating Emitter", "slots": 2, "cost": 8000, "category": "Lightsaber modifications", "compatibility": "Lightsabers with Double Strike", "description": "When Double Strike hits both targets, both take an additional 1d4 damage.", "requiresAny": ["Double Strike"], "weaponCategory": "lightsaber"},
+  {"id": "cortosis-weave", "name": "Cortosis Weave", "slots": 2, "cost": 8000, "category": "Vibroweapon and electroweapon modifications", "compatibility": "Vibroweapons and electroweapons", "description": "Deflecting attacks made with this weapon cannot trigger an immediate retaliatory attack.", "weaponCategory": "vibroweapon"},
+  {"id": "weighted-construction", "name": "Weighted Construction", "slots": 2, "cost": 5000, "category": "Vibroweapon and electroweapon modifications", "compatibility": "Vibroweapons and electroweapons", "description": "On a Critical Hit, knock the target Prone if it is no larger than you.", "weaponCategory": "vibroweapon"},
+  {"id": "extended-shaft", "name": "Extended Shaft", "slots": 2, "cost": 5000, "category": "Vibroweapon and electroweapon modifications", "compatibility": "Two-Handed vibroweapons and electroweapons without Reach", "description": "Grants the Reach property.", "requiresAny": ["Two-Handed"], "excludes": ["Reach"], "weaponCategory": "vibroweapon"},
+  {"id": "powered-motor", "name": "Powered Motor", "slots": 2, "cost": 6000, "category": "Vibroweapon and electroweapon modifications", "compatibility": "Vibroweapons and electroweapons", "description": "Double damage dealt to terrain and objects.", "weaponCategory": "vibroweapon"},
+  {"id": "ionized-edge", "name": "Ionized Edge", "slots": 2, "cost": 5000, "category": "Vibroweapon and electroweapon modifications", "compatibility": "Vibroweapons and electroweapons", "description": "Deal an additional 1d6 damage against Droids and Shields. Bonus damage against Shields does not carry over to HP unless the target is a Droid.", "weaponCategory": "vibroweapon"},
+  {"id": "extended-discharge", "name": "Extended Discharge", "slots": 3, "cost": 8000, "category": "Vibroweapon and electroweapon modifications", "compatibility": "Vibroweapons and electroweapons with Electrowave", "description": "Increase the distance affected by Electrowave by 5ft.", "requiresAny": ["Electrowave"], "weaponCategory": "vibroweapon"},
+  {"id": "concealed-construction", "name": "Concealed Construction", "slots": 1, "cost": 2500, "category": "General modifications", "compatibility": "All weapons", "description": "Gain Advantage on checks made to conceal this weapon during searches."},
+  {"id": "biometric-lock", "name": "Biometric Lock", "slots": 1, "cost": 2000, "category": "General modifications", "compatibility": "All weapons", "description": "Unauthorized creatures cannot operate this weapon without bypassing its security."},
+  {"id": "retention-mechanism", "name": "Retention Mechanism", "slots": 1, "cost": 2000, "category": "General modifications", "compatibility": "All weapons", "description": "Gain Advantage on checks and saving throws made to resist being disarmed."},
+  {"id": "interception-matrix", "name": "Interception Matrix", "slots": 2, "cost": 6000, "category": "General modifications", "compatibility": "Weapons with Reach (native or granted by a compatible Modification)", "description": "Successful Opportunity Attacks with this weapon reduce the target’s movement speed by 10ft for the remainder of its turn."},
+  {"id": "shield-dispersal", "name": "Shield Dispersal", "slots": 2, "cost": 7000, "category": "General modifications", "compatibility": "All weapons", "description": "When an attack depletes a target’s Shields, deal additional damage to its HP equal to the lesser of the excess damage and the number of Shields destroyed by that attack."},
+];
+export const weaponModificationRules = [
+  { title: "Modification Slots", description: "Pistols and compact melee weapons generally have 2 slots, standard weapons 4, and High Recoil weapons 6. Use the capacity listed for each weapon. Installed Modifications cannot exceed its capacity. Each Modification may only be installed once on a weapon; compatible different Modifications may operate together." },
+  { title: "Installation", description: "Modifications affect only the weapon in which they are installed. They may be installed, removed, or transferred between compatible weapons at an appropriate workshop." },
+  { title: "Normal weapon damage", description: "Normal weapon damage includes the weapon’s base damage dice and applicable Ability Score modifier, without additional damage from Critical Hits or Class features. Additional damage dealt to creatures other than the original target through a Modification is not an additional attack or hit, cannot critically hit, and does not trigger Class features that activate on attacks or hits." },
+  { title: "Stun Rounds", description: "Damage-dealing ammunition Modifications do not apply while using Stun Rounds." },
+];
+
+export function isWeaponModificationCompatible(weapon: Weapon, modification: WeaponModification): boolean {
+  if (modification.slots > weapon.modificationSlots) return false;
+  if (modification.weaponCategory && weapon.category !== modification.weaponCategory) return false;
+  const has = (property: string) => weapon.properties.some(p => p === property || p.startsWith(property + " ("));
+  if (modification.excludes?.some(has)) return false;
+  if (modification.requiresAny && !modification.requiresAny.some(has)) return false;
+  if (modification.id === "containment-emitter") return has("Stun Rounds") || (weapon.modificationSlots >= 2 && !["Blast", "Spread Shot", "Disintegrator"].some(has));
+  if (modification.id === "interception-matrix") return has("Reach") || (weapon.modificationSlots >= 4 && ((weapon.category === "vibroweapon" && has("Two-Handed"))));
+  return true;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SPEEDERS
+// ─────────────────────────────────────────────────────────────────────────────
+export interface Speeder {
+  id: string; name: string; hp: number; ac: number; movement: number; occupants: number; moduleSlots: number; cost: number;
+}
+export const speeders: Speeder[] = [
+  { id: "speeder-bike", name: "Speeder Bike", hp: 20, ac: 14, movement: 150, occupants: 1, moduleSlots: 2, cost: 8000 },
+  { id: "swoop-bike", name: "Swoop Bike", hp: 15, ac: 15, movement: 200, occupants: 1, moduleSlots: 1, cost: 10000 },
+  { id: "landspeeder", name: "Landspeeder", hp: 35, ac: 12, movement: 100, occupants: 4, moduleSlots: 4, cost: 15000 },
+  { id: "cargo-speeder", name: "Cargo Speeder", hp: 50, ac: 12, movement: 80, occupants: 2, moduleSlots: 6, cost: 20000 },
+];
+export interface SpeederModule {
+  id: string; name: string; slots: number; cost: number; description: string; repeatable: boolean;
+}
+export const speederModules: SpeederModule[] = [
+  { id: "enhanced-engine", name: "Enhanced Engine", slots: 1, cost: 4000, description: "Increase tactical movement speed by 20ft. Does not affect travel speed.", repeatable: true },
+  { id: "reinforced-chassis", name: "Reinforced Chassis", slots: 1, cost: 4000, description: "Increase maximum HP by 10.", repeatable: true },
+  { id: "armor-plating", name: "Armor Plating", slots: 1, cost: 5000, description: "Increase vehicle AC by 1.", repeatable: true },
+  { id: "cargo-bay", name: "Cargo Bay", slots: 1, cost: 2000, description: "Store two additional days’ worth of Supplies for the party.", repeatable: true },
+  { id: "passenger-compartment", name: "Passenger Compartment", slots: 2, cost: 4000, description: "Increase occupant capacity by two.", repeatable: true },
+  { id: "concealed-compartment", name: "Concealed Compartment", slots: 1, cost: 3000, description: "Gain Advantage on Deception checks made to conceal cargo during searches.", repeatable: false },
+  { id: "silent-engine", name: "Silent Engine", slots: 2, cost: 6000, description: "Impose Disadvantage on auditory Perception checks made to detect the vehicle.", repeatable: false },
+  { id: "enhanced-repulsors", name: "Enhanced Repulsors", slots: 1, cost: 4000, description: "Temporarily thrust upwards an additional 5ft to clear obstacles. Does not grant sustained flight.", repeatable: true },
+];
+export const speederTravel = { roughTerrain: 30, roads: 60 };
+export const speederRules = [
+  { title: "Operating a speeder", description: "During combat, the pilot may use an Action to move the speeder up to its movement speed. Occupants move with it and may otherwise act normally. Difficult maneuvers, pursuits and dangerous terrain may require Piloting checks at the GM’s discretion. Speeders have no dedicated mounted weapons." },
+  { title: "Damage and destruction", description: "A speeder may be targeted by attacks and has its own HP and AC. Occupants may receive Cover according to its construction and the direction of attacks. When damage reduces the speeder to 0 HP, it is destroyed. Each occupant takes the full amount of damage in excess of the speeder’s remaining HP; do not divide this damage between occupants. For example, if a speeder with 5 HP carrying three people takes 10 damage, the speeder is destroyed and each of the three occupants takes 5 damage. If there is no excess damage, the occupants take no damage from this overflow rule." },
+  { title: "Vehicle Modules", description: "Installed Modules cannot exceed the speeder’s Module Slots. Repeatable Modules stack; Concealed Compartment and Silent Engine may each be installed only once. Occupant capacity includes the pilot." },
+  { title: "Repulsorlift movement", description: "Speeders hover above the ground and can traverse relatively uneven surfaces, but cannot sustain flight. Enhanced Repulsors grant temporary vertical thrust to clear obstacles, stacking by 5ft per installed Module." },
+  { title: "Travel", description: `All speeders travel at ${speederTravel.roughTerrain} mph on rough terrain and ${speederTravel.roads} mph on roads outside combat, regardless of chassis or Enhanced Engine Modules. The GM may reduce travel speed in adverse conditions.` },
+  { title: "Starship transport", description: "Speeders may be transported in ordinary starship Cargo Bays if sufficient space is available, as determined by the GM." },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -3690,7 +3814,7 @@ export const items: Item[] = [
     name: "Bacta Patch",
     category: "Medical",
     description: "Heals 2d4+2 HP.",
-    price: 500,
+    price: 250,
 
   },
 
@@ -3699,7 +3823,7 @@ export const items: Item[] = [
     name: "Bacta Autoinjector",
     category: "Medical",
     description: "Heals 4d4+4 HP.",
-    price: 1500,
+    price: 750,
 
   },
 
@@ -3709,7 +3833,7 @@ export const items: Item[] = [
     category: "Medical",
     description:
       "Heal 1d6 HP and gain an additional 10ft of movement and an additional Bonus Action for five turns. Each turn after the first, take 1d6 damage.",
-    price: 2000,
+    price: 1500,
 
   },
 
@@ -3730,7 +3854,7 @@ export const items: Item[] = [
     category: "Grenade",
     description:
       "Deals 2d6+2 damage in a 10ft area.",
-    price: 2500,
+    price: 1250,
 
   },
 
@@ -3740,7 +3864,7 @@ export const items: Item[] = [
     category: "Grenade",
     description:
       "Deals 2d4 damage in a 10ft area. Propels all hit targets 5ft away from the grenade.",
-    price: 800,
+    price: 500,
 
   },
 
@@ -3750,7 +3874,7 @@ export const items: Item[] = [
     category: "Grenade",
     description:
       "Deals 1d6 damage in a 10ft area. Deals double damage to Shields and droids.",
-    price: 1000,
+    price: 750,
 
   },
 
@@ -3760,7 +3884,7 @@ export const items: Item[] = [
     category: "Grenade",
     description:
       "Creates a 10ft-radius patch of fire that lasts for 3 turns. Creatures in the fire take 1d6 damage.",
-    price: 1000,
+    price: 750,
 
   },
 
@@ -3770,7 +3894,7 @@ export const items: Item[] = [
     category: "Grenade",
     description:
       "Creates a 10ft-radius smoke cloud that lasts for one turn. Normal vision is obscured, but advanced sensors are unaffected.",
-    price: 500,
+    price: 250,
 
   },
 
@@ -3956,7 +4080,7 @@ export const items: Item[] = [
     category: "Survival",
     description:
       "A backpack-sized safety device allowing for the complete elimination of falling damage, no matter the height. May only be used once.",
-    price: 2500,
+    price: 1000,
 
   },
 
@@ -4031,6 +4155,7 @@ export interface Armor {
   name: string;
   weight: ArmorWeight;
   ac: string;
+  modificationSlots: number;
   stealthDisadvantage: boolean;
   notes?: string;
   price?: number;
@@ -4043,6 +4168,7 @@ export const armors: Armor[] = [
     name: "Combat Suit",
     weight: "Light",
     ac: "11 + Dex",
+    modificationSlots: 2,
     stealthDisadvantage: true,
     price: 1000,
 
@@ -4053,6 +4179,7 @@ export const armors: Armor[] = [
     name: "Fiber Armor",
     weight: "Light",
     ac: "12 + Dex",
+    modificationSlots: 4,
     stealthDisadvantage: false,
     price: 3000,
 
@@ -4063,6 +4190,7 @@ export const armors: Armor[] = [
     name: "Advanced Combat Suit",
     weight: "Light",
     ac: "13 + Dex",
+    modificationSlots: 6,
     stealthDisadvantage: false,
     price: 8000,
 
@@ -4074,6 +4202,7 @@ export const armors: Armor[] = [
     name: "Mesh Armor",
     weight: "Medium",
     ac: "13 + Dex (max +2)",
+    modificationSlots: 4,
     stealthDisadvantage: false,
     price: 4000,
 
@@ -4084,6 +4213,7 @@ export const armors: Armor[] = [
     name: "Weave Armor",
     weight: "Medium",
     ac: "14 + Dex (max +2)",
+    modificationSlots: 6,
     stealthDisadvantage: false,
     price: 6000,
 
@@ -4094,6 +4224,7 @@ export const armors: Armor[] = [
     name: "Light Beskar Armor",
     weight: "Medium",
     ac: "15 + Dex (max +2)",
+    modificationSlots: 8,
     stealthDisadvantage: false,
     price: 9000,
 
@@ -4105,6 +4236,7 @@ export const armors: Armor[] = [
     name: "Plastoid Armor",
     weight: "Heavy",
     ac: "15",
+    modificationSlots: 6,
     stealthDisadvantage: true,
     price: 5500,
 
@@ -4115,6 +4247,7 @@ export const armors: Armor[] = [
     name: "Durasteel Armor",
     weight: "Heavy",
     ac: "17",
+    modificationSlots: 8,
     stealthDisadvantage: true,
     price: 9000,
 
@@ -4125,6 +4258,7 @@ export const armors: Armor[] = [
     name: "Composite Durasteel Armor",
     weight: "Heavy",
     ac: "18",
+    modificationSlots: 10,
     stealthDisadvantage: true,
     price: 13000,
 
@@ -4135,11 +4269,70 @@ export const armors: Armor[] = [
     name: "Heavy Beskar Armor",
     weight: "Heavy",
     ac: "19",
+    modificationSlots: 12,
     stealthDisadvantage: true,
     price: 18000,
 
   },
 
+];
+
+// ARMOR MODIFICATIONS
+export interface ArmorModification {
+  id: string;
+  name: string;
+  slots: number;
+  cost: number;
+  category: string;
+  compatibility: string;
+  description: string;
+  armorWeight?: ArmorWeight;
+}
+
+export const armorModifications: ArmorModification[] = [
+  {"id": "repulsorlift-assist", "name": "Repulsorlift Assist", "slots": 2, "cost": 5000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Double your maximum jumping distance and height."},
+  {"id": "antigravity-generator", "name": "Antigravity Generator", "slots": 2, "cost": 6000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Halve your effective weight, including worn and carried equipment. This does not remove armor requirements."},
+  {"id": "gravity-amplifier", "name": "Gravity Amplifier", "slots": 2, "cost": 5000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Double your effective weight. Gain Advantage on checks to resist forced movement or being Grappled."},
+  {"id": "powered-servomotors", "name": "Powered Servomotors", "slots": 3, "cost": 8000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Double your lifting, carrying, pushing and dragging capacity."},
+  {"id": "kinetic-actuators", "name": "Kinetic Actuators", "slots": 2, "cost": 5000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Standing up from Prone costs no movement."},
+  {"id": "traction-system", "name": "Traction System", "slots": 1, "cost": 3000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Gain Advantage on Athletics checks made to climb or maintain your footing."},
+  {"id": "inertial-dampeners", "name": "Inertial Dampeners", "slots": 2, "cost": 5000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Reduce the distance you are forcibly moved by up to 10ft."},
+  {"id": "compression-frame", "name": "Compression Frame", "slots": 3, "cost": 7000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Count as one size category smaller when determining which spaces you can squeeze through."},
+  {"id": "stabilizing-struts", "name": "Stabilizing Struts", "slots": 2, "cost": 4000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "As a Bonus Action, deploy struts that allow you to remain standing on surfaces otherwise too steep to stand on. Retract them as a Bonus Action."},
+  {"id": "electrified-plating", "name": "Electrified Plating", "slots": 2, "cost": 6000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "Creatures attempting to Grapple you take 1d8 damage."},
+  {"id": "retractable-spikes", "name": "Retractable Spikes", "slots": 2, "cost": 5000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "Creatures you are Grappling take 1d6 damage at the start of your turn."},
+  {"id": "grounding-circuit", "name": "Grounding Circuit", "slots": 2, "cost": 6000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "When you would become Stunned through Electrified or Electrowave, you may use your Reaction to attempt a DC 14 Constitution saving throw. On a success, you become Slowed instead for the original duration. On a failure, you become Stunned as normal."},
+  {"id": "anchoring-system", "name": "Anchoring System", "slots": 2, "cost": 5000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "As a Bonus Action, become immune to forced movement and being knocked Prone. Your movement speed becomes 0 until you disengage the system as a Bonus Action."},
+  {"id": "reactive-plating", "name": "Reactive Plating", "slots": 3, "cost": 9000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "When you take damage from Blast or Spread Shot, creatures directly behind you take half damage from the same attack."},
+  {"id": "impact-amplifiers", "name": "Impact Amplifiers", "slots": 2, "cost": 6000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "Successfully Shoving a creature into a solid object deals 1d8 damage to it."},
+  {"id": "reinforced-gauntlets", "name": "Reinforced Gauntlets", "slots": 1, "cost": 3000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "Double damage dealt to objects and terrain through unarmed attacks."},
+  {"id": "impact-transfer-system", "name": "Impact Transfer System", "slots": 3, "cost": 7000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "When landing on a destructible surface after falling, the surface also takes your falling damage."},
+  {"id": "interlocking-plating", "name": "Interlocking Plating", "slots": 3, "cost": 7000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "While Prone, provide Half Cover to creatures directly behind you."},
+  {"id": "momentum-amplifiers", "name": "Momentum Amplifiers", "slots": 2, "cost": 6000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "After moving at least 20ft in a straight line towards a creature, a successful Shove against that creature pushes it an additional 5ft."},
+  {"id": "recoil-transfer-system", "name": "Recoil Transfer System", "slots": 2, "cost": 5000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "Once per turn, after firing a High Recoil weapon, you may move 5ft directly away from the target without expending movement."},
+  {"id": "volatile-plating", "name": "Volatile Plating", "slots": 2, "cost": 5000, "category": "Reactive combat and physical interaction", "compatibility": "All armor", "description": "When you take damage from a melee Critical Hit, both you and the attacker take an additional 1d8 damage."},
+  {"id": "acoustic-dampening", "name": "Acoustic Dampening", "slots": 2, "cost": 5000, "category": "Infiltration and concealment", "compatibility": "All armor", "description": "Impose Disadvantage on Perception checks relying exclusively on the sound of your movement. Does not remove armor’s Stealth penalty."},
+  {"id": "concealed-compartments", "name": "Concealed Compartments", "slots": 1, "cost": 2500, "category": "Infiltration and concealment", "compatibility": "All armor", "description": "Gain Advantage on checks made to conceal small objects carried within your armor."},
+  {"id": "transponder-masking", "name": "Transponder Masking", "slots": 1, "cost": 3000, "category": "Infiltration and concealment", "compatibility": "All armor", "description": "Your armor does not transmit identifying information to nearby electronic scanners."},
+  {"id": "retractable-plating", "name": "Retractable Plating", "slots": 2, "cost": 5000, "category": "Infiltration and concealment", "compatibility": "Light Armor only", "description": "Conceal your armor beneath ordinary clothing while retaining its protection.", "armorWeight": "Light"},
+  {"id": "thermal-regulation", "name": "Thermal Regulation", "slots": 1, "cost": 3000, "category": "Environmental and operational systems", "compatibility": "All armor", "description": "Protects against naturally occurring extreme temperatures."},
+  {"id": "load-distribution", "name": "Load Distribution", "slots": 1, "cost": 2500, "category": "Environmental and operational systems", "compatibility": "All armor", "description": "Carried equipment does not impede your climbing or swimming capabilities."},
+  {"id": "radiation-shielding", "name": "Radiation Shielding", "slots": 2, "cost": 4000, "category": "Environmental and operational systems", "compatibility": "All armor", "description": "Protects against environmental radiation."},
+  {"id": "rescue-harness", "name": "Rescue Harness", "slots": 1, "cost": 3000, "category": "Environmental and operational systems", "compatibility": "All armor", "description": "Carry a willing or Unconscious creature on your back without occupying your hands. Normal weight and movement restrictions still apply."},
+  {"id": "ballast-plating", "name": "Ballast Plating", "slots": 2, "cost": 3000, "category": "Environmental and operational systems", "compatibility": "All armor", "description": "You sink in liquids instead of floating and may walk along submerged solid surfaces at half speed. You still require a means of breathing."},
+  {"id": "blast-dampeners", "name": "Blast Dampeners", "slots": 2, "cost": 5000, "category": "Specialized protection", "compatibility": "All armor", "description": "Halve secondary damage taken from Blast and Explosive Bolts."},
+  {"id": "cortosis-plating", "name": "Cortosis Plating", "slots": 3, "cost": 9000, "category": "Specialized protection", "compatibility": "All armor", "description": "Lightsaber attacks against you do not benefit from Melting’s attack roll bonus."},
+];
+
+export function isArmorModificationCompatible(armor: Armor, modification: ArmorModification): boolean {
+  return modification.slots <= armor.modificationSlots && (!modification.armorWeight || armor.weight === modification.armorWeight);
+}
+
+export const armorModificationRules = [
+  { title: "Modification Slots", description: "Installed Modifications cannot exceed the armor’s Modification Slot capacity. Each Modification may only be installed once per suit. Different compatible Modifications may operate simultaneously." },
+  { title: "Installation", description: "Modifications affect only the armor in which they are installed, and only while it is worn. They may be installed, removed or transferred between compatible suits at an appropriate workshop." },
+  { title: "Armor restrictions", description: "Modifications do not remove armor proficiency requirements, Strength requirements or Stealth penalties. Any specific compatibility restriction is listed with the Modification." },
+  { title: "Resolving effects", description: "Damage dealt by an armor Modification is not a separate attack or hit, cannot critically hit, and does not independently trigger Class features that activate on attacks or hits. The GM adjudicates environmental effects and physical positioning when necessary." },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -4280,6 +4473,19 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  {
+    version: "0.3.19",
+    date: "2026-11-28",
+    summary: "Introduced modular weapon and armor customization and lightweight speeder rules, expanded High Recoil to reward environmental destruction, reduced consumable prices, and adjusted Agent starting equipment.",
+    changes: [
+      { category: "Armor", description: "Added 2–12 Modification Slots across ten armor types and 32 specialized Armor Modifications for movement, physical interaction, concealment and protection. Grounding Circuit requires a Reaction and a DC 14 Constitution saving throw to replace Stunned with Slowed." },
+      { category: "Weapons", description: "Added 2/4/6 Modification Slots to all weapons and 32 specialized Weapon Modifications. Existing weapon drawbacks remain intact, including Loading and Clumsy." },
+      { category: "High Recoil", description: "Missed attacks against creatures benefiting from physical Cover deal normal weapon damage to the Cover instead. Spread Shot damages destructible Cover within its cone; terrain damage modifiers apply." },
+      { category: "Economy", description: "Reduced the prices of Bacta Patches (250), Bacta Autoinjectors (750), Stim Injectors (1,500), Thermal Detonators (1,250), Concussion Grenades (500), Ion and Incendiary Grenades (750 each), Smoke Grenades (250), and Anti-Grav Chutes (1,000 credits). Item effects are unchanged." },
+      { category: "Agent", description: "Agents now start with Fiber Armor instead of Advanced Combat Suit armor. Other starting equipment remains unchanged." },
+      { category: "Speeders", description: "Added four speeder chassis and eight Modules, standard travel speeds of 30 mph over rough terrain and 60 mph on roads, and Action-based tactical movement. Destroyed speeders deal the full excess damage to every occupant, without dividing it between occupants." },
+    ],
+  },
   {
     version: "0.3.18",
     date: "2026-11-28",

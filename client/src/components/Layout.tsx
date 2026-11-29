@@ -44,6 +44,7 @@ const navItems: NavItem[] = [
   { label: "Talent Trees", href: "/talent-trees", icon: <GitBranch size={18} /> },
   { label: "Enemies", href: "/enemies", icon: <Skull size={18} /> },
   { label: "Character Creation", href: "/character-creation", icon: <UserPlus size={18} /> },
+  { label: "Speeders", href: "/speeders", icon: <Package size={18} /> },
   { label: "Ships", href: "/ships", icon: <Rocket size={18} /> },
   { label: "Templates", href: "/templates", icon: <FileDown size={18} /> },
   { label: "Rules", href: "/rules", icon: <BookOpen size={18} /> },

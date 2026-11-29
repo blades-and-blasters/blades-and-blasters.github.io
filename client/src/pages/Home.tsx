@@ -18,7 +18,7 @@ import {
   Crosshair,
   FileDown,
 } from "lucide-react";
-import { classes, forceAbilities, gadgets, skills, talentTrees, ships, enemies, gmGuide } from "@/lib/gameData";
+import { classes, forceAbilities, gadgets, skills, talentTrees, ships, speeders, enemies, gmGuide } from "@/lib/gameData";
 import { accentColorMap } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
 const sections = [
@@ -57,7 +57,7 @@ const sections = [
     href: "/weapons",
     icon: <Sword size={22} />,
     count: null,
-    description: "Lightsabers, blasters, vibroweapons, and all weapon properties.",
+    description: "Lightsabers, blasters, vibroweapons, weapon properties and Modifications.",
     accent: "text-sky-400",
     border: "border-sky-400/30",
     bg: "bg-sky-400/5",
@@ -131,6 +131,17 @@ const sections = [
     accent: "text-blue-400",
     border: "border-blue-400/30",
     bg: "bg-blue-400/5",
+  },
+  {
+    label: "Speeders",
+    href: "/speeders",
+    icon: <Package size={22} />,
+    count: speeders.length,
+    countLabel: "chassis",
+    description: "Ground transportation, vehicle Modules, travel and destruction rules.",
+    accent: "text-cyan-400",
+    border: "border-cyan-400/30",
+    bg: "bg-cyan-400/5",
   },
   {
     label: "Ships",
