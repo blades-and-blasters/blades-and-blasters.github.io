@@ -4478,6 +4478,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.25",
+    date: "2026-11-29",
+    summary: "Expanded the Bestiary’s tactics guidance for all six Boss entries.",
+    changes: [
+      { category: "Enemies & GM Guidance", description: "Added practical guidance for running the ST-X Super Tactical Droid, Clone Commando, Imperial Inquisitor, Sith Assassin, Jedi Knight, and Rebel SpecForce Operative, including ability timing, squad coordination, positioning and counterplay. No statistics, abilities or EP costs changed." },
+    ],
+  },
+  {
     version: "0.3.24",
     date: "2026-11-29",
     summary: "Completed provisional Encounter Point coverage for all current Bestiary enemies.",
@@ -6461,7 +6469,7 @@ export const enemies: Enemy[] = [
         description: "When an allied Droid within 60 feet misses an attack, the Super Tactical Droid may add +4 to the roll, potentially turning it into a hit.",
       },
     ],
-    tactics: "The Super Tactical Droid is a theater-level tactician, commanding from secure headquarters and bunkers. Its primary battlefield utility is the extreme improvements it can make in otherwise-weak droids. Its most basic retinue is six B1s, two B2s, and a MagnaGuard.",
+tactics: "Run the ST-X as a commander, not a duelist. Its basic retinue is six B1s, two B2s, and a MagnaGuard. Keep it behind Cover with the MagnaGuard close and its droids within Networked General range. Use Analyze Vulnerabilities when several droids can exploit it, and Fire Everything! when multiple droids have Reactions available and a clear target. Use Call Artillery to pressure entrenched opponents; mark the threatened areas before impact so the party can respond. Use Emergency Reinforcements to replace losses or restore its bodyguard. Reserve Tactical Override for an important miss. Track the network: destroying the ST-X Stuns its networked droids for two turns, making reaching the commander a worthwhile alternative to clearing the entire retinue.",
     doctrineNote: "The droid forces of the galaxy fundamentally rely on mass, mass, and more mass. An individual B1 battle droid is comparable to a barely-trained militia, at best. Ten billion B1 battle droids, attacking every second of every day for months on end, guided at the platoon level by tactical droids and the strategic level by super tactical droids, combined with the immense power of B2 battle droids, droidekas, and spider droids, however, is a very, very different beast.\n\nThe first priority of any engagement against droids must be the elimination of the tactical droid, if present — it is a major force multiplier, and will act accordingly, doing its best to stay alive over attempting to shoot by itself.",
   },
 
@@ -6760,7 +6768,7 @@ export const enemies: Enemy[] = [
         description: "Ranged Weapon Attack. 20/40 feet. +7 to hit, 1d12+5 damage. May be used twice per Attack action.",
       },
     ],
-    tactics: "A squad of four clone commandos is, pound for pound, the single most lethal fighting force in the galaxy. They shape the battlefield before ever being seen, and are not afraid to deceive, trick, and outmaneuver their enemies with any and all tools available.",
+tactics: "Run a four-member squad as versatile, independent soldiers working toward a shared objective (380 EP). Before combat, choose each Commando’s three Deep Pockets consumables and note its equipment. Give the squad complementary positions rather than fixed specializations: use the sniper configuration at long range, blaster fire at ordinary engagement distances, and the grenade launcher against clustered enemies. Switch weapons as circumstances change. Use control consumables to create openings, Dampener Aerosol to protect positions, and Bacta Spray to recover wounded allies. Coordinate attacks without crowding all four into one area, and track each soldier’s consumables and Reactions separately. If the objective is complete or no longer attainable, consider withdrawal rather than fighting to the last soldier. The squad’s strength is adaptability; let successful player tactics force it to adapt.",
     doctrineNote: "Should a target be deemed of sufficient priority, the commandos will be sent in. The assassination of a key target behind enemy lines, the destruction of a vital factory, the sabotage of a starship yard — a single squad of four commandos is a force capable of shaping wars.",
   },
 
@@ -7279,7 +7287,7 @@ export const enemies: Enemy[] = [
         "description": "When targeted by a Blaster attack, roll 1d20+8. If the result equals or exceeds the attack roll, the Inquisitor takes no damage."
       }
     ],
-    "tactics": "The Inquisitor aggressively closes distances and pulls opponents into melee, using Double Strike and Sweeping Assault to punish clustered enemies. It uses Oppressive Presence to disrupt retaliation."
+"tactics": "Run the Inquisitor as a mobile threat to several characters at once. Roll Initiative twice for Fast, and use its two turns to close distance, change elevation with Force Leap, and pressure different positions. Use Force Pull to bring a separated opponent into reach or create an opportunity for Double Strike against two different targets. Save Sweeping Assault for when several enemies are adjacent, and use Oppressive Presence when nearby opponents are likely to retaliate. These Bonus Actions compete for the same opportunity on each turn. Use Spinning Deflection against threatening blaster attacks. The Inquisitor is strongest against clustered opponents; a party that spreads out, controls its movement or forces it to spend turns closing distance can limit its area pressure."
   },
 
   // ── FORCE USERS ─────────────────────────────────────────────────────────────
@@ -7336,7 +7344,7 @@ export const enemies: Enemy[] = [
         description: "When targeted by a Blaster attack after landing a Lightsaber attack since the end of its previous turn, roll 1d20 + 9. If the result equals or exceeds the attack roll, the Assassin takes no damage.",
       },
     ],
-    tactics: "The Sith Assassin begins combat from stealth, aimed specifically at killing its target. If forced into a confrontation, it will attempt to kill the weakest opponent before moving on. If pinned down, it will use Force Shroud to reposition.",
+tactics: "Run the Assassin as a hunter with a specific target or a clear reason to change targets. Open from stealth when circumstances allow, use Mark for Death against the intended victim, and exploit the two independent Fast turns to maintain pressure. Use Crippling Slash to stop an opponent from escaping or reaching allies. Each critical hit or reduction of an enemy to 0 HP triggers Cull the Weak: choose Frenzied Strike to pursue another target, Brutal Execution to disrupt nearby enemies, or Bloodthirst when recovery matters. Reserve Force Shroud for a retreat or a change of position when it is pinned down; attacking or using another ability ends it. Track the attack prerequisite for Contemptuous Reflection. Protecting the marked character, denying melee access, and preventing the Assassin from chaining Cull the Weak triggers are valuable responses.",
   },
   {
     id: "jedi-knight-enemy",
@@ -7381,7 +7389,7 @@ export const enemies: Enemy[] = [
         description: "When targeted by a Blaster attack, roll 1d20 + 8. If the result equals or exceeds the attack roll, the Jedi takes no damage and may make a reflected attack against a creature within the original weapon's range: +9 to hit, 1d8 + 5 damage.",
       },
     ],
-    tactics: "The Jedi Knight is a vanguard for its allies, aggressively pushing forwards and disrupting the enemy with Force Shove and reflected blaster bolts.",
+tactics: "Run the Jedi Knight as a vanguard protecting its allies or an objective. Keep friendly troops within Inspiring Presence range when practical, and use the two Fast turns to intercept threats, engage approaching enemies, or return to a threatened position. Use Force Leap to cross obstacles and Force Shove to displace an opponent threatening an ally or controlling a route; save its two uses for meaningful opportunities. When no intervention is needed, use Extra Attack to maintain melee pressure. Reserve Saber Ward for dangerous blaster attacks and direct reflected fire toward a credible threat. The Jedi should not abandon those it is protecting merely to pursue a vulnerable enemy. Players who threaten its objective from different directions or separate it from its allies can force difficult choices without needing to defeat it outright.",
   },
   // ── REBEL ALLIANCE ──────────────────────────────────────────────────────────
   {
@@ -7918,7 +7926,7 @@ export const enemies: Enemy[] = [
         "description": "When an allied SpecForce Operative within 60ft makes a weapon attack against a creature that another SpecForce Operative has already damaged this round, grant +2 to the attack roll. Declare before the attack is rolled."
       }
     ],
-    "tactics": "Prepare engagements extensively. The Sniper eliminates priority targets, the Demolitionist breaks defenses and Vehicles, the Infiltrator assaults disorganized targets, and the Commander coordinates. Each operative has independent HP, Initiative, turns and Reactions. Loss of a specialist removes that capability from the squad.",
+"tactics": "Run one operative of each specialization as a coordinated squad (240 EP), with independent Initiative, turns and Reactions. Establish positions and any predeployed charges before combat; do not assume Surprise or preparation without the opportunity. The Infiltrator exploits Shock Assault early and uses mobility or smoke to reposition. The Sniper lines up Precision Elimination from a protected position; telegraph the charge and track Concentration. The Demolitionist uses limited rockets against Vehicles and charges to compromise terrain, accounting for friendly fire. The Commander uses Coordinated Strike when useful attacks are available, then repositions allies or supports their attacks with Exploit Opening. Check the 60ft command ranges and available Reactions. As specialists fall or ordnance runs out, change the squad’s plan and consider withdrawal. Each loss removes a distinct capability; do not compensate by giving another operative its abilities.",
     "doctrineNote": "A full SpecForce squad is four operatives, one per specialization, costing 240 EP. Individual operatives cost 60 EP."
   },
 ];
