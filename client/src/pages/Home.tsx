@@ -117,7 +117,7 @@ const sections = [
     href: "/enemies",
     icon: <Skull size={22} />,
     count: enemies.length,
-    description: "Enemy stat blocks organized by faction — Droids, Clones, and Force Users.",
+    description: "Enemy stat blocks organized by faction — Droids, Clones, Empire, Rebels, and Force Users.",
     accent: "text-red-400",
     border: "border-red-400/30",
     bg: "bg-red-400/5",

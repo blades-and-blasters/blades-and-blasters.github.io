@@ -4478,6 +4478,17 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.23",
+    date: "2026-11-29",
+    summary: "Added the Rebel Alliance specialist roster and SpecForce squad encounter.",
+    changes: [
+      { category: "Enemies", description: "Added ten Rebel specialists and a SpecForce Operative with four mutually exclusive specializations. Rebel doctrine emphasizes ambushes, limited ordnance, anti-vehicle warfare and withdrawal rather than conventional infantry or mechanization." },
+      { category: "Enemy Traits", description: "Guerrilla Warfare grants all Rebel creatures +2 Initiative." },
+      { category: "Combat", description: "Rebel Marksman Prepared Shot and SpecForce Sniper Precision Elimination require an Action to line up a visible target and Concentration until the start of the next turn; moving interrupts the preparation. The shot releases without an additional Action." },
+      { category: "Encounters", description: "Assigned provisional EP costs to the Rebel roster. Marksmen cost 25 EP; SpecForce Operatives cost 60 EP each (240 EP for the full four-member squad). Prepared ambushes can be substantially more dangerous than their nominal budget." },
+    ],
+  },
+  {
     version: "0.3.22",
     date: "2026-11-29",
     summary: "Standardized environmental destruction around structural damage thresholds and three terrain conditions, without terrain HP tracking.",
@@ -7357,6 +7368,544 @@ export const enemies: Enemy[] = [
     ],
     tactics: "The Jedi Knight is a vanguard for its allies, aggressively pushing forwards and disrupting the enemy with Force Shove and reflected blaster bolts.",
   },
+  // ── REBEL ALLIANCE ──────────────────────────────────────────────────────────
+  {
+    "id": "rebel-ambusher",
+    "encounterPoints": 20,
+    "name": "Rebel Ambusher",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 13,
+    "hp": 18,
+    "speed": "35ft",
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 12,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Guerrilla Warfare"
+    ],
+    "actions": [
+      {
+        "name": "Ambush",
+        "type": "passive",
+        "description": "During the first round of combat, gain Advantage on weapon attacks against creatures that have not yet taken their first turn. The first successful weapon attack during that round deals an additional 1d10 damage."
+      },
+      {
+        "name": "Shard Cannon",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +5 to hit, range 20/50ft. Hit: 1d10+3 damage."
+      },
+      {
+        "name": "Vibroknife",
+        "type": "action",
+        "description": "Melee Weapon Attack. +5 to hit, reach 5ft. Hit: 1d6+3 damage. Vibrocutter."
+      },
+      {
+        "name": "Disengage",
+        "type": "bonus",
+        "description": "Take the Disengage action."
+      }
+    ],
+    "tactics": "Conceal yourself near enemy routes, strike at close range and withdraw before opponents can bring superior firepower to bear."
+  },
+  {
+    "id": "rebel-pathfinder",
+    "encounterPoints": 15,
+    "name": "Rebel Pathfinder",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 13,
+    "hp": 16,
+    "speed": "40ft",
+    "str": 12,
+    "dex": 16,
+    "con": 10,
+    "int": 16,
+    "wis": 14,
+    "cha": 10,
+    "traits": [
+      "Guerrilla Warfare"
+    ],
+    "actions": [
+      {
+        "name": "Reconnaissance Specialist",
+        "type": "passive",
+        "description": "+6 to Perception and Stealth checks. Moving through nonhazardous natural difficult terrain costs no additional movement."
+      },
+      {
+        "name": "Blaster Carbine",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +5 to hit, range 60/240ft. Hit: 1d6+3 damage."
+      },
+      {
+        "name": "Forward Observation",
+        "type": "bonus",
+        "description": "Once per combat. Designate a visible creature within 120ft. The next ranged weapon attack made against that creature by another allied Rebel before the start of your next turn gains +2 to its attack roll."
+      },
+      {
+        "name": "Search",
+        "type": "bonus",
+        "description": "Make a Perception check to detect Hidden creatures."
+      }
+    ],
+    "tactics": "Locate patrols, identify ambush positions and guide allied cells through difficult terrain. Avoid direct combat when possible."
+  },
+  {
+    "id": "rebel-marksman",
+    "encounterPoints": 25,
+    "name": "Rebel Marksman",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 13,
+    "hp": 18,
+    "speed": "30ft",
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 14,
+    "wis": 14,
+    "cha": 10,
+    "traits": [
+      "Guerrilla Warfare"
+    ],
+    "actions": [
+      {
+        "name": "Precision Blaster Rifle",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +5 to hit, range 300/900ft. Hit: 1d10+3 damage."
+      },
+      {
+        "name": "Prepared Shot",
+        "type": "action",
+        "description": "Once per combat. Designate a visible creature within weapon range (300/900ft) and Concentrate until the start of your next turn. If Concentration is maintained, make a ranged weapon attack against that creature at +7 to hit, dealing 3d10+3 damage on a hit. This attack ignores Half Cover. Normal line of sight and Exposure rules still apply. Moving while lining up the shot breaks Concentration. Charging consumes the entire Action; releasing the shot requires no additional Action. The preparation is visibly apparent. The use is expended when charging begins."
+      },
+      {
+        "name": "Camouflage",
+        "type": "passive",
+        "description": "Gain Advantage on Stealth checks while stationary in a prepared concealed position."
+      }
+    ],
+    "tactics": "Prioritize officers and support personnel. Begin lining up Prepared Shot from a protected position; relocate or withdraw after firing rather than trade shots indefinitely."
+  },
+  {
+    "id": "rebel-rocketeer",
+    "encounterPoints": 35,
+    "name": "Rebel Rocketeer",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 13,
+    "hp": 22,
+    "speed": "30ft",
+    "str": 16,
+    "dex": 12,
+    "con": 14,
+    "int": 12,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Guerrilla Warfare"
+    ],
+    "actions": [
+      {
+        "name": "Anti-Armor Rocket Launcher",
+        "type": "action",
+        "description": "2 uses per combat. Ranged Weapon Attack. +5 to hit, range 150/400ft. Hit: 3d8+3 damage. Loading, High Recoil. Deals double damage against Vehicles and speeders."
+      },
+      {
+        "name": "Blaster Pistol",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +3 to hit, range 30/60ft. Hit: 1d4+1 damage."
+      }
+    ],
+    "tactics": "Concentrate rockets against Vehicles and armored strongpoints. Withdraw after expending both rockets."
+  },
+  {
+    "id": "rebel-grenadier",
+    "encounterPoints": 25,
+    "name": "Rebel Grenadier",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 13,
+    "hp": 20,
+    "speed": "30ft",
+    "str": 14,
+    "dex": 14,
+    "con": 12,
+    "int": 12,
+    "wis": 10,
+    "cha": 10,
+    "traits": [
+      "Guerrilla Warfare"
+    ],
+    "actions": [
+      {
+        "name": "Fragmentation Rocket",
+        "type": "action",
+        "description": "Two uses per combat. Choose a point within 100ft. All creatures within 10ft make a DC 13 Dexterity saving throw, taking 3d6 damage on failure or half on success. Loading."
+      },
+      {
+        "name": "Concussion Grenade",
+        "type": "action",
+        "description": "Once per combat. Choose a point within 30ft. All creatures within 10ft make a DC 13 Strength saving throw, taking 2d4 damage and being pushed 10ft away from the point on failure. On success, half damage and no movement."
+      },
+      {
+        "name": "Blaster Pistol",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +4 to hit, range 30/60ft. Hit: 1d4+2 damage."
+      }
+    ],
+    "tactics": "Target clustered infantry and destructible Cover; use concussion grenades to dislodge enemies."
+  },
+  {
+    "id": "rebel-demolitionist",
+    "encounterPoints": 25,
+    "name": "Rebel Demolitionist",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 13,
+    "hp": 18,
+    "speed": "30ft",
+    "str": 12,
+    "dex": 14,
+    "con": 12,
+    "int": 16,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Guerrilla Warfare"
+    ],
+    "actions": [
+      {
+        "name": "Demolitions Specialist",
+        "type": "passive",
+        "description": "+6 to Technology checks involving explosives. Carries two Demolition Charges, which may be deployed before combat if sufficient preparation time and access are available."
+      },
+      {
+        "name": "Deploy Charge",
+        "type": "action",
+        "description": "Place one remaining Demolition Charge at an adjacent point or object."
+      },
+      {
+        "name": "Remote Detonation",
+        "type": "bonus",
+        "description": "Detonate one deployed charge within 120ft. All creatures within 10ft of the charge must make a DC 14 Dexterity saving throw, taking 4d6 damage on failure or half on success. The charge deals four times its original damage roll to destructible terrain within its area, including the normal explosive damage multiplier."
+      },
+      {
+        "name": "Blaster Pistol",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +4 to hit, range 30/60ft. Hit: 1d4+2 damage."
+      }
+    ],
+    "tactics": "Prepare the battlefield, destroy Cover, open or obstruct routes and damage enemies occupying selected positions. Prepared charges substantially increase encounter danger; take placement and warning into account when setting difficulty."
+  },
+  {
+    "id": "rebel-saboteur",
+    "encounterPoints": 25,
+    "name": "Rebel Saboteur",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 13,
+    "hp": 18,
+    "speed": "35ft",
+    "str": 10,
+    "dex": 16,
+    "con": 12,
+    "int": 16,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Guerrilla Warfare"
+    ],
+    "actions": [
+      {
+        "name": "Infiltration Specialist",
+        "type": "passive",
+        "description": "+6 to Technology and Stealth checks."
+      },
+      {
+        "name": "Ion Disruptor",
+        "type": "action",
+        "description": "Two uses per combat. Choose one Droid, Vehicle, weapon, Gadget or electronic system within 60ft and line of sight. DC 14 Constitution saving throw or the target becomes Jammed until the end of its next turn (the end of its wielder’s next turn for carried equipment). If targeting a Droid or Vehicle, it additionally takes 2d8 damage on failure or half on success. The wielder makes the save for carried equipment; the GM adjudicates saves and duration for unattended systems."
+      },
+      {
+        "name": "Blaster Carbine",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +5 to hit, range 60/240ft. Hit: 1d6+3 damage."
+      },
+      {
+        "name": "Smoke Grenade",
+        "type": "bonus",
+        "description": "Once per combat. Choose a point within 30ft. A 10ft-radius smoke cloud obscures normal vision until the start of this creature’s next turn. Advanced sensors are unaffected."
+      }
+    ],
+    "tactics": "Disable dangerous Vehicles and equipment to create opportunities for allies to attack or escape."
+  },
+  {
+    "id": "rebel-heavy-gunner",
+    "encounterPoints": 30,
+    "name": "Rebel Heavy Gunner",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 14,
+    "hp": 28,
+    "speed": "25ft",
+    "str": 16,
+    "dex": 12,
+    "con": 14,
+    "int": 12,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Guerrilla Warfare"
+    ],
+    "actions": [
+      {
+        "name": "Blaster Cannon",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +5 to hit, range 150/600ft. Hit: 1d10+3 damage. High Recoil."
+      },
+      {
+        "name": "Suppressing Fire",
+        "type": "passive",
+        "description": "Creatures targeted by the Blaster Cannon must succeed on a DC 14 Wisdom saving throw or have their movement speed halved until the end of their next turn."
+      },
+      {
+        "name": "Covering Fire",
+        "type": "reaction",
+        "description": "When an enemy within the Blaster Cannon’s normal range makes an Opportunity Attack against an allied Rebel, impose Disadvantage on that attack, provided you have line of sight to the attacker."
+      }
+    ],
+    "tactics": "Establish protected firing positions and suppress pursuing enemies while allied specialists reposition or withdraw.",
+    "doctrineNote": "Heavy Gunners are uncommon in Rebel cells; their heavy equipment is less suitable for highly mobile operations."
+  },
+  {
+    "id": "rebel-field-medic",
+    "encounterPoints": 20,
+    "name": "Rebel Field Medic",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 13,
+    "hp": 20,
+    "speed": "30ft",
+    "str": 12,
+    "dex": 14,
+    "con": 12,
+    "int": 16,
+    "wis": 14,
+    "cha": 12,
+    "traits": [
+      "Guerrilla Warfare"
+    ],
+    "actions": [
+      {
+        "name": "Combat Medicine",
+        "type": "passive",
+        "description": "+6 to Medicine checks."
+      },
+      {
+        "name": "Blaster Pistol",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +4 to hit, range 30/60ft. Hit: 1d4+2 damage."
+      },
+      {
+        "name": "Bacta Patch",
+        "type": "bonus",
+        "description": "Two uses per combat. Restore 2d4+2 HP to yourself or an adjacent living creature."
+      },
+      {
+        "name": "Bacta Autoinjector",
+        "type": "action",
+        "description": "Once per combat. Restore 4d4+4 HP to yourself or an adjacent living creature."
+      },
+      {
+        "name": "Casualty Evacuation",
+        "type": "passive",
+        "description": "Movement speed is not reduced when dragging a willing or Unconscious creature of your size or smaller."
+      }
+    ],
+    "tactics": "Prioritize casualties and evacuation; remain behind allied positions until medical assistance is required."
+  },
+  {
+    "id": "rebel-cell-commander",
+    "encounterPoints": 30,
+    "name": "Rebel Cell Commander",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 14,
+    "hp": 26,
+    "speed": "35ft",
+    "str": 12,
+    "dex": 16,
+    "con": 14,
+    "int": 16,
+    "wis": 14,
+    "cha": 16,
+    "traits": [
+      "Guerrilla Warfare",
+      "Commander"
+    ],
+    "actions": [
+      {
+        "name": "Blaster Carbine",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +5 to hit, range 60/240ft. Hit: 1d6+3 damage."
+      },
+      {
+        "name": "Opening Volley",
+        "type": "action",
+        "description": "Once per combat, during the first round. Choose up to two allied Rebels within 60ft who can hear you. Each may immediately use its Reaction to make one weapon attack against a target of its choice. Limited-use weapons expend a use as normal; Loading weapons must already be loaded."
+      },
+      {
+        "name": "Fall Back!",
+        "type": "bonus",
+        "description": "Choose up to two allied Rebels within 60ft who can hear you. Each may immediately use its Reaction to move up to 10ft without provoking Opportunity Attacks. Existing Exposure is unaffected."
+      }
+    ],
+    "tactics": "Coordinate concentrated opening attacks against priority targets and organize withdrawal once the cell commits its ordnance or achieves its objective."
+  },
+  {
+    "id": "rebel-specforce-operative",
+    "encounterPoints": 60,
+    "name": "Rebel SpecForce Operative",
+    "faction": "Rebel Alliance",
+    "size": "Medium",
+    "ac": 16,
+    "hp": 50,
+    "speed": "40ft",
+    "str": 16,
+    "dex": 18,
+    "con": 14,
+    "int": 16,
+    "wis": 16,
+    "cha": 14,
+    "traits": [
+      "Guerrilla Warfare",
+      "Commando",
+      "Boss"
+    ],
+    "actions": [
+      {
+        "name": "Special Forces Training",
+        "type": "passive",
+        "description": "+7 to Stealth and +6 to Perception checks."
+      },
+      {
+        "name": "Specialization",
+        "type": "passive",
+        "description": "Choose exactly one: Infiltrator, Sniper, Demolitionist or Commander. Only abilities prefixed with that specialization are available, in addition to shared abilities. A complete squad contains one of each (240 EP total)."
+      },
+      {
+        "name": "Blaster Pistol",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +7 to hit, range 30/60ft. Hit: 1d4+4 damage."
+      },
+      {
+        "name": "Combat Vibroknife",
+        "type": "action",
+        "description": "Melee Weapon Attack. +7 to hit, reach 5ft. Hit: 1d6+4 damage. Vibrocutter."
+      },
+      {
+        "name": "Infiltrator — Extra Attack",
+        "type": "passive",
+        "description": "This creature may attack twice per Action."
+      },
+      {
+        "name": "Infiltrator — Shock Assault",
+        "type": "passive",
+        "description": "During the first round, weapon attacks against creatures that have not yet taken their first turn have Advantage. The first successful weapon attack that round deals an additional 2d6 damage."
+      },
+      {
+        "name": "Infiltrator — Assault Shard Cannon",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +7 to hit, range 20/50ft. Hit: 1d10+4 damage."
+      },
+      {
+        "name": "Infiltrator — Evasive Maneuver",
+        "type": "bonus",
+        "description": "Take the Dash or Disengage action."
+      },
+      {
+        "name": "Infiltrator — Smoke Grenade",
+        "type": "bonus",
+        "description": "Once per combat. Choose a point within 30ft. A 10ft-radius smoke cloud obscures normal vision until the start of this creature’s next turn. Advanced sensors are unaffected."
+      },
+      {
+        "name": "Sniper — Long-Range Training",
+        "type": "passive",
+        "description": "Sniper Rifle attacks do not suffer Disadvantage from long range."
+      },
+      {
+        "name": "Sniper — Sniper Rifle",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +7 to hit, range 300/900ft. Hit: 2d12+4 damage."
+      },
+      {
+        "name": "Sniper — Precision Elimination",
+        "type": "action",
+        "description": "Once per combat. Designate a visible creature within weapon range (300/900ft) and Concentrate until the start of your next turn. If Concentration is maintained, make a ranged weapon attack against that creature at +9 to hit, dealing 4d12+4 damage on a hit. This attack ignores Half Cover and Three-Quarters Cover. Normal line of sight and Exposure rules still apply. Moving while lining up the shot breaks Concentration. Charging consumes the entire Action; releasing the shot requires no additional Action. The preparation is visibly apparent. The use is expended when charging begins."
+      },
+      {
+        "name": "Sniper — Concealed Position",
+        "type": "passive",
+        "description": "If you have not moved since the beginning of your previous turn, firing your rifle does not automatically reveal your precise position. Make a contested Stealth check against the opponent’s Perception. On success, only the general direction is revealed."
+      },
+      {
+        "name": "Demolitionist — Heavy Anti-Armor Launcher",
+        "type": "action",
+        "description": "3 uses per combat. Ranged Weapon Attack. +7 to hit, range 150/400ft. Hit: 3d10+3 damage. Loading, High Recoil. Deals double damage against Vehicles and speeders."
+      },
+      {
+        "name": "Demolitionist — Demolition Charges",
+        "type": "passive",
+        "description": "Carries two Demolition Charges, which may be deployed before combat if sufficient preparation time and access are available."
+      },
+      {
+        "name": "Demolitionist — Deploy Charge",
+        "type": "action",
+        "description": "Place one remaining Demolition Charge at an adjacent point or object."
+      },
+      {
+        "name": "Demolitionist — Remote Detonation",
+        "type": "bonus",
+        "description": "Detonate one deployed charge within 120ft. All creatures within 10ft of the charge must make a DC 16 Dexterity saving throw, taking 5d6 damage on failure or half on success. The charge deals four times its original damage roll to destructible terrain within its area, including the normal explosive damage multiplier."
+      },
+      {
+        "name": "Demolitionist — Blast Padding",
+        "type": "passive",
+        "description": "Take half damage from area effects. If a successful saving throw would already reduce damage by half, instead take no damage."
+      },
+      {
+        "name": "Commander — Extra Attack",
+        "type": "passive",
+        "description": "This creature may attack twice per Action."
+      },
+      {
+        "name": "Commander — Command Carbine",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +7 to hit, range 60/240ft. Hit: 1d8+4 damage."
+      },
+      {
+        "name": "Commander — Coordinated Strike",
+        "type": "action",
+        "description": "Once per combat. Choose up to two allied SpecForce Operatives within 60ft who can hear you. Each may immediately use its Reaction to make one weapon attack. Limited-use weapons expend a use as normal; Loading weapons must already be loaded. This consumes your entire Action."
+      },
+      {
+        "name": "Commander — Tactical Repositioning",
+        "type": "bonus",
+        "description": "Choose an allied SpecForce Operative within 60ft who can hear you. It may immediately use its Reaction to move up to 20ft without provoking Opportunity Attacks. Existing Exposure is unaffected."
+      },
+      {
+        "name": "Commander — Exploit Opening",
+        "type": "reaction",
+        "description": "When an allied SpecForce Operative within 60ft makes a weapon attack against a creature that another SpecForce Operative has already damaged this round, grant +2 to the attack roll. Declare before the attack is rolled."
+      }
+    ],
+    "tactics": "Prepare engagements extensively. The Sniper eliminates priority targets, the Demolitionist breaks defenses and Vehicles, the Infiltrator assaults disorganized targets, and the Commander coordinates. Each operative has independent HP, Initiative, turns and Reactions. Loss of a specialist removes that capability from the squad.",
+    "doctrineNote": "A full SpecForce squad is four operatives, one per specialization, costing 240 EP. Individual operatives cost 60 EP."
+  },
 ];
 
 // =============================================================================
@@ -7370,6 +7919,7 @@ export interface EnemyTrait {
 }
 
 export const enemyTraits: EnemyTrait[] = [
+  { id: "guerrilla-warfare", name: "Guerrilla Warfare", description: "This creature gains a +2 bonus to Initiative rolls." },
   {
     "id": "imperial",
     "name": "Imperial",
@@ -7452,7 +8002,7 @@ export const gmGuide: GMGuideChapter[] = [
   {
     "id": "running-enemies",
     "title": "Running Enemies",
-    "description": "Enemies are inhabitants of the galaxy with their own objectives, knowledge and capabilities. The GM should use their tactics and doctrine notes as a guide to their behavior rather than treating every enemy as an interchangeable source of damage.\n\n## Objectives and Information\n\nBefore combat, determine what the enemy wants. A patrol may seek to identify an intruder or summon assistance; a guard may seek to protect a terminal; a bounty hunter may need to capture a target alive. These objectives determine when the enemy attacks, withdraws, negotiates or changes its position.\n\nEnemies act on information available to them. A trained soldier may recognize a heavily armed droid as a threat, but does not automatically know its exact HP, Gadget inventory or the abilities of its controller. An opponent that witnesses a Jedi reflect blaster fire may adapt. An opponent that has not seen that ability may behave differently.\n\nDistinguish information available to individuals from information available to a coordinated group. Enemies may share observations through orders, commlinks or other means. Disabling those means of communication can be a meaningful tactical achievement.\n\n## Doctrine and Typical Behavior\n\n| Enemy | Typical behavior |\n|---|---|\n| B1 Battle Droid | Forms firing lines and concentrates fire; rarely seeks cover without orders. |\n| B2 Super Battle Droid | Advances directly and uses its wrist rocket against clustered targets. |\n| T-1 Tactical Droid | Stays protected, directs subordinate attacks and identifies weaknesses. |\n| Clone Trooper | Uses cover, coordinates with allies and uses grenades to displace targets. |\n| Clone Sergeant | Supports and coordinates the squad rather than acting solely as an attacker. |\n| Clone Heavy Gunner | Uses sustained fire and suppression to limit enemy movement. |\n| Clone Sharpshooter | Favors distant, concealed positions; targets valuable opponents and relocates when discovered. |\n| Clone Shieldbearer | Protects allies and grants Shields; becomes less effective when its shield is destroyed. |\n| Imperial infantry | Advance with allied Vehicles, concentrate fire, and use heavy weapons or close-quarters attacks to displace enemies. |\n| Imperial Vehicles | Provide specialized firepower, armor, reconnaissance support or artillery; exploit their distinct capabilities and limitations. |\n| Death Trooper | Telegraphs a powerful Charged Shot and forces opponents to disrupt Concentration or seek protection. |\n| Purge Trooper | Closes into reach to punish activated abilities and Gadgets. |\n| Clone Commando | Operates in coordinated four-member special operations squads with complementary loadouts. |\n| Independent bounty hunter | Pursues the contract while weighing risk, payment and survival. |\n| Wildlife | Responds according to hunger, fear, territoriality or other behavior appropriate to the creature. |\n\nRead the statblock's actual tactics and actions. The table is a summary for the listed examples, not a substitute for their rules or a universal behavior assigned to a faction.\n\n## Selecting Actions and Targets\n\nSelect actions that advance the enemy's objective. A defender may prioritize a character approaching the protected asset. A commander may spend its turn directing others instead of firing its own weapon. A marksman may target a visible officer or threatening support character. An opponent that cannot damage a heavily protected target efficiently may reposition or change targets.\n\nUse competent tactics when the enemy's training and knowledge justify them. Let enemy tactics reflect their training, information and ability to communicate. Intelligent enemies may also make mistakes, disagree, hesitate or choose self-preservation.\n\nA companion that occupies a battlefield position and poses a credible threat may be attacked or obstructed according to the same circumstances as other combatants. Its priority as a target depends on the threat it poses and what the enemies know.\n\n## Reinforcements and Communication\n\nDetermine the location and response time of nearby forces before the encounter when practical. A guard must be able to raise an alarm before distant reinforcements know what has happened. A damaged comms array, concealed intrusion or false report may affect the response.\n\nIf reinforcements are likely, give perceptible indications when appropriate: an alarm, an intercepted order, approaching engines or the arrival of a scout. Use the established force and travel time rather than adding enemies indefinitely until the party is overwhelmed.\n\nIf the party prevents an alarm or blocks an approach, honor that achievement.\n\n## Morale, Withdrawal and Surrender\n\nThere is no need for a mandatory morale roll. Instead, establish circumstances under which an enemy would reconsider fighting. Organic soldiers may withdraw when a commander is lost, when escape remains possible and the objective is no longer achievable, or when continuing would serve no purpose. Droids may behave differently according to their programming and command structure.\n\nAn enemy's willingness to surrender depends on its objective, training, orders, expected treatment and circumstances. A fanatic may fight to the death; a mercenary may abandon a losing contract; a patrol may retreat to report the intrusion.\n\nOffer surrender or negotiation when it follows naturally from the situation. If the party accepts, determine how prisoners, weapons, information and transport are handled. Taking a prisoner may achieve an objective while introducing a new logistical problem.\n\nAn encounter can end once meaningful opposition ceases, even if hostile creatures remain alive. If the party has secured its objective and the remaining enemies withdraw, there is no need to resolve unnecessary combat rounds.\n\n## Managing Multiple Enemies\n\nGroup identical statblocks in your notes, record individual HP and conditions where necessary, and keep track of commander ranges and limited-use abilities. Mark expended grenades, destroyed shields and other changes that affect future decisions. Plan a broad intent for the opposition each round, then adapt individual turns to the actual situation. Follow normal Initiative and turn rules; administrative grouping should not grant additional actions or alter timing.\n\nIf an interaction is unclear, make a consistent ruling for the encounter and revisit it afterward. Use the enemies’ established capabilities when responding to successful player tactics."
+    "description": "Enemies are inhabitants of the galaxy with their own objectives, knowledge and capabilities. The GM should use their tactics and doctrine notes as a guide to their behavior rather than treating every enemy as an interchangeable source of damage.\n\n## Objectives and Information\n\nBefore combat, determine what the enemy wants. A patrol may seek to identify an intruder or summon assistance; a guard may seek to protect a terminal; a bounty hunter may need to capture a target alive. These objectives determine when the enemy attacks, withdraws, negotiates or changes its position.\n\nEnemies act on information available to them. A trained soldier may recognize a heavily armed droid as a threat, but does not automatically know its exact HP, Gadget inventory or the abilities of its controller. An opponent that witnesses a Jedi reflect blaster fire may adapt. An opponent that has not seen that ability may behave differently.\n\nDistinguish information available to individuals from information available to a coordinated group. Enemies may share observations through orders, commlinks or other means. Disabling those means of communication can be a meaningful tactical achievement.\n\n## Doctrine and Typical Behavior\n\n| Enemy | Typical behavior |\n|---|---|\n| B1 Battle Droid | Forms firing lines and concentrates fire; rarely seeks cover without orders. |\n| B2 Super Battle Droid | Advances directly and uses its wrist rocket against clustered targets. |\n| T-1 Tactical Droid | Stays protected, directs subordinate attacks and identifies weaknesses. |\n| Clone Trooper | Uses cover, coordinates with allies and uses grenades to displace targets. |\n| Clone Sergeant | Supports and coordinates the squad rather than acting solely as an attacker. |\n| Clone Heavy Gunner | Uses sustained fire and suppression to limit enemy movement. |\n| Clone Sharpshooter | Favors distant, concealed positions; targets valuable opponents and relocates when discovered. |\n| Clone Shieldbearer | Protects allies and grants Shields; becomes less effective when its shield is destroyed. |\n| Imperial infantry | Advance with allied Vehicles, concentrate fire, and use heavy weapons or close-quarters attacks to displace enemies. |\n| Imperial Vehicles | Provide specialized firepower, armor, reconnaissance support or artillery; exploit their distinct capabilities and limitations. |\n| Death Trooper | Telegraphs a powerful Charged Shot and forces opponents to disrupt Concentration or seek protection. |\n| Purge Trooper | Closes into reach to punish activated abilities and Gadgets. |\n| Clone Commando | Operates in coordinated four-member special operations squads with complementary loadouts. |\n| Rebel specialists | Coordinate opening attacks, commit limited ordnance, then withdraw. Prepared demolition charges and Surprise can greatly increase danger. |\n| Rebel SpecForce | Four complementary specialists; disruption of a charged sniper shot or removal of one operative reduces the squad’s effectiveness. |\n| Independent bounty hunter | Pursues the contract while weighing risk, payment and survival. |\n| Wildlife | Responds according to hunger, fear, territoriality or other behavior appropriate to the creature. |\n\nRead the statblock's actual tactics and actions. The table is a summary for the listed examples, not a substitute for their rules or a universal behavior assigned to a faction.\n\n## Selecting Actions and Targets\n\nSelect actions that advance the enemy's objective. A defender may prioritize a character approaching the protected asset. A commander may spend its turn directing others instead of firing its own weapon. A marksman may target a visible officer or threatening support character. An opponent that cannot damage a heavily protected target efficiently may reposition or change targets.\n\nUse competent tactics when the enemy's training and knowledge justify them. Let enemy tactics reflect their training, information and ability to communicate. Intelligent enemies may also make mistakes, disagree, hesitate or choose self-preservation.\n\nA companion that occupies a battlefield position and poses a credible threat may be attacked or obstructed according to the same circumstances as other combatants. Its priority as a target depends on the threat it poses and what the enemies know.\n\n## Reinforcements and Communication\n\nDetermine the location and response time of nearby forces before the encounter when practical. A guard must be able to raise an alarm before distant reinforcements know what has happened. A damaged comms array, concealed intrusion or false report may affect the response.\n\nIf reinforcements are likely, give perceptible indications when appropriate: an alarm, an intercepted order, approaching engines or the arrival of a scout. Use the established force and travel time rather than adding enemies indefinitely until the party is overwhelmed.\n\nIf the party prevents an alarm or blocks an approach, honor that achievement.\n\n## Morale, Withdrawal and Surrender\n\nThere is no need for a mandatory morale roll. Instead, establish circumstances under which an enemy would reconsider fighting. Organic soldiers may withdraw when a commander is lost, when escape remains possible and the objective is no longer achievable, or when continuing would serve no purpose. Droids may behave differently according to their programming and command structure.\n\nAn enemy's willingness to surrender depends on its objective, training, orders, expected treatment and circumstances. A fanatic may fight to the death; a mercenary may abandon a losing contract; a patrol may retreat to report the intrusion.\n\nOffer surrender or negotiation when it follows naturally from the situation. If the party accepts, determine how prisoners, weapons, information and transport are handled. Taking a prisoner may achieve an objective while introducing a new logistical problem.\n\nAn encounter can end once meaningful opposition ceases, even if hostile creatures remain alive. If the party has secured its objective and the remaining enemies withdraw, there is no need to resolve unnecessary combat rounds.\n\n## Managing Multiple Enemies\n\nGroup identical statblocks in your notes, record individual HP and conditions where necessary, and keep track of commander ranges and limited-use abilities. Mark expended grenades, destroyed shields and other changes that affect future decisions. Plan a broad intent for the opposition each round, then adapt individual turns to the actual situation. Follow normal Initiative and turn rules; administrative grouping should not grant additional actions or alter timing.\n\nIf an interaction is unclear, make a consistent ruling for the encounter and revisit it afterward. Use the enemies’ established capabilities when responding to successful player tactics."
   },
   {
     "id": "rewards-and-economy",
