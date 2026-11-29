@@ -38,6 +38,7 @@ const navItems: NavItem[] = [
   { label: "Force Abilities", href: "/force-abilities", icon: <Zap size={18} /> },
   { label: "Weapons", href: "/weapons", icon: <Sword size={18} /> },
   { label: "Armor", href: "/armor", icon: <Shield size={18} /> },
+  { label: "Configuration Calculator", href: "/configuration-calculator", icon: <Wrench size={18} /> },
   { label: "Items", href: "/items", icon: <Package size={18} /> },
   { label: "Gadgets", href: "/gadgets", icon: <Wrench size={18} /> },
   { label: "Skills", href: "/skills", icon: <Star size={18} /> },

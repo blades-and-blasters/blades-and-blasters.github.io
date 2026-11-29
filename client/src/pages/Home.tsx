@@ -73,6 +73,16 @@ const sections = [
     bg: "bg-orange-400/5",
   },
   {
+    label: "Configuration Calculator",
+    href: "/configuration-calculator",
+    icon: <Wrench size={22} />,
+    count: null,
+    description: "Configure weapons, armor, speeders and starships; check slots, costs and effects.",
+    accent: "text-amber-400",
+    border: "border-amber-400/30",
+    bg: "bg-amber-400/5",
+  },
+  {
     label: "Items",
     href: "/items",
     icon: <Package size={22} />,
