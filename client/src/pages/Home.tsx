@@ -123,6 +123,16 @@ const sections = [
     bg: "bg-red-400/5",
   },
   {
+    label: "Encounter Calculator",
+    href: "/encounter-calculator",
+    icon: <Crosshair size={22} />,
+    count: null,
+    description: "Build enemy rosters with a party-level Encounter Point budget.",
+    accent: "text-red-400",
+    border: "border-red-400/30",
+    bg: "bg-red-400/5",
+  },
+  {
     label: "Character Creation",
     href: "/character-creation",
     icon: <UserPlus size={22} />,
