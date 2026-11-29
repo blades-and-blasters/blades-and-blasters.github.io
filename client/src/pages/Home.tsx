@@ -1,3 +1,4 @@
+import { glossary } from "@/lib/glossary";
 // =============================================================================
 // Home.tsx — Blades & Blasters landing / dashboard
 // =============================================================================
@@ -106,7 +107,7 @@ const sections = [
     href: "/talent-trees",
     icon: <GitBranch size={22} />,
     count: talentTrees.length,
-    description: "Tiered specialisation paths — choose one talent per tier in place of an ASI.",
+    description: "Tiered specialisation paths — gain a Talent Point alongside each Ability Score Improvement.",
     accent: "text-purple-400",
     border: "border-purple-400/30",
     bg: "bg-purple-400/5",
@@ -162,6 +163,17 @@ const sections = [
     bg: "bg-rose-400/5",
   },
   {
+    label: "Rules Glossary",
+    href: "/glossary",
+    icon: <BookOpen size={22} />,
+    count: glossary.length,
+    countLabel: "terms",
+    description: "Search mechanical terms, conditions, weapon properties, and named abilities.",
+    accent: "text-rose-400",
+    border: "border-rose-400/30",
+    bg: "bg-rose-400/5",
+  },
+  {
     label: "GM Guide",
     href: "/gm-guide",
     icon: <BookOpen size={22} />,
@@ -185,6 +197,14 @@ export default function Home() {
           A comprehensive reference for classes, abilities, gadgets, and game mechanics for this fanmade Star Wars game.
           Navigate using the sidebar to explore each section of the ruleset.
         </p>
+        <Link href="/coming-from-5e" className="glass-card rounded-lg p-4 mt-5 flex items-center gap-3 border border-primary/30 max-w-2xl hover:bg-primary/10 transition-colors">
+          <BookOpen size={24} className="text-primary shrink-0" />
+          <div className="flex-1">
+            <div className="font-bold text-primary" style={{ fontFamily: "Rajdhani, sans-serif" }}>Coming from D&amp;D or SW5e?</div>
+            <p className="text-sm text-muted-foreground mt-1">Learn the important differences in character creation, combat, class resources, and more.</p>
+          </div>
+          <ChevronRight size={18} className="text-primary shrink-0" />
+        </Link>
         <div className="section-divider mt-6" />
       </div>
       {/* Class quick-access */}

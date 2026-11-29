@@ -28,6 +28,8 @@ import CharacterCreationPage from "./pages/CharacterCreationPage";
 import ShipsPage from "./pages/ShipsPage";
 import TemplatesPage from "./pages/TemplatesPage";
 import GMGuidePage from "./pages/GMGuidePage";
+import ComingFrom5ePage from "./pages/ComingFrom5ePage";
+import GlossaryPage from "./pages/GlossaryPage";
 function Router() {
   return (
     <Layout>
@@ -44,6 +46,8 @@ function Router() {
         <Route path="/items" component={ItemsPage} />
         <Route path="/armor" component={ArmorPage} />
         <Route path="/rules" component={RulesPage} />
+        <Route path="/glossary/:term" component={GlossaryPage} />
+        <Route path="/glossary" component={GlossaryPage} />
         <Route path="/changelog" component={ChangelogPage} />
         <Route path="/talent-trees" component={TalentTreesPage} />
         <Route path="/enemies" component={EnemiesPage} />
@@ -51,6 +55,7 @@ function Router() {
         <Route path="/ships" component={ShipsPage} />
         <Route path="/templates" component={TemplatesPage} />
         <Route path="/gm-guide" component={GMGuidePage} />
+        <Route path="/coming-from-5e" component={ComingFrom5ePage} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>

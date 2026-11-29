@@ -32,6 +32,7 @@ interface NavItem {
 }
 const navItems: NavItem[] = [
   { label: "Home", href: "/", icon: <Home size={18} /> },
+  { label: "Coming from 5e?", href: "/coming-from-5e", icon: <BookOpen size={18} /> },
   { label: "Classes", href: "/classes", icon: <Swords size={18} /> },
   { label: "Styles", href: "/stances", icon: <Shield size={18} /> },
   { label: "Force Abilities", href: "/force-abilities", icon: <Zap size={18} /> },
@@ -46,6 +47,7 @@ const navItems: NavItem[] = [
   { label: "Ships", href: "/ships", icon: <Rocket size={18} /> },
   { label: "Templates", href: "/templates", icon: <FileDown size={18} /> },
   { label: "Rules", href: "/rules", icon: <BookOpen size={18} /> },
+  { label: "Rules Glossary", href: "/glossary", icon: <BookOpen size={18} /> },
   { label: "GM Guide", href: "/gm-guide", icon: <BookOpen size={18} /> },
   { label: "Changelog", href: "/changelog", icon: <ScrollText size={18} /> },
 ];
@@ -152,6 +154,15 @@ export default function Layout({ children }: LayoutProps) {
         </header>
         {/* Page content */}
         <main className="flex-1 overflow-auto">
+          {location === "/character-creation" && (
+            <div className="px-6 lg:px-8 pt-6 max-w-3xl">
+              <Link href="/coming-from-5e" className="glass-card rounded-lg border border-primary/30 p-4 flex items-center gap-3 text-primary hover:bg-primary/10 transition-colors">
+                <BookOpen size={20} className="shrink-0" />
+                <span className="flex-1"><span className="block font-semibold text-sm">Coming from D&amp;D or SW5e?</span><span className="block text-xs text-muted-foreground mt-1">Learn what works differently before building your character.</span></span>
+                <ChevronRight size={16} className="shrink-0" />
+              </Link>
+            </div>
+          )}
           {children}
         </main>
       </div>
