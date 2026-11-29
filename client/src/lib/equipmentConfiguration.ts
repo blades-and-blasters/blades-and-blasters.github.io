@@ -21,6 +21,33 @@ export const includedChoices = (baseId: string): string[][] => baseId === "corve
 export function newConfiguration(kind: EquipmentKind, baseId = catalogs[kind][0].id): Configuration {
   return { kind, baseId, additions: [], included: kind === "ship" ? includedChoices(baseId).map((ids, i) => ({ id: baseId === "frigate" && i === 1 ? ids[1] : ids[0], mount: "frontal" })) : [], freeMount: "frontal", owned: false };
 }
+// Filter by the selected base, not by currently remaining slots or installed parts.
+// A compatible upgrade can still be temporarily unavailable (e.g. a prerequisite).
+export function isUpgradeCompatibleWithBase(c: Configuration, id: string): boolean {
+  const base = catalogs[c.kind].find(b => b.id === c.baseId);
+  const mod = upgrades[c.kind].find(m => m.id === id);
+  if (!base || !mod) return false;
+  const capacity = "modificationSlots" in base ? base.modificationSlots : base.moduleSlots;
+  if (mod.slots > capacity) return false;
+  if (c.kind === "weapon") return isWeaponModificationCompatible(weapons.find(w => w.id === c.baseId)!, weaponModifications.find(m => m.id === id)!);
+  if (c.kind === "armor") return isArmorModificationCompatible(armors.find(a => a.id === c.baseId)!, armorModifications.find(m => m.id === id)!);
+  if (c.kind === "ship") {
+    if (c.baseId === "fighter" && id === "fighter-bay") return false;
+    if (["heavy-freighter", "frigate"].includes(c.baseId) && id === "cloaking-module") return false;
+  }
+  return true;
+}
+
+export function filterUpgrades(c: Configuration, compatibleOnly = true, category = "", search = "") {
+  const query = search.trim().toLowerCase();
+  return upgrades[c.kind].filter(m => {
+    const group = "category" in m ? m.category : "";
+    return (!compatibleOnly || isUpgradeCompatibleWithBase(c, m.id)) &&
+      (!category || group === category) &&
+      `${m.name} ${m.description} ${group} ${"compatibility" in m ? m.compatibility : ""}`.toLowerCase().includes(query);
+  });
+}
+
 const mountSlots = (mount?: ShipWeaponMount) => shipWeaponMounts.find(m => m.id === mount)?.extraSlots ?? 0;
 export const mountName = (mount?: ShipWeaponMount) => shipWeaponMounts.find(m => m.id === (mount ?? "frontal"))?.name ?? "Frontal";
 const hasProperty = (w: Weapon, p: string) => w.properties.some(s => s === p || s.startsWith(p + " ("));
@@ -85,13 +112,13 @@ export function calculateConfiguration(c: Configuration) {
     const s = ships.find(x => x.id === c.baseId)!;
     const choices = includedChoices(s.id);
     if (c.included.length !== choices.length || c.included.some((r, i) => !choices[i]?.includes(r.id))) errors.push("Select the chassis’s included modules.");
-    weaponCount = 1 + all.filter(r => isOffensiveWeapon(r.mod.id) || r.mod.id === "point-defense-battery").length;
-    if (weaponCount > s.maxWeapons) errors.push("Maximum weapons exceeded (including the free battery and point-defense batteries).");
+    weaponCount = 1 + all.filter(r => isOffensiveWeapon(r.mod.id)).length;
+    if (weaponCount > s.maxWeapons) errors.push("Maximum weapons exceeded (including the free Light Turbolaser Battery).");
     if (s.id === "fighter" && count("fighter-bay")) errors.push("Fighters cannot carry Fighter Bays.");
     if (["heavy-freighter", "frigate"].includes(s.id) && count("cloaking-module")) errors.push("This chassis is too large for a Cloaking Module.");
     if (count("defensive-ecm") > 2) errors.push("At most two Defensive ECM modules may be installed.");
     stats.push(["HP", s.hp + 15 * count("reinforced-hull")], ["AC", s.ac + 2 * count("defensive-ecm")], ["Shields", 20 * count("deflector-shields")], ["Movement", `${s.movement + 10 * count("extra-engines")}nmi`], ["Turning", `${s.turning}°`], ["Weapons", `${weaponCount}/${s.maxWeapons}`], ["Critical Damage Threshold", s.criticalThreshold], ["Crew", s.crew], ["STR / DEX / CON / INT", `${s.stats.str} / ${s.stats.dex} / ${s.stats.con} / ${s.stats.int ?? "—"}`], ["Fighter bays", count("fighter-bay")], ["Cargo", `${10 * count("cargo-bay")} tons or ${10 * count("cargo-bay")} people`], ["Hidden cargo", `${5 * count("smuggler-compartment")} tons or ${5 * count("smuggler-compartment")} people`], ["Extra Supplies", 30 * count("hydroponics-bay")]);
-    notes.push("Planning convention: included chassis modules do not consume the listed customization slots; turret upgrades do. All batteries, including point-defense, count toward Max Weapons. Confirm with the GM if using a different interpretation. Frigate ECM Suite is shown as a choice of Defensive or Offensive ECM (confirm which with the GM). Module effects without an explicit stacking rule are listed rather than assumed to stack.");
+    notes.push("Planning convention: included chassis modules do not consume the listed customization slots; turret upgrades do. Only offensive weapons count toward Max Weapons. Point-Defense Batteries consume Module Slots, not weapon capacity, and require no mounting. Frigate ECM Suite is shown as a choice of Defensive or Offensive ECM (confirm which with the GM). Module effects without an explicit stacking rule are listed rather than assumed to stack.");
     notes.push("New purchased modules incur a 20% installation charge and require one week of downtime per installation/replacement under the ship rules. Included modules and mountings add no purchase or installation price; turret mountings only cost slots.");
   }
   const distinctErrors = [...new Set(errors)];

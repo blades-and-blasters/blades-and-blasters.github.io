@@ -4436,7 +4436,7 @@ export const shipModules: ShipModule[] = [
   { id: "comms-jammer", name: "Comms Jammer", slots: 2, cost: 180000, description: "Block enemy communications within a 1000nmi radius. Active jamming reveals your own position." },
   { id: "hydroponics-bay", name: "Hydroponics Bay", slots: 2, cost: 35000, description: "Increase onboard Supplies by 30." },
   { id: "decoy-launcher", name: "Decoy Launcher", slots: 1, cost: 45000, description: "Launch a decoy to mimic your ship. Roll Dexterity against the target's Perception. On a success, all attacks and Concussion Missiles targeting your ship are diverted to the decoy unless the missiles were launched within 10nmi." },
-  { id: "point-defense-battery", name: "Point-Defense Battery", slots: 1, cost: 65000, description: "Once per turn, target a single enemy missile attack and roll a Dexterity saving throw. If higher than the attack roll, negate the attack. Point-defense fire is not restricted by firing arcs and does not require a Turreted mounting." },
+  { id: "point-defense-battery", name: "Point-Defense Battery", slots: 1, cost: 65000, description: "Once per turn, target a single enemy missile attack and roll a Dexterity saving throw. If higher than the attack roll, negate the attack. Point-defense fire is not restricted by firing arcs and does not require a Turreted mounting. Point-Defense Batteries are defensive modules and do not count toward Max Weapons." },
 ];
 
 export const shipRules = {
@@ -4477,6 +4477,22 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  {
+    version: "0.3.28",
+    date: "2026-11-29",
+    summary: "Added modification compatibility and category filters to the Configuration Calculator.",
+    changes: [
+      { category: "Equipment Tools", description: "The calculator defaults to upgrades compatible with the selected base equipment, with an option to browse all upgrades and filter weapon and armor modifications by catalogue category. Search combines with the filters; installation prerequisites and remaining slots are still checked separately." },
+    ],
+  },
+  {
+    version: "0.3.27",
+    date: "2026-11-29",
+    summary: "Corrected Point-Defense Battery classification in the Configuration Calculator.",
+    changes: [
+      { category: "Equipment Tools", description: "Point-Defense Batteries consume Module Slots but do not count toward Max Weapons. Clarified the module description to match this existing rule." },
+    ],
+  },
   {
     version: "0.3.26",
     date: "2026-11-29",
