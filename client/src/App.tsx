@@ -27,6 +27,7 @@ import EnemiesPage from "./pages/EnemiesPage";
 import EquipmentConfigurationPage from "./pages/EquipmentConfigurationPage";
 import EncounterCalculatorPage from "./pages/EncounterCalculatorPage";
 import CharacterCreationPage from "./pages/CharacterCreationPage";
+import PregeneratedCharactersPage from "./pages/PregeneratedCharactersPage";
 import SpeedersPage from "./pages/SpeedersPage";
 import ShipsPage from "./pages/ShipsPage";
 import TemplatesPage from "./pages/TemplatesPage";
@@ -57,6 +58,7 @@ function Router() {
         <Route path="/configuration-calculator" component={EquipmentConfigurationPage} />
         <Route path="/encounter-calculator" component={EncounterCalculatorPage} />
         <Route path="/character-creation" component={CharacterCreationPage} />
+        <Route path="/pregenerated-characters" component={PregeneratedCharactersPage} />
         <Route path="/speeders" component={SpeedersPage} />
         <Route path="/ships" component={ShipsPage} />
         <Route path="/templates" component={TemplatesPage} />

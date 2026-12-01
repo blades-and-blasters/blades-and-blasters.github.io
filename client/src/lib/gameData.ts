@@ -268,6 +268,12 @@ export const fightingStyles: FightingStyle[] = [
     availableTo: ["Trooper", "Bounty Hunter"],
   },
   {
+    id: "flanker",
+    name: "Flanker",
+    description: "Increase your critical range by 1 when making weapon attacks against Medium creatures that do not benefit from Cover against your attack.",
+    availableTo: ["Trooper", "Bounty Hunter"],
+  },
+  {
     id: "gadgeteer",
     name: "Gadgeteer",
     description: "Gain +2 to attack and damage rolls made with Gadgets.",
@@ -4531,6 +4537,15 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  {
+    version: "0.3.30",
+    date: "2026-11-30",
+    summary: "Added Flanker and a dedicated page for sixteen Level 5 pregenerated characters.",
+    changes: [
+      { category: "Fighting Styles", description: "Added Flanker for Troopers and Bounty Hunters: increase critical range by 1 when making weapon attacks against Medium creatures that do not benefit from Cover against the attack." },
+      { category: "Character Creation", description: "Added a searchable, class-filtered Pregenerated Characters page with one Level 5 example for each subclass, including combat statistics, equipment, talents, selected abilities, play guidance and downloadable character references." },
+    ],
+  },
   {
     version: "0.3.29",
     date: "2026-11-29",

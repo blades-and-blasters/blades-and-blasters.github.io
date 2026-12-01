@@ -46,6 +46,7 @@ const navItems: NavItem[] = [
   { label: "Enemies", href: "/enemies", icon: <Skull size={18} /> },
   { label: "Encounter Calculator", href: "/encounter-calculator", icon: <Crosshair size={18} /> },
   { label: "Character Creation", href: "/character-creation", icon: <UserPlus size={18} /> },
+  { label: "Pregenerated Characters", href: "/pregenerated-characters", icon: <UserPlus size={18} /> },
   { label: "Speeders", href: "/speeders", icon: <Package size={18} /> },
   { label: "Ships", href: "/ships", icon: <Rocket size={18} /> },
   { label: "Templates", href: "/templates", icon: <FileDown size={18} /> },

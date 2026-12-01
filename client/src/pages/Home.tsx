@@ -1,4 +1,5 @@
 import { glossary } from "@/lib/glossary";
+import { pregeneratedCharacters } from "@/lib/pregeneratedCharacters";
 // =============================================================================
 // Home.tsx — Blades & Blasters landing / dashboard
 // =============================================================================
@@ -18,7 +19,7 @@ import {
   Crosshair,
   FileDown,
 } from "lucide-react";
-import { classes, forceAbilities, gadgets, skills, talentTrees, ships, speeders, enemies, gmGuide } from "@/lib/gameData";
+import { classes, forceAbilities, gadgets, skills, talentTrees, ships, speeders, enemies, gmGuide, lightsaberStances, fightingStyles } from "@/lib/gameData";
 import { accentColorMap } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
 const sections = [
@@ -36,7 +37,7 @@ const sections = [
     label: "Styles",
     href: "/stances",
     icon: <ShieldIcon size={22} />,
-    count: 7,
+    count: lightsaberStances.length + fightingStyles.length,
     description: "Lightsaber stances and fighting styles for martial and Force-sensitive characters.",
     accent: "text-teal-400",
     border: "border-teal-400/30",
@@ -148,6 +149,17 @@ const sections = [
     icon: <UserPlus size={22} />,
     count: null,
     description: "Step-by-step guide to building a new character.",
+    accent: "text-blue-400",
+    border: "border-blue-400/30",
+    bg: "bg-blue-400/5",
+  },
+  {
+    label: "Pregenerated Characters",
+    href: "/pregenerated-characters",
+    icon: <UserPlus size={22} />,
+    count: pregeneratedCharacters.length,
+    countLabel: "characters",
+    description: "Ready-to-play Level 5 examples for every subclass, with printable sheets and full ability references.",
     accent: "text-blue-400",
     border: "border-blue-400/30",
     bg: "bg-blue-400/5",
