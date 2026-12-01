@@ -50,7 +50,7 @@ const generated:GlossaryEntry[]=[
  ...coreRules.map(x=>entry(x.title,x.description,"Core rules","/rules")),
  ...shipWeaponMounts.map(x=>entry(x.name,x.description,"Starships","/ships")),
  ...lightsaberStances.map(x=>entry(x.name,x.description,"Lightsaber stances","/stances")),
- ...fightingStyles.map(x=>entry(x.name,x.description,"Fighting styles","/stances")),
+ ...fightingStyles.map(x=>entry(x.id==="suppressor"?`${x.name} (Fighting Style)`:x.name,x.description,"Fighting styles","/stances")),
  ...classes.flatMap(c=>[
    ...c.resources.map(r=>entry(r.name,r.description,"Resources",`/classes/${c.id}`)),
    ...c.subclasses.flatMap(s=>s.classResource?[entry(s.classResource.name,s.classResource.description,"Resources",`/classes/${c.id}/${s.id}`)]:[]),
@@ -62,7 +62,7 @@ const unique=new Map<string,GlossaryEntry>();
 for(const x of [...manual,...generated]) if(!unique.has(x.id)) unique.set(x.id,x);
 export const glossary=[...unique.values()].sort((a,b)=>a.term.localeCompare(b.term));
 // Avoid noisy or ambiguous common words in automatic prose matching. All remain searchable.
-const excluded=new Set(["action","attack","light","heavy","reach","droid","clone","commando","fast","commander","boss","energy","focus","rage","balance","heat","shields","fp","reaction","resistance","immunity","talent","blaster","defense","fear","drain","slow","overload"]);
+const excluded=new Set(["action","attack","light","heavy","reach","droid","clone","commando","fast","commander","boss","energy","focus","rage","balance","heat","shields","fp","reaction","resistance","immunity","talent","blaster","defense","suppressor","fear","drain","slow","overload"]);
 const names=new Map<string,GlossaryEntry>();
 for(const x of glossary) if(!excluded.has(x.id)) for(const n of [x.term,...(x.aliases??[])]) if(n.length>2) names.set(n.toLowerCase(),x);
 const escapeRegex=(s:string)=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
