@@ -32,6 +32,7 @@ import SpeedersPage from "./pages/SpeedersPage";
 import ShipsPage from "./pages/ShipsPage";
 import TemplatesPage from "./pages/TemplatesPage";
 import GMGuidePage from "./pages/GMGuidePage";
+import PlayerGuidePage from "./pages/PlayerGuidePage";
 import ComingFrom5ePage from "./pages/ComingFrom5ePage";
 import GlossaryPage from "./pages/GlossaryPage";
 function Router() {
@@ -63,6 +64,7 @@ function Router() {
         <Route path="/ships" component={ShipsPage} />
         <Route path="/templates" component={TemplatesPage} />
         <Route path="/gm-guide" component={GMGuidePage} />
+        <Route path="/player-guide" component={PlayerGuidePage} />
         <Route path="/coming-from-5e" component={ComingFrom5ePage} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />

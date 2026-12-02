@@ -2,7 +2,7 @@
 // Layout.tsx — Blades & Blasters sidebar layout
 // Fixed left sidebar + scrollable main content area
 // =============================================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   Swords,
@@ -12,6 +12,7 @@ import {
   Home,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Shield,
   Star,
   Menu,
@@ -24,6 +25,7 @@ import {
   FileDown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { navigationGroups } from "@/lib/navigation";
 
 interface NavItem {
   label: string;
@@ -32,6 +34,7 @@ interface NavItem {
 }
 const navItems: NavItem[] = [
   { label: "Home", href: "/", icon: <Home size={18} /> },
+  { label: "Player Guide", href: "/player-guide", icon: <BookOpen size={18} /> },
   { label: "Coming from 5e?", href: "/coming-from-5e", icon: <BookOpen size={18} /> },
   { label: "Classes", href: "/classes", icon: <Swords size={18} /> },
   { label: "Styles", href: "/stances", icon: <Shield size={18} /> },
@@ -62,12 +65,34 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [closedGroups, setClosedGroups] = useState<string[]>([]);
   const [location] = useLocation();
 
   const isActive = (href: string) => {
     if (href === "/") return location === "/";
-    return location.startsWith(href);
+    return location === href || location.startsWith(`${href}/`);
   };
+  useEffect(() => {
+    const group = navigationGroups.find((entry) => entry.hrefs.some((href) => location === href || location.startsWith(`${href}/`)));
+    if (group) setClosedGroups((old) => old.filter((id) => id !== group.id));
+  }, [location]);
+  function renderItem(item: NavItem) {
+    const active = isActive(item.href);
+    return (
+      <li key={item.href}>
+        <Link href={item.href} title={item.label} aria-label={item.label}
+          aria-current={active ? "page" : undefined}
+          onClick={() => setMobileOpen(false)}
+          className={cn(
+            "flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-all duration-150 cursor-pointer select-none border",
+            active ? "bg-primary/15 text-primary border-primary/30" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border-transparent"
+          )}>
+          <span className="shrink-0" aria-hidden="true">{item.icon}</span>
+          {!collapsed && <span className="font-medium truncate">{item.label}</span>}
+        </Link>
+      </li>
+    );
+  }
   return (
     <div className="flex min-h-screen bg-background">
       {/* Mobile overlay */}
@@ -82,7 +107,7 @@ export default function Layout({ children }: LayoutProps) {
         className={cn(
           "fixed top-0 left-0 z-50 h-full flex flex-col transition-all duration-200",
           "bg-sidebar border-r border-sidebar-border",
-          collapsed ? "w-16" : "w-56",
+          collapsed ? "w-16" : "w-64",
           "lg:translate-x-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
@@ -101,29 +126,30 @@ export default function Layout({ children }: LayoutProps) {
           )}
         </div>
         {/* Navigation */}
-        <nav className="flex-1 py-4 overflow-y-auto">
-          <ul className="space-y-1 px-2">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>
-                  <span
-                    className={cn(
-                      "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-all duration-150 cursor-pointer select-none",
-                      isActive(item.href)
-                        ? "bg-primary/15 text-primary border border-primary/30"
-                        : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border border-transparent"
-                    )}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    <span className="shrink-0">{item.icon}</span>
-                    {!collapsed && (
-                      <span className="font-medium truncate">{item.label}</span>
-                    )}
-                  </span>
-                </Link>
-              </li>
-            ))}
+        <nav aria-label="Main navigation" className="flex-1 py-3 overflow-y-auto px-2">
+          <ul className="space-y-1">
+            {navItems.filter((item) => item.href === "/").map(renderItem)}
           </ul>
+          {navigationGroups.map((group) => {
+            const items = group.hrefs.flatMap((href) => navItems.filter((item) => item.href === href));
+            const containsActive = items.some((item) => isActive(item.href));
+            const expanded = collapsed || !closedGroups.includes(group.id);
+            return (
+              <section key={group.id} className="mt-3 pt-3 border-t border-sidebar-border" aria-label={group.label}>
+                {!collapsed && (
+                  <button type="button" aria-expanded={expanded} aria-controls={`nav-${group.id}`}
+                    onClick={() => setClosedGroups((old) => old.includes(group.id) ? old.filter((id) => id !== group.id) : [...old, group.id])}
+                    className={cn("flex w-full items-center justify-between gap-2 px-3 py-1.5 mb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground", containsActive && "text-primary")}>
+                    {group.label}
+                    <ChevronDown size={14} className={cn("shrink-0 transition-transform", !expanded && "-rotate-90")} />
+                  </button>
+                )}
+                <ul id={`nav-${group.id}`} hidden={!expanded} className="space-y-1">
+                  {items.map(renderItem)}
+                </ul>
+              </section>
+            );
+          })}
         </nav>
         {/* Collapse toggle (desktop only) */}
         <div className="hidden lg:flex border-t border-sidebar-border p-2">
@@ -140,7 +166,7 @@ export default function Layout({ children }: LayoutProps) {
       <div
         className={cn(
           "flex-1 flex flex-col min-h-screen transition-all duration-200",
-          collapsed ? "lg:ml-16" : "lg:ml-56"
+          collapsed ? "lg:ml-16" : "lg:ml-64"
         )}
       >
         {/* Mobile top bar */}

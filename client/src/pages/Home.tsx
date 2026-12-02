@@ -18,11 +18,31 @@ import {
   Rocket,
   Crosshair,
   FileDown,
+  ScrollText,
 } from "lucide-react";
-import { classes, forceAbilities, gadgets, skills, talentTrees, ships, speeders, enemies, gmGuide, lightsaberStances, fightingStyles } from "@/lib/gameData";
+import { classes, forceAbilities, gadgets, skills, talentTrees, ships, speeders, enemies, gmGuide, playerGuide, lightsaberStances, fightingStyles } from "@/lib/gameData";
 import { accentColorMap } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
+import { navigationGroups } from "@/lib/navigation";
 const sections = [
+  {
+    label: "Player Guide", href: "/player-guide", icon: <BookOpen size={22} />,
+    count: playerGuide.length, countLabel: "chapters",
+    description: "Practical advice on Cover, grenades, teamwork, recovery and completing operations.",
+    accent: "text-teal-400", border: "border-teal-400/30", bg: "bg-teal-400/5",
+  },
+  {
+    label: "Coming from 5e?", href: "/coming-from-5e", icon: <BookOpen size={22} />,
+    count: null,
+    description: "Learn what works differently from D&D or SW5e before playing.",
+    accent: "text-blue-400", border: "border-blue-400/30", bg: "bg-blue-400/5",
+  },
+  {
+    label: "Changelog", href: "/changelog", icon: <ScrollText size={22} />,
+    count: null,
+    description: "Follow rules and website updates by version.",
+    accent: "text-sky-400", border: "border-sky-400/30", bg: "bg-sky-400/5",
+  },
   {
     label: "Classes",
     href: "/classes",
@@ -238,62 +258,18 @@ export default function Home() {
         </h1>
         <p className="text-muted-foreground text-lg max-w-2xl leading-relaxed">
           A comprehensive reference for classes, abilities, gadgets, and game mechanics for this fanmade Star Wars game.
-          Navigate using the sidebar to explore each section of the ruleset.
+          Start with the Player Guide, build a character, or browse the reference sections below.
         </p>
-        <Link href="/coming-from-5e" className="glass-card rounded-lg p-4 mt-5 flex items-center gap-3 border border-primary/30 max-w-2xl hover:bg-primary/10 transition-colors">
-          <BookOpen size={24} className="text-primary shrink-0" />
-          <div className="flex-1">
-            <div className="font-bold text-primary" style={{ fontFamily: "Rajdhani, sans-serif" }}>Coming from D&amp;D or SW5e?</div>
-            <p className="text-sm text-muted-foreground mt-1">Learn the important differences in character creation, combat, class resources, and more.</p>
-          </div>
-          <ChevronRight size={18} className="text-primary shrink-0" />
-        </Link>
         <div className="section-divider mt-6" />
       </div>
-      {/* Class quick-access */}
-      <div className="mb-10">
-        <h2 className="text-xl font-bold text-foreground mb-4" style={{ fontFamily: "Rajdhani, sans-serif" }}>
-          Classes
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {classes.map((cls) => {
-            const colors = accentColorMap[cls.accent];
-            return (
-              <Link key={cls.id} href={`/classes/${cls.id}`}>
-                <div
-                  className={cn(
-                    "glass-card rounded-lg p-4 cursor-pointer transition-all duration-150 hover:scale-[1.02] group",
-                    `border-l-4 ${colors.border}`,
-                    `hover:${colors.bgMuted}`
-                  )}
-                >
-                  <div className={cn("text-sm font-bold mb-1", colors.text)} style={{ fontFamily: "Rajdhani, sans-serif" }}>
-                    {cls.name}
-                  </div>
-                  <div className="text-xs text-muted-foreground leading-snug line-clamp-2">
-                    {cls.tagline}
-                  </div>
-                  <div className="flex items-center gap-1 mt-2">
-                    <span className={cn("ability-tag text-[10px]", colors.badge)}>
-                      {cls.hitDie}
-                    </span>
-                    <span className={cn("ability-tag text-[10px]", colors.badge)}>
-                      {cls.subclasses.length} subclasses
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-      {/* Section grid */}
-      <div className="mb-10">
-        <h2 className="text-xl font-bold text-foreground mb-4" style={{ fontFamily: "Rajdhani, sans-serif" }}>
-          Reference Sections
+      {/* Section groups use the same order as the sidebar. */}
+      {navigationGroups.map((group) => (
+      <section key={group.id} className="mb-10" aria-labelledby={`home-${group.id}`}>
+        <h2 id={`home-${group.id}`} className="text-xl font-bold text-foreground mb-4" style={{ fontFamily: "Rajdhani, sans-serif" }}>
+          {group.label}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {sections.map((section) => (
+          {group.hrefs.flatMap((href) => sections.filter((section) => section.href === href)).map((section) => (
             <Link key={section.href} href={section.href} className="h-full">
               <div
                 className={cn(
@@ -328,7 +304,49 @@ export default function Home() {
             </Link>
           ))}
         </div>
+        {group.id === "character" && (
+          <div>
+          {/* Class quick-access */}
+      <div className="mt-6">
+        <h3 className="text-lg font-bold text-foreground mb-4" style={{ fontFamily: "Rajdhani, sans-serif" }}>
+          Class Quick Access
+        </h3>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {classes.map((cls) => {
+            const colors = accentColorMap[cls.accent];
+            return (
+              <Link key={cls.id} href={`/classes/${cls.id}`}>
+                <div
+                  className={cn(
+                    "glass-card rounded-lg p-4 cursor-pointer transition-all duration-150 hover:scale-[1.02] group",
+                    `border-l-4 ${colors.border}`,
+                    `hover:${colors.bgMuted}`
+                  )}
+                >
+                  <div className={cn("text-sm font-bold mb-1", colors.text)} style={{ fontFamily: "Rajdhani, sans-serif" }}>
+                    {cls.name}
+                  </div>
+                  <div className="text-xs text-muted-foreground leading-snug line-clamp-2">
+                    {cls.tagline}
+                  </div>
+                  <div className="flex items-center gap-1 mt-2">
+                    <span className={cn("ability-tag text-[10px]", colors.badge)}>
+                      {cls.hitDie}
+                    </span>
+                    <span className={cn("ability-tag text-[10px]", colors.badge)}>
+                      {cls.subclasses.length} subclasses
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
       </div>
+          </div>
+        )}
+      </section>
+      ))}
 
     </div>
   );
