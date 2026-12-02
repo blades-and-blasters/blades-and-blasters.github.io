@@ -4,7 +4,7 @@ const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$
 const entry=(term:string,definition:string,category:string,href:string,aliases:string[]=[]):GlossaryEntry=>({id:slug(term),term,definition,category,href,aliases});
 const rules=(term:string,definition:string,aliases:string[]=[])=>entry(term,definition,"Core rules","/rules",aliases);
 const manual:GlossaryEntry[]=[
- entry("Encounter Points","GM-facing enemy costs used to build encounters. A Standard budget is five times total party level; costs and difficulty are provisional.","Game Master","/encounter-calculator",["Encounter Point","EP"]),
+ entry("Encounter Points","GM-facing enemy costs used to build encounters. A Standard budget sums each PC’s level-based contribution (5 × level + 0.25 × max(0, level − 5) × (level − 18)). Apply the difficulty percentage to the unrounded sum and round down once; costs and difficulty are provisional.","Game Master","/encounter-calculator",["Encounter Point","EP"]),
  rules("Action","Your primary activity on a turn; an ability's activation text determines whether it consumes an Action."),
  rules("Extra Attack","Allows multiple individual attacks in the same Action, as specified by the granting feature."),
  rules("Attack","An individual attack roll or attack substitution. Extra Attack may allow several attacks within an Action; a hit is a successful attack."),

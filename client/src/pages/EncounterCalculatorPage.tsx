@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Crosshair, Minus, Plus, Copy, RotateCcw } from "lucide-react";
-import { enemies, encounterDifficulties, calculateEncounterBudget } from "@/lib/gameData";
+import { enemies, encounterDifficulties, encounterPointsForLevel, calculateEncounterBudget } from "@/lib/gameData";
 
 const factions = Array.from(new Set(enemies.map(enemy => enemy.faction)));
 const rated = enemies.filter(enemy => enemy.encounterPoints !== undefined);
@@ -18,6 +18,7 @@ export default function EncounterCalculatorPage() {
   const [faction, setFaction] = useState("all");
   const [search, setSearch] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
+  const contributionTotal = levels.reduce((sum, level) => sum + encounterPointsForLevel(level), 0);
   const standard = calculateEncounterBudget(levels);
   const budget = calculateEncounterBudget(levels, percent);
   const selected = rated.filter(enemy => (counts[enemy.id] ?? 0) > 0);
@@ -29,6 +30,7 @@ export default function EncounterCalculatorPage() {
   const summary = [
     `Encounter — ${difficulty.name} (${percent === 200 ? "200%+" : `${percent}%`})`,
     `Party: ${levels.length} PCs; levels ${levels.join(", ")}`,
+    `Standard contributions: ${levels.map(level => format(encounterPointsForLevel(level))).join(" + ")} = ${format(contributionTotal)} EP (before rounding)`,
     `Budget: ${budget} EP | Spent: ${spent} EP | ${difference >= 0 ? "Remaining" : "Over budget"}: ${Math.abs(difference)} EP`,
     ...selected.map(enemy => `${counts[enemy.id]} × ${enemy.name} — ${(enemy.encounterPoints ?? 0) * counts[enemy.id]} EP`),
     "EP are provisional guidelines; terrain, resources and enemy coordination affect difficulty.",
@@ -61,7 +63,7 @@ export default function EncounterCalculatorPage() {
       <header className="mb-6">
         <div className="text-xs uppercase tracking-wider font-semibold text-primary mb-2">Game Master · Encounter design</div>
         <h1 className="text-4xl font-bold text-foreground mb-2" style={{fontFamily:"Rajdhani, sans-serif"}}><Crosshair size={28} className="inline mr-2" />Encounter Calculator</h1>
-        <p className="text-muted-foreground max-w-3xl">Build an encounter using Encounter Points (EP). The Standard budget is five times the sum of party levels. Adjust for difficulty, then select enemies from the bestiary.</p>
+        <p className="text-muted-foreground max-w-3xl">Build an encounter using Encounter Points (EP). Each character contributes EP based on their level. Add these contributions, apply the difficulty percentage and round down once, then select enemies from the bestiary.</p>
         <div className="flex flex-wrap gap-4 mt-3 text-sm"><Link href="/enemies" className="text-primary hover:underline">Enemy stat blocks</Link><Link href="/gm-guide" className="text-primary hover:underline">GM Guide</Link></div>
         <div className="section-divider mt-5" />
       </header>
@@ -74,7 +76,7 @@ export default function EncounterCalculatorPage() {
           </div>
           <label className="flex items-center gap-2 text-sm my-3"><input type="checkbox" checked={mixed} onChange={e=>{setMixed(e.target.checked);if(!e.target.checked)setLevels(old=>old.map(()=>old[0]));setCopyStatus("");}}/> Mixed character levels</label>
           {mixed ? <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{levels.map((level,i)=><label key={i} className="text-xs">PC {i+1} level<select className={selectClass} value={level} onChange={e=>changeLevel(i,Number(e.target.value))}>{levelOptions}</select></label>)}</div> : <label className="text-sm">Party level<select className={selectClass} value={levels[0]} onChange={e=>changeLevel(0,Number(e.target.value))}>{levelOptions}</select></label>}
-          <p className="text-xs text-muted-foreground mt-3">Total party level: {levels.reduce((a,b)=>a+b,0)} · Standard budget: {format(standard)} EP. Fractional EP are rounded down.</p>
+          <p className="text-xs text-muted-foreground mt-3">EP contributions: {levels.map(level => format(encounterPointsForLevel(level))).join(" + ")} = {format(contributionTotal)} EP before rounding. Standard budget: {format(standard)} EP. The difficulty multiplier is applied before rounding down.</p>
         </section>
         <section className={panelClass} aria-label="Encounter budget">
           <h2 className="text-xl font-semibold mb-3">Encounter budget</h2>
@@ -86,6 +88,7 @@ export default function EncounterCalculatorPage() {
           <div className="h-3 mt-4 rounded-full bg-muted overflow-hidden" role="progressbar" aria-label="Budget used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100,Math.round(spent/budget*100))}><div className={`h-full ${difference<0?"bg-red-500":"bg-primary"}`} style={{width:`${Math.min(100,spent/budget*100)}%`}} /></div>
           <p className="text-sm mt-3">{count} {count===1?"enemy":"enemies"} selected · {Math.round(spent/budget*100)}% of budget used.</p>
           <p className="text-xs text-muted-foreground mt-2">No enemy-count multipliers. You may underspend or exceed the budget; Overwhelming begins at 200%. Terrain, enemy synergy, party resources and preparation matter.</p>
+          <p className="text-xs text-muted-foreground mt-2">Large formations of inexpensive enemies can be particularly dangerous. Three consecutive Standard encounters without opportunities for recovery constitute a dangerous operation; four carry a substantial risk of character death.</p>
         </section>
       </div>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start">
