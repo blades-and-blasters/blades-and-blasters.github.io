@@ -35,6 +35,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: "Home", href: "/", icon: <Home size={18} /> },
   { label: "Player Guide", href: "/player-guide", icon: <BookOpen size={18} /> },
+  { label: "Quick Reference", href: "/quick-reference", icon: <BookOpen size={18} /> },
   { label: "Coming from 5e?", href: "/coming-from-5e", icon: <BookOpen size={18} /> },
   { label: "Classes", href: "/classes", icon: <Swords size={18} /> },
   { label: "Styles", href: "/stances", icon: <Shield size={18} /> },
@@ -56,6 +57,7 @@ const navItems: NavItem[] = [
   { label: "Rules", href: "/rules", icon: <BookOpen size={18} /> },
   { label: "Rules Glossary", href: "/glossary", icon: <BookOpen size={18} /> },
   { label: "GM Guide", href: "/gm-guide", icon: <BookOpen size={18} /> },
+  { label: "GM Quick Reference", href: "/gm-quick-reference", icon: <BookOpen size={18} /> },
   { label: "Changelog", href: "/changelog", icon: <ScrollText size={18} /> },
 ];
 interface LayoutProps {

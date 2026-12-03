@@ -4538,6 +4538,24 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.35",
+    date: "2026-12-02",
+    summary: "Added Player and GM Quick References.",
+    changes: [
+      { category: "Player Guide", description: "Added a searchable Player Quick Reference for combat, conditions, equipment, skills and resource recovery." },
+      { category: "GM Guide", description: "Added a searchable GM Quick Reference for Encounter Points, enemy traits, structural damage and operational adjudication." },
+      { category: "Website", description: "Added both references to the grouped navigation and home dashboard, linked them from their respective guides, and included the existing printable reference draft. No rules changed." },
+    ],
+  },
+  {
+    version: "0.3.34",
+    date: "2026-12-02",
+    summary: "Added interactive subclass guides to the Player Guide.",
+    changes: [
+      { category: "Player Guide", description: "Added a Subclass Guides chapter with a class-grouped selector and individual tactical advice for all sixteen subclasses. Only the selected subclass's guide is displayed. No mechanics changed." },
+    ],
+  },
+  {
     version: "0.3.33",
     date: "2026-12-01",
     summary: "Added a practical Player Guide and grouped website navigation by purpose.",
@@ -8223,7 +8241,357 @@ export const playerGuide: GMGuideChapter[] = [
     "id": "objectives-and-retreat",
     "title": "Objectives and Retreat",
     "description": "The goal of an operation is not necessarily to defeat every enemy. If you need to recover a prisoner, steal information or escape a facility, prioritize that objective rather than turning every room into a firefight.\n\nUse reconnaissance to identify threats and alternative approaches. Deception, negotiation, infiltration, technical skills and Force Abilities may let you avoid unnecessary battles. Ask what your character can reasonably perceive and whether a plan has obvious consequences before committing to it.\n\nNot every enemy is intended to be defeated. If a situation turns against you, coordinate a withdrawal while the party still has enough movement, HP and resources to escape. Cover allies, protect the vulnerable and choose an escape route. A retreat that preserves the party can be the right decision even when the original objective is lost.\n\nSuccess means accomplishing the mission and living with its consequences, not necessarily eliminating all opposition."
+  },
+  {
+    "id": "subclass-guides",
+    "title": "Subclass Guides",
+    "description": "Choose your Subclass below for practical advice on positioning, abilities, resources and teamwork. Examples assume you have selected the relevant ability, talent or equipment and reached the level required to use it. These suggestions are not additional rules."
   }
 ];
+
+// Practical subclass-specific advice for the Player Guide. No mechanical rules are defined here.
+export interface PlayerSubclassAdvice {
+  summary: string;
+  sections: { title: string; description: string }[];
+}
+
+export const playerSubclassGuides: Record<string, PlayerSubclassAdvice> = {
+  "sentinel": {
+    "summary": "Mobile melee offense; build momentum and keep your options open.",
+    "sections": [
+      {
+        "title": "Get into the fight",
+        "description": "Use Mobility Training to reach a valuable target or leave a bad position. Take ordinary Lightsaber attacks to build Focus before committing to expensive Force Abilities. Avoid crossing the entire battlefield just to chase a wounded enemy."
+      },
+      {
+        "title": "Choose your Bonus Action",
+        "description": "Dance of Blades is a strong choice when you can safely attack again. If you have moved at least 20ft and expect incoming blaster fire, consider Agile Ward instead. Dash or Disengage when positioning is more valuable than another attack."
+      },
+      {
+        "title": "Manage Focus",
+        "description": "Flow State rewards remaining above 50, 70 and 90 Focus. Check which threshold you will fall below before converting Focus to Force Points or paying for Agile Ward. Once the immediate danger passes, rebuild Focus through hits."
+      },
+      {
+        "title": "Work with the party",
+        "description": "Threaten enemies firing on your back line. From Level 7, Immobilizing Strikes can make pursuit or retreat harder for a target. You are mobile, not invulnerable: stay within supporting distance and use Cover when possible."
+      }
+    ]
+  },
+  "guardian": {
+    "summary": "Defensive frontline combat; protect allies and turn incoming attacks against the enemy.",
+    "sections": [
+      {
+        "title": "Establish a protected position",
+        "description": "Stand where the enemy must pass you or where incoming projectiles will travel through your Defensive Ward. Check actual firing angles with the GM. Simply standing near an ally does not guarantee that the Ward intercepts attacks aimed at them."
+      },
+      {
+        "title": "Choose between attacking and guarding",
+        "description": "Use Lightsaber attacks to build Focus when there is little incoming fire. Defensive Ward costs your Action, so use it when intercepting several dangerous shots or protecting a vulnerable ally is worth more than attacking. Its radius increases at Level 13."
+      },
+      {
+        "title": "Preserve your defenses",
+        "description": "Inner Stillness becomes available above 50 Focus and improves above 70 and 90. Reflecting a projectile through Defensive Ward costs 15 Focus and returns Focus as described in the feature. Do not spend yourself below an important threshold merely to return a weak shot. Save your Reaction for a worthwhile counterattack."
+      },
+      {
+        "title": "Protect the team",
+        "description": "A good Guardian keeps allies alive and gives them useful positions from which to act. Cover an extraction route, hold a doorway, or protect a wounded character. Do not confuse personal durability with protecting the rest of the party."
+      }
+    ]
+  },
+  "sage": {
+    "summary": "Hybrid Force and Lightsaber combat; plan around the Balance thresholds.",
+    "sections": [
+      {
+        "title": "Decide what your next turn needs",
+        "description": "You begin at 50 Balance. Successful Lightsaber strikes raise Balance by 10 and each Force Point spent lowers it by 5 under the normal resource rules. Think about the resulting threshold before each attack or cast, including the possibility that an attack misses."
+      },
+      {
+        "title": "Use Centered deliberately",
+        "description": "At 45–55 Balance you regenerate Force Points in combat; from Level 7, Meditative Healing also rewards being Centered. At 50, a successful normal strike followed by spending 2 Force Points would return you to 50. This is a planning example, not a guaranteed sequence. Check the actual costs and current Balance."
+      },
+      {
+        "title": "Use both sides of Balance",
+        "description": "Higher Balance favors Force Abilities; lower Balance favors Lightsaber combat. From Level 5, Synergy can pair attacks with Force Abilities, but Restorative Balance grants Extra Attack instead while below 40 Balance. At very low Balance casting becomes costly or unavailable. Later Balanced Spirit changes the arithmetic, so reassess your routine."
+      },
+      {
+        "title": "Plan the operation",
+        "description": "Bring a mix of damage, protection, healing or control appropriate to your party. One with the Force lets you spend Hit Dice during a Short Rest to regain Force Points, including when at full HP. Decide whether healing or recovering Force reserves matters more."
+      }
+    ]
+  },
+  "shadow": {
+    "summary": "Espionage, infiltration and precision offense; decide when combat is necessary.",
+    "sections": [
+      {
+        "title": "Scout before committing",
+        "description": "Use your Perception and Investigation Expertise to locate threats and alternative routes. Cloak of Shadows, Dampened Field and Blanken Mind can help you bypass obstacles when their restrictions permit. Do not reveal yourself by attacking unless the objective warrants it."
+      },
+      {
+        "title": "Balance Focus and Impulse",
+        "description": "Spending either replenishes the other. Equal pools grant Centered movement. At 0 Focus you cannot use Force Points, and at 0 Impulse your Lightsaber attacks have Disadvantage. Avoid accidentally locking yourself out of the tool you need next. From Level 7, a Short Rest can reset the pools."
+      },
+      {
+        "title": "Exploit a brief opening",
+        "description": "Use Driven Strike for damage, Forceful Breach when accuracy matters, or Overwhelming Assault for more attacks. Only one Impulse Ability may modify a single attack. Burst of Force and Explosive Movement can help adapt your turn; reserve enough resources to escape."
+      },
+      {
+        "title": "Create opportunities",
+        "description": "Shroud Minds can disrupt a group at close range, while Ghost lets you move through enemy spaces without provoking Opportunity Attacks. Coordinate with allies before entering a dangerous area. Obtaining information or opening an escape route can be a better contribution than a prolonged firefight."
+      }
+    ]
+  },
+  "commando": {
+    "summary": "Sustained conventional firepower; use Specialized Shots to solve specific battlefield problems.",
+    "sections": [
+      {
+        "title": "Find a firing position",
+        "description": "Choose a weapon whose range and properties fit the mission, then establish Cover and useful sightlines. High Recoil weapons use Strength. Avoid letting enemies close into melee if that will impose Disadvantage on your ranged attacks."
+      },
+      {
+        "title": "Select the right Shot",
+        "description": "If learned, Shredding Shot is useful early against a tough target so allies can exploit reduced AC; EMP Shot disrupts electronic weapons, and Piercing Shot attacks through eligible Cover. Explosive Shot and Barrage punish groups. Check their areas and friendly fire before firing."
+      },
+      {
+        "title": "Spend for a decisive result",
+        "description": "Specialized Shots modify ranged attacks without a separate Action. Overcharge when the improved effect matters, not by default. Energy Cells return on a Short Rest. Use Action Surge when extra attacks can remove an important enemy before it acts, not merely to inflate damage against a nearly defeated target."
+      },
+      {
+        "title": "Keep pressure on priority targets",
+        "description": "From Level 5, Extra Attack allows you to spread effects across targets or concentrate fire. Coordinate with teammates to eliminate threats rather than leaving many enemies wounded and still able to act. Use Sensor Shot or conventional reconnaissance when available before committing the party."
+      }
+    ]
+  },
+  "vanguard": {
+    "summary": "Shield-based frontline defense, disruption and control.",
+    "sections": [
+      {
+        "title": "Build Shields before taking serious fire",
+        "description": "Use Shield Charge and choose its Overcharge when the additional protection is worth the Energy Cells. Keep track of the Shield maximum. Use a position where your durability protects access to teammates or an objective; Cover still matters."
+      },
+      {
+        "title": "Spend Shields purposefully",
+        "description": "If learned, Explosive Pulse trades all Shields for nearby damage, while Shield Pulse trades them for allied Cover. Divert Energy and Ion Pulse spend Shields for specific offensive effects. Reactive Armor triggers when enemy damage removes all Shields, not when you voluntarily spend them. Watch allies near any area damage."
+      },
+      {
+        "title": "Disrupt priority threats",
+        "description": "Harpoon can move an enemy out of position, and Neural Jolt can compel an enemy to attack you if able. Keep a Reaction and the Energy Cells available for Riot Strike when an adjacent foe may use a dangerous ability or Gadget."
+      },
+      {
+        "title": "Use your action economy",
+        "description": "At Level 5, Power Redistribution lets you use one normal Vanguard Ability after an attack each turn without its usual Action or Bonus Action, or reserve Riot Strike without using a Reaction. Costs still apply, and Overcharges do not qualify. Balance this with your remaining Energy Cells and opportunities for a Short Rest."
+      }
+    ]
+  },
+  "gunslinger": {
+    "summary": "Dual-wielding and off-turn offense; make enemy aggression costly.",
+    "sections": [
+      {
+        "title": "Set up your weapons and range",
+        "description": "Use suitable main-hand and offhand weapons and benefit from Offhand Proficiency. Stay near enough to threaten enemies with Fastest Hand Alive, which triggers on an enemy attack within 30ft. Use Cover rather than volunteering to absorb hits."
+      },
+      {
+        "title": "Keep Energy for other turns",
+        "description": "Fastest Hand Alive costs 20 Energy and a Reaction; Quick Turnaround costs 15 Energy when an enemy misses you and needs no Reaction. Consider leaving 35 Energy available if you expect both opportunities. Regain 10 Energy at the start of your turn and on a non-ability hit; ability-generated attacks do not restore it."
+      },
+      {
+        "title": "Decide when to retaliate or defend",
+        "description": "At Level 7, Hair Trigger competes with Fastest Hand Alive. Use it to impose Disadvantage on a dangerous attack when prevention is worth more than immediate damage. It can combine with Quick Turnaround, but not Fastest Hand Alive. Double Down gives another outlet for Energy on hits."
+      },
+      {
+        "title": "Avoid draining your reserve",
+        "description": "Use ordinary attacks when Energy is low. Later Quick Reflexes gives another Reaction, but not extra Energy by itself. Let the party know which enemies you can punish so you can concentrate fire without taking unnecessary risks."
+      }
+    ]
+  },
+  "scoundrel": {
+    "summary": "Dirty fighting, delayed detonations and disruption; set up attacks for teammates.",
+    "sections": [
+      {
+        "title": "Plant a Present where it matters",
+        "description": "Present in Your Pocket replaces one melee attack with planting a Present. It can detonate when the target next takes weapon damage. Tell teammates which target is planted and arrange a follow-up hit rather than leaving it waiting for an opportunity."
+      },
+      {
+        "title": "Choose the effect for the situation",
+        "description": "Ticklestick interferes with weapons, Icecube can immobilize a target, Kick up the Ass displaces it, and Bouncing Betty temporarily denies Cover. Hot Potato offers ongoing damage, Light of my Life can blind nearby creatures, and Greasy Fingers can disrupt footing and held equipment. Consider positioning and the exact save or duration."
+      },
+      {
+        "title": "Manage the bigger effects",
+        "description": "From Level 7, Spirit of Generosity expands Presents, so check friendly fire before detonation. From Level 10, doubling damage or combining effects costs additional Energy. Decide whether the extra investment is likely to change the outcome. Quick Hands at Level 13 opens up Bonus Action planting."
+      },
+      {
+        "title": "Keep ordinary attacks in the rotation",
+        "description": "Energy regenerates at the start of your turn and on non-ability hits. A melee attack may be better than planting if the target is almost defeated or nobody can trigger the Present soon. Use Cover and escape routes instead of staying surrounded just to plant another charge."
+      }
+    ]
+  },
+  "operative": {
+    "summary": "Gadget combinations and espionage; build a loadout for the mission, not just the firefight.",
+    "sections": [
+      {
+        "title": "Prepare complementary Gadgets",
+        "description": "Deep Pockets, Deeper Stores doubles your Gadget Slots and Inventory. Carry tools for scouting, concealment and a few decisive combat effects. Personal Cloak, Pseudolarynx and Smart Dust Trackers can help accomplish objectives without entering combat."
+      },
+      {
+        "title": "Plan the Sequence before acting",
+        "description": "Once per turn, Gadget Sequence allows a different Gadget immediately after an Action or Bonus Action Gadget, with the second Gadget taking a reduced action cost. Choose a pair that creates a useful result and verify you have the required action available. You cannot use the same Gadget twice in one sequence."
+      },
+      {
+        "title": "Exploit the opening",
+        "description": "At Level 7, a different Gadget used against a creature already affected by one of your Gadgets that turn can gain +2 to its attack or impose Disadvantage on its first save, as appropriate. A sequence leading into Arc Projector can help disable a priority target. At Level 9, choose Field Modification to reach the target, cover the necessary area or extend the effect."
+      },
+      {
+        "title": "Spend limited uses carefully",
+        "description": "Gadget uses recover on a Long Rest, not merely by changing equipment. Make conventional attacks when the situation does not justify a Gadget. From Level 13, Ghost Network supports hidden deployments and remote activation within communications range; prepare them before the fight when possible."
+      }
+    ]
+  },
+  "sniper": {
+    "summary": "Precise long-range attacks, observation and controlled firing positions.",
+    "sections": [
+      {
+        "title": "Choose a position before taking the shot",
+        "description": "Use a suitable long-range weapon and elevation, with Cover and a route out if the enemy approaches. Crack Shot removes Disadvantage from firing at long range, but not from unrelated sources. Plan where you can remain stationary without losing your line of sight."
+      },
+      {
+        "title": "Use Steady Aim when you can stay put",
+        "description": "Activate it at the start of your turn only when you can afford movement speed 0 until your next turn. Its accuracy bonus and additional damage apply to the next qualifying ranged attack, with the additional damage limited to once per turn. A turn spent relocating may set up several better shots later."
+      },
+      {
+        "title": "Choose observation tools",
+        "description": "If equipped, Targeting Visor helps against a priority target; the Adaptive Camouflage Cloak can conceal a static position but can fail after firing. A Spotter Droid or Wall-Penetrating Scanners can gather information. Seeing a target does not automatically mean you can fire through the obstruction."
+      },
+      {
+        "title": "Anticipate movement",
+        "description": "At Level 7, Sniper’s Hide helps preserve concealment at distance; Trick Shot at Level 9 can reach a target around Cover at Disadvantage. From Level 13, Overwatch lets you threaten movement in a cone. Use it when a likely enemy movement is worth giving up your immediate Action. Warn allies if a threat closes on your position."
+      }
+    ]
+  },
+  "powertech": {
+    "summary": "Customizable companion and flexible equipment; build a droid that complements the party.",
+    "sections": [
+      {
+        "title": "Pick a role before assigning Slots",
+        "description": "Light Chassis suits scouting and mobility, Medium can support technology tasks, and Heavy is a natural combat platform. Only Heavy may carry High Recoil weapons. Weapon and armor plating Slots compete with other equipment, so choose according to the mission rather than maximizing every statistic."
+      },
+      {
+        "title": "Coordinate both units",
+        "description": "Command the Companion Droid as a Bonus Action. As part of that command, either you or the droid may activate one equipped Gadget. Position the droid where its movement, equipment and skills matter without needlessly exposing it or blocking allies."
+      },
+      {
+        "title": "Develop a complementary toolkit",
+        "description": "Choose the droid’s skill proficiencies and later ASIs with its role in mind. At Level 7 it gains Shields at the start of combat; at Level 9 its chassis grants a specialized upgrade. Do not rely solely on its weapon damage if the party needs reconnaissance or technical support."
+      },
+      {
+        "title": "Plan for upgrades and attrition",
+        "description": "From Level 13, Enhanced Uplink allows two droids commanded by the same Bonus Action, with available Gadget Slots divided between them. Two complementary roles can be useful, but do not assume each gets the full Slot budget. Track Gadget uses and your own HP and equipment as well as the droids’ condition."
+      }
+    ]
+  },
+  "mercenary": {
+    "summary": "Escalating arsenal power; control Heat instead of simply maximizing it.",
+    "sections": [
+      {
+        "title": "Choose Arsenal Abilities for the mission",
+        "description": "Use ranged attacks and selected Arsenal Abilities to suit the target. Magnetic Imploder can group enemies, Magnetic Exploder can scatter them, and Railgun rewards a useful line of targets. Rocket Punch gives a close-range approach. Check affected areas and avoid unnecessary friendly fire."
+      },
+      {
+        "title": "Use Heat as a resource",
+        "description": "Heat vents by 5 at the start of each turn. Some Arsenal effects become stronger at higher Heat. Alternate ordinary attacks with Heat-generating abilities so you can still use the arsenal when needed. Do not mistake low Heat for wasted potential if several encounters remain."
+      },
+      {
+        "title": "Know the danger thresholds",
+        "description": "Before Level 13, above 80 Heat causes self-damage at the start of the turn, above 90 increases it, and reaching 100 disables abilities until Heat is reduced to 50 or lower. Reinforced Core increases the maximum, Overheat threshold and self-damage thresholds at Level 13. Track the current rules for your level."
+      },
+      {
+        "title": "Commit when it will end the fight",
+        "description": "Overdrive, if learned, can exploit high Heat for a short burst but generates even more Heat. Emergency Vent costs an Action and is available once per Long Rest; its initial area damage affects all creatures nearby, until Weaponized Venting at Level 10 makes it enemy-only. Save it for a meaningful recovery or offensive opportunity."
+      }
+    ]
+  },
+  "marauder": {
+    "summary": "Explosive melee offense; spend limited Channel Hatred charges on fights that matter.",
+    "sections": [
+      {
+        "title": "Commit when you can maintain contact",
+        "description": "Channel Hatred costs a Bonus Action and a charge recovered on a Long Rest. Activate it when you can start attacking or expect to take damage, not when you are still several turns from the enemy. Before Level 10 it ends early if you finish a turn without attacking or taking damage."
+      },
+      {
+        "title": "Convert Rage into momentum",
+        "description": "While Channeling Hatred you immediately gain Rage, make an additional attack once per turn and have a wider Critical Hit range. Use vulnerable targets to create critical-hit or killing-blow triggers for your selected Hatred Abilities. Remember Rage decays at the end of each turn."
+      },
+      {
+        "title": "Choose your triggered ability",
+        "description": "Bloodthirst restores HP, Predation improves subsequent attacks, Frenzied Strike enables pursuit and Brutal Execution can frighten nearby enemies. While Channeling Hatred these four require no Action but share one activation per turn. Choose healing over extra damage when staying conscious matters more. Other selected abilities have their own costs and timing."
+      },
+      {
+        "title": "Do not burn every charge early",
+        "description": "Use normal attacks, Cover and allies when a fight does not warrant Channel Hatred. Choose mobility, protection or burst damage based on your weapon and Hatred selections. Retreat before your offensive window ends if continuing would leave you exposed without resources."
+      }
+    ]
+  },
+  "juggernaut": {
+    "summary": "Temporary resilience, retaliation and forced engagement; hold the critical position.",
+    "sections": [
+      {
+        "title": "Choose when to Channel Hatred",
+        "description": "Activate before a dangerous engagement where Resistance to all damage can make a meaningful difference. Charges return on a Long Rest. Do not waste the duration moving toward unreachable opponents; the early termination rule applies if you fail to attack or take damage on a turn (with Level 10’s exception)."
+      },
+      {
+        "title": "Use damage to fuel your response",
+        "description": "Taking hits and landing Lightsaber strikes generates Rage. Use selected Hatred Abilities such as Master of Terror to reduce threats, Spiteful Rebuke to retaliate, or Crushing Blow to disrupt an enemy. Rage decays each turn, so spend it where it will help rather than hoarding indefinitely."
+      },
+      {
+        "title": "Draw pressure away from allies",
+        "description": "If learned, Contemptuous Taunt can compel a failed-save enemy to approach and attack you, while Executioner’s Grip can restrain an enemy and manipulate its position. Use Overwhelming Hatred to displace enemies or exploit nearby solid objects. Position where these effects help the team."
+      },
+      {
+        "title": "Know when your protection ends",
+        "description": "Resistance is not immunity, and it does not persist after Channel Hatred ends. Do not deliberately take damage merely to generate Rage if you could otherwise avoid it. Maintain an escape route and coordinate a handoff to another frontline character when your resources run low."
+      }
+    ]
+  },
+  "alchemist": {
+    "summary": "Mutagenic companion, Force manipulation and complementary battlefield roles.",
+    "sections": [
+      {
+        "title": "Design the Horror with a purpose",
+        "description": "Choose Mutagenic Abilities and later Overloads to complement one another and your own Force Abilities. A Horror can specialize in damage, control or weakening enemies; check each mutation’s actual range, trigger and action cost rather than treating every option as a passive bonus."
+      },
+      {
+        "title": "Coordinate your Bonus Action",
+        "description": "Commanding your Horror requires a Bonus Action. Position it so that its abilities create an opening for you or a teammate, not just another attack. If using a mutation that moves, restrains or affects nearby enemies, plan the next allied action around that effect."
+      },
+      {
+        "title": "Control your exposure",
+        "description": "Recklessness trades AC for Force accuracy and save DCs, with consecutive uses escalating both. It also applies to attack rolls with personal Mutagenic Abilities where you have gained them through talents. Let the Horror engage a dangerous position while you keep Cover and avoid becoming an easy target."
+      },
+      {
+        "title": "Plan the whole operation",
+        "description": "The Horror gains mutation options at Levels 7, 10 and 13; choose Overloads for abilities you use often or new capabilities that fill gaps. Your Force Points remain finite. Keep a useful conventional or companion-based routine for low-resource encounters and conserve expensive Force effects for the decisive ones."
+      }
+    ]
+  },
+  "sorcerer": {
+    "summary": "High-risk Force offense; commit overwhelming power when it can change the outcome.",
+    "sections": [
+      {
+        "title": "Choose the opening carefully",
+        "description": "Use Cover and attack from a position where enemies cannot all retaliate. Recklessness improves Force attacks and save DCs while lowering AC; successive uses compound the effects. Ask whether the extra accuracy is worth the additional exposure before escalating."
+      },
+      {
+        "title": "Use Force Lightning against groups",
+        "description": "Ionizing Potential adds damage and lets critical hits chain to another target within 60ft. Unlimited Power widens the Force critical range while Recklessness is active. From Level 13, Lightning Storm improves these chains. Choose targets with useful follow-up targets in reach, and follow the actual ability targeting rules."
+      },
+      {
+        "title": "Overcharge only when it matters",
+        "description": "Power Overcharge spends extra Force Points, up to Proficiency Bonus, for additional damage dice against one affected creature. Bounces do not apply that extra damage. Use it to remove a durable priority enemy before it can act rather than spending extra points on a target likely to fall anyway."
+      },
+      {
+        "title": "Reserve something for the next fight",
+        "description": "Force Points normally recover on a Long Rest. From Level 11, Through Power, I Gain Victory permits limited free casts of abilities costing 3 Force Points or fewer, without Overcharge, recovered on a Short Rest. Use ordinary attacks or cheaper effects when enough, and let Recklessness lapse when continued escalation would leave you exposed."
+      }
+    ]
+  }
+};
 
 export const comingFrom5eGuide = "Already familiar with D&D or SW5e? You know most of the fundamentals. This guide focuses on what works differently in Blades & Blasters, rather than reteaching the d20 system.\n\n## Character Creation and Progression\n\n- Eight Classes, each with two Subclasses, spanning Levels 1–18. Choose your Subclass at Level 3.\n- At Levels 4, 8, 12, and 16, you gain **both an Ability Score Improvement and a Talent Point**. Talents specialize your Subclass mechanics.\n- Perception uses Intelligence, not Wisdom. Technology and Lore also use Intelligence, while Piloting uses Dexterity. Athletics covers physical movement and bodily control; there is no separate Acrobatics skill.\n- Characters begin with their Class's starting equipment and 1,500 credits.\n\nRead the Playstyle descriptions before choosing a Class or Subclass. Familiar character archetypes may have very different mechanics here.\n\n## Class Resources and the Force\n\nClasses have distinct resource economies. Force Abilities use Force Points rather than Spell Slots, so combat and utility abilities draw from the same pool. How you recover those points depends on your Class.\n\n| Class | Resource and playstyle |\n|---|---|\n| Jedi Knight | Builds Focus through successful attacks; can replenish Force Points. |\n| Jedi Consular | Manages Force Points and either Balance (Sage) or Focus and Impulse (Shadow). |\n| Trooper | Spends Energy Cells, recovered on a Short Rest. |\n| Smuggler | Regenerates Energy passively and through conventional attacks. |\n| Agent | Prepares Gadgets with limited uses, recovered on a Long Rest. |\n| Bounty Hunter | Uses Gadgets; the Powertech has a flexible Companion Droid, while the Mercenary manages Heat. |\n| Sith Warrior | Builds Rage through combat and uses limited Channel Hatred charges. |\n| Sith Inquisitor | Spends Force Points and trades defenses for power through Recklessness. |\n\nLearn how your own resources recover. Some characters excel in sustained engagements, while others are strongest when committing limited resources in a short burst. Unless specified otherwise, passive regeneration and venting occur at the end of your turn.\n\n## Tactical Combat\n\n**Exposure:** If an enemy sees you at any point during your turn, it can make ranged attacks against you using that exposed position until the start of your next turn. Range and Cover are determined from that position. Stepping out of a doorway to shoot and retreating behind a wall does not necessarily protect you from return fire.\n\n**Cover:** Half Cover grants +2 AC and +2 to saving throws against area effects. Three-Quarters Cover grants +4 to both. Obstructed line of sight is handled separately.\n\n**Environmental Destruction:** Terrain progresses from Healthy to Damaged to Destroyed. A damaging effect meeting its structural threshold advances one condition; twice the threshold advances two. Damage does not accumulate. Explosives and Lightsabers deal double damage to Cover; High Recoil weapons can damage Cover even on a miss.\n\n**Elevation:** Being at least 5ft above a target grants +1 to ranged attack rolls and +10ft range for applicable attacks, abilities and Gadgets. Standing from Prone costs 10ft of movement. Forced movement near ledges can be especially dangerous.\n\n**Friendly fire:** Area attacks affect allies as well as enemies unless stated otherwise.\n\n## Action Timing and Conditions\n\nAn ability that requires an Attack rather than an Action can replace an individual attack granted by Extra Attack. Reactions generally occur outside your own turn unless a feature explicitly allows otherwise.\n\nConditions do not necessarily work as they do in 5e. In particular:\n\n- **Stunned:** Attacks against the target automatically hit. Against a Boss, they instead have Advantage.\n- **Slowed:** −2 AC and no Bonus Actions.\n- **Frozen:** No movement or Reactions for its specified duration.\n- **Jammed:** Disables or impairs electronic weapons, Gadgets, Droids and vehicles.\n\nConsult the Rules Reference for the complete condition effects.\n\n## Equipment and Customization\n\nRead weapon properties before choosing your equipment. High Recoil weapons use Strength instead of Dexterity and can damage physical Cover on misses. Clumsy weapons struggle at close range; Loading requires a Bonus Action to reload; Double Strike attacks two different targets, not the same target twice.\n\nForce-sensitive characters choose a Lightsaber Stance that rewards a particular fighting style. Agents and Bounty Hunters choose Gadgets: Gadget Slots determine their active loadout, while Gadget Inventory determines their stored equipment.\n\nCredits remain important throughout a campaign. Weapons, armor, speeders and starships have limited Modification or Module Slots. Customization can grant new capabilities rather than just better statistics, and heavier personal equipment generally offers greater capacity.\n\n## Attrition and Collective Checks\n\nRecovering consciousness after reaching 0 HP normally incurs a stack of Exhaustion. Each stack imposes −2 to dice rolls; a Long Rest removes two stacks. Preventing incapacitation is important even when healing is available.\n\nLong Rests consume Supplies for their full benefits. Characters can carry five Supplies, with additional storage aboard starships. Major settlements and ports replenish Supplies. Plan recovery around your resources and the operation's objectives.\n\nCollective Skill Checks use the average of the participants' rolls, rounded up, rather than a majority of individual successes. Saving Throws remain individual.\n\n## Vehicles and Starships\n\nSpeeders offer transportation and operational customization without their own elaborate combat system. Their standard travel speed is 30 mph on rough terrain or 60 mph on roads, independent of chassis.\n\nStarship combat uses facing, turning allowances and weapon firing arcs. Frontal and Broadside weapons have restricted arcs, while Turreted weapons cost an additional Module Slot. Fighters are especially maneuverable; larger ships offer greater logistical and customization capabilities.\n\n## Approaching Your First Operation\n\nNot every enemy is meant to be defeated, and not every character is designed for sustained combat. Reconnaissance, infiltration, preparation and withdrawal can accomplish objectives more effectively than a firefight.\n\nStart with your Class and Subclass, your equipment, and the tactical differences above. Use the Rules Reference when familiar terms behave differently.\n\nThe Fall is an introductory Order 66 campaign for three to four Level 5 characters, designed to run for approximately five sessions.";

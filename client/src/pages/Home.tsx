@@ -26,6 +26,18 @@ import { cn } from "@/lib/utils";
 import { navigationGroups } from "@/lib/navigation";
 const sections = [
   {
+    label: "Quick Reference", href: "/quick-reference", icon: <BookOpen size={22} />,
+    count: null,
+    description: "Look up combat, conditions, equipment, skills and class resource recovery during play.",
+    accent: "text-teal-400", border: "border-teal-400/30", bg: "bg-teal-400/5",
+  },
+  {
+    label: "GM Quick Reference", href: "/gm-quick-reference", icon: <BookOpen size={22} />,
+    count: null,
+    description: "Encounter budgets, enemy traits, structural damage and between-encounter tracking at a glance.",
+    accent: "text-amber-400", border: "border-amber-400/30", bg: "bg-amber-400/5",
+  },
+  {
     label: "Player Guide", href: "/player-guide", icon: <BookOpen size={22} />,
     count: playerGuide.length, countLabel: "chapters",
     description: "Practical advice on Cover, grenades, teamwork, recovery and completing operations.",

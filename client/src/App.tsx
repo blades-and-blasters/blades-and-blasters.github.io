@@ -33,6 +33,7 @@ import ShipsPage from "./pages/ShipsPage";
 import TemplatesPage from "./pages/TemplatesPage";
 import GMGuidePage from "./pages/GMGuidePage";
 import PlayerGuidePage from "./pages/PlayerGuidePage";
+import { PlayerQuickReferencePage, GMQuickReferencePage } from "./pages/QuickReferencePage";
 import ComingFrom5ePage from "./pages/ComingFrom5ePage";
 import GlossaryPage from "./pages/GlossaryPage";
 function Router() {
@@ -65,6 +66,8 @@ function Router() {
         <Route path="/templates" component={TemplatesPage} />
         <Route path="/gm-guide" component={GMGuidePage} />
         <Route path="/player-guide" component={PlayerGuidePage} />
+        <Route path="/quick-reference" component={PlayerQuickReferencePage} />
+        <Route path="/gm-quick-reference" component={GMQuickReferencePage} />
         <Route path="/coming-from-5e" component={ComingFrom5ePage} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />

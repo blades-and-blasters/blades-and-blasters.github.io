@@ -2,6 +2,7 @@
 // GuidePage.tsx — shared chapter navigation for player and GM guides
 // =============================================================================
 import { useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { Streamdown } from "streamdown";
 import { Link } from "wouter";
@@ -13,9 +14,11 @@ interface GuidePageProps {
   description: string;
   chapters: GMGuideChapter[];
   links?: Record<string, { href: string; label: string }[]>;
+  chapterContent?: Record<string, ReactNode>;
+  relatedLinks?: { href: string; label: string }[];
 }
 
-export default function GuidePage({ title, audience, description, chapters, links = {} }: GuidePageProps) {
+export default function GuidePage({ title, audience, description, chapters, links = {}, chapterContent = {}, relatedLinks = [] }: GuidePageProps) {
   const [chapterIndex, setChapterIndex] = useState(0);
   const articleRef = useRef<HTMLElement>(null);
   const chapter = chapters[chapterIndex];
@@ -40,6 +43,9 @@ export default function GuidePage({ title, audience, description, chapters, link
         <p className="text-muted-foreground max-w-2xl">
           {description}
         </p>
+        {relatedLinks.length > 0 && <div className="flex flex-wrap gap-4 mt-3">
+          {relatedLinks.map((link) => <Link key={link.href} href={link.href} className="text-sm font-semibold text-primary hover:underline">{link.label} →</Link>)}
+        </div>}
         <div className="section-divider mt-5" />
       </div>
 
@@ -77,6 +83,7 @@ export default function GuidePage({ title, audience, description, chapters, link
           <div className="text-foreground text-sm sm:text-base leading-relaxed [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:my-3 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_li]:my-1 [&_table]:text-sm [&_th]:text-left [&_th]:bg-muted [&_th]:p-2 [&_td]:p-2 [&_td]:border-t [&_td]:border-border [&_pre]:overflow-x-auto [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:rounded-md [&_strong]:font-semibold overflow-x-auto">
             <Streamdown key={chapter.id}>{chapter.description}</Streamdown>
           </div>
+          {chapterContent[chapter.id]}
           <div className="section-divider my-6" />
           <div className="flex flex-wrap justify-between gap-3">
             <button type="button" disabled={chapterIndex === 0} onClick={() => selectChapter(chapterIndex - 1)} className="flex gap-2 items-center text-sm text-primary disabled:opacity-40 disabled:cursor-not-allowed">
