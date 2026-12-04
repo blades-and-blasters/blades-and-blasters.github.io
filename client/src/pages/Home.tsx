@@ -268,7 +268,7 @@ export default function Home() {
   return (
     <div className="bb-page bb-home">
       {/* Header */}
-      <div className="bb-hero mb-8">
+      <div className="bb-hero mb-8 bb-cinematic">
         <div className="bb-kicker mb-3">TACTICAL TABLETOP ROLEPLAYING · v{changelog[0].version}</div>
         <h1 className="bb-hero-title">
           Blades &amp; Blasters
@@ -299,7 +299,7 @@ export default function Home() {
             <Link key={section.href} href={section.href} className="h-full">
               <div
                 className={cn(
-                  "glass-card rounded-lg p-5 cursor-pointer transition-all duration-150 hover:scale-[1.01] group h-full flex flex-col",
+                  "bb-directory-card glass-card rounded-lg p-5 cursor-pointer transition-all duration-150 hover:scale-[1.01] group h-full flex flex-col",
                   section.border,
                   section.bg
                 )}
@@ -343,8 +343,9 @@ export default function Home() {
             return (
               <Link key={cls.id} href={`/classes/${cls.id}`}>
                 <div
+                  data-class-theme={cls.id}
                   className={cn(
-                    "glass-card rounded-lg p-4 cursor-pointer transition-all duration-150 hover:scale-[1.02] group",
+                    "bb-class-card glass-card rounded-lg p-4 cursor-pointer transition-all duration-150 hover:scale-[1.02] group",
                     `border-l-4 ${colors.border}`,
                     `hover:${colors.bgMuted}`
                   )}

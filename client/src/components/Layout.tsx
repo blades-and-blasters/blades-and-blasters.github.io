@@ -210,7 +210,7 @@ export default function Layout({ children }: LayoutProps) {
           <nav aria-label="Breadcrumb" className="bb-crumbs"><Link href="/" className="hover:text-primary">Home</Link>{path!=="/"&&<>{breadcrumbGroup&&<><span aria-hidden="true">/</span><span>{breadcrumbGroup.label}</span></>}<span aria-hidden="true">/</span>{topItem&&<Link href={topPath} className="hover:text-primary">{topItem.label}</Link>}{cls&&<><span aria-hidden="true">/</span><Link href={`/classes/${cls.id}`} className="hover:text-primary">{cls.name}</Link></>}{sub&&<><span aria-hidden="true">/</span><span aria-current="page">{sub.name}</span></>}</>}</nav>
           <form onSubmit={submitSearch} className="bb-global-search" role="search"><Search size={16} className="shrink-0 text-muted-foreground"/><input aria-label="Search the site" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search rules…" type="search"/><button type="submit" className="text-sm font-semibold text-primary">Search</button></form>
         </div>
-        <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
+        <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 bb-main" data-class-theme={cls?.id} data-page-theme={topPath.slice(1)||"home"}>
           {location === "/character-creation" && (
             <div className="px-6 lg:px-8 pt-6 max-w-3xl">
               <Link href="/coming-from-5e" className="glass-card rounded-lg border border-primary/30 p-4 flex items-center gap-3 text-primary hover:bg-primary/10 transition-colors">

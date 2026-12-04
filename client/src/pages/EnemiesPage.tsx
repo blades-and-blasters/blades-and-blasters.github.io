@@ -1,3 +1,4 @@
+import { FactionInsignia } from "@/components/FactionInsignia";
 import { InlineRuleText, RuleTerm } from "@/components/InlineRuleText";
 // =============================================================================
 // EnemiesPage.tsx — Enemy stat blocks, traits, and faction doctrines
@@ -83,12 +84,13 @@ function StatBlock({ enemy, initialExpanded = false }: { enemy: Enemy; initialEx
     { type: "reaction", label: "Reactions" },
   ] as const;
   return (
-    <div id={`enemy-${enemy.id}`} className="glass-card rounded-lg border border-border/50 overflow-hidden">
+    <div id={`enemy-${enemy.id}`} className="bb-dossier glass-card rounded-lg border border-border/50 overflow-hidden" data-faction={enemy.faction}>
       <button className="w-full text-left p-4 hover:bg-white/5 transition-colors" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <Skull size={14} className="text-muted-foreground shrink-0" />
+              <FactionInsignia faction={enemy.faction} />
+              <Skull size={14} className="bb-faction-fallback text-muted-foreground shrink-0" />
               <h3 className="text-base font-bold text-foreground" style={{ fontFamily: "Rajdhani, sans-serif" }}>{enemy.name}</h3>
               <span className="text-xs text-muted-foreground">{enemy.size} · {enemy.faction}</span>
             </div>
@@ -145,25 +147,26 @@ export default function EnemiesPage() {
   if(sort!=="source")filtered.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="hp"?b.hp-a.hp:(a.encounterPoints??Infinity)-(b.encounterPoints??Infinity));
   const doctrine = activeTab !== "Traits" ? FACTION_DOCTRINES[activeTab] : null;
   return (
-    <div className="bb-page bb-print-page">
+    <div className="bb-page bb-print-page bb-bestiary">
       <div className="mb-8 bb-print-controls">
         <div className="flex items-center gap-2 mb-2"><span className="ability-tag text-red-400 border-red-400/40 bg-red-400/10">Enemies</span></div>
         <h1 className="text-4xl font-bold text-foreground mb-2" style={{ fontFamily: "Rajdhani, sans-serif" }}>Enemy Compendium</h1>
         <p className="text-muted-foreground max-w-2xl">Stat blocks for common enemies organized by faction, plus trait definitions. Click any entry to expand its full stat block. Encounter Point costs are provisional.</p>
         <div className="section-divider mt-5" />
       </div>
-      <div className="flex flex-wrap gap-2 mb-5 bb-print-controls">
-        {tabs.map(tab => <button key={tab} onClick={() => { setActiveTab(tab); setSearch(""); setTrait("");setMaxEP(""); }} className={cn("ability-tag cursor-pointer transition-colors text-sm px-3 py-1", activeTab === tab ? (FACTION_ACTIVE[tab] ?? "border-slate-400/60 bg-slate-400/20 text-slate-300") : "text-muted-foreground border-border hover:text-foreground")}>{tab}<span className="ml-1.5 text-xs opacity-60">({tab === "Traits" ? enemyTraits.length : tab === "All" ? enemies.length : enemies.filter(e => e.faction === tab).length})</span></button>)}
+      <div className="bb-faction-tabs flex flex-wrap gap-2 mb-5 bb-print-controls">
+        {tabs.map(tab => <button key={tab} onClick={() => { setActiveTab(tab); setSearch(""); setTrait("");setMaxEP(""); }} data-faction={tab} aria-pressed={activeTab === tab} className={cn("bb-faction-tab ability-tag cursor-pointer transition-colors text-sm px-3 py-1", activeTab === tab ? (FACTION_ACTIVE[tab] ?? "border-slate-400/60 bg-slate-400/20 text-slate-300") : "text-muted-foreground border-border hover:text-foreground")}><FactionInsignia faction={tab} size="large"/><span>{tab}<span className="ml-1.5 text-xs opacity-60">({tab === "Traits" ? enemyTraits.length : tab === "All" ? enemies.length : enemies.filter(e => e.faction === tab).length})</span></span></button>)}
       </div>
       {activeTab === "Traits" && <div className="space-y-3">{enemyTraits.map(trait => <div key={trait.id} className="glass-card rounded-lg border border-border/50 p-4"><div className="flex items-center gap-2 mb-2"><span className={cn("ability-tag text-xs font-semibold", TRAIT_COLORS[trait.name] ?? "text-slate-400 border-slate-400/40 bg-slate-400/10")}><RuleTerm text={trait.name} category="Enemy traits" /></span></div><p className="text-sm text-muted-foreground"><InlineRuleText text={trait.description} /></p></div>)}</div>}
       {activeTab !== "Traits" && <>
+        {activeTab !== "All" && <div className="bb-faction-banner bb-print-controls" data-faction={activeTab}><FactionInsignia faction={activeTab} size="large"/><h2>{activeTab}</h2></div>}
         <div className="relative mb-5 bb-print-controls"><Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" /><input type="text" placeholder="Search enemies..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-9 pr-4 py-2 text-sm bg-card border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring" /></div>
         <div className="bb-panel mb-4 bb-print-controls"><div className="grid sm:grid-cols-3 gap-3"><label className="text-sm">Trait<select value={trait} onChange={e=>setTrait(e.target.value)} className="bb-input block w-full mt-1"><option value="">All traits</option>{availableTraits.map(t=><option key={t}>{t}</option>)}</select></label><label className="text-sm">Maximum EP<input type="number" min={0} value={maxEP} onChange={e=>setMaxEP(e.target.value)} className="bb-input block w-full mt-1" placeholder="Any"/></label><label className="text-sm">Sort<select value={sort} onChange={e=>setSort(e.target.value)} className="bb-input block w-full mt-1"><option value="source">Original order</option><option value="name">Name</option><option value="ep">EP: low to high</option><option value="hp">HP: high to low</option></select></label></div><div className="flex flex-wrap gap-2 mt-4"><button className="bb-secondary" type="button" onClick={()=>setExpanded(v=>!v)}>{expanded?"Compact view":"Expand all"}</button><button className="bb-secondary" type="button" onClick={()=>{setExpanded(true);setPrinting(true);}}>Print visible statblocks</button><button className="bb-secondary" type="button" onClick={()=>{setSearch("");setTrait("");setMaxEP("");setSort("source");}}>Reset filters</button></div></div>
         <div className="text-xs text-muted-foreground mb-4 mono bb-print-controls">{filtered.length} / {pool.length} enemies</div>
         <div className="space-y-3 mb-8">{filtered.map(enemy => <StatBlock key={`${enemy.id}-${expanded}-${printing}`} enemy={enemy} initialExpanded={expanded||printing} />)}</div>
         {!filtered.length && <div className="text-center py-12 text-muted-foreground mb-8">No enemies match your search.</div>}
         {activeTab === "All" && <div className="grid gap-3">{FACTIONS.map(f=>FACTION_DOCTRINES[f]&&<button key={f} type="button" className="bb-secondary" onClick={()=>setActiveTab(f)}>{FACTION_DOCTRINES[f].title} →</button>)}</div>}
-        {doctrine && <div className="glass-card rounded-xl border border-border/50 p-5"><div className="flex items-center gap-2 mb-3"><BookOpen size={16} className="text-muted-foreground" /><h2 className="text-lg font-bold text-foreground" style={{ fontFamily: "Rajdhani, sans-serif" }}>{doctrine.title}</h2></div><div className="space-y-3">{doctrine.paragraphs.map((p, i) => <p key={i} className="text-sm text-muted-foreground leading-relaxed"><InlineRuleText text={p} /></p>)}</div></div>}
+        {doctrine && <div className="bb-doctrine glass-card rounded-xl border border-border/50 p-5" data-faction={activeTab}><div className="flex items-center gap-2 mb-3"><FactionInsignia faction={activeTab}/><BookOpen size={16} className="text-muted-foreground" /><h2 className="text-lg font-bold text-foreground" style={{ fontFamily: "Rajdhani, sans-serif" }}>{doctrine.title}</h2></div><div className="space-y-3">{doctrine.paragraphs.map((p, i) => <p key={i} className="text-sm text-muted-foreground leading-relaxed"><InlineRuleText text={p} /></p>)}</div></div>}
       </>}
     </div>
   );

@@ -32,7 +32,7 @@ const ALL_TABS = CLASS_GROUPS.flatMap(g => g.subclasses);
 type TalentPlan=Record<string,string>;
 const isTalentPlan=(v:unknown):v is TalentPlan=>!!v&&typeof v==="object"&&!Array.isArray(v)&&Object.values(v).every(x=>typeof x==="string");
 function TierRow({ tier, accent, selected, onSelect }: { tier: TalentTier; accent: string; selected:string|null; onSelect:(id:string|null)=>void }) {
-  return <div className="mb-4">
+  return <div className="mb-4 bb-talent-tier">
     <div className="flex items-center gap-2 mb-2">
       <span className={cn("text-xs font-bold px-2 py-0.5 rounded border", accentText[accent] ?? "text-foreground", accentBorder[accent] ?? "border-border", accentBg[accent] ?? "bg-card")} style={{ fontFamily:"Rajdhani, sans-serif",letterSpacing:"0.08em" }}>TIER {tier.tier}</span>
       <div className="flex-1 h-px bg-border/40" />
@@ -41,7 +41,7 @@ function TierRow({ tier, accent, selected, onSelect }: { tier: TalentTier; accen
       {tier.options.map((talent,index) => {
         const isSelected = selected === talent.id;
         const hasName = talent.name && talent.name.trim() !== "";
-        return <button key={talent.id} id={`talent-${talent.id}`} aria-pressed={isSelected} onClick={() => onSelect(isSelected ? null : talent.id)} className={cn("text-left glass-card rounded-lg p-4 border transition-all duration-150 focus:outline-none",isSelected ? cn(accentBorder[accent] ?? "border-border",accentBg[accent] ?? "bg-card","shadow-md",accentGlow[accent]) : "border-border/50 hover:border-border")}>
+        return <button key={talent.id} id={`talent-${talent.id}`} aria-pressed={isSelected} onClick={() => onSelect(isSelected ? null : talent.id)} className={cn("bb-talent-node text-left glass-card rounded-lg p-4 border transition-all duration-150 focus:outline-none",isSelected ? cn(accentBorder[accent] ?? "border-border",accentBg[accent] ?? "bg-card","shadow-md",accentGlow[accent]) : "border-border/50 hover:border-border")}>
           {hasName ? <p className={cn("font-bold text-sm mb-1",isSelected ? accentText[accent] ?? "text-foreground" : "text-foreground")} style={{fontFamily:"Rajdhani, sans-serif"}}>{talent.name}{isSelected && <span className="ml-2 text-xs font-normal opacity-70">(selected)</span>}</p> : <div className="flex items-center gap-2 mb-2"><span className="text-sm font-semibold">Option {index===0?"A":"B"}</span>{isSelected && <span className="text-xs text-muted-foreground opacity-70">(selected)</span>}</div>}
           <p className="text-xs text-muted-foreground leading-relaxed"><InlineRuleText text={talent.description} focusable={false} /></p>
         </button>;
@@ -51,7 +51,7 @@ function TierRow({ tier, accent, selected, onSelect }: { tier: TalentTier; accen
 }
 function TreeCard({ tree, plan, onChange }: { tree: TalentTree; plan:TalentPlan; onChange:(key:string,id:string|null)=>void }) {
   const accent = tree.accent;
-  return <div className="glass-card rounded-xl border border-border/50 overflow-hidden mb-8">
+  return <div className="bb-talent-tree glass-card rounded-xl border border-border/50 overflow-hidden mb-8" data-talent-theme={accent}>
     <div className={cn("px-6 py-4 border-b border-border/50",accentBg[accent] ?? "bg-card/50")}>
       <div className="flex items-center gap-2 mb-1"><span className={cn("ability-tag text-xs",accentText[accent] ?? "text-foreground",accentBorder[accent] ?? "border-border",accentBg[accent] ?? "bg-card")}>Talent Tree</span></div>
       <h2 className={cn("text-2xl font-bold",accentText[accent] ?? "text-foreground")} style={{fontFamily:"Rajdhani, sans-serif"}}>{tree.name}</h2>

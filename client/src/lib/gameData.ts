@@ -4538,6 +4538,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.38",
+    date: "2026-12-03",
+    summary: "Restored a distinctive tactical sci-fi visual identity.",
+    changes: [
+      { category: "Website", description: "Refreshed the homepage, class accents, ability catalogues, talent trees and calculator styling. Added supplied Republic, Separatist, Imperial and Rebel insignia to the Bestiary faction tabs, dossiers and headers. Preserved existing navigation, rules and tools. No mechanical changes." },
+    ],
+  },
+  {
     version: "0.3.37",
     date: "2026-12-03",
     summary: "Refreshed website navigation and presentation, with new onboarding and reference tools.",
