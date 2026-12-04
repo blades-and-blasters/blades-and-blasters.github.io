@@ -1,0 +1,58 @@
+/* Blades & Blasters — presentation layer only. Existing theme, data and routes stay intact. */
+.bb-site {
+  --background:#101720; --foreground:#e0e8ef; --card:#1c2835; --card-foreground:#e0e8ef;
+  --popover:#202e3c; --popover-foreground:#e0e8ef; --primary:#a7c5df; --primary-foreground:#14212d;
+  --secondary:#253546; --secondary-foreground:#d8e4ee; --muted:#243241; --muted-foreground:#a7b6c5;
+  --accent:#344d65; --accent-foreground:#f0f5fa; --border:#34485d; --input:#34485d; --ring:#a7c5df;
+  --sidebar:#141e29; --sidebar-foreground:#d6e0e9; --sidebar-border:#2d4053;
+  --sidebar-accent:#263a4e; --sidebar-accent-foreground:#eff5fa; --sidebar-primary:#a7c5df; --sidebar-primary-foreground:#14212d;
+  color:var(--foreground); background:var(--background);
+  min-width:0;
+}
+.bb-site .glass-card { background:var(--card); backdrop-filter:none; box-shadow:0 2px 10px #00000013; }
+.bb-site .stat-block { background:var(--card); }
+.bb-site .section-divider { background:linear-gradient(90deg,var(--border),transparent); }
+.bb-site :is(button,a,input,select,summary):focus-visible { outline:2px solid var(--ring); outline-offset:3px; }
+.bb-site [hidden] { display:none !important; }
+.bb-page { width:100%; max-width:76rem; padding:clamp(1rem,3vw,2.25rem); margin-inline:auto; min-width:0; }
+.bb-title,.bb-hero-title,.bb-section-title,.bb-number {font-family:Rajdhani,'Arial Narrow',sans-serif; font-weight:700; letter-spacing:.015em; line-height:1.1;}
+.bb-title {font-size:clamp(2rem,4.5vw,3rem); margin-top:.4rem;}
+.bb-section-title {font-size:1.45rem;}
+.bb-kicker {font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted-foreground);}
+.bb-page-header {padding-bottom:1.25rem;border-bottom:1px solid var(--border);}
+.bb-panel {border:1px solid var(--border);border-radius:.7rem;padding:clamp(1rem,2vw,1.35rem);background:var(--card);min-width:0;overflow-wrap:anywhere;}
+.bb-hero {position:relative; border:1px solid var(--border); border-radius:1rem; padding:clamp(1.25rem,4.5vw,3.5rem); background:radial-gradient(ellipse at 95% 0%,#344d6580,transparent 64%),linear-gradient(140deg,#1c2835,#111b26); overflow:hidden;}
+.bb-hero-title {font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.02;margin-bottom:1rem;}
+.bb-metric {border:1px solid var(--border); background:#111b2680; border-radius:.55rem; padding:.8rem;min-width:0;}
+.bb-number {font-size:clamp(1.65rem,3vw,2.4rem);color:var(--primary);}
+.bb-primary,.bb-secondary {display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid var(--border);border-radius:.45rem;padding:.55rem .85rem; font-size:.875rem;font-weight:600; min-height:2.35rem; text-decoration:none;transition:background-color .15s,border-color .15s,color .15s;}
+.bb-primary {background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);}
+.bb-primary:hover {background:#c3dbef;}
+.bb-secondary {background:var(--card);color:var(--foreground);}
+.bb-secondary:hover,.bb-selected {background:var(--accent);border-color:var(--primary);color:var(--accent-foreground);}
+.bb-input {background:var(--background);border:1px solid var(--input);border-radius:.4rem;color:var(--foreground);padding:.55rem .7rem;max-width:100%;font-size:.875rem;}
+.bb-portal {display:flex; align-items:center; gap:1rem; padding:1.15rem; background:var(--card);border:1px solid var(--border);border-radius:.7rem; min-width:0; transition:border-color .15s,background-color .15s;}
+.bb-portal:hover {border-color:var(--primary);background:#243546;}
+.bb-portal-icon {display:grid; place-items:center; width:2.65rem;height:2.65rem;flex-shrink:0;background:#101720;border:1px solid var(--border);color:var(--primary);border-radius:.5rem;}
+.bb-topbar {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem clamp(1rem,3vw,2rem); background:var(--background);border-bottom:1px solid var(--border); min-width:0;}
+.bb-crumbs {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:var(--muted-foreground);font-size:.78rem;min-width:0;}
+.bb-global-search {display:flex;align-items:center;gap:.65rem;max-width:100%;width:min(100%,22rem);background:var(--card);padding:.5rem .7rem;border:1px solid var(--border);border-radius:.5rem;}
+.bb-global-search input {width:100%;min-width:0;flex:1;font-size:.85rem;background:transparent;}
+.bb-class-nav {padding:1.2rem clamp(1rem,3vw,2rem);border-bottom:1px solid var(--border);background:var(--background);}
+.bb-site section[id] {scroll-margin-top:6rem;}
+@media(min-width:1024px){.bb-topbar{position:sticky;top:0;z-index:25;}}
+@media(max-width:767px){.bb-topbar{align-items:stretch;flex-direction:column;gap:.65rem;}.bb-global-search{width:100%;}.bb-page{padding:1rem;}.bb-portal{padding:.8rem;gap:.65rem;}.bb-metric{padding:.65rem;}.bb-kicker{letter-spacing:.07em;}}
+@media(prefers-reduced-motion:reduce){.bb-site *{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important;}}
+@media print {
+  .bb-site:has(.bb-print-page),.bb-site:has(.bb-print-page) .glass-card,.bb-site:has(.bb-print-page) .bb-panel {background:#fff!important;color:#111!important;box-shadow:none!important;border-color:#bbb!important;}
+  .bb-site:has(.bb-print-page) aside,.bb-site:has(.bb-print-page) .bb-topbar,.bb-site:has(.bb-print-page) header,.bb-site:has(.bb-print-page) .bb-print-controls {display:none!important;}
+  .bb-site:has(.bb-print-page)>div {margin:0!important;display:block!important;width:100%!important;}
+  .bb-print-page {max-width:none!important;padding:0!important;}
+  .bb-print-page * {color:#111!important;}
+  .bb-print-page .glass-card {break-inside:avoid;}
+  .bb-print-page button {cursor:default;}
+}
+.bb-site [id^="core-"],.bb-site [id^="condition-"],.bb-site [id^="feature-"],.bb-site .bb-page .glass-card[id] {scroll-margin-top:6rem;}
+.bb-skip-link {position:fixed;z-index:100;left:1rem;top:.5rem;transform:translateY(-150%);background:var(--primary);color:var(--primary-foreground);border-radius:.4rem;padding:.65rem 1rem;}
+.bb-skip-link:focus {transform:none;}
+.bb-site [id^="talent-"],.bb-site [id^="enemy-"],.bb-site [id^="ability-"],.bb-site [id^="gadget-"] {scroll-margin-top:6rem;}

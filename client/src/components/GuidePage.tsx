@@ -1,12 +1,12 @@
 // =============================================================================
 // GuidePage.tsx — shared chapter navigation for player and GM guides
 // =============================================================================
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { RuleMarkdown } from "@/components/RuleMarkdown";
 import { InlineRuleText } from "@/components/InlineRuleText";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import type { GMGuideChapter } from "@/lib/gameData";
 
 interface GuidePageProps {
@@ -20,7 +20,10 @@ interface GuidePageProps {
 }
 
 export default function GuidePage({ title, audience, description, chapters, links = {}, chapterContent = {}, relatedLinks = [] }: GuidePageProps) {
-  const [chapterIndex, setChapterIndex] = useState(0);
+  const search=useSearch();
+  const requested=new URLSearchParams(search).get("chapter");
+  const [chapterIndex, setChapterIndex] = useState(()=>Math.max(0,chapters.findIndex(c=>c.id===requested)));
+  useEffect(()=>{const i=chapters.findIndex(c=>c.id===requested);if(i>=0)setChapterIndex(i);},[requested,chapters]);
   const articleRef = useRef<HTMLElement>(null);
   const chapter = chapters[chapterIndex];
 
@@ -51,7 +54,7 @@ export default function GuidePage({ title, audience, description, chapters, link
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[230px_minmax(0,1fr)] items-start">
-        <nav aria-label={`${title} chapters`} className="glass-card rounded-xl p-3 border border-border xl:sticky xl:top-6">
+        <nav aria-label={`${title} chapters`} className="glass-card rounded-xl p-3 border border-border xl:sticky xl:top-20">
           <h2 className="text-sm uppercase tracking-wider font-semibold text-muted-foreground px-2 py-2">Chapters</h2>
           <ol className="grid gap-1 sm:grid-cols-2 xl:grid-cols-1">
             {chapters.map((item, index) => (

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { BookOpen, FileDown, Search } from "lucide-react";
 import { RuleMarkdown } from "@/components/RuleMarkdown";
@@ -25,6 +25,7 @@ export function filterReference(groups: QuickReferenceGroup[], query: string): Q
 
 function QuickReferencePage({ title, audience, description, groups, links }: Props) {
   const [query, setQuery] = useState("");
+  useEffect(()=>{const id=window.location.hash.slice(1);if(id)requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:"start"}));},[]);
   const visible = filterReference(groups, query);
   const count = visible.reduce((total, group) => total + group.sections.length, 0);
   return (
@@ -51,7 +52,7 @@ function QuickReferencePage({ title, audience, description, groups, links }: Pro
         <p className="text-xs text-muted-foreground mt-2" role="status">{count} {count === 1 ? "section" : "sections"}{query.trim() ? " matching your search" : ""}</p>
       </div>
       <div className="grid gap-6 xl:grid-cols-[230px_minmax(0,1fr)] items-start">
-        <nav aria-label={`${title} topics`} className="glass-card rounded-xl border border-border p-3 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:overflow-y-auto">
+        <nav aria-label={`${title} topics`} className="glass-card rounded-xl border border-border p-3 xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto">
           <h2 className="text-sm uppercase tracking-wider font-semibold text-muted-foreground px-2 py-2">Jump to a topic</h2>
           {visible.map(group => <div key={group.title} className="mb-3 last:mb-0">
             <h3 className="px-2 py-1 text-xs font-semibold text-primary">{group.title}</h3>

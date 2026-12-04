@@ -1,5 +1,6 @@
 // Armor reference — armor tiers and modular customization.
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, useSearch } from "wouter";
 import { Shield, AlertTriangle, Wrench } from "lucide-react";
 import { armors, armorModifications, armorModificationRules, isArmorModificationCompatible, type ArmorWeight } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
@@ -17,9 +18,19 @@ const descriptions: Record<ArmorWeight, string> = {
 };
 const categories = Array.from(new Set(armorModifications.map(m => m.category)));
 export default function ArmorPage() {
-  const [tab, setTab] = useState<"armor" | "modifications">("armor");
+  const urlSearch=useSearch();
+  const params=new URLSearchParams(urlSearch);
+  const requestedArmor=armors.find(a=>a.id===params.get("armor"));
+  const requestedMod=armorModifications.find(m=>m.id===params.get("mod"));
+  const [tab, setTab] = useState<"armor" | "modifications">(requestedMod?"modifications":"armor");
   const [selectedArmor, setSelectedArmor] = useState("");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(requestedMod?.name??"");
+  const [catalogueQuery,setCatalogueQuery]=useState(requestedArmor?.name??"");
+  const [weightFilter,setWeightFilter]=useState(requestedArmor?.weight??"");
+  useEffect(()=>{if(requestedArmor){setTab("armor");setCatalogueQuery(requestedArmor.name);setWeightFilter(requestedArmor.weight);}if(requestedMod){setTab("modifications");setSelectedArmor("");setQuery(requestedMod.name);}},[requestedArmor,requestedMod]);
+  const [sort,setSort]=useState("source");
+  const visibleArmor=armors.filter(a=>(!weightFilter||a.weight===weightFilter)&&`${a.name} ${a.weight} ${a.ac} ${a.notes??""}`.toLowerCase().includes(catalogueQuery.trim().toLowerCase()));
+  if(sort!=="source")visibleArmor.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):(a.price??Infinity)-(b.price??Infinity));
   const armor = armors.find(a => a.id === selectedArmor);
   const matching = armorModifications.filter(m => (!armor || isArmorModificationCompatible(armor, m)) && `${m.name} ${m.description} ${m.compatibility} ${m.category}`.toLowerCase().includes(query.trim().toLowerCase()));
   function browse(id = "") { setSelectedArmor(id); setQuery(""); setTab("modifications"); }
@@ -34,11 +45,11 @@ export default function ArmorPage() {
       {([{id:"armor", label:"Armor", icon:<Shield size={15}/>}, {id:"modifications", label:"Modifications", icon:<Wrench size={15}/>} ] as const).map(t => <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => setTab(t.id)} className={cn("flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium border", tab === t.id ? "text-orange-400 border-orange-400/40 bg-orange-400/10" : "text-muted-foreground border-border hover:text-foreground")}>{t.icon}{t.label}</button>)}
     </div>
     {tab === "armor" ? <>
-      <h2 className="text-xl font-bold text-foreground mb-4">All Armor</h2>
+      <h2 className="text-xl font-bold text-foreground mb-4">All Armor</h2><div className="bb-panel grid sm:grid-cols-3 gap-3 mb-4"><label className="text-sm">Search armor<input className="bb-input block w-full mt-1" type="search" value={catalogueQuery} onChange={e=>setCatalogueQuery(e.target.value)} placeholder="Name, AC or notes"/></label><label className="text-sm">Weight<select className="bb-input block w-full mt-1" value={weightFilter} onChange={e=>setWeightFilter(e.target.value)}><option value="">All weights</option>{weights.map(w=><option key={w}>{w}</option>)}</select></label><label className="text-sm">Sort<select className="bb-input block w-full mt-1" value={sort} onChange={e=>setSort(e.target.value)}><option value="source">Original order</option><option value="name">Name</option><option value="price">Price: low to high</option></select></label><p className="text-sm text-muted-foreground">{visibleArmor.length} of {armors.length} armor entries</p><Link className="text-primary text-sm hover:underline" href="/equipment-comparison">Compare armor →</Link></div>
       <div className="glass-card rounded-xl overflow-x-auto border border-border/50 mb-8">
         <table className="w-full text-sm text-left">
           <thead className="bg-card/50 text-xs text-muted-foreground uppercase tracking-wider"><tr>{["Name", "Weight", "AC", "Slots", "Stealth", "Price"].map(h => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
-          <tbody>{armors.map(a => <tr key={a.id} className="border-t border-border/30 hover:bg-card/50">
+          <tbody>{visibleArmor.map(a => <tr key={a.id} className="border-t border-border/30 hover:bg-card/50">
             <td className="px-4 py-3 font-bold whitespace-nowrap">{a.name}</td>
             <td className="px-4 py-3"><span className={cn("ability-tag",colors[a.weight].badge)}>{a.weight}</span></td>
             <td className="px-4 py-3 mono whitespace-nowrap">{a.ac}</td>
@@ -49,10 +60,10 @@ export default function ArmorPage() {
         </table>
       </div>
       <button type="button" onClick={() => browse()} className="text-primary text-sm font-semibold underline mb-8">Browse Armor Modifications</button>
-      <div className="space-y-8">{weights.map(weight => <section key={weight}>
+      <div className="space-y-8">{weights.filter(weight=>!weightFilter||weightFilter===weight).map(weight => <section key={weight}>
         <div className={cn("flex items-center gap-3 mb-4", colors[weight].text)}><Shield size={18}/><h2 className="text-xl font-bold">{weight} Armor</h2></div>
         <p className="text-sm text-muted-foreground mb-4 max-w-2xl"><InlineRuleText text={descriptions[weight]} /></p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{armors.filter(a => a.weight === weight).map(a => <article key={a.id} className={cn("glass-card rounded-lg p-4 border-l-4",colors[weight].border)}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{visibleArmor.filter(a => a.weight === weight).map(a => <article key={a.id} className={cn("glass-card rounded-lg p-4 border-l-4",colors[weight].border)}>
           <div className="flex items-start justify-between gap-2 mb-2"><h3 className="font-bold text-foreground text-sm">{a.name}</h3><span className="mono text-sm shrink-0">{a.ac}</span></div>
           <div className="flex flex-wrap gap-2 mb-2"><span className={cn("ability-tag text-[10px]",colors[weight].badge)}>{weight}</span>{a.stealthDisadvantage && <span className="ability-tag text-[10px] text-amber-400 border-amber-400/40 bg-amber-400/10"><InlineRuleText text="Stealth Disadvantage" /></span>}</div>
           <p className="text-sm text-foreground/90 mono">{a.modificationSlots} Modification Slots</p>

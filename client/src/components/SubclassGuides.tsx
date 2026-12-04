@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { InlineRuleText } from "@/components/InlineRuleText";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { classes, playerSubclassGuides } from "@/lib/gameData";
 
 const choices = classes.flatMap((parent) =>
@@ -9,7 +9,10 @@ const choices = classes.flatMap((parent) =>
 );
 
 export default function SubclassGuides() {
-  const [selected, setSelected] = useState(choices[0]?.subclass.id ?? "");
+  const search=useSearch();
+  const requested=new URLSearchParams(search).get("subclass");
+  const [selected, setSelected] = useState(()=>choices.find(x=>x.subclass.id===requested)?.subclass.id??choices[0]?.subclass.id??"");
+  useEffect(()=>{if(choices.some(x=>x.subclass.id===requested))setSelected(requested!);},[requested]);
   const active = choices.find(({ subclass }) => subclass.id === selected);
   if (!active) return null;
   const advice = playerSubclassGuides[active.subclass.id];
@@ -49,7 +52,7 @@ export default function SubclassGuides() {
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           <Link href={`/classes/${active.parent.id}/${active.subclass.id}`} className="text-sm font-semibold text-primary hover:underline">Subclass Rules →</Link>
           <Link href={`/classes/${active.parent.id}`} className="text-sm font-semibold text-primary hover:underline">Class Rules →</Link>
-          <Link href="/talent-trees" className="text-sm font-semibold text-primary hover:underline">Talent Trees →</Link>
+          <Link href={`/talent-trees?tab=${active.subclass.id}`} className="text-sm font-semibold text-primary hover:underline">Talent Trees →</Link>
         </div>
         <div className="section-divider my-5" />
         <div className="space-y-5">

@@ -10,6 +10,12 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
+import GettingStartedPage from "./pages/GettingStartedPage";
+import ClassFinderPage from "./pages/ClassFinderPage";
+import SiteSearchPage from "./pages/SiteSearchPage";
+import EquipmentComparisonPage from "./pages/EquipmentComparisonPage";
+import ClassWorkspace from "./components/ClassWorkspace";
+import "./site-refresh.css";
 import ClassesPage from "./pages/ClassesPage";
 import ClassDetailPage from "./pages/ClassDetailPage";
 import SubclassDetailPage from "./pages/SubclassDetailPage";
@@ -41,9 +47,13 @@ function Router() {
     <Layout>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/getting-started" component={GettingStartedPage} />
+        <Route path="/choose-a-class" component={ClassFinderPage} />
+        <Route path="/search" component={SiteSearchPage} />
+        <Route path="/equipment-comparison" component={EquipmentComparisonPage} />
         <Route path="/classes" component={ClassesPage} />
-        <Route path="/classes/:classId" component={ClassDetailPage} />
-        <Route path="/classes/:classId/:subclassId" component={SubclassDetailPage} />
+        <Route path="/classes/:classId"><ClassWorkspace><ClassDetailPage /></ClassWorkspace></Route>
+        <Route path="/classes/:classId/:subclassId"><ClassWorkspace><SubclassDetailPage /></ClassWorkspace></Route>
         <Route path="/force-abilities" component={ForceAbilitiesPage} />
         <Route path="/gadgets" component={GadgetsPage} />
         <Route path="/skills" component={SkillsPage} />

@@ -4538,6 +4538,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.37",
+    date: "2026-12-03",
+    summary: "Refreshed website navigation and presentation, with new onboarding and reference tools.",
+    changes: [
+      { category: "Website", description: "Added Getting Started, class comparison, searchable rules index with local bookmarks, equipment comparison, persistent sidebar settings and contextual class navigation. Expanded catalogue filters and refreshed the homepage while preserving existing pages and rules. No mechanical changes." },
+    ],
+  },
+  {
     version: "0.3.36",
     date: "2026-12-03",
     summary: "Restored inline rules definitions in guides and references.",

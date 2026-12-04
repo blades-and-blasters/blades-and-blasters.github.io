@@ -24,7 +24,11 @@ import { classes, forceAbilities, gadgets, skills, talentTrees, ships, speeders,
 import { accentColorMap } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
 import { navigationGroups } from "@/lib/navigation";
+import { PortalLink } from "@/components/SitePrimitives";
+import { changelog } from "@/lib/gameData";
 const sections = [
+  {label:"Choose a Class", href:"/choose-a-class", icon:<Swords size={22}/>, count:classes.length, description:"Compare classes, resources and subclass playstyles.", accent:"text-blue-400",border:"border-blue-400/30",bg:"bg-blue-400/5"},
+  {label:"Equipment Comparison", href:"/equipment-comparison", icon:<Wrench size={22}/>, count:null, description:"Compare weapons and armor side by side using their base statistics.", accent:"text-cyan-400",border:"border-cyan-400/30",bg:"bg-cyan-400/5"},
   {
     label: "Quick Reference", href: "/quick-reference", icon: <BookOpen size={22} />,
     count: null,
@@ -262,18 +266,28 @@ const sections = [
 ];
 export default function Home() {
   return (
-    <div className="p-6 lg:p-8 max-w-5xl">
+    <div className="bb-page bb-home">
       {/* Header */}
-      <div className="mb-10">
-        <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-3" style={{ fontFamily: "Rajdhani, sans-serif" }}>
+      <div className="bb-hero mb-8">
+        <div className="bb-kicker mb-3">TACTICAL TABLETOP ROLEPLAYING · v{changelog[0].version}</div>
+        <h1 className="bb-hero-title">
           Blades &amp; Blasters
         </h1>
         <p className="text-muted-foreground text-lg max-w-2xl leading-relaxed">
           A comprehensive reference for classes, abilities, gadgets, and game mechanics for this fanmade Star Wars game.
           Start with the Player Guide, build a character, or browse the reference sections below.
         </p>
-        <div className="section-divider mt-6" />
+        <div className="flex flex-wrap gap-3 mt-6"><Link href="/getting-started" className="bb-primary">Get Started <ChevronRight size={16}/></Link><Link href="/choose-a-class" className="bb-secondary">Explore Classes</Link></div>
+        <div className="grid grid-cols-3 gap-2 mt-8 max-w-xl">{[[classes.length,"Classes"],[classes.reduce((sum,c)=>sum+c.subclasses.length,0),"Subclasses"],[Math.max(...classes.flatMap(c=>c.features.map(f=>f.level))),"Character Levels"]].map(([n,label])=><div key={label} className="bb-metric"><span className="bb-number">{n}</span><span className="text-xs text-muted-foreground block">{label}</span></div>)}</div>
       </div>
+      <div className="grid sm:grid-cols-2 gap-3 mb-10">
+        <PortalLink href="/character-creation" title="Create a Character" description="Build a character or choose a pregen." icon={<UserPlus size={24}/>}/>
+        <PortalLink href="/player-guide" title="Learn to Play" description="Tactical combat, teamwork and resource management." icon={<BookOpen size={24}/>}/>
+        <PortalLink href="/gm-guide" title="Run an Operation" description="Plan objectives, opposition and battlefields." icon={<Crosshair size={24}/>}/>
+        <PortalLink href="/templates" title="Resources & Downloads" description="Printable character and ship sheets." icon={<FileDown size={24}/>}/>
+      </div>
+      <div className="flex flex-wrap gap-4 mb-10 text-sm"><Link href="/quick-reference" className="text-primary hover:underline">Player Quick Reference →</Link><Link href="/gm-quick-reference" className="text-primary hover:underline">GM Quick Reference →</Link><Link href="/search" className="text-primary hover:underline">Search all rules →</Link><a href="/reference/bb-quick-reference-draft.pdf" download className="text-primary hover:underline">Printable reference PDF →</a></div>
+      <h2 className="bb-section-title mb-6">Explore the full rulebook</h2>
       {/* Section groups use the same order as the sidebar. */}
       {navigationGroups.map((group) => (
       <section key={group.id} className="mb-10" aria-labelledby={`home-${group.id}`}>
@@ -338,7 +352,7 @@ export default function Home() {
                   <div className={cn("text-sm font-bold mb-1", colors.text)} style={{ fontFamily: "Rajdhani, sans-serif" }}>
                     {cls.name}
                   </div>
-                  <div className="text-xs text-muted-foreground leading-snug line-clamp-2">
+                  <div className="text-xs text-muted-foreground leading-snug ">
                     {cls.tagline}
                   </div>
                   <div className="flex items-center gap-1 mt-2">

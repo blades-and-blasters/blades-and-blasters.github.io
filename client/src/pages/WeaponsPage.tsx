@@ -1,5 +1,6 @@
 // Weapons reference — weapon statistics, properties and modular customization.
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, useSearch } from "wouter";
 import { Sword, Zap, Wrench, BookOpen } from "lucide-react";
 import { weapons, weaponProperties, weaponModifications, weaponModificationRules, isWeaponModificationCompatible, type WeaponCategory } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
@@ -14,9 +15,18 @@ const tabs = [
 ] as const;
 const categories = Array.from(new Set(weaponModifications.map(m => m.category)));
 export default function WeaponsPage() {
-  const [activeTab, setActiveTab] = useState<Tab>("lightsaber");
+  const urlSearch=useSearch();
+  const params=new URLSearchParams(urlSearch);
+  const requestedWeapon=weapons.find(w=>w.id===params.get("weapon"));
+  const requestedMod=weaponModifications.find(m=>m.id===params.get("mod"));
+  const [activeTab, setActiveTab] = useState<Tab>(requestedMod?"modifications":requestedWeapon?.category??"lightsaber");
   const [selectedWeapon, setSelectedWeapon] = useState("");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(requestedMod?.name??"");
+  const [catalogueQuery,setCatalogueQuery]=useState(requestedWeapon?.name??"");
+  useEffect(()=>{if(requestedWeapon){setActiveTab(requestedWeapon.category);setCatalogueQuery(requestedWeapon.name);}if(requestedMod){setActiveTab("modifications");setSelectedWeapon("");setQuery(requestedMod.name);}},[requestedWeapon,requestedMod]);
+  const [sort,setSort]=useState("source");
+  const visibleWeapons=weapons.filter(w=>w.category===activeTab&&`${w.name} ${w.damage} ${w.range??""} ${w.properties.join(" ")} ${w.notes??""}`.toLowerCase().includes(catalogueQuery.trim().toLowerCase()));
+  if(sort!=="source")visibleWeapons.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):(a.price??Infinity)-(b.price??Infinity));
   const weapon = weapons.find(w => w.id === selectedWeapon);
   const matching = weaponModifications.filter(m => (!weapon || isWeaponModificationCompatible(weapon, m)) && `${m.name} ${m.description} ${m.compatibility}`.toLowerCase().includes(query.trim().toLowerCase()));
   return (
@@ -27,13 +37,14 @@ export default function WeaponsPage() {
         <div className="section-divider mt-5" />
       </header>
       <div className="flex gap-2 flex-wrap mb-6" aria-label="Weapon reference sections">
-        {tabs.map(tab => <button key={tab.id} type="button" aria-pressed={activeTab === tab.id} onClick={() => setActiveTab(tab.id)} className={cn("flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium border", activeTab === tab.id ? tab.color : "text-muted-foreground border-border hover:text-foreground")}>{tab.icon}{tab.label}</button>)}
+        {tabs.map(tab => <button key={tab.id} type="button" aria-pressed={activeTab === tab.id} onClick={() => {setActiveTab(tab.id);setCatalogueQuery("");}} className={cn("flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium border", activeTab === tab.id ? tab.color : "text-muted-foreground border-border hover:text-foreground")}>{tab.icon}{tab.label}</button>)}
       </div>
       {activeTab !== "properties" && activeTab !== "modifications" && <>
+        <div className="bb-panel grid sm:grid-cols-[1fr_auto] gap-3 mb-4"><label className="text-sm">Search weapons<input className="bb-input block w-full mt-1" type="search" value={catalogueQuery} onChange={e=>setCatalogueQuery(e.target.value)} placeholder="Name, damage, range or property"/></label><label className="text-sm">Sort<select className="bb-input block w-full mt-1" value={sort} onChange={e=>setSort(e.target.value)}><option value="source">Original order</option><option value="name">Name</option><option value="price">Price: low to high</option></select></label><p className="text-sm text-muted-foreground">{visibleWeapons.length} weapons shown</p><Link href="/equipment-comparison" className="text-sm text-primary hover:underline">Compare weapons →</Link></div>
         <div className="glass-card rounded-xl overflow-x-auto border border-border/50 mb-6">
           <table className="w-full text-sm text-left">
             <thead className="bg-card/50 text-xs text-muted-foreground uppercase tracking-wider"><tr>{["Name", "Damage", ...(activeTab === "blaster" ? ["Range"] : []), "Slots", "Price", "Properties"].map(label => <th key={label} className="px-4 py-3">{label}</th>)}</tr></thead>
-            <tbody>{weapons.filter(w => w.category === activeTab).map(w => <tr key={w.id} className="border-t border-border/30 hover:bg-card/50">
+            <tbody>{visibleWeapons.map(w => <tr key={w.id} className="border-t border-border/30 hover:bg-card/50">
               <td className="px-4 py-3 font-bold whitespace-nowrap">{w.name}</td><td className="px-4 py-3 mono">{w.damage}</td>
               {activeTab === "blaster" && <td className="px-4 py-3 mono whitespace-nowrap">{w.range ?? "—"}</td>}
               <td className="px-4 py-3 mono">{w.modificationSlots}</td><td className="px-4 py-3 mono whitespace-nowrap">{w.price === undefined ? "—" : `₢${w.price.toLocaleString()}`}</td>

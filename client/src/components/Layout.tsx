@@ -22,10 +22,12 @@ import {
   GitBranch, Skull, UserPlus,
   Rocket,
   Crosshair,
-  FileDown,
+  FileDown, Search, Compass, X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navigationGroups } from "@/lib/navigation";
+import { classes } from "@/lib/gameData";
+import { readPreference, writePreference, isStringArray } from "@/lib/localPreferences";
 
 interface NavItem {
   label: string;
@@ -34,6 +36,10 @@ interface NavItem {
 }
 const navItems: NavItem[] = [
   { label: "Home", href: "/", icon: <Home size={18} /> },
+  { label: "Getting Started", href: "/getting-started", icon: <Compass size={18} /> },
+  { label: "Rules Search", href: "/search", icon: <Search size={18} /> },
+  { label: "Choose a Class", href: "/choose-a-class", icon: <Swords size={18} /> },
+  { label: "Equipment Comparison", href: "/equipment-comparison", icon: <Wrench size={18} /> },
   { label: "Player Guide", href: "/player-guide", icon: <BookOpen size={18} /> },
   { label: "Quick Reference", href: "/quick-reference", icon: <BookOpen size={18} /> },
   { label: "Coming from 5e?", href: "/coming-from-5e", icon: <BookOpen size={18} /> },
@@ -65,10 +71,23 @@ interface LayoutProps {
 }
 
 export default function Layout({ children }: LayoutProps) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(()=>readPreference("sidebarCollapsed", false, (v):v is boolean=>typeof v==="boolean"));
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [closedGroups, setClosedGroups] = useState<string[]>([]);
-  const [location] = useLocation();
+  const [closedGroups, setClosedGroups] = useState<string[]>(()=>readPreference("closedGroups", [], isStringArray));
+  const [location,navigate] = useLocation();
+  const [query,setQuery] = useState("");
+  useEffect(()=>writePreference("sidebarCollapsed", collapsed),[collapsed]);
+  useEffect(()=>writePreference("closedGroups", closedGroups),[closedGroups]);
+  useEffect(()=>{setMobileOpen(false);},[location]);
+  useEffect(()=>{if(!mobileOpen)return;const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setMobileOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[mobileOpen]);
+  function submitSearch(event: React.FormEvent<HTMLFormElement>){event.preventDefault();navigate(`/search?q=${encodeURIComponent(query.trim())}`);}
+  const path=location.split("?")[0];
+  const topPath=path==="/"?"/":`/${path.split("/")[1]}`;
+  const topItem=navItems.find(item=>item.href===topPath);
+  const [, ,classId,subId]=path.split("/");
+  const cls=topPath==="/classes"?classes.find(c=>c.id===classId):undefined;
+  const sub=cls?.subclasses.find(s=>s.id===subId);
+  const breadcrumbGroup=navigationGroups.find(g=>g.hrefs.includes(topPath));
 
   const isActive = (href: string) => {
     if (href === "/") return location === "/";
@@ -90,13 +109,14 @@ export default function Layout({ children }: LayoutProps) {
             active ? "bg-primary/15 text-primary border-primary/30" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border-transparent"
           )}>
           <span className="shrink-0" aria-hidden="true">{item.icon}</span>
-          {!collapsed && <span className="font-medium truncate">{item.label}</span>}
+          {(!collapsed || mobileOpen) && <span className="font-medium truncate">{item.label}</span>}
         </Link>
       </li>
     );
   }
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="bb-site flex min-h-screen bg-background">
+      <a className="bb-skip-link" href="#main-content">Skip to main content</a>
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
@@ -105,11 +125,11 @@ export default function Layout({ children }: LayoutProps) {
         />
       )}
       {/* Sidebar */}
-      <aside
+      <aside id="site-sidebar"
         className={cn(
           "fixed top-0 left-0 z-50 h-full flex flex-col transition-all duration-200",
           "bg-sidebar border-r border-sidebar-border",
-          collapsed ? "w-16" : "w-64",
+          collapsed && !mobileOpen ? "w-16" : "w-64",
           "lg:translate-x-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
@@ -119,26 +139,27 @@ export default function Layout({ children }: LayoutProps) {
           <div className="w-8 h-8 rounded flex items-center justify-center bg-primary/20 border border-primary/40 shrink-0">
             <Swords size={16} className="text-primary" />
           </div>
-          {!collapsed && (
-            <div className="overflow-hidden">
+          {(!collapsed || mobileOpen) && (
+            <div className="overflow-hidden flex-1">
               <div className="text-sm font-bold text-foreground leading-tight font-[Rajdhani] tracking-wide uppercase">
                 Blades &amp; Blasters
               </div>
             </div>
           )}
         </div>
+        {mobileOpen && <button type="button" className="absolute right-2 top-3 lg:hidden bb-secondary" aria-label="Close navigation" onClick={()=>setMobileOpen(false)}><X size={18}/></button>}
         {/* Navigation */}
         <nav aria-label="Main navigation" className="flex-1 py-3 overflow-y-auto px-2">
           <ul className="space-y-1">
-            {navItems.filter((item) => item.href === "/").map(renderItem)}
+            {navItems.filter((item) => ["/", "/getting-started", "/search"].includes(item.href)).map(renderItem)}
           </ul>
           {navigationGroups.map((group) => {
             const items = group.hrefs.flatMap((href) => navItems.filter((item) => item.href === href));
             const containsActive = items.some((item) => isActive(item.href));
-            const expanded = collapsed || !closedGroups.includes(group.id);
+            const expanded = (collapsed && !mobileOpen) || !closedGroups.includes(group.id);
             return (
               <section key={group.id} className="mt-3 pt-3 border-t border-sidebar-border" aria-label={group.label}>
-                {!collapsed && (
+                {(!collapsed || mobileOpen) && (
                   <button type="button" aria-expanded={expanded} aria-controls={`nav-${group.id}`}
                     onClick={() => setClosedGroups((old) => old.includes(group.id) ? old.filter((id) => id !== group.id) : [...old, group.id])}
                     className={cn("flex w-full items-center justify-between gap-2 px-3 py-1.5 mb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground", containsActive && "text-primary")}>
@@ -167,7 +188,7 @@ export default function Layout({ children }: LayoutProps) {
       {/* Main content */}
       <div
         className={cn(
-          "flex-1 flex flex-col min-h-screen transition-all duration-200",
+          "flex-1 min-w-0 flex flex-col min-h-screen transition-all duration-200",
           collapsed ? "lg:ml-16" : "lg:ml-64"
         )}
       >
@@ -176,7 +197,7 @@ export default function Layout({ children }: LayoutProps) {
           <button
             onClick={() => setMobileOpen(true)}
             className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-            aria-label="Open menu"
+            aria-label="Open menu" aria-expanded={mobileOpen} aria-controls="site-sidebar"
           >
             <Menu size={20} />
           </button>
@@ -185,7 +206,11 @@ export default function Layout({ children }: LayoutProps) {
           </span>
         </header>
         {/* Page content */}
-        <main className="flex-1 overflow-auto">
+        <div className="bb-topbar" aria-label="Page navigation">
+          <nav aria-label="Breadcrumb" className="bb-crumbs"><Link href="/" className="hover:text-primary">Home</Link>{path!=="/"&&<>{breadcrumbGroup&&<><span aria-hidden="true">/</span><span>{breadcrumbGroup.label}</span></>}<span aria-hidden="true">/</span>{topItem&&<Link href={topPath} className="hover:text-primary">{topItem.label}</Link>}{cls&&<><span aria-hidden="true">/</span><Link href={`/classes/${cls.id}`} className="hover:text-primary">{cls.name}</Link></>}{sub&&<><span aria-hidden="true">/</span><span aria-current="page">{sub.name}</span></>}</>}</nav>
+          <form onSubmit={submitSearch} className="bb-global-search" role="search"><Search size={16} className="shrink-0 text-muted-foreground"/><input aria-label="Search the site" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search rules…" type="search"/><button type="submit" className="text-sm font-semibold text-primary">Search</button></form>
+        </div>
+        <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
           {location === "/character-creation" && (
             <div className="px-6 lg:px-8 pt-6 max-w-3xl">
               <Link href="/coming-from-5e" className="glass-card rounded-lg border border-primary/30 p-4 flex items-center gap-3 text-primary hover:bg-primary/10 transition-colors">
