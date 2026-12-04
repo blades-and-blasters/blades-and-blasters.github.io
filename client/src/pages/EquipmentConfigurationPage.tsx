@@ -1,3 +1,4 @@
+import { InlineRuleText } from "@/components/InlineRuleText";
 import { useState } from "react";
 import { Link } from "wouter";
 import { Wrench, Copy, RotateCcw, Plus, Minus } from "lucide-react";
@@ -73,18 +74,18 @@ export default function EquipmentConfigurationPage() {
           const candidate=calculateConfiguration(add(m.id));
           const disabled=candidate.errors.length>0;
           const installed=config.additions.filter(s=>s.id===m.id).length;
-          return <div className="border border-border/60 rounded-lg p-3" key={m.id}><div className="flex justify-between gap-2 items-start"><div><h3 className="font-semibold text-sm">{m.name}{installed>0?` ×${installed}`:""}</h3><p className="text-xs text-muted-foreground">{m.slots} slot{m.slots===1?"":"s"} · {money(m.cost)}{"compatibility" in m?` · ${m.compatibility}`:""}</p></div><button className={button} disabled={disabled} aria-label={`Add ${m.name}`} title={candidate.errors.join(" ")} onClick={()=>update(add(m.id))}><Plus size={16}/></button></div><p className="text-sm text-muted-foreground mt-2">{m.description}</p>{disabled&&<p className="text-xs text-muted-foreground mt-2">{candidate.errors[0]}</p>}</div>;
+          return <div className="border border-border/60 rounded-lg p-3" key={m.id}><div className="flex justify-between gap-2 items-start"><div><h3 className="font-semibold text-sm">{m.name}{installed>0?` ×${installed}`:""}</h3><p className="text-xs text-muted-foreground">{m.slots} slot{m.slots===1?"":"s"} · {money(m.cost)}{"compatibility" in m?` · ${m.compatibility}`:""}</p></div><button className={button} disabled={disabled} aria-label={`Add ${m.name}`} title={candidate.errors.join(" ")} onClick={()=>update(add(m.id))}><Plus size={16}/></button></div><p className="text-sm text-muted-foreground mt-2"><InlineRuleText text={m.description} /></p>{disabled&&<p className="text-xs text-muted-foreground mt-2">{candidate.errors[0]}</p>}</div>;
         })}{available.length===0&&<p className="text-sm text-muted-foreground">No matching upgrades. Change the filters or uncheck the compatibility filter to see the full catalogue.</p>}</div>
       </section>
       <div className="space-y-4 min-w-0">
         <section className={panel}>
           <h2 className="text-xl font-semibold mb-3">Resulting statistics</h2>
           <dl className="space-y-2 text-sm">{result.stats.map(([label,value])=><div className="flex justify-between gap-3 border-b border-border/40 pb-2" key={label}><dt className="text-muted-foreground">{label}</dt><dd className="font-medium text-right break-words">{value}</dd></div>)}</dl>
-          {result.notes.map(n=><p key={n} className="text-xs text-muted-foreground mt-3">{n}</p>)}
+          {result.notes.map(n=><p key={n} className="text-xs text-muted-foreground mt-3"><InlineRuleText text={n} /></p>)}
         </section>
         <section className={panel}>
           <h2 className="text-xl font-semibold mb-3">Installed effects</h2>
-          {[...result.included,...result.rows].map(r=><div className="border-b border-border/50 py-3 space-y-2" key={`${r.included?"included":"added"}-${r.index}`}><div className="flex justify-between items-center gap-2"><h3 className="font-semibold text-sm">{r.mod.name}{r.included?" (included)":""}</h3>{!r.included&&<button className={button} aria-label={`Remove ${r.mod.name}`} onClick={()=>remove(r.index)}><Minus size={14}/></button>}</div><p className="text-sm text-muted-foreground">{r.mod.description}</p>{config.kind==="ship"&&isOffensiveWeapon(r.mod.id)&&!r.included&&<Mount label="Mounting" value={r.selection.mount} onChange={m=>setMount(r.index,m,false)}/>}</div>)}
+          {[...result.included,...result.rows].map(r=><div className="border-b border-border/50 py-3 space-y-2" key={`${r.included?"included":"added"}-${r.index}`}><div className="flex justify-between items-center gap-2"><h3 className="font-semibold text-sm">{r.mod.name}{r.included?" (included)":""}</h3>{!r.included&&<button className={button} aria-label={`Remove ${r.mod.name}`} onClick={()=>remove(r.index)}><Minus size={14}/></button>}</div><p className="text-sm text-muted-foreground"><InlineRuleText text={r.mod.description} /></p>{config.kind==="ship"&&isOffensiveWeapon(r.mod.id)&&!r.included&&<Mount label="Mounting" value={r.selection.mount} onChange={m=>setMount(r.index,m,false)}/>}</div>)}
           {result.included.length+result.rows.length===0&&<p className="text-sm text-muted-foreground">No upgrades installed.</p>}
         </section>
         <section className={panel}><h2 className="text-xl font-semibold mb-3">Copy configuration</h2><button className={button} onClick={copy} disabled={result.errors.length>0}><Copy size={14} className="inline mr-1"/>Copy to clipboard</button><p className="text-xs text-muted-foreground mt-2" role="status">{result.errors.length?"Resolve configuration warnings before copying.":copyStatus}</p><textarea aria-label="Configuration summary" readOnly value={result.summary} rows={12} className={`${select} mt-3 resize-y mono`}/></section>

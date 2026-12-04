@@ -1,3 +1,4 @@
+import { InlineRuleText } from "@/components/InlineRuleText";
 // =============================================================================
 // RulesPage.tsx — Core mechanics, conditions, combat rules, and clarifications
 // =============================================================================
@@ -292,7 +293,7 @@ export default function RulesPage() {
               </div>
 
               <p className="text-sm text-muted-foreground leading-relaxed">
-                {condition.description}
+                <InlineRuleText text={condition.description} />
               </p>
             </div>
           ))}
@@ -338,7 +339,7 @@ export default function RulesPage() {
                   </div>
 
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    {rule.content}
+                    <InlineRuleText text={rule.content} />
                   </p>
                 </div>
               </div>
@@ -362,7 +363,7 @@ export default function RulesPage() {
 
         <div className="glass-card rounded-xl p-5 border border-border/50">
           <p className="text-sm text-muted-foreground mb-3">
-            {suppliesSystem.description}
+            <InlineRuleText text={suppliesSystem.description} />
           </p>
 
           <div className="flex flex-wrap gap-4 text-sm">
@@ -386,7 +387,7 @@ export default function RulesPage() {
           </div>
 
           <p className="text-sm text-muted-foreground mt-3">
-            {suppliesSystem.resupplyNote}
+            <InlineRuleText text={suppliesSystem.resupplyNote} />
           </p>
         </div>
       </div>
@@ -428,7 +429,7 @@ export default function RulesPage() {
               </h3>
 
               <div className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
-                {section.content}
+                <InlineRuleText text={section.content} />
               </div>
             </div>
           ))}

@@ -4,7 +4,8 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
-import { Streamdown } from "streamdown";
+import { RuleMarkdown } from "@/components/RuleMarkdown";
+import { InlineRuleText } from "@/components/InlineRuleText";
 import { Link } from "wouter";
 import type { GMGuideChapter } from "@/lib/gameData";
 
@@ -41,7 +42,7 @@ export default function GuidePage({ title, audience, description, chapters, link
           {title}
         </h1>
         <p className="text-muted-foreground max-w-2xl">
-          {description}
+          <InlineRuleText text={description} />
         </p>
         {relatedLinks.length > 0 && <div className="flex flex-wrap gap-4 mt-3">
           {relatedLinks.map((link) => <Link key={link.href} href={link.href} className="text-sm font-semibold text-primary hover:underline">{link.label} →</Link>)}
@@ -72,7 +73,7 @@ export default function GuidePage({ title, audience, description, chapters, link
 
         <article ref={articleRef} className="min-w-0 glass-card rounded-xl border border-border p-4 sm:p-6 lg:p-8 scroll-mt-20 lg:scroll-mt-6" aria-labelledby="guide-chapter-title">
           <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Chapter {chapterIndex + 1} of {chapters.length}</div>
-          <h2 id="guide-chapter-title" className="text-3xl font-bold text-foreground mb-5" style={{ fontFamily: "Rajdhani, sans-serif" }}>{chapter.title}</h2>
+          <h2 id="guide-chapter-title" className="text-3xl font-bold text-foreground mb-5" style={{ fontFamily: "Rajdhani, sans-serif" }}><InlineRuleText text={chapter.title} /></h2>
           {Boolean(links[chapter.id]?.length) && (
             <div className="flex flex-wrap gap-x-4 gap-y-2 mb-4">
               {links[chapter.id].map((link) => (
@@ -81,7 +82,7 @@ export default function GuidePage({ title, audience, description, chapters, link
             </div>
           )}
           <div className="text-foreground text-sm sm:text-base leading-relaxed [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:my-3 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_li]:my-1 [&_table]:text-sm [&_th]:text-left [&_th]:bg-muted [&_th]:p-2 [&_td]:p-2 [&_td]:border-t [&_td]:border-border [&_pre]:overflow-x-auto [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:rounded-md [&_strong]:font-semibold overflow-x-auto">
-            <Streamdown key={chapter.id}>{chapter.description}</Streamdown>
+            <RuleMarkdown key={chapter.id}>{chapter.description}</RuleMarkdown>
           </div>
           {chapterContent[chapter.id]}
           <div className="section-divider my-6" />

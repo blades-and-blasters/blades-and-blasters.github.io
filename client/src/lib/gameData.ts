@@ -4538,6 +4538,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.36",
+    date: "2026-12-03",
+    summary: "Restored inline rules definitions in guides and references.",
+    changes: [
+      { category: "Website", description: "Restored glossary tooltips in guides, Quick References, rules, enemy statblocks, character and equipment references, and catalogue pages. Shared rule text preserves glossary links; explicit property labels show context-specific definitions. No rules changed." },
+    ],
+  },
+  {
     version: "0.3.35",
     date: "2026-12-02",
     summary: "Added Player and GM Quick References.",

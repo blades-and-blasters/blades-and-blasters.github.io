@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { InlineRuleText } from "@/components/InlineRuleText";
 import { Link } from "wouter";
 import { classes, playerSubclassGuides } from "@/lib/gameData";
 
@@ -44,7 +45,7 @@ export default function SubclassGuides() {
       <section id="subclass-guide-content" aria-labelledby="subclass-guide-heading" className="rounded-xl border border-border p-4 sm:p-6">
         <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{active.parent.name}</div>
         <h3 id="subclass-guide-heading" aria-live="polite" className="mt-1 text-3xl font-bold text-foreground" style={{ fontFamily: "Rajdhani, sans-serif" }}>{active.subclass.name}</h3>
-        <p className="mt-2 text-sm sm:text-base text-muted-foreground">{advice.summary}</p>
+        <p className="mt-2 text-sm sm:text-base text-muted-foreground"><InlineRuleText text={advice.summary} /></p>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           <Link href={`/classes/${active.parent.id}/${active.subclass.id}`} className="text-sm font-semibold text-primary hover:underline">Subclass Rules →</Link>
           <Link href={`/classes/${active.parent.id}`} className="text-sm font-semibold text-primary hover:underline">Class Rules →</Link>
@@ -54,8 +55,8 @@ export default function SubclassGuides() {
         <div className="space-y-5">
           {advice.sections.map((section) => (
             <div key={section.title}>
-              <h4 className="mb-2 text-lg font-semibold text-foreground">{section.title}</h4>
-              <p className="text-sm sm:text-base leading-relaxed text-foreground">{section.description}</p>
+              <h4 className="mb-2 text-lg font-semibold text-foreground"><InlineRuleText text={section.title} /></h4>
+              <p className="text-sm sm:text-base leading-relaxed text-foreground"><InlineRuleText text={section.description} /></p>
             </div>
           ))}
         </div>

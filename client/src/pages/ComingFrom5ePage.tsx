@@ -1,11 +1,8 @@
-// =============================================================================
 // ComingFrom5ePage.tsx — Player onboarding guide
-// =============================================================================
 import { BookOpen, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
-import { Streamdown } from "streamdown";
+import { RuleMarkdown } from "@/components/RuleMarkdown";
 import { comingFrom5eGuide } from "@/lib/gameData";
-
 const [intro, ...sections] = comingFrom5eGuide.split(/\n(?=## )/);
 const topics = sections.map((section, index) => {
   const [heading, ...body] = section.split("\n");
@@ -18,7 +15,6 @@ const nextPages = [
   { href: "/rules", label: "Read the Rules Reference" },
   { href: "/gm-guide", label: "Explore the GM Guide" },
 ];
-
 export default function ComingFrom5ePage() {
   return (
     <div className="p-6 lg:p-8 max-w-6xl mx-auto">
@@ -40,11 +36,11 @@ export default function ComingFrom5ePage() {
           </ol>
         </nav>
         <article className="min-w-0 glass-card rounded-xl border border-border p-4 sm:p-6 lg:p-8">
-          <div className={contentStyle}><Streamdown>{intro.trim()}</Streamdown></div>
+          <div className={contentStyle}><RuleMarkdown>{intro.trim()}</RuleMarkdown></div>
           {topics.map((topic) => (
             <section key={topic.id} id={topic.id} className="scroll-mt-20 lg:scroll-mt-6 mt-8">
               <h2 className="text-2xl font-bold text-foreground mb-3" style={{ fontFamily: "Rajdhani, sans-serif" }}>{topic.title}</h2>
-              <div className={contentStyle}><Streamdown>{topic.body}</Streamdown></div>
+              <div className={contentStyle}><RuleMarkdown>{topic.body}</RuleMarkdown></div>
             </section>
           ))}
           <div className="section-divider my-6" />

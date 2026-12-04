@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Sword, Zap, Wrench, BookOpen } from "lucide-react";
 import { weapons, weaponProperties, weaponModifications, weaponModificationRules, isWeaponModificationCompatible, type WeaponCategory } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
-
+import { InlineRuleText, RuleTerm } from "@/components/InlineRuleText";
 type Tab = WeaponCategory | "properties" | "modifications";
 const tabs = [
   { id: "lightsaber", label: "Lightsabers", icon: <Zap size={15} />, color: "text-blue-400 border-blue-400/40 bg-blue-400/10" },
@@ -37,24 +37,24 @@ export default function WeaponsPage() {
               <td className="px-4 py-3 font-bold whitespace-nowrap">{w.name}</td><td className="px-4 py-3 mono">{w.damage}</td>
               {activeTab === "blaster" && <td className="px-4 py-3 mono whitespace-nowrap">{w.range ?? "—"}</td>}
               <td className="px-4 py-3 mono">{w.modificationSlots}</td><td className="px-4 py-3 mono whitespace-nowrap">{w.price === undefined ? "—" : `₢${w.price.toLocaleString()}`}</td>
-              <td className="px-4 py-3"><div className="flex flex-wrap gap-1">{w.properties.length ? w.properties.map(p => <span key={p} className="ability-tag text-[10px]">{p}</span>) : "—"}</div></td>
+              <td className="px-4 py-3"><div className="flex flex-wrap gap-1">{w.properties.length ? w.properties.map(p => <span key={p} className="ability-tag text-[10px]"><RuleTerm text={p} category="Weapon properties" /></span>) : "—"}</div></td>
             </tr>)}</tbody>
           </table>
         </div>
         <button type="button" onClick={() => {setSelectedWeapon("");setActiveTab("modifications");}} className="text-primary text-sm font-semibold underline">Browse Weapon Modifications</button>
       </>}
-      {activeTab === "properties" && <div className="space-y-3">{weaponProperties.map(p => <div key={p.name} className="glass-card rounded-lg p-4 border border-border/50"><h2 className="font-bold text-violet-400 mb-1">{p.name}</h2><p className="text-sm text-muted-foreground leading-relaxed">{p.description}</p></div>)}</div>}
+      {activeTab === "properties" && <div className="space-y-3">{weaponProperties.map(p => <div key={p.name} className="glass-card rounded-lg p-4 border border-border/50"><h2 className="font-bold text-violet-400 mb-1">{p.name}</h2><p className="text-sm text-muted-foreground leading-relaxed"><InlineRuleText text={p.description} /></p></div>)}</div>}
       {activeTab === "modifications" && <div className="space-y-6">
         <section className="glass-card rounded-xl border border-border/50 p-5 space-y-4">
           <h2 className="text-xl font-bold">Weapon Modification Rules</h2>
-          {weaponModificationRules.map(r => <div key={r.title}><h3 className="font-semibold text-foreground">{r.title}</h3><p className="text-sm text-muted-foreground leading-relaxed mt-1">{r.description}</p></div>)}
+          {weaponModificationRules.map(r => <div key={r.title}><h3 className="font-semibold text-foreground">{r.title}</h3><p className="text-sm text-muted-foreground leading-relaxed mt-1"><InlineRuleText text={r.description} /></p></div>)}
         </section>
         <div className="grid sm:grid-cols-2 gap-3">
           <label className="text-sm text-muted-foreground">Filter by weapon<select value={selectedWeapon} onChange={e => setSelectedWeapon(e.target.value)} className="block w-full bg-card border border-border rounded-md px-3 py-2 mt-1 text-foreground"><option value="">All weapons</option>{weapons.map(w => <option key={w.id} value={w.id}>{w.name} ({w.modificationSlots} slots)</option>)}</select></label>
           <label className="text-sm text-muted-foreground">Search Modifications<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Name, effect or property" className="block w-full bg-card border border-border rounded-md px-3 py-2 mt-1 text-foreground" /></label>
         </div>
         <p className="text-xs text-muted-foreground">{matching.length} of {weaponModifications.length} Modifications. This is a reference filter, not a loadout builder; check the listed prerequisites and total slot cost.</p>
-        {categories.map(category => {const list=matching.filter(m => m.category === category);return list.length ? <section key={category} className="space-y-3"><h2 className="text-xl font-bold">{category}</h2>{list.map(m => <article key={m.id} className="glass-card rounded-lg border border-border/50 p-4"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-bold text-foreground">{m.name}</h3><span className="mono text-sm text-cyan-400">{m.slots} {m.slots === 1 ? "Slot" : "Slots"} · ₢{m.cost.toLocaleString()}</span></div><p className="text-xs text-muted-foreground mt-1">{m.compatibility}</p><p className="text-sm text-foreground/90 leading-relaxed mt-2">{m.description}</p></article>)}</section>:null;})}
+        {categories.map(category => {const list=matching.filter(m => m.category === category);return list.length ? <section key={category} className="space-y-3"><h2 className="text-xl font-bold">{category}</h2>{list.map(m => <article key={m.id} className="glass-card rounded-lg border border-border/50 p-4"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-bold text-foreground">{m.name}</h3><span className="mono text-sm text-cyan-400">{m.slots} {m.slots === 1 ? "Slot" : "Slots"} · ₢{m.cost.toLocaleString()}</span></div><p className="text-xs text-muted-foreground mt-1"><InlineRuleText text={m.compatibility} /></p><p className="text-sm text-foreground/90 leading-relaxed mt-2"><InlineRuleText text={m.description} /></p></article>)}</section>:null;})}
         {!matching.length && <p className="text-muted-foreground">No Modifications match these filters.</p>}
       </div>}
     </div>

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { BookOpen, FileDown, Search } from "lucide-react";
-import { Streamdown } from "streamdown";
+import { RuleMarkdown } from "@/components/RuleMarkdown";
+import { InlineRuleText } from "@/components/InlineRuleText";
 import { playerQuickReference, gmQuickReference } from "@/lib/quickReference";
 import type { QuickReferenceGroup } from "@/lib/quickReference";
 
@@ -31,7 +32,7 @@ function QuickReferencePage({ title, audience, description, groups, links }: Pro
       <header className="mb-6">
         <span className="ability-tag text-amber-400 border-amber-400/40 bg-amber-400/10"><BookOpen size={10} className="inline mr-1" /> {audience}</span>
         <h1 className="text-4xl font-bold text-foreground mt-2 mb-2" style={{ fontFamily: "Rajdhani, sans-serif" }}>{title}</h1>
-        <p className="text-muted-foreground max-w-2xl">{description} The full rules and specific abilities take precedence.</p>
+        <p className="text-muted-foreground max-w-2xl"><InlineRuleText text={description} /> The full rules and specific abilities take precedence.</p>
         <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-sm font-semibold text-primary">
           {links.map(link => <Link key={link.href} href={link.href} className="hover:underline">{link.label} →</Link>)}
           <a href="/reference/bb-quick-reference-draft.pdf" download className="inline-flex items-center gap-1 hover:underline"><FileDown size={16} /> Printable reference (draft PDF)</a>
@@ -64,9 +65,9 @@ function QuickReferencePage({ title, audience, description, groups, links }: Pro
           {visible.map(group => <div key={group.title} className="glass-card rounded-xl border border-border p-4 sm:p-6">
             <h2 className="text-2xl font-bold text-foreground mb-4" style={{ fontFamily: "Rajdhani, sans-serif" }}>{group.title}</h2>
             {group.sections.map(section => <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-20 lg:scroll-mt-6 border-t border-border pt-4 pb-3">
-              <h3 id={`${section.id}-heading`} className="text-lg font-semibold text-primary mb-2">{section.title}</h3>
+              <h3 id={`${section.id}-heading`} className="text-lg font-semibold text-primary mb-2"><InlineRuleText text={section.title} /></h3>
               <div className="text-foreground text-sm leading-relaxed [&_p]:my-2 [&_table]:text-sm [&_th]:text-left [&_th]:bg-muted [&_th]:p-2 [&_td]:p-2 [&_td]:border-t [&_td]:border-border [&_strong]:font-semibold overflow-x-auto">
-                <Streamdown>{section.body}</Streamdown>
+                <RuleMarkdown>{section.body}</RuleMarkdown>
               </div>
             </section>)}
           </div>)}

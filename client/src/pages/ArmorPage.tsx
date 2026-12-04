@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Shield, AlertTriangle, Wrench } from "lucide-react";
 import { armors, armorModifications, armorModificationRules, isArmorModificationCompatible, type ArmorWeight } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
-
+import { InlineRuleText } from "@/components/InlineRuleText";
 const weights: ArmorWeight[] = ["Light", "Medium", "Heavy"];
 const colors: Record<ArmorWeight, { badge: string; border: string; text: string }> = {
   Light: { badge: "text-green-400 border-green-400/40 bg-green-400/10", border: "border-l-green-400", text: "text-green-400" },
@@ -43,7 +43,7 @@ export default function ArmorPage() {
             <td className="px-4 py-3"><span className={cn("ability-tag",colors[a.weight].badge)}>{a.weight}</span></td>
             <td className="px-4 py-3 mono whitespace-nowrap">{a.ac}</td>
             <td className="px-4 py-3 mono">{a.modificationSlots}</td>
-            <td className="px-4 py-3">{a.stealthDisadvantage ? <span className="flex items-center gap-1 text-xs text-amber-400"><AlertTriangle size={12}/> Disadvantage</span> : "—"}</td>
+            <td className="px-4 py-3">{a.stealthDisadvantage ? <span className="flex items-center gap-1 text-xs text-amber-400"><AlertTriangle size={12}/> <InlineRuleText text="Disadvantage" /></span> : "—"}</td>
             <td className="px-4 py-3 mono whitespace-nowrap">{a.price === undefined ? "—" : `₢${a.price.toLocaleString()}`}</td>
           </tr>)}</tbody>
         </table>
@@ -51,27 +51,27 @@ export default function ArmorPage() {
       <button type="button" onClick={() => browse()} className="text-primary text-sm font-semibold underline mb-8">Browse Armor Modifications</button>
       <div className="space-y-8">{weights.map(weight => <section key={weight}>
         <div className={cn("flex items-center gap-3 mb-4", colors[weight].text)}><Shield size={18}/><h2 className="text-xl font-bold">{weight} Armor</h2></div>
-        <p className="text-sm text-muted-foreground mb-4 max-w-2xl">{descriptions[weight]}</p>
+        <p className="text-sm text-muted-foreground mb-4 max-w-2xl"><InlineRuleText text={descriptions[weight]} /></p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{armors.filter(a => a.weight === weight).map(a => <article key={a.id} className={cn("glass-card rounded-lg p-4 border-l-4",colors[weight].border)}>
           <div className="flex items-start justify-between gap-2 mb-2"><h3 className="font-bold text-foreground text-sm">{a.name}</h3><span className="mono text-sm shrink-0">{a.ac}</span></div>
-          <div className="flex flex-wrap gap-2 mb-2"><span className={cn("ability-tag text-[10px]",colors[weight].badge)}>{weight}</span>{a.stealthDisadvantage && <span className="ability-tag text-[10px] text-amber-400 border-amber-400/40 bg-amber-400/10">Stealth Disadv.</span>}</div>
+          <div className="flex flex-wrap gap-2 mb-2"><span className={cn("ability-tag text-[10px]",colors[weight].badge)}>{weight}</span>{a.stealthDisadvantage && <span className="ability-tag text-[10px] text-amber-400 border-amber-400/40 bg-amber-400/10"><InlineRuleText text="Stealth Disadvantage" /></span>}</div>
           <p className="text-sm text-foreground/90 mono">{a.modificationSlots} Modification Slots</p>
           {a.price !== undefined && <p className="text-xs text-muted-foreground mt-2 mono">Price: ₢{a.price.toLocaleString()}</p>}
-          {a.notes && <p className="text-xs text-muted-foreground mt-2">{a.notes}</p>}
+          {a.notes && <p className="text-xs text-muted-foreground mt-2"><InlineRuleText text={a.notes} /></p>}
           <button type="button" onClick={() => browse(a.id)} className="text-primary text-xs underline mt-3">Compatible Modifications</button>
         </article>)}</div>
       </section>)}</div>
     </> : <div className="space-y-6">
       <section className="glass-card rounded-xl border border-border/50 p-5 space-y-4">
         <h2 className="text-xl font-bold">Armor Modification Rules</h2>
-        {armorModificationRules.map(r => <div key={r.title}><h3 className="font-semibold">{r.title}</h3><p className="text-sm text-muted-foreground leading-relaxed mt-1">{r.description}</p></div>)}
+        {armorModificationRules.map(r => <div key={r.title}><h3 className="font-semibold">{r.title}</h3><p className="text-sm text-muted-foreground leading-relaxed mt-1"><InlineRuleText text={r.description} /></p></div>)}
       </section>
       <div className="grid sm:grid-cols-2 gap-3">
         <label className="text-sm text-muted-foreground">Filter by armor<select value={selectedArmor} onChange={e => setSelectedArmor(e.target.value)} className="block w-full bg-card border border-border rounded-md px-3 py-2 mt-1 text-foreground"><option value="">All armor</option>{armors.map(a => <option key={a.id} value={a.id}>{a.name} ({a.modificationSlots} slots)</option>)}</select></label>
         <label className="text-sm text-muted-foreground">Search Modifications<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Name or effect" className="block w-full bg-card border border-border rounded-md px-3 py-2 mt-1 text-foreground"/></label>
       </div>
       <p className="text-xs text-muted-foreground">{matching.length} of {armorModifications.length} Modifications. This is a reference filter, not a loadout builder; check your total installed slot cost.</p>
-      {categories.map(category => { const list=matching.filter(m=>m.category===category); return list.length ? <section key={category} className="space-y-3"><h2 className="text-xl font-bold">{category}</h2>{list.map(m => <article key={m.id} className="glass-card rounded-lg border border-border/50 p-4"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-bold text-foreground">{m.name}</h3><span className="mono text-sm text-orange-400">{m.slots} {m.slots===1?"Slot":"Slots"} · ₢{m.cost.toLocaleString()}</span></div><p className="text-xs text-muted-foreground mt-1">{m.compatibility}</p><p className="text-sm text-foreground/90 leading-relaxed mt-2">{m.description}</p></article>)}</section> : null; })}
+      {categories.map(category => { const list=matching.filter(m=>m.category===category); return list.length ? <section key={category} className="space-y-3"><h2 className="text-xl font-bold">{category}</h2>{list.map(m => <article key={m.id} className="glass-card rounded-lg border border-border/50 p-4"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-bold text-foreground">{m.name}</h3><span className="mono text-sm text-orange-400">{m.slots} {m.slots===1?"Slot":"Slots"} · ₢{m.cost.toLocaleString()}</span></div><p className="text-xs text-muted-foreground mt-1"><InlineRuleText text={m.compatibility} /></p><p className="text-sm text-foreground/90 leading-relaxed mt-2"><InlineRuleText text={m.description} /></p></article>)}</section> : null; })}
       {!matching.length && <p className="text-muted-foreground">No Modifications match these filters.</p>}
     </div>}
   </div>;

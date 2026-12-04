@@ -1,3 +1,4 @@
+import { InlineRuleText } from "@/components/InlineRuleText";
 import { useState } from "react";
 import { Link } from "wouter";
 import { FileDown, UserPlus } from "lucide-react";
@@ -13,8 +14,8 @@ const fieldClass = "w-full rounded-md border border-border bg-background px-3 py
 function InlineText({ text }: { text: string }) {
   return <>{text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith("**") && part.endsWith("**")
-      ? <strong key={i} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>
-      : part
+      ? <strong key={i} className="font-semibold text-foreground"><InlineRuleText text={part.slice(2, -2)} /></strong>
+      : <InlineRuleText key={i} text={part} />
   )}</>;
 }
 
@@ -45,7 +46,7 @@ function CharacterCard({ character }: { character: PregeneratedCharacter }) {
     <article className="glass-card rounded-lg border border-border p-4 sm:p-5 min-w-0" id={`pregen-${c.id}`}>
       <div className="text-xs text-primary uppercase tracking-wider font-semibold">{c.className} · {c.subclass} · Level 5</div>
       <h2 className="text-2xl font-bold mt-1" style={{fontFamily:"Rajdhani, sans-serif"}}>{c.name}</h2>
-      <p className="text-sm text-muted-foreground mt-1">{c.concept}</p>
+      <p className="text-sm text-muted-foreground mt-1"><InlineRuleText text={c.concept} /></p>
       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 rounded-md bg-muted/30 p-3">
         {[ ["HP", c.hp], ["AC", c.ac], ["Initiative", signed(c.initiative)], ["Movement", `${c.speed}ft`] ].map(([label, value]) =>
           <div key={label}><dt className="text-xs text-muted-foreground">{label}</dt><dd className="text-xl font-semibold mono">{value}</dd></div>)}
