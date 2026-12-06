@@ -1,0 +1,6 @@
+node_modules/
+.manus-logs/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

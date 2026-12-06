@@ -1,0 +1,36 @@
+export interface Speeder {
+  id: string; name: string; hp: number; ac: number; movement: number; occupants: number; moduleSlots: number; cost: number;
+}
+
+export const speeders: Speeder[] = [
+  { id: "speeder-bike", name: "Speeder Bike", hp: 20, ac: 14, movement: 150, occupants: 1, moduleSlots: 2, cost: 8000 },
+  { id: "swoop-bike", name: "Swoop Bike", hp: 15, ac: 15, movement: 200, occupants: 1, moduleSlots: 1, cost: 10000 },
+  { id: "landspeeder", name: "Landspeeder", hp: 35, ac: 12, movement: 100, occupants: 4, moduleSlots: 4, cost: 15000 },
+  { id: "cargo-speeder", name: "Cargo Speeder", hp: 50, ac: 12, movement: 80, occupants: 2, moduleSlots: 6, cost: 20000 },
+];
+
+export interface SpeederModule {
+  id: string; name: string; slots: number; cost: number; description: string; repeatable: boolean;
+}
+
+export const speederModules: SpeederModule[] = [
+  { id: "enhanced-engine", name: "Enhanced Engine", slots: 1, cost: 4000, description: "Increase tactical movement speed by 20ft. Does not affect travel speed.", repeatable: true },
+  { id: "reinforced-chassis", name: "Reinforced Chassis", slots: 1, cost: 4000, description: "Increase maximum HP by 10.", repeatable: true },
+  { id: "armor-plating", name: "Armor Plating", slots: 1, cost: 5000, description: "Increase vehicle AC by 1.", repeatable: true },
+  { id: "cargo-bay", name: "Cargo Bay", slots: 1, cost: 2000, description: "Store two additional days’ worth of Supplies for the party.", repeatable: true },
+  { id: "passenger-compartment", name: "Passenger Compartment", slots: 2, cost: 4000, description: "Increase occupant capacity by two.", repeatable: true },
+  { id: "concealed-compartment", name: "Concealed Compartment", slots: 1, cost: 3000, description: "Gain Advantage on Deception checks made to conceal cargo during searches.", repeatable: false },
+  { id: "silent-engine", name: "Silent Engine", slots: 2, cost: 6000, description: "Impose Disadvantage on auditory Perception checks made to detect the vehicle.", repeatable: false },
+  { id: "enhanced-repulsors", name: "Enhanced Repulsors", slots: 1, cost: 4000, description: "Temporarily thrust upwards an additional 5ft to clear obstacles. Does not grant sustained flight.", repeatable: true },
+];
+
+export const speederTravel = { roughTerrain: 30, roads: 60 };
+
+export const speederRules = [
+  { title: "Operating a speeder", description: "During combat, the pilot may use an Action to move the speeder up to its movement speed. Occupants move with it and may otherwise act normally. Difficult maneuvers, pursuits and dangerous terrain may require Piloting checks at the GM’s discretion. Speeders have no dedicated mounted weapons." },
+  { title: "Damage and destruction", description: "A speeder may be targeted by attacks and has its own HP and AC. Occupants may receive Cover according to its construction and the direction of attacks. When damage reduces the speeder to 0 HP, it is destroyed. Each occupant takes the full amount of damage in excess of the speeder’s remaining HP; do not divide this damage between occupants. For example, if a speeder with 5 HP carrying three people takes 10 damage, the speeder is destroyed and each of the three occupants takes 5 damage. If there is no excess damage, the occupants take no damage from this overflow rule." },
+  { title: "Vehicle Modules", description: "Installed Modules cannot exceed the speeder’s Module Slots. Repeatable Modules stack; Concealed Compartment and Silent Engine may each be installed only once. Occupant capacity includes the pilot." },
+  { title: "Repulsorlift movement", description: "Speeders hover above the ground and can traverse relatively uneven surfaces, but cannot sustain flight. Enhanced Repulsors grant temporary vertical thrust to clear obstacles, stacking by 5ft per installed Module." },
+  { title: "Travel", description: `All speeders travel at ${speederTravel.roughTerrain} mph on rough terrain and ${speederTravel.roads} mph on roads outside combat, regardless of chassis or Enhanced Engine Modules. The GM may reduce travel speed in adverse conditions.` },
+  { title: "Starship transport", description: "Speeders may be transported in ordinary starship Cargo Bays if sufficient space is available, as determined by the GM." },
+];
