@@ -31,6 +31,7 @@ import ChangelogPage from "./pages/ChangelogPage";
 import TalentTreesPage from "./pages/TalentTreesPage";
 import EnemiesPage from "./pages/EnemiesPage";
 import EquipmentConfigurationPage from "./pages/EquipmentConfigurationPage";
+import OperationPlannerPage from "./pages/OperationPlannerPage";
 import EncounterCalculatorPage from "./pages/EncounterCalculatorPage";
 import CharacterCreationPage from "./pages/CharacterCreationPage";
 import PregeneratedCharactersPage from "./pages/PregeneratedCharactersPage";
@@ -68,6 +69,7 @@ function Router() {
         <Route path="/talent-trees" component={TalentTreesPage} />
         <Route path="/enemies" component={EnemiesPage} />
         <Route path="/configuration-calculator" component={EquipmentConfigurationPage} />
+        <Route path="/operation-planner" component={OperationPlannerPage} />
         <Route path="/encounter-calculator" component={EncounterCalculatorPage} />
         <Route path="/character-creation" component={CharacterCreationPage} />
         <Route path="/pregenerated-characters" component={PregeneratedCharactersPage} />

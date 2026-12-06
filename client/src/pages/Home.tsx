@@ -169,6 +169,7 @@ const sections = [
     border: "border-red-400/30",
     bg: "bg-red-400/5",
   },
+  { label: "Operation Planner", href: "/operation-planner", icon: <GitBranch size={22} />, count: null, description: "Prepare open-ended operations, opportunities, objectives, locations and clocks.", accent: "text-red-400", border: "border-red-400/30", bg: "bg-red-400/5" },
   {
     label: "Encounter Calculator",
     href: "/encounter-calculator",

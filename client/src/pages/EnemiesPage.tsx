@@ -75,7 +75,7 @@ const FACTION_DOCTRINES: Record<string, { title: string; paragraphs: string[] }>
     ],
   },
 };
-function StatBlock({ enemy, initialExpanded = false }: { enemy: Enemy; initialExpanded?: boolean }) {
+export function StatBlock({ enemy, initialExpanded = false }: { enemy: Enemy; initialExpanded?: boolean }) {
   const [expanded, setExpanded] = useState(initialExpanded);
   const groups = [
     { type: "passive", label: "Passives" },

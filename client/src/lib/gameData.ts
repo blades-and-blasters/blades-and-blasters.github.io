@@ -4538,6 +4538,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.40",
+    date: "2026-12-05",
+    summary: "Added the Operation Planner for open-ended GM preparation, retaining the v0.3.38 visual baseline.",
+    changes: [
+      { category: "Website", description: "Added locally saved operations, interconnected objectives, encounters and opportunities, locations, NPCs, factions, complications, rewards, optional segmented clocks and GM-approved clock effects. Includes Bestiary rosters, existing EP budgets, conditional attrition guidance, templates, backup/import and separate GM and player exports. No mechanical changes." },
+    ],
+  },
+  {
     version: "0.3.38",
     date: "2026-12-03",
     summary: "Restored a distinctive tactical sci-fi visual identity.",
