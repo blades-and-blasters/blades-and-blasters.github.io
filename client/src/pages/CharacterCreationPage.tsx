@@ -1,3 +1,6 @@
+import { Link } from "wouter";
+import { skillsByAbility } from "@/lib/ruleSections";
+import { SheetDownloads } from "@/components/SheetDownloads";
 // =============================================================================
 // CharacterCreationPage.tsx — Character Creation guide
 // =============================================================================
@@ -21,13 +24,7 @@ const PROFICIENCY_BONUS = [
   { levels: "13–16", bonus: "+5" },
   { levels: "17–18", bonus: "+6" },
 ];
-const SKILLS = [
-  { ability: "Strength", skills: ["Athletics"] },
-  { ability: "Dexterity", skills: ["Piloting", "Sleight of Hand", "Stealth"] },
-  { ability: "Intelligence", skills: ["Investigation", "Lore", "Perception", "Technology"] },
-  { ability: "Wisdom", skills: ["Animal Handling", "Insight", "Medicine", "Survival"] },
-  { ability: "Charisma", skills: ["Deception", "Intimidation", "Performance", "Persuasion"] },
-];
+const SKILLS = skillsByAbility.filter(group=>group.skills.length).map(group=>({ability:group.ability,skills:group.skills.map(skill=>skill.name)}));
 const STARTING_EQUIPMENT: { cls: string; items: string[]; note: string }[] = [
   {
     cls: "Jedi Knight",
@@ -189,6 +186,7 @@ export default function CharacterCreationPage() {
       </Section>
       {/* Step 2 — Class */}
       <Section number="2" title="Choose a Class">
+        <Link href="/classes" className="bb-secondary inline-block mb-3">Compare classes and subclasses</Link>
         <p className="text-muted-foreground mb-3">Your Class determines your:</p>
         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 mb-4 ml-2">
           {["Hit Die", "Armor Proficiencies", "Weapon Proficiencies", "Saving Throw Proficiencies", "Available Skill Proficiencies", "Class Resources", "Level 1 Features", "Future Class and Subclass Features"].map((item) => (
@@ -237,6 +235,7 @@ export default function CharacterCreationPage() {
       </Section>
       {/* Step 6 — Skills */}
       <Section number="6" title="Choose Your Skills">
+        <Link href="/rules#skills" className="bb-secondary inline-block mb-3">Full skill descriptions</Link>
         <p className="text-sm text-muted-foreground mb-4">Your Class tells you how many Skill Proficiencies you receive and which skills you may choose from. When Proficient in a skill, add your Proficiency Bonus to checks with that skill.</p>
         <div className="space-y-3 mb-3">
           {SKILLS.map(({ ability, skills }) => (
@@ -268,6 +267,7 @@ export default function CharacterCreationPage() {
       </Section>
       {/* Step 9 — Level 1 Choices */}
       <Section number="9" title="Make Your Level 1 Choices">
+        <div className="flex flex-wrap gap-2 mb-3"><Link className="bb-secondary" href="/force-abilities">Force abilities</Link><Link className="bb-secondary" href="/gadgets">Gadgets</Link><Link className="bb-secondary" href="/stances">Styles</Link></div>
         <p className="text-sm text-muted-foreground mb-3">Apply every feature your Class grants at Level 1. If one of those features requires you to make a choice, make that choice now.</p>
         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 ml-2 mb-3">
           <li>Force-wielding Classes commonly begin by selecting a Lightsaber Stance.</li>
@@ -280,6 +280,7 @@ export default function CharacterCreationPage() {
       </Section>
       {/* Starting Equipment */}
       <Section title="Starting Equipment">
+        <div className="flex flex-wrap gap-2 mb-4"><Link className="bb-secondary" href="/weapons">Weapons</Link><Link className="bb-secondary" href="/armor">Armor</Link><Link className="bb-secondary" href="/items">Items</Link><Link className="bb-secondary" href="/configuration-calculator">Equipment tools</Link></div>
         <p className="text-sm text-muted-foreground mb-2">At Level 1, your Class grants you a Starting Equipment package. You do not need to purchase this equipment.</p>
         <div className="glass-card rounded-lg p-4 border border-border/50 mb-5">
           <div className="font-semibold text-foreground mb-2">Field Kit</div>
@@ -320,6 +321,8 @@ export default function CharacterCreationPage() {
       </Section>
       {/* Finishing */}
       <Section title="Finishing Your Character">
+        <SheetDownloads kind="character-sheet"/>
+        <Link className="bb-secondary inline-block my-3" href="/pregenerated-characters">See example characters</Link>
         <p className="text-sm text-muted-foreground mb-3">Once your major choices are complete, fill out the remaining values on your character sheet:</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 mb-4">
           {["Current & Maximum HP", "Armor Class", "Initiative", "Movement Speed", "Proficiency Bonus", "Ability Scores & Modifiers", "Saving Throw Proficiencies", "Skill Proficiencies", "Weapon Attacks & Damage", "Class Resources", "Force Abilities", "Gadgets", "Class Features", "Starting Equipment", "Credits"].map((item) => (
@@ -329,6 +332,7 @@ export default function CharacterCreationPage() {
       </Section>
       {/* Starting Above Level 1 */}
       <Section title="Starting Above Level 1">
+        <div className="flex flex-wrap gap-2 mb-3"><Link className="bb-secondary" href="/classes">Class and subclass progression</Link><Link className="bb-secondary" href="/talent-trees">Compare talent trees</Link></div>
         <p className="text-sm text-muted-foreground mb-3">If a campaign begins above Level 1, create your character normally and then advance one level at a time until reaching the campaign's starting level.</p>
         <p className="text-sm text-muted-foreground mb-2">At each level:</p>
         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 ml-2 mb-3">

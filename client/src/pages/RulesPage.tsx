@@ -1,3 +1,4 @@
+import SkillsSection from "@/components/SkillsSection";
 import { InlineRuleText } from "@/components/InlineRuleText";
 // =============================================================================
 // RulesPage.tsx — Core mechanics, conditions, combat rules, and clarifications
@@ -5,8 +6,8 @@ import { InlineRuleText } from "@/components/InlineRuleText";
 
 import { BookOpen, AlertCircle, Package } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { conditions, suppliesSystem } from "@/lib/gameData";
-import { coreMechanics, combatRules } from "@/lib/ruleSections";
+import { suppliesSystem } from "@/lib/gameData";
+import { coreMechanics, combatRules, conditionDefinitions } from "@/lib/ruleSections";
 import { useEffect } from "react";
 
 export default function RulesPage() {
@@ -45,7 +46,7 @@ export default function RulesPage() {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {conditions.map((condition) => (
+          {conditionDefinitions.map((condition) => (
             <div
               key={condition.name}
               id={`condition-${condition.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`}
@@ -170,6 +171,7 @@ export default function RulesPage() {
         </div>
       </div>
 
+      <SkillsSection/>
       {/* Combat Rules */}
       <div className="mb-8">
         <h2

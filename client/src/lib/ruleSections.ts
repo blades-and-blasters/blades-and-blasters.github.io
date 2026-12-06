@@ -1,4 +1,4 @@
-import { coreRules } from "./gameData";
+import { coreRules, conditions, enemyTraits, suppliesSystem, skills } from "./gameData";
 
 interface RuleSection {
   title: string;
@@ -57,24 +57,13 @@ Three-Quarters cover is solid objects that you can hide the vast majority of you
   {
     id: "environmental-destruction",
     title: "Environmental Destruction",
-    content: `Many objects rapidly lose structural integrity when faced with grenades, rockets, lightsabers, and blasters. Destructible terrain has three conditions: Healthy, Damaged, and Destroyed. The GM assigns a structural damage threshold according to the object's material and construction.
+    content: `${coreRules.find(rule => rule.title === "Environmental Destruction")!.description}
 
-Structural damage thresholds:
-• Fragile — 5 (windows, furniture)
-• Light — 10 (wooden doors, crates)
-• Standard — 20 (barricades, metal doors)
-• Reinforced — 30 (durasteel walls, reinforced bulkheads)
-• Fortified — 50 (bunker walls, blast doors)
-
-Compare the damage from each individual attack or damaging effect to the threshold, after applying all applicable environmental damage modifiers. Damage below the threshold causes no change. Damage meeting the threshold advances the object's condition by one stage; damage meeting twice the threshold advances it by two stages, stopping at Destroyed. Damage never accumulates between attacks or effects. Do not track HP for ordinary terrain.
-
-Explosives deal double damage to physical Cover before comparing damage to its structural threshold. Damaging explosions from grenades, rockets and artillery affect destructible Cover within their area. Effects that explicitly restrict their targets, such as the secondary damage from Blast or Explosive Bolts, retain those restrictions unless another feature extends them to objects. This multiplier does not apply a second time to an ability that already doubles its explosive damage against Cover (such as Siege Artillery). Other applicable environmental damage modifiers apply normally.
-
-Healthy terrain provides normal Cover and structural functionality. Damaged terrain provides reduced Cover or compromised functionality, as appropriate to its actual shape and condition. Destroyed terrain no longer provides meaningful Cover or structural functionality, though it may leave rubble or other hazards. Reassess Cover and line of sight after each change.
+Do not track HP for ordinary terrain.
 
 For example, a Standard barricade has a threshold of 20. A 19-damage attack does nothing; a 20-damage attack damages it, and a 40-damage attack destroys it outright. A second qualifying attack against a Damaged barricade destroys it.
 
-Only assign thresholds to obstacles relevant to the encounter; the GM may designate genuinely indestructible features. Treat a section of wall as an obstacle when appropriate, rather than an entire building. Specific abilities that explicitly change or destroy terrain override these general rules. Creatures, combat Vehicles, and speeders retain their own HP and AC.
+Only assign thresholds to obstacles relevant to the encounter; treat a section of wall as an obstacle when appropriate, rather than an entire building. Destroyed terrain may leave rubble or other hazards. Siege Artillery is an example of an ability that already includes the explosive damage multiplier.
 
 Creativity, both on the GM's part and on the party's part, is highly rewarded — if an approach is hard for you to think of, it's also probably hard for creatures in-universe to think of, and that might lead to unexpected benefits — but also unexpected consequences.`,
   },
@@ -227,3 +216,22 @@ Huge creatures are less than 15×15ft`,
   },
 ];
 
+
+// Reference surfaces share these accessors instead of maintaining mechanical copies.
+export function combatRule(id: string): string {
+  const rule = combatRules.find(entry => entry.id === id);
+  if (!rule) throw new Error(`Unknown combat rule: ${id}`);
+  return rule.content;
+}
+export function coreMechanic(title: string): string {
+  const rule = coreMechanics.find(entry => entry.title === title);
+  if (!rule) throw new Error(`Unknown core mechanic: ${title}`);
+  return rule.content;
+}
+export const conditionDefinitions = conditions.map(condition => ({
+  ...condition,
+  // The Boss exception lives in the enemy trait data, not an independent condition definition.
+  description: condition.name === "Stunned" ? `${condition.description} Boss: ${enemyTraits.find(trait => trait.id === "boss")!.description}` : condition.description,
+}));
+export const suppliesDefinition = `${suppliesSystem.description} Maximum carried: ${suppliesSystem.maxCarried}. Ship storage: ${suppliesSystem.shipStorage}. ${suppliesSystem.resupplyNote}`;
+export const skillsByAbility = ["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"].map(ability => ({ability, skills: skills.filter(skill => skill.ability === ability).sort((a,b)=>a.name.localeCompare(b.name))}));

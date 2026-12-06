@@ -1,0 +1,29 @@
+# Website consolidation and infrastructure cleanup
+
+Baseline: the working `blades-and-blasters-refactored.zip`. This pass intentionally changes navigation and rule presentation, not game balance, class data, equipment data, enemy data, encounter formulas, or operation-planner persistence.
+
+## Changes
+
+- Main navigation: 31 to 24 destinations. The home dashboard uses the same groups. Vehicles & Starships has a separate group, while all existing features are accessible. The older talent and template directories remain accessible from contextual links and bookmarks.
+- Class finder merged with Classes; existing search, qualitative role filters and subclass descriptions retained, plus the former directory's saves, armor and skill count. Subclass workspaces now have URL-addressable Full rules, Overview, Progression, Playstyle & guidance, and Talent Tree views. The same TalentTreePanel is used in the comparison directory and class workspace; existing `bb.talentPlan` storage is unchanged.
+- Character Creation links to class comparisons, skill descriptions, relevant equipment catalogs, ability choices, talents and example characters. The existing character sheet and ship sheet are available on their respective creation/rules pages through shared download cards.
+- Quick Reference has player and GM views; Configuration Calculator has configuration and comparison views; Getting Started includes the full 5e transition guide. Skills are part of Rules. Existing URLs remain routed: `/choose-a-class`, `/equipment-comparison`, `/coming-from-5e`, `/gm-quick-reference`, and `/skills` redirect to their new equivalents. `/talent-trees` and `/templates` remain available.
+- Reference consolidation: the rules page, quick references and glossary use shared core/combat definitions, condition descriptions and enemy traits, weapon properties, modification rules, supplies, skill lists, grenade descriptions and spellcasting ability metadata. The GM EP table and difficulty multipliers use the actual encounter functions/data. Environmental Destruction uses the core definition plus examples and adjudication guidance. Unique GM notes and context remain; no ruling was made on the ambiguous death-save language. Some reference sections are longer because they use full definitions rather than abbreviated copies. The class resource summaries, instructional guide prose and glossary disambiguations remain intentionally curated; this is not exhaustive deduplication of every sentence in the rulebook. The historical printable reference PDF is unchanged.
+- Removed historical `dist/` (about 28 MB extracted), Express server, unused shared constants, Manus runtime/debug collector, JSX location plugin, unused analytics placeholder, Manus-specific Wouter patch, obsolete duplicate 404 page, and 51 unused direct dependency declarations. Pruned 264 unreachable package/snapshot records, retaining resolved versions and integrity data of all reachable records. No new dependency was added. Removed unused page implementations after integration. GitHub Actions still builds `dist/public`. `pnpm start` now previews a built static site rather than starting Express. The unused empty `specialRules` export remains solely for compatibility with snapshot consumers; its empty search indexing call was removed.
+- GitHub Pages fallback now preserves deep links, query strings, and fragments without double decoding. Search keeps all original entry IDs, with talent results routed to their local workspaces. Old browser operation data and preferences are unchanged.
+
+## Verification performed
+
+- All 17 game-data module files compared byte-for-byte against the baseline: identical; the game-data barrel and standalone snapshot exporter also remain intact.
+- All downloadable PDFs, markdown pregens and faction assets identical; the only modified public asset is the SPA fallback.
+- Equipment configuration logic, encounter calculator, operation planner page and planner logic/persistence byte-identical.
+- Existing and expanded smoke tests passed (strict core TypeScript compilation, snapshot parity, encounter budgets, equipment, search, canonical reference parity, talent destinations, four SPA deep-link round trips, operation imports/exports, clock and persistence).
+- 86 client TS/TSX files parsed without syntax errors, 212 local import references resolved, all client TS/TSX files reachable, all 12 imported external runtime packages declared.
+- 1,393 existing search entry IDs preserved, 128 talent search results point to subclass workspaces, and every search destination matches a route pattern.
+- Package manifest and lockfile importer specifiers match; all retained dependency/optional-dependency graph references resolve to retained lock snapshots. Retained snapshot metadata is unchanged except removal of the Manus-specific Wouter patch identifier. Actual pnpm frozen installation not verified.
+
+## Limitations and deployment checks
+
+The sandbox cannot resolve the npm registry (`EAI_AGAIN`); pnpm could not be installed. Full `pnpm install --frozen-lockfile`, `pnpm check` (React app type check), production build, browser rendering, and interactive UI checks were not run. The lockfile was pruned by traversing its dependency and optional-dependency graph instead of running pnpm. Verify the frozen install first. The previous refactor report in `docs/history` is historical, not the current architecture.
+
+Use Node 22 and run `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm check`, `pnpm build`, then `pnpm preview`. Check the class finder, subclass talent selection and persistence between pages, quick-reference and calculator mode switches, skills and sheet downloads, and old deep links. No changes were pushed to the live GitHub repository. Remove tracked files that are absent from this archive when applying it; merely copying the new files over the old tree will leave obsolete files behind.

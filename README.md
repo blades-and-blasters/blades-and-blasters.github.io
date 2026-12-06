@@ -17,12 +17,12 @@ Other commands:
 ```sh
 pnpm check                    # Full application TypeScript check
 node scripts/smoke-test.mjs   # Core logic and data checks, no browser needed
-pnpm build                    # Generate dist/public and the optional Node server
+pnpm build                    # Generate dist/public for GitHub Pages
 pnpm preview                  # Preview the production client
 pnpm start                    # Serve the built site using Express
 ```
 
-The GitHub Actions workflow builds from source and publishes `dist/public` on pushes to `main`. The supplied `dist/` snapshot has been retained unchanged for compatibility; rebuild it before publishing the refactored source. The refactor does not change the deployment workflow, dependency versions, public paths, or redirects.
+The GitHub Actions workflow builds from source and publishes `dist/public` on pushes to `main`. The `dist/` directory is generated and ignored; it should not be committed. Build output is not included in this repository. GitHub Actions continues to publish `dist/public`.
 
 ## Repository map
 
@@ -41,7 +41,7 @@ The GitHub Actions workflow builds from source and publishes `dist/public` on pu
 | `client/src/lib/pregeneratedCharacters.ts` | Pregenerated character data |
 | `client/src/lib/game-data/` | Canonical game data and related types (see below) |
 | `client/public/` | Downloadable resources, faction icons, SPA 404 fallback |
-| `server/`, `vite.config.ts`, `.github/workflows/` | Hosting and build configuration |
+| `vite.config.ts`, `.github/workflows/` | Hosting and build configuration |
 | `scripts/` | Source snapshot export and core smoke checks |
 
 ## Editing game content
@@ -77,6 +77,14 @@ Without an output path, the script writes to stdout. The generated snapshot cont
 - Put rule definitions in the appropriate domain module and reuse the existing configuration, search, and planner helpers rather than duplicating calculations in pages.
 - Keep CSS and the planner's validation/export boundaries intact when modifying the UI.
 - Run the smoke checks, full type check, build, and browser checks before deployment. Smoke checks cover only non-React core functionality; they are not a substitute for browser tests.
-- `.manus-logs/` and environment files are ignored. The original Manus development integration and dependencies remain in place to avoid changing the local development environment.
+- Environment files, build output and historical Manus logs are ignored. The site now uses only the Vite static build; the unused Manus collector, runtime integration, and Express server have been removed.
 
-See `REFACTOR_REPORT.md` for the scope, validation results, and remaining verification tasks for this particular refactor.
+See `docs/CONSOLIDATION_REPORT.md` for the current cleanup and `docs/history/REFACTOR_REPORT.md` for the earlier refactor.
+
+## Navigation and rule references
+
+- `/classes` includes the class finder. Subclass workspaces support `?view=talents`, `?view=guidance`, `?view=overview`, and `?view=progression`. The standalone `/talent-trees` directory remains available for comparisons; both use `TalentTreePanel` and the same `bb.talentPlan` key.
+- `/quick-reference?audience=gm`, `/configuration-calculator?mode=compare`, and `/getting-started?guide=5e` select the corresponding reference, comparison, or onboarding view. Former page URLs redirect to the integrated destinations.
+- `/rules#skills` contains the skill reference. Download links are also available in Character Creation and Ships, with `/templates` still available.
+- `ruleSections.ts` assembles the canonical combat and core-mechanic reference text; the quick reference and glossary consume those definitions and the domain data. Class resource summaries, guides and adjudication notes remain independently authored when they provide useful context. The game-data snapshot remains unchanged.
+- Run `pnpm test` for the expanded smoke suite, `pnpm check`, and `pnpm build` before deployment.

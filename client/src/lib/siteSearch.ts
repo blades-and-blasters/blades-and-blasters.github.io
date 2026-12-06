@@ -28,7 +28,11 @@ export const pageDirectory = [
   ['Character Creation','/character-creation'], ['Pregenerated Characters','/pregenerated-characters'], ['Classes','/classes'], ['Talent Trees','/talent-trees'], ['Styles','/stances'], ['Force Abilities','/force-abilities'], ['Gadgets','/gadgets'], ['Skills','/skills'], ['Templates','/templates'],
   ['Weapons','/weapons'], ['Armor','/armor'], ['Items','/items'], ['Configuration Calculator','/configuration-calculator'], ['Equipment Comparison','/equipment-comparison'], ['Speeders','/speeders'], ['Ships','/ships'], ['GM Guide','/gm-guide'], ['GM Quick Reference','/gm-quick-reference'], ['Enemies','/enemies'], ['Encounter Calculator','/encounter-calculator'], ['Operation Planner','/operation-planner'], ['Changelog','/changelog'],
 ] as const;
-for (const [label, href] of pageDirectory) add('Pages', href, label, href, `Open ${label}.`);
+const canonicalPage: Record<string,string> = {
+  "/choose-a-class":"/classes", "/equipment-comparison":"/configuration-calculator?mode=compare",
+  "/coming-from-5e":"/getting-started?guide=5e", "/gm-quick-reference":"/quick-reference?audience=gm", "/skills":"/rules#skills",
+};
+for (const [label, href] of pageDirectory) add('Pages', href, label, canonicalPage[href]??href, `Open ${label}.`);
 for (const c of data.classes) {
   const href = `/classes/${c.id}`;
   const {features, subclasses, ...overview} = c;
@@ -47,7 +51,11 @@ for (const c of data.classes) {
     if (guide) add('Subclass guides', s.id, `${s.name} guide`, `/player-guide?chapter=subclass-guides&subclass=${s.id}`, guide, c.name);
   }
 }
-for (const t of data.talentTrees) for (const tier of t.tiers) tier.options.forEach((option,i) => add('Talents', `${t.id}:${tier.tier}:${i}`, option.name || `${t.name} — Tier ${tier.tier}, option ${i===0?'A':'B'}`, `/talent-trees?tab=${encodeURIComponent(t.id)}&talent=${encodeURIComponent(option.id)}`, option, `${t.name} tier ${tier.tier}`));
+for (const t of data.talentTrees) {
+ const parent = data.classes.find(c=>c.subclasses.some(s=>s.id===t.id));
+ const talentHref = parent ? `/classes/${parent.id}/${t.id}?view=talents` : `/talent-trees?tab=${encodeURIComponent(t.id)}`;
+ for (const tier of t.tiers) tier.options.forEach((option,i) => add('Talents', `${t.id}:${tier.tier}:${i}`, option.name || `${t.name} — Tier ${tier.tier}, option ${i===0?'A':'B'}`, `${talentHref}&talent=${encodeURIComponent(option.id)}`, option, `${t.name} tier ${tier.tier}`));
+}
 for(const a of data.forceAbilities) add('Force Abilities',a.id,a.name,`/force-abilities?ability=${encodeURIComponent(a.id)}`,a);
 for(const g of data.gadgets) add('Gadgets',g.id,g.name,`/gadgets?gadget=${encodeURIComponent(g.id)}`,g);
 for(const w of data.weapons) add('Weapons',w.id,w.name,`/weapons?weapon=${encodeURIComponent(w.id)}`,w);
@@ -56,7 +64,7 @@ for(const m of data.weaponModifications) add('Weapon modifications',m.id,m.name,
 for(const a of data.armors) add('Armor',a.id,a.name,`/armor?armor=${encodeURIComponent(a.id)}`,a);
 for(const m of data.armorModifications) add('Armor modifications',m.id,m.name,`/armor?mod=${encodeURIComponent(m.id)}`,m);
 list('Items','/items',data.items);
-list('Skills','/skills',data.skills);
+data.skills.forEach((skill,i)=>add('Skills',`/skills:${skill.name}:${i}`,skill.name,'/rules#skills',skill));
 list('Fighting styles','/stances',data.fightingStyles);
 list('Lightsaber stances','/stances',data.lightsaberStances);
 list('Speeders','/speeders',data.speeders);
@@ -72,16 +80,16 @@ for(const e of data.enemies) {
 }
 for(const r of coreMechanics) add('Rules',`core:${r.title}`,r.title,`/rules#core-${r.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`,r.content);
 for(const r of combatRules) add('Rules',`combat:${r.id}`,r.title,`/rules#${r.id}`,r.content);
-list('Rules','/rules',data.specialRules);
+// specialRules is an empty legacy export retained for snapshot compatibility.
 for(const c of data.conditions) add('Conditions',c.name,c.name,`/rules#condition-${c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`,c.description);
 list('Rules','/weapons',data.weaponModificationRules); list('Rules','/armor',data.armorModificationRules); list('Rules','/speeders',data.speederRules);
 for(const [key, text] of Object.entries(data.shipRules)) add('Ship rules',key,key.replace(/([a-z])([A-Z])/g,'$1 $2'),'/ships',text);
 add('Rules','supplies','Supplies','/rules',data.suppliesSystem);
 for(const [category, href, chapters] of [['Player guide','/player-guide',data.playerGuide],['GM guide','/gm-guide',data.gmGuide]] as const) for(const c of chapters) add(category,c.id,c.title,`${href}?chapter=${encodeURIComponent(c.id)}`,c.description);
-for(const [category, href, groups] of [['Player Quick Reference','/quick-reference',playerQuickReference],['GM Quick Reference','/gm-quick-reference',gmQuickReference]] as const) for(const group of groups) for(const s of group.sections) add(category,s.id,s.title,`${href}#${s.id}`,s.body,group.title);
+for(const [category, href, groups] of [['Player Quick Reference','/quick-reference',playerQuickReference],['GM Quick Reference','/gm-quick-reference',gmQuickReference]] as const) for(const group of groups) for(const s of group.sections) add(category,s.id,s.title,`${canonicalPage[href]??href}#${s.id}`,s.body,group.title);
 for(const g of glossary) add('Glossary',g.id,g.term,`/glossary/${g.id}`,g.definition,`${g.category} ${(g.aliases??[]).join(' ')}`);
 for(const p of pregeneratedCharacters) add('Pregenerated characters',p.id,p.name,'/pregenerated-characters',p,`${p.className} ${p.subclass}`);
-add('Player guide','5e','Coming from 5e?','/coming-from-5e',data.comingFrom5eGuide);
+add('Player guide','5e','Coming from 5e?','/getting-started?guide=5e',data.comingFrom5eGuide);
 export const searchEntries: readonly SearchEntry[] = entries;
 export const searchCategories = [...new Set(entries.map(e => e.category))].sort();
 const searchable = entries.map(entry => ({entry, title: entry.title.toLowerCase(), words: `${entry.title} ${entry.category} ${entry.keywords} ${entry.body}`.toLowerCase()}));

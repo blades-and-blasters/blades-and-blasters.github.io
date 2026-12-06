@@ -52,7 +52,7 @@ export default function SubclassGuides() {
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           <Link href={`/classes/${active.parent.id}/${active.subclass.id}`} className="text-sm font-semibold text-primary hover:underline">Subclass Rules →</Link>
           <Link href={`/classes/${active.parent.id}`} className="text-sm font-semibold text-primary hover:underline">Class Rules →</Link>
-          <Link href={`/talent-trees?tab=${active.subclass.id}`} className="text-sm font-semibold text-primary hover:underline">Talent Trees →</Link>
+          <Link href={`/classes/${active.parent.id}/${active.subclass.id}?view=talents`} className="text-sm font-semibold text-primary hover:underline">Talent Trees →</Link>
         </div>
         <div className="section-divider my-5" />
         <div className="space-y-5">

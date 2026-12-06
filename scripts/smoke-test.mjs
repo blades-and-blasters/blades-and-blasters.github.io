@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { runInNewContext } from 'node:vm';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,6 +57,34 @@ try {
   const search = require(join(out, 'siteSearch.js'));
   assert.ok(search.searchSite('cover').length);
   assert.equal(new Set(search.searchEntries.map(e => e.id)).size, search.searchEntries.length);
+  // Consolidated reference surfaces must consume the same source definitions.
+  const rules = require(join(out, 'ruleSections.js'));
+  const references = require(join(out, 'quickReference.js'));
+  const glossary = require(join(out, 'glossary.js')).glossary;
+  const player = references.playerQuickReference.flatMap(g => g.sections);
+  const gm = references.gmQuickReference.flatMap(g => g.sections);
+  assert.equal(gm.find(s => s.id === 'environmental-destruction').body, rules.combatRule('environmental-destruction'));
+  assert.equal(glossary.find(g => g.id === 'environmental-destruction').definition, rules.combatRule('environmental-destruction'));
+  for (const condition of rules.conditionDefinitions) {
+    assert.ok(player.find(s => s.id === 'conditions').body.includes(condition.description));
+    assert.equal(glossary.find(g => g.term === condition.name).definition, condition.description);
+  }
+  for (const property of data.weaponProperties) assert.ok(player.find(s => s.id === 'weapon-properties').body.includes(property.description));
+  for (const trait of data.enemyTraits) assert.ok(gm.find(s => s.id === 'enemy-traits').body.includes(trait.description));
+  assert.equal(rules.skillsByAbility.flatMap(g => g.skills).length, data.skills.length);
+  const talentEntries = search.searchEntries.filter(e => e.category === 'Talents');
+  assert.equal(talentEntries.length, data.talentTrees.reduce((n,t)=>n+t.tiers.reduce((m,tier)=>m+tier.options.length,0),0));
+  for (const t of talentEntries) assert.match(t.href, /^\/classes\/[^/]+\/[^/?]+\?view=talents&talent=/);
+  assert.ok(search.searchEntries.filter(e=>e.category==='GM Quick Reference').every(e=>e.href.startsWith('/quick-reference?audience=gm#')));
+  // Test GitHub Pages' 404-to-index fallback without a browser or network.
+  const script = file => readFileSync(join(root, file), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const input of ['/classes/jedi-knight/guardian?view=talents&talent=some%20id#section','/gm-quick-reference#environmental-destruction','/search?q=100%25+cover%26exposure','/getting-started?guide=5e#transition-topic-3']) {
+    const url = new URL(input, 'https://blades-and-blasters.github.io');
+    let redirect, restored;
+    runInNewContext(script('client/public/404.html'), { window: { location: { origin: url.origin, pathname: url.pathname, search: url.search, hash: url.hash, replace: value => redirect=value } } });
+    runInNewContext(script('client/index.html'), { URLSearchParams, window: { location: new URL(redirect), history: { replaceState: (_a,_b,value)=>restored=value } } });
+    assert.equal(restored,input);
+  }
   const planner = require(join(out, 'operationPlanner.js'));
   const op = planner.makeOperation();
   op.name = 'Private operation name';
@@ -78,7 +107,7 @@ try {
   assert.equal(persistence.CLOCK_PANEL_KEY, 'bb.operation-planner.clock-panel');
   assert.equal(planner.STORAGE_KEY, 'bb.operation-planner.v1');
   assert.equal(persistence.filename('Operation: Test!'), 'Operation-Test');
-  console.log('PASS: strict core TypeScript compilation, snapshot parity, EP, equipment, search, planner import/export, clock and persistence smoke checks.');
+  console.log('PASS: strict core TypeScript compilation, snapshot parity, EP, equipment, search, canonical references, talent destinations, SPA deep links, planner import/export, clock and persistence smoke checks.');
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }

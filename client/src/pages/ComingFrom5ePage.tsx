@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 // ComingFrom5ePage.tsx — Player onboarding guide
 import { BookOpen, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
@@ -16,6 +17,7 @@ const nextPages = [
   { href: "/gm-guide", label: "Explore the GM Guide" },
 ];
 export default function ComingFrom5ePage() {
+  useEffect(()=>{const id=window.location.hash.slice(1);if(!id)return;const frame=requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:"start"}));return()=>cancelAnimationFrame(frame);},[]);
   return (
     <div className="p-6 lg:p-8 max-w-6xl mx-auto">
       <header className="mb-8">

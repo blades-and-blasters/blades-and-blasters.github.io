@@ -20,38 +20,24 @@ import {
   FileDown,
   ScrollText,
 } from "lucide-react";
-import { classes, forceAbilities, gadgets, skills, talentTrees, ships, speeders, enemies, gmGuide, playerGuide, lightsaberStances, fightingStyles } from "@/lib/gameData";
+import { classes, forceAbilities, gadgets, ships, speeders, enemies, gmGuide, playerGuide, lightsaberStances, fightingStyles } from "@/lib/gameData";
 import { accentColorMap } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
 import { navigationGroups } from "@/lib/navigation";
 import { PortalLink } from "@/components/SitePrimitives";
 import { changelog } from "@/lib/gameData";
 const sections = [
-  {label:"Choose a Class", href:"/choose-a-class", icon:<Swords size={22}/>, count:classes.length, description:"Compare classes, resources and subclass playstyles.", accent:"text-blue-400",border:"border-blue-400/30",bg:"bg-blue-400/5"},
-  {label:"Equipment Comparison", href:"/equipment-comparison", icon:<Wrench size={22}/>, count:null, description:"Compare weapons and armor side by side using their base statistics.", accent:"text-cyan-400",border:"border-cyan-400/30",bg:"bg-cyan-400/5"},
   {
     label: "Quick Reference", href: "/quick-reference", icon: <BookOpen size={22} />,
     count: null,
-    description: "Look up combat, conditions, equipment, skills and class resource recovery during play.",
+    description: "Player and GM references for combat, resources, encounters and adjudication.",
     accent: "text-teal-400", border: "border-teal-400/30", bg: "bg-teal-400/5",
-  },
-  {
-    label: "GM Quick Reference", href: "/gm-quick-reference", icon: <BookOpen size={22} />,
-    count: null,
-    description: "Encounter budgets, enemy traits, structural damage and between-encounter tracking at a glance.",
-    accent: "text-amber-400", border: "border-amber-400/30", bg: "bg-amber-400/5",
   },
   {
     label: "Player Guide", href: "/player-guide", icon: <BookOpen size={22} />,
     count: playerGuide.length, countLabel: "chapters",
     description: "Practical advice on Cover, grenades, teamwork, recovery and completing operations.",
     accent: "text-teal-400", border: "border-teal-400/30", bg: "bg-teal-400/5",
-  },
-  {
-    label: "Coming from 5e?", href: "/coming-from-5e", icon: <BookOpen size={22} />,
-    count: null,
-    description: "Learn what works differently from D&D or SW5e before playing.",
-    accent: "text-blue-400", border: "border-blue-400/30", bg: "bg-blue-400/5",
   },
   {
     label: "Changelog", href: "/changelog", icon: <ScrollText size={22} />,
@@ -64,7 +50,7 @@ const sections = [
     href: "/classes",
     icon: <Swords size={22} />,
     count: classes.length,
-    description: "Base classes with unique resources, features, and subclass paths.",
+    description: "Compare classes, filter by playstyle, and explore subclass rules and talents.",
     accent: "text-blue-400",
     border: "border-blue-400/30",
     bg: "bg-blue-400/5",
@@ -138,28 +124,7 @@ const sections = [
     accent: "text-amber-400",
     border: "border-amber-400/30",
     bg: "bg-amber-400/5",
-  },
-  {
-    label: "Skills",
-    href: "/skills",
-    icon: <Star size={22} />,
-    count: skills.length,
-    description: "All skills and their governing ability scores.",
-    accent: "text-green-400",
-    border: "border-green-400/30",
-    bg: "bg-green-400/5",
-  },
-  {
-    label: "Talent Trees",
-    href: "/talent-trees",
-    icon: <GitBranch size={22} />,
-    count: talentTrees.length,
-    description: "Tiered specialisation paths — gain a Talent Point alongside each Ability Score Improvement.",
-    accent: "text-purple-400",
-    border: "border-purple-400/30",
-    bg: "bg-purple-400/5",
-  },
-  {
+  }, {
     label: "Enemies",
     href: "/enemies",
     icon: <Skull size={22} />,
@@ -223,16 +188,6 @@ const sections = [
     bg: "bg-sky-400/5",
   },
   {
-    label: "Templates",
-    href: "/templates",
-    icon: <FileDown size={22} />,
-    count: 2,
-    description: "Printable PDF sheets — character sheet and ship sheet.",
-    accent: "text-amber-400",
-    border: "border-amber-400/30",
-    bg: "bg-amber-400/5",
-  },
-  {
     label: "Rules",
     href: "/rules",
     icon: <BookOpen size={22} />,
@@ -278,7 +233,7 @@ export default function Home() {
           A comprehensive reference for classes, abilities, gadgets, and game mechanics for this fanmade Star Wars game.
           Start with the Player Guide, build a character, or browse the reference sections below.
         </p>
-        <div className="flex flex-wrap gap-3 mt-6"><Link href="/getting-started" className="bb-primary">Get Started <ChevronRight size={16}/></Link><Link href="/choose-a-class" className="bb-secondary">Explore Classes</Link></div>
+        <div className="flex flex-wrap gap-3 mt-6"><Link href="/getting-started" className="bb-primary">Get Started <ChevronRight size={16}/></Link><Link href="/classes" className="bb-secondary">Explore Classes</Link></div>
         <div className="grid grid-cols-3 gap-2 mt-8 max-w-xl">{[[classes.length,"Classes"],[classes.reduce((sum,c)=>sum+c.subclasses.length,0),"Subclasses"],[Math.max(...classes.flatMap(c=>c.features.map(f=>f.level))),"Character Levels"]].map(([n,label])=><div key={label} className="bb-metric"><span className="bb-number">{n}</span><span className="text-xs text-muted-foreground block">{label}</span></div>)}</div>
       </div>
       <div className="grid sm:grid-cols-2 gap-3 mb-10">
@@ -287,7 +242,7 @@ export default function Home() {
         <PortalLink href="/gm-guide" title="Run an Operation" description="Plan objectives, opposition and battlefields." icon={<Crosshair size={24}/>}/>
         <PortalLink href="/templates" title="Resources & Downloads" description="Printable character and ship sheets." icon={<FileDown size={24}/>}/>
       </div>
-      <div className="flex flex-wrap gap-4 mb-10 text-sm"><Link href="/quick-reference" className="text-primary hover:underline">Player Quick Reference →</Link><Link href="/gm-quick-reference" className="text-primary hover:underline">GM Quick Reference →</Link><Link href="/search" className="text-primary hover:underline">Search all rules →</Link><a href="/reference/bb-quick-reference-draft.pdf" download className="text-primary hover:underline">Printable reference PDF →</a></div>
+      <div className="flex flex-wrap gap-4 mb-10 text-sm"><Link href="/quick-reference" className="text-primary hover:underline">Player Quick Reference →</Link><Link href="/quick-reference?audience=gm" className="text-primary hover:underline">GM Quick Reference →</Link><Link href="/search" className="text-primary hover:underline">Search all rules →</Link><a href="/reference/bb-quick-reference-draft.pdf" download className="text-primary hover:underline">Printable reference PDF →</a></div>
       <h2 className="bb-section-title mb-6">Explore the full rulebook</h2>
       {/* Section groups use the same order as the sidebar. */}
       {navigationGroups.map((group) => (

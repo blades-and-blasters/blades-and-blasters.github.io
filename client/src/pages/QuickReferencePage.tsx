@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { BookOpen, FileDown, Search } from "lucide-react";
 import { RuleMarkdown } from "@/components/RuleMarkdown";
 import { InlineRuleText } from "@/components/InlineRuleText";
@@ -88,4 +88,9 @@ export function GMQuickReferencePage() {
   return <QuickReferencePage title="GM Quick Reference" audience="GAME MASTER" groups={gmQuickReference}
     description="Encounter budgets, enemy traits, structural damage and adjudication during operations."
     links={[{ href: "/gm-guide", label: "GM Guide" }, { href: "/encounter-calculator", label: "Encounter Calculator" }, { href: "/enemies", label: "Enemies" }, { href: "/quick-reference", label: "Player Quick Reference" }]} />;
+}
+
+export default function CombinedQuickReferencePage() {
+  const gm = new URLSearchParams(useSearch()).get("audience") === "gm";
+  return <><nav className="bb-class-nav flex flex-wrap gap-2" aria-label="Quick reference audience"><Link href="/quick-reference" className={`bb-secondary ${!gm?'bb-selected':''}`} aria-current={!gm?'page':undefined}>Player reference</Link><Link href="/quick-reference?audience=gm" className={`bb-secondary ${gm?'bb-selected':''}`} aria-current={gm?'page':undefined}>GM reference</Link></nav>{gm?<GMQuickReferencePage/>:<PlayerQuickReferencePage/>}</>;
 }

@@ -1,4 +1,5 @@
-import { classes, conditions, weaponProperties, enemyTraits, forceAbilities, gadgets, lightsaberStances, fightingStyles, shipWeaponMounts, coreRules, weaponModifications, armorModifications, speederModules } from "./gameData";
+import { combatRule, coreMechanic, conditionDefinitions, suppliesDefinition } from "./ruleSections";
+import { classes, weaponProperties, enemyTraits, forceAbilities, gadgets, lightsaberStances, fightingStyles, shipWeaponMounts, coreRules, weaponModifications, armorModifications, speederModules } from "./gameData";
 export interface GlossaryEntry { id:string; term:string; definition:string; category:string; href:string; aliases?:string[] }
 const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const entry=(term:string,definition:string,category:string,href:string,aliases:string[]=[]):GlossaryEntry=>({id:slug(term),term,definition,category,href,aliases});
@@ -11,26 +12,26 @@ const manual:GlossaryEntry[]=[
  rules("Bonus Action","A separate activity available once per turn by default; only features that permit it use it.",["Bonus Actions"]),
  rules("Reaction","A response to a specified trigger, normally outside your own turn. Refreshes at your next turn's start; specific features may override this.",["Reactions"]),
  rules("Free Action","An effect that does not consume the normal Action or Bonus Action; its own trigger and limits still apply."),
- rules("Advantage","Roll two d20s and use the higher; cancels with Disadvantage."),
- rules("Disadvantage","Roll two d20s and use the lower; cancels with Advantage."),
+ rules("Advantage",coreMechanic("Advantage and Disadvantage")),
+ rules("Disadvantage",coreMechanic("Advantage and Disadvantage")),
  rules("Critical Hit","Normally a natural 20; roll damage dice twice. Specific features may expand the critical range.",["Critical Hits"]),
- rules("Cover","Partial protection: Half Cover adds +2 and Three-Quarters Cover adds +4 to AC and saves against area effects.",["Half Cover","Three-Quarters Cover"]),
- rules("Exposure","A creature's visible positions during its turn may be used for enemy ranged attacks until its next turn begins. Measure cover and range using the selected visible position."),
- rules("Line of Sight","Direct engagement requires visibility of some portion of the target. Cover may still apply."),
+ rules("Cover",combatRule("cover"),["Half Cover","Three-Quarters Cover"]),
+ rules("Exposure",combatRule("exposure")),
+ rules("Line of Sight",combatRule("line-of-sight")),
  rules("Displacement","Forced movement ends at a suitable obstruction and does not provoke Opportunity Attacks.",["Forced Movement"]),
  rules("Opportunity Attack","A melee attack using a Reaction when a creature leaves melee reach without Disengaging.",["Opportunity Attacks"]),
  rules("Difficult Terrain","Each foot traveled costs two feet of movement."),
  rules("Elevation","At least 5ft of height advantage gives +1 to ranged attack rolls and +10ft to applicable ranged distances."),
  rules("Prone","Melee attacks against a Prone creature have Advantage; standing costs 10ft of movement."),
- rules("Concentration","Only one such ability at a time. On taking damage, make a Constitution save against the greater of 10 and half the damage."),
- rules("Exhaustion","Each stack gives −2 to dice rolls. Long Rests remove two stacks per night."),
- rules("Collective Check","Average the participating skill-check results, round up, and compare to the DC. Saves remain individual.",["Collective Checks","Collective Rolls"]),
- rules("Saving Throw","A d20 plus the appropriate saving throw modifier against the specified DC. Natural 1 fails; natural 20 succeeds.",["Saving Throws"]),
+ rules("Concentration",combatRule("concentration")),
+ rules("Exhaustion",combatRule("exhaustion")),
+ rules("Collective Check",coreMechanic("Collective Rolls"),["Collective Checks","Collective Rolls"]),
+ rules("Saving Throw",combatRule("saving-throws"),["Saving Throws"]),
  rules("Resistance","Half damage from the specified source."),
  rules("Immunity","No damage from the specified source."),
- rules("Short Rest","At least one hour of light activity. Consult your class for resources restored.",["Short Rests"]),
- rules("Long Rest","At least eight hours of sleep or light activity; consult Supplies and class rules for recovery.",["Long Rests"]),
- rules("Supplies","Consumable provisions required for full Long Rest benefits; see the Supplies rules for capacity and recovery."),
+ rules("Short Rest",coreMechanic("Short Rest vs. Long Rest"),["Short Rests"]),
+ rules("Long Rest",coreMechanic("Short Rest vs. Long Rest"),["Long Rests"]),
+ rules("Supplies",suppliesDefinition),
  entry("Talent","A subclass-specific advancement choice. Gain a Talent Point at levels 4, 8, 12 and 16 alongside an ASI.","Advancement","/talent-trees",["Talents","Talent Point"]),
  entry("Force Points","The resource spent to activate Force Abilities. Capacity and recovery depend on class and subclass.","Resources","/force-abilities",["FP"]),
  entry("Focus","Jedi Knight Focus is generated by successful attacks. Shadow Focus instead shares a paired resource with Impulse. Consult the relevant class.","Resources","/classes"),
@@ -41,13 +42,13 @@ const manual:GlossaryEntry[]=[
 ];
 // Prefer curated disambiguations, then authoritative rule data. Never duplicate a term's id.
 const generated:GlossaryEntry[]=[
- ...conditions.map(x=>entry(x.name,x.description+(x.name==="Stunned"?" Bosses instead grant Advantage on incoming attacks while Stunned.":""),"Conditions","/rules")),
+ ...conditionDefinitions.map(x=>entry(x.name,x.description,"Conditions","/rules")),
  ...weaponProperties.map(x=>entry(x.name,x.description,"Weapon properties","/weapons")),
  ...weaponModifications.map(x=>entry(x.name,`${x.slots} slot(s) · ${x.compatibility}\n${x.description}`,"Weapon modifications","/weapons")),
  ...armorModifications.map(x=>entry(x.name,`${x.slots} slot(s) · ${x.compatibility}\n${x.description}`,"Armor modifications","/armor")),
  ...speederModules.map(x=>entry(`Speeder ${x.name}`,`${x.slots} slot(s) · ${x.description}`,"Speeder modules","/speeders")),
  ...enemyTraits.map(x=>entry(x.name,x.description,"Enemy traits","/enemies")),
- ...coreRules.map(x=>entry(x.title,x.description,"Core rules","/rules")),
+ ...coreRules.map(x=>entry(x.title,x.title==="Environmental Destruction"?combatRule("environmental-destruction"):x.description,"Core rules","/rules")),
  ...shipWeaponMounts.map(x=>entry(x.name,x.description,"Starships","/ships")),
  ...lightsaberStances.map(x=>entry(x.name,x.description,"Lightsaber stances","/stances")),
  ...fightingStyles.map(x=>entry(x.id==="suppressor"?`${x.name} (Fighting Style)`:x.name,x.description,"Fighting styles","/stances")),

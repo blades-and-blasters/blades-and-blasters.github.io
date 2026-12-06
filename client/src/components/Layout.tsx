@@ -14,7 +14,6 @@ import {
   ChevronRight,
   ChevronDown,
   Shield,
-  Star,
   Menu,
   Package,
   Sword,
@@ -38,11 +37,8 @@ const navItems: NavItem[] = [
   { label: "Home", href: "/", icon: <Home size={18} /> },
   { label: "Getting Started", href: "/getting-started", icon: <Compass size={18} /> },
   { label: "Rules Search", href: "/search", icon: <Search size={18} /> },
-  { label: "Choose a Class", href: "/choose-a-class", icon: <Swords size={18} /> },
-  { label: "Equipment Comparison", href: "/equipment-comparison", icon: <Wrench size={18} /> },
   { label: "Player Guide", href: "/player-guide", icon: <BookOpen size={18} /> },
   { label: "Quick Reference", href: "/quick-reference", icon: <BookOpen size={18} /> },
-  { label: "Coming from 5e?", href: "/coming-from-5e", icon: <BookOpen size={18} /> },
   { label: "Classes", href: "/classes", icon: <Swords size={18} /> },
   { label: "Styles", href: "/stances", icon: <Shield size={18} /> },
   { label: "Force Abilities", href: "/force-abilities", icon: <Zap size={18} /> },
@@ -51,7 +47,6 @@ const navItems: NavItem[] = [
   { label: "Configuration Calculator", href: "/configuration-calculator", icon: <Wrench size={18} /> },
   { label: "Items", href: "/items", icon: <Package size={18} /> },
   { label: "Gadgets", href: "/gadgets", icon: <Wrench size={18} /> },
-  { label: "Skills", href: "/skills", icon: <Star size={18} /> },
   { label: "Talent Trees", href: "/talent-trees", icon: <GitBranch size={18} /> },
   { label: "Enemies", href: "/enemies", icon: <Skull size={18} /> },
   { label: "Operation Planner", href: "/operation-planner", icon: <GitBranch size={18} /> },
@@ -64,7 +59,6 @@ const navItems: NavItem[] = [
   { label: "Rules", href: "/rules", icon: <BookOpen size={18} /> },
   { label: "Rules Glossary", href: "/glossary", icon: <BookOpen size={18} /> },
   { label: "GM Guide", href: "/gm-guide", icon: <BookOpen size={18} /> },
-  { label: "GM Quick Reference", href: "/gm-quick-reference", icon: <BookOpen size={18} /> },
   { label: "Changelog", href: "/changelog", icon: <ScrollText size={18} /> },
 ];
 interface LayoutProps {
@@ -214,7 +208,7 @@ export default function Layout({ children }: LayoutProps) {
         <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 bb-main" data-class-theme={cls?.id} data-page-theme={topPath.slice(1)||"home"}>
           {location === "/character-creation" && (
             <div className="px-6 lg:px-8 pt-6 max-w-3xl">
-              <Link href="/coming-from-5e" className="glass-card rounded-lg border border-primary/30 p-4 flex items-center gap-3 text-primary hover:bg-primary/10 transition-colors">
+              <Link href="/getting-started?guide=5e" className="glass-card rounded-lg border border-primary/30 p-4 flex items-center gap-3 text-primary hover:bg-primary/10 transition-colors">
                 <BookOpen size={20} className="shrink-0" />
                 <span className="flex-1"><span className="block font-semibold text-sm">Coming from D&amp;D or SW5e?</span><span className="block text-xs text-muted-foreground mt-1">Learn what works differently before building your character.</span></span>
                 <ChevronRight size={16} className="shrink-0" />

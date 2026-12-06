@@ -49,14 +49,7 @@ export default function SubclassDetailPage() {
   if (!cls || !sub) {
     return <div className="p-8 text-center text-muted-foreground">Subclass not found.{" "}<Link href="/classes"><span className="text-primary underline cursor-pointer">Back to classes</span></Link></div>;
   }
-  // Map each subclass to its parent class tab label (mirrors TalentTreesPage CLASS_GROUPS)
-  const SUBCLASS_TO_CLASS_TAB: Record<string, string> = {
-    sentinel: "Jedi Knight", guardian: "Jedi Knight", sage: "Jedi Consular", shadow: "Jedi Consular",
-    commando: "Trooper", vanguard: "Trooper", gunslinger: "Smuggler", scoundrel: "Smuggler",
-    operative: "Agent", sniper: "Agent", powertech: "Bounty Hunter", mercenary: "Bounty Hunter",
-    marauder: "Sith Warrior", juggernaut: "Sith Warrior", alchemist: "Sith Inquisitor", sorcerer: "Sith Inquisitor",
-  };
-  const talentTab = SUBCLASS_TO_CLASS_TAB[sub.id];
+  const talentTab = talentTrees.some(tree=>tree.id===sub.id);
   const colors = accentColorMap[cls.accent];
   return (
     <div className="p-6 lg:p-8 max-w-5xl">
@@ -75,7 +68,7 @@ export default function SubclassDetailPage() {
             </div>
             <p className="text-sm text-foreground/80 leading-relaxed max-w-2xl mt-3">{sub.description}</p>
           </div>
-          {talentTab && <button onClick={() => navigate(`/talent-trees?tab=${encodeURIComponent(sub.id)}`)} className={cn("flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-semibold transition-all duration-150 shrink-0 mt-2", colors.badge, "hover:opacity-80")} style={{ fontFamily: "Rajdhani, sans-serif" }}><GitBranch size={14} />Talent Tree</button>}
+          {talentTab && <button onClick={() => navigate(`/classes/${cls.id}/${sub.id}?view=talents`)} className={cn("flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-semibold transition-all duration-150 shrink-0 mt-2", colors.badge, "hover:opacity-80")} style={{ fontFamily: "Rajdhani, sans-serif" }}><GitBranch size={14} />Talent Tree</button>}
         </div>
       </div>
       {/* Playstyle */}
