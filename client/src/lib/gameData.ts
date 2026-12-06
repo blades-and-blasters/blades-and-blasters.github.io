@@ -4538,6 +4538,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.41",
+    date: "2026-12-05",
+    summary: "Streamlined the Operation Planner based on GM feedback.",
+    changes: [
+      { category: "Website", description: "Made operation-wide and encounter clocks directly visible, compacted the editor and consolidated redundant fields with backward-compatible saved data migration. Removed the duplicate Resources & Opposition calculator; retained individual encounter EP totals. Moved export into a dedicated action and dialog. No mechanical or site-wide visual changes." },
+    ],
+  },
+  {
     version: "0.3.40",
     date: "2026-12-05",
     summary: "Added the Operation Planner for open-ended GM preparation, retaining the v0.3.38 visual baseline.",
