@@ -4538,6 +4538,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.42",
+    date: "2026-12-05",
+    summary: "Added collapsible operation-wide clocks.",
+    changes: [
+      { category: "Website", description: "The persistent Operation Planner clock panel now defaults to compact dials with quick adjustments, can be expanded or minimized to a header, and remembers the display preference locally. Adding a clock opens its settings. No mechanical changes." },
+    ],
+  },
+  {
     version: "0.3.41",
     date: "2026-12-05",
     summary: "Streamlined the Operation Planner based on GM feedback.",

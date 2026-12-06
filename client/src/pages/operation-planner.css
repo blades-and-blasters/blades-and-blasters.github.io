@@ -45,3 +45,21 @@
 @media(max-width:700px){.op-tradeoffs{grid-template-columns:minmax(0,1fr)}.op-page .bb-panel{padding:.55rem .65rem}.op-clock-head .op-dial{width:58px;height:58px}.op-record-title small{display:block;margin-left:0}.op-export-dialog{padding:.6rem}}
 
 .op-clock-grid>.op-clock-editing{grid-column:1/-1}
+
+/* v0.3.42: persistent operation-wide clock panel display modes. */
+.op-global-clocks>[hidden]{display:none!important}
+.op-global-clocks.op-global-minimized,.op-global-clocks.op-global-compact{gap:.35rem}
+.op-global-clocks .op-clock-panel-toggle{display:inline-flex;align-items:center;gap:.35rem;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.op-clock-panel-toggle span{color:var(--primary);font-size:.85em}
+.op-global-clock-heading{gap:.35rem}
+.op-mini-clock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.35rem}
+.op-mini-clock{display:flex;align-items:center;min-width:0;gap:.4rem;border:1px solid var(--border);border-radius:.4rem;background:color-mix(in srgb,var(--background) 45%,var(--card));padding:.25rem .4rem}
+.op-mini-clock .op-dial{width:36px;height:36px}
+.op-mini-clock .op-dial text{display:none}
+.op-mini-clock-label{flex:1;min-width:0;display:flex;flex-direction:column;gap:.05rem}
+.op-mini-clock-name{text-align:left;font-weight:700;font-size:.84rem;line-height:1.1;overflow-wrap:anywhere}
+.op-mini-clock-name:hover{text-decoration:underline}
+.op-mini-clock-label small{font-size:.7rem;line-height:1.2;color:var(--muted-foreground)}
+.op-mini-clock-controls{display:flex;gap:.2rem;flex:none}
+.op-page .op-mini-clock-controls .bb-secondary{min-height:1.7rem;min-width:1.7rem;padding:.15rem .35rem;justify-content:center}
+@media(max-width:480px){.op-global-clock-heading>.op-grow{flex-basis:100%}.op-mini-clock-grid{grid-template-columns:1fr}}
