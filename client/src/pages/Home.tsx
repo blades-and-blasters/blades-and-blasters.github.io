@@ -146,6 +146,14 @@ const sections = [
     bg: "bg-red-400/5",
   },
   {
+    label: "Character Workshop",
+    href: "/character-workshop",
+    icon: <UserPlus size={22} />,
+    count: null,
+    description: "Experiment with builds, compare choices, and save local drafts.",
+    accent: "text-blue-400", border: "border-blue-400/30", bg: "bg-blue-400/5",
+  },
+  {
     label: "Character Creation",
     href: "/character-creation",
     icon: <UserPlus size={22} />,

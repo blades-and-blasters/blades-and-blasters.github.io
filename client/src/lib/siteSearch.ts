@@ -25,7 +25,7 @@ function list(category: string, href: string, values: readonly { id?: string; na
 export const pageDirectory = [
   ['Home','/'], ['Getting Started','/getting-started'], ['Choose a Class','/choose-a-class'], ['Rules Search','/search'],
   ['Player Guide','/player-guide'], ['Quick Reference','/quick-reference'], ['Coming from 5e?','/coming-from-5e'], ['Rules','/rules'], ['Rules Glossary','/glossary'],
-  ['Character Creation','/character-creation'], ['Pregenerated Characters','/pregenerated-characters'], ['Classes','/classes'], ['Talent Trees','/talent-trees'], ['Styles','/stances'], ['Force Abilities','/force-abilities'], ['Gadgets','/gadgets'], ['Skills','/skills'], ['Templates','/templates'],
+  ['Character Creation','/character-creation'], ['Character Workshop','/character-workshop'], ['Pregenerated Characters','/pregenerated-characters'], ['Classes','/classes'], ['Talent Trees','/talent-trees'], ['Styles','/stances'], ['Force Abilities','/force-abilities'], ['Gadgets','/gadgets'], ['Skills','/skills'], ['Templates','/templates'],
   ['Weapons','/weapons'], ['Armor','/armor'], ['Items','/items'], ['Configuration Calculator','/configuration-calculator'], ['Equipment Comparison','/equipment-comparison'], ['Speeders','/speeders'], ['Ships','/ships'], ['GM Guide','/gm-guide'], ['GM Quick Reference','/gm-quick-reference'], ['Enemies','/enemies'], ['Encounter Calculator','/encounter-calculator'], ['Operation Planner','/operation-planner'], ['Changelog','/changelog'],
 ] as const;
 const canonicalPage: Record<string,string> = {

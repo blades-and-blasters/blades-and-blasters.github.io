@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {checkWorkshopUI} from './character-workshop-ui-check.mjs';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
@@ -31,7 +32,7 @@ try {
   }
   compile([snapshot], join(temp, 'snapshot'));
   const out = join(temp, 'modules');
-  compile(['gameData.ts', 'equipmentConfiguration.ts', 'siteSearch.ts', 'operationPlanner.ts', 'operationPlannerPersistence.ts', 'pregeneratedCharacters.ts'].map(f => join(source, f)), out);
+  compile(['gameData.ts', 'equipmentConfiguration.ts', 'siteSearch.ts', 'operationPlanner.ts', 'operationPlannerPersistence.ts', 'pregeneratedCharacters.ts', 'characterWorkshop.ts', 'characterWorkshopPersistence.ts'].map(f => join(source, f)), out);
   const data = require(join(out, 'gameData.js'));
   const flat = require(join(temp, 'snapshot/gameData.snapshot.js'));
   assert.deepEqual(Object.keys(data).sort(), Object.keys(flat).sort());
@@ -236,6 +237,39 @@ try {
   assert.match(plannerPage, /add\(walkthroughOperation\(\)\).*Load walkthrough/);
   const plannerSyntax = ts.transpileModule(plannerPage, {fileName: 'OperationPlannerPage.tsx', reportDiagnostics: true, compilerOptions: {jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022}});
   assert.equal(plannerSyntax.diagnostics.filter(d => d.category === ts.DiagnosticCategory.Error).length, 0);
+  // v0.3.50 Character Workshop: pure baseline derivation and safe local backups.
+  const cw = require(join(out, 'characterWorkshop.js'));
+  const cp = require(join(out, 'characterWorkshopPersistence.js'));
+  const build = cw.newBuild();
+  assert.ok(cp.isBuild(build));
+  assert.equal(cw.calculateBuild(build).hp, 10);
+  assert.equal(cw.calculateBuild(build).pb, 2);
+  build.level = 5; build.subclassId = 'guardian'; build.base.Constitution = 14; build.base.Dexterity = 16; build.base.Wisdom = 16;
+  build.asi[4] = {...cw.blankScores(0), Constitution:2};
+  build.armor = {id:'mesh-armor',mods:[]}; build.weapons[0]={id:'lightsaber',mods:[]};
+  let stats=cw.calculateBuild(build);
+  assert.equal(stats.hp,49); assert.equal(stats.ac,15); assert.equal(stats.pb,3); assert.equal(stats.forceAttack,6); assert.equal(stats.forcePoints,5); assert.equal(stats.known,5); assert.equal(stats.weaponRows[0].attack,7); assert.equal(stats.weaponRows[0].damageModifier,3);
+  build.level=2; stats=cw.calculateBuild(build); assert.equal(stats.scores.Constitution,14); assert.equal(stats.sub,undefined);assert.equal(build.asi[4].Constitution,2);
+  build.level=5; assert.equal(cw.calculateBuild(build).scores.Constitution,16);
+  build.classId='smuggler';build.subclassId='scoundrel';build.level=10;build.armor={id:'',mods:[]};build.base.Charisma=16;assert.equal(cw.calculateBuild(build).ac,16);assert.equal(cw.calculateBuild(build).initiative,5);assert.equal(cw.calculateBuild(build).resources.find(r=>r.name==='Energy').value,150);
+  build.classId='agent';build.subclassId='operative';build.level=11;build.skills=['Technology'];build.expertise=['Technology'];build.base.Intelligence=16;build.talents=['operative-t1-b'];build.gadgets={jetpack:2};build.inventory={jetpack:2};stats=cw.calculateBuild(build);assert.equal(stats.gadgetSlots,22);assert.equal(stats.inventorySlots,26);assert.equal(stats.gadgetAttack,7);assert.equal(stats.skillBonuses.find(x=>x.name==='Technology').bonus,11);assert.equal(stats.equipped,2);
+  build.classId='trooper';build.subclassId='commando';build.level=15;assert.equal(cw.subclassChoices(build).limit,8);assert.equal(cw.calculateBuild(build).gadgetSlots,3);
+  build.classId='sith-inquisitor';build.subclassId='alchemist';build.level=13;assert.equal(cw.subclassChoices(build).limit,11);assert.equal(cw.calculateBuild(build).forcePoints,26);
+  build.classId='bounty-hunter';build.subclassId='powertech';build.level=13;build.droids[0].plating=3;build.droids[0].chassis='heavy-chassis';build.droids[0].weapon='blaster-rifle';stats=cw.calculateBuild(build);assert.equal(stats.droids.length,2);assert.equal(stats.droids[0].ac,19);assert.equal(stats.droids[0].used,6);assert.equal(stats.droids[0].shields,20);
+  assert.equal(cw.rollScore(()=>0),3); assert.equal(cw.rollScore(()=>0.999),18);
+  let workshopCases=0;
+  for(const c of data.classes)for(const sub of c.subclasses)for(let level=1;level<=18;level++){
+    const b={...cw.newBuild(),classId:c.id,subclassId:sub.id,level};const st=cw.calculateBuild(b);
+    assert.ok(Number.isFinite(st.hp)&&Number.isFinite(st.ac)&&Number.isFinite(st.pb));assert.equal(st.sub?.id,level>=3?sub.id:undefined);assert.ok(cp.isBuild(b));assert.ok(cw.buildSummary(b).includes(c.name));workshopCases++;
+  }
+  const wl=cp.newLibrary();const dup=cp.duplicateBuild(wl.builds[0]);dup.base.Strength=19;assert.notEqual(dup.id,wl.activeId);assert.equal(wl.builds[0].base.Strength,10);
+  const restoredW=cp.parseLibrary(JSON.parse(JSON.stringify(wl)));assert.deepEqual(restoredW,wl);
+  const mergedW=cp.importBuilds(wl,restoredW);assert.equal(mergedW.builds.length,2);assert.notEqual(mergedW.activeId,wl.activeId);assert.equal(wl.builds.length,1);
+  for(const bad of [{...wl,version:2},{...wl,activeId:'absent'},{...wl,builds:[{...wl.builds[0],level:0}]},{...wl,builds:[{...wl.builds[0],weapons:[{id:'unknown',mods:[]}]}]}])assert.throws(()=>cp.parseLibrary(bad));
+  const storedW=new Map();const fakeW={getItem:k=>storedW.get(k)??null,setItem:(k,v)=>storedW.set(k,v)};assert.ok(cp.saveLibrary(fakeW,mergedW));assert.deepEqual(cp.loadLibrary(fakeW).library,mergedW);storedW.set(cp.STORAGE_KEY,'invalid json');assert.ok(cp.loadLibrary(fakeW).warning);assert.equal(storedW.get(cp.STORAGE_KEY),'invalid json');assert.equal(cp.saveLibrary({setItem(){throw Error('blocked');}},wl),false);
+  assert.ok(search.searchEntries.some(e=>e.href==='/character-workshop'));
+  await checkWorkshopUI(ts,root,data,cw,cp);
+  console.log(`PASS: Character Workshop ${workshopCases} class/subclass/level combinations, HP/AC/skill/resource formulas, level rollback, companion configuration, backup/import and storage safety.`);
   console.log('PASS: starter operation default, walkthrough coverage, links, EP, clocks, exports, one-time migration, deletion and corrupt-storage safety.');
   console.log('PASS: strict core TypeScript compilation, snapshot parity, EP, equipment, search, canonical references, talent destinations, SPA deep links, planner import/export, clock and persistence smoke checks.');
 } finally {

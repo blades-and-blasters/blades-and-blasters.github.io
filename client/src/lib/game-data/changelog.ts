@@ -13,6 +13,7 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  { version: "0.3.50", date: "2026-12-07", summary: "Added the prototype Character Workshop.", changes: [{ category: "Website", description: "Experiment with level 1–18 builds, ability scores and ASIs, skill choices, talent trees, Force abilities, Gadgets, subclass options and equipment. Includes baseline calculations, advisory build checks, local saving, duplication, comparisons and JSON backup/import. No rules changes." }] },
   {
     version: "0.3.49",
     date: "2026-12-07",

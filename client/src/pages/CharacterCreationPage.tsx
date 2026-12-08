@@ -146,6 +146,7 @@ export default function CharacterCreationPage() {
           Creating a character in Blades &amp; Blasters is a straightforward process. Your Class determines most of your character's mechanical foundation, while your Ability Scores, skills, equipment, and other choices determine how you approach the galaxy.
         </p>
         <p className="text-muted-foreground mt-2 text-sm">Characters normally begin at Level 1, unless the GM decides otherwise.</p>
+        <div className="mt-4"><Link href="/character-workshop" className="bb-secondary inline-block">Open Character Workshop — experiment with builds</Link></div>
         <div className="section-divider mt-5" />
       </div>
       {/* Step 1 — Ability Scores */}
