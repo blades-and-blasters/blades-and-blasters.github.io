@@ -20,7 +20,7 @@ try {
   if (diagnostics.length) throw new Error(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
     getCanonicalFileName: f => f, getCurrentDirectory: () => root, getNewLine: () => '\n',
   }));
-  const { generateEncounter, generatorFactions, ratedEnemies, encounterStyles, encounterTolerance } = require(join(temp, 'encounterGenerator.js'));
+  const { generateEncounter, generatorFactions, ratedEnemies, encounterStyles, availableEncounterStyles, encounterTolerance } = require(join(temp, 'encounterGenerator.js'));
   const { enemies, calculateEncounterBudget, encounterDifficulties } = require(join(temp, 'game-data/enemies.js'));
   const enemyMap = new Map(enemies.map(e => [e.id, e]));
   const boss = e => e.traits.includes('Boss');
@@ -87,6 +87,20 @@ try {
     }
     return Number.isFinite(best) ? { within, best } : null;
   }
+  // Independent enumeration: determine whether a pure beast roster exists.
+  function pureBeastPossible(options) {
+    const {minEP,maxEP} = encounterTolerance(options.budget);
+    const locks = Object.entries(options.locked ?? {}).filter(([,n])=>n>0);
+    if (locks.length>1) return false;
+    return ratedEnemies.filter(e=>e.faction==='Beasts').some(e=>{
+      if (locks.length && locks[0][0]!==e.id) return false;
+      if (options.bosses==='exclude' && boss(e) || options.bosses==='require' && !boss(e)) return false;
+      const min=Math.max(1,Math.ceil(minEP/e.encounterPoints));
+      const max=Math.min(options.maxEnemies??Infinity,Math.floor(maxEP/e.encounterPoints));
+      return locks.length ? locks[0][1]>=min && locks[0][1]<=max : min<=max;
+    });
+  }
+  let pureChecks=0, mixedFallbacks=0;
   function compare(options, seed) {
     const reference = oracle(options), result = check(options, seed);
     if (!reference) assert.equal(result.status, 'impossible');
@@ -94,6 +108,14 @@ try {
     else {
       assert.equal(result.status, 'outside-range');
       assert.equal(Math.abs(result.roster.spent - options.budget), reference.best);
+    }
+    if (options.faction==='Beasts' && result.status==='success') {
+      if (pureBeastPossible(options)) {
+        pureChecks++; assert.equal(Object.keys(result.roster.counts).length,1,'Pure roster must take precedence');
+      } else {
+        mixedFallbacks++; assert.ok(Object.keys(result.roster.counts).length>1);
+        assert.ok(result.roster.notes.some(n=>n.includes('Mixed species')));
+      }
     }
     return result;
   }
@@ -115,7 +137,7 @@ try {
   assert.equal(check({...base, locked: {'not-an-enemy': 1}}).status, 'impossible');
   assert.deepEqual(generateEncounter(base, seeded(42)), generateEncounter(base, seeded(42)));
   let matrix = 0;
-  for (let level = 1; level <= 18; level++) for (const diff of encounterDifficulties) for (const faction of generatorFactions) for (const style of encounterStyles) {
+  for (let level = 1; level <= 18; level++) for (const diff of encounterDifficulties) for (const faction of generatorFactions) for (const style of availableEncounterStyles(faction)) {
     compare({ budget: calculateEncounterBudget(Array(4).fill(level), diff.percent), faction, style, bosses: 'automatic' }, ++matrix);
   }
   const random = seeded(20261207);
@@ -124,14 +146,14 @@ try {
     const pool = ratedEnemies.filter(e => e.faction === faction);
     const levels = Array.from({ length: 1+Math.floor(random()*12) }, () => 1+Math.floor(random()*18));
     compare({ budget: calculateEncounterBudget(levels, encounterDifficulties[i % 6].percent), faction,
-      style: encounterStyles[i % 4], bosses: ['automatic','exclude','require'][Math.floor(random()*3)],
+      style: availableEncounterStyles(faction)[i % availableEncounterStyles(faction).length], bosses: ['automatic','exclude','require'][Math.floor(random()*3)],
       maxEnemies: i % 3 === 0 ? undefined : 1+Math.floor(random()*20),
       locked: i % 4 === 0 ? {[pool[Math.floor(random()*pool.length)].id]: 1+Math.floor(random()*3)} : {} }, i+3333);
   }
-  for (const faction of generatorFactions) for (const style of encounterStyles) compare({ ...base, faction, style, budget: 2160 }, 42);
+  for (const faction of generatorFactions) for (const style of availableEncounterStyles(faction)) compare({ ...base, faction, style, budget: 2160 }, 42);
   const key = r => JSON.stringify(Object.entries(r.counts).sort());
   const variety = {};
-  for (const faction of generatorFactions.filter(f=>f !== 'Force Users')) {
+  for (const faction of generatorFactions.filter(f=>f !== 'Force Users' && f !== 'Beasts')) {
     const results = {};
     for (const style of encounterStyles) {
       const rosters = Array.from({length: 50}, (_,i) => check({...base, faction, style, budget: 200}, i+8000).roster);
@@ -144,7 +166,24 @@ try {
     assert.ok(results['Command Group'].commanderShare >= 0.8, JSON.stringify(results));
     variety[faction] = results;
   }
+  const beastBase={...base,faction:'Beasts'};
+  assert.equal(ratedEnemies.filter(e=>e.faction==='Beasts').length,9);
+  assert.equal(check({...beastBase,style:'Command Group'}).status,'impossible');
+  assert.deepEqual(compare({...beastBase,budget:220,bosses:'require',maxEnemies:1},42).roster.counts,{rancor:1});
+  assert.deepEqual(compare({...beastBase,budget:60,locked:{'vornskyr':1}},42).roster.counts,{vornskyr:1});
+  const forcedMixed=compare({...beastBase,budget:17,maxEnemies:2},42);
+  assert.equal(forcedMixed.status,'success'); assert.deepEqual(forcedMixed.roster.counts,{gorger:1,'womp-rat':1});
+  const lockedMixed=compare({...beastBase,budget:125,locked:{'womp-rat':1,'gorger':1}},42);
+  assert.equal(lockedMixed.roster.counts['womp-rat'],1);assert.equal(lockedMixed.roster.counts.gorger,1);
+  for(const budget of [1,5,12,17,25,55,60,65,120,125,140,200,220,300,500,1000,2160]) for(const style of availableEncounterStyles('Beasts')) for(const bosses of ['automatic','require','exclude']) for(const maxEnemies of [undefined,1,2,6]) compare({...beastBase,budget,style,bosses,maxEnemies},budget+23);
+  const beastVariety={};
+  for(const style of availableEncounterStyles('Beasts')) {
+    const rosters=Array.from({length:100},(_,i)=>compare({...beastBase,budget:200,style},Math.imul(i+1,2654435761)>>>0).roster);
+    beastVariety[style]={unique:new Set(rosters.map(key)).size,avgCount:rosters.reduce((a,r)=>a+r.count,0)/rosters.length,species:[...new Set(rosters.flatMap(r=>Object.keys(r.counts)))]};
+  }
+  assert.ok(Object.values(beastVariety).every(v=>v.unique>=5));
+  assert.ok(beastVariety.Horde.avgCount>beastVariety.Mixed.avgCount && beastVariety.Mixed.avgCount>beastVariety.Elite.avgCount, JSON.stringify(beastVariety));
   await checkEncounterUI(ts, root, require(join(temp, 'encounterGenerator.js')), require(join(temp, 'game-data/enemies.js')));
-  console.log(JSON.stringify({ rated: ratedEnemies.length, factions: generatorFactions, checks, valid, alternatives, impossible, matrix, randomizedConstraints:720, maxMs:Math.round(maxMs), variety }, null, 2));
+  console.log(JSON.stringify({ rated: ratedEnemies.length, factions: generatorFactions, checks, valid, alternatives, impossible, matrix, randomizedConstraints:720, maxMs:Math.round(maxMs), pureChecks, mixedFallbacks, beastVariety, variety }, null, 2));
   console.log('PASS: exact reachability vs independent oracle, EP tolerance, faction, bosses, locks, count limits, seeded determinism, variety and style preferences.');
 } finally { rmSync(temp, { recursive: true, force: true }); }

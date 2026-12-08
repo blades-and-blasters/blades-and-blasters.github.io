@@ -150,6 +150,7 @@
 .bb-site [data-faction="Clones"]{--bb-faction:#a6e1fb;--bb-faction-deep:#254552;}
 .bb-site [data-faction="Galactic Empire"]{--bb-faction:#d8dee8;--bb-faction-deep:#343d4a;}
 .bb-site [data-faction="Rebel Alliance"]{--bb-faction:#ff958b;--bb-faction-deep:#502e35;}
+.bb-site [data-faction="Beasts"]{--bb-faction:#96c9a4;--bb-faction-deep:#264634;}
 .bb-site [data-faction="Force Users"]{--bb-faction:#d1b0fa;--bb-faction-deep:#3b2b52;}
 .bb-site .bb-faction-insignia {display:inline-block;flex:none;width:1.6rem;height:1.6rem;background-color:var(--bb-faction,currentColor);mask-size:contain;mask-repeat:no-repeat;mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;}
 .bb-site .bb-faction-insignia--large {width:2.4rem;height:2.4rem;}

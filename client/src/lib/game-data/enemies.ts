@@ -1787,6 +1787,352 @@ tactics: "Run the Jedi Knight as a vanguard protecting its allies or an objectiv
 "tactics": "Run one operative of each specialization as a coordinated squad (240 EP), with independent Initiative, turns and Reactions. Establish positions and any predeployed charges before combat; do not assume Surprise or preparation without the opportunity. The Infiltrator exploits Shock Assault early and uses mobility or smoke to reposition. The Sniper lines up Precision Elimination from a protected position; telegraph the charge and track Concentration. The Demolitionist uses limited rockets against Vehicles and charges to compromise terrain, accounting for friendly fire. The Commander uses Coordinated Strike when useful attacks are available, then repositions allies or supports their attacks with Exploit Opening. Check the 60ft command ranges and available Reactions. As specialists fall or ordnance runs out, change the squad’s plan and consider withdrawal. Each loss removes a distinct capability; do not compensate by giving another operative its abilities.",
     "doctrineNote": "A full SpecForce squad is four operatives, one per specialization, costing 240 EP. Individual operatives cost 60 EP."
   },
+  // ── BEASTS ──────────────────────────────────────────────────────────────────
+  {
+    "id": "womp-rat",
+    "encounterPoints": 5,
+    "name": "Womp Rat",
+    "faction": "Beasts",
+    "size": "Small",
+    "ac": 11,
+    "hp": 6,
+    "speed": "35ft",
+    "str": 6,
+    "dex": 14,
+    "con": 10,
+    "int": 2,
+    "wis": 12,
+    "cha": 4,
+    "traits": [
+      "Beast"
+    ],
+    "actions": [
+      {
+        "name": "Pack Tactics",
+        "type": "passive",
+        "description": "Gains Advantage on attack rolls against a creature that another Womp Rat has attacked this round, whether or not that attack hit."
+      },
+      {
+        "name": "Bite",
+        "type": "action",
+        "description": "Melee Weapon Attack. +3 to hit, 5ft reach. Hit: 1d4+1 damage."
+      }
+    ],
+    "tactics": "Womp Rats swarm isolated targets, relying on numbers and Pack Tactics. Focused attacks can quickly reduce the pack’s effectiveness."
+  },
+  {
+    "id": "gorger",
+    "encounterPoints": 12,
+    "name": "Gorger",
+    "faction": "Beasts",
+    "size": "Medium",
+    "ac": 12,
+    "hp": 16,
+    "speed": "30ft",
+    "str": 14,
+    "dex": 12,
+    "con": 12,
+    "int": 3,
+    "wis": 10,
+    "cha": 4,
+    "traits": [
+      "Beast"
+    ],
+    "actions": [
+      {
+        "name": "Claws",
+        "type": "action",
+        "description": "Melee Weapon Attack. +4 to hit, 5ft reach. Hit: 1d6+2 damage."
+      },
+      {
+        "name": "Leap Preparation",
+        "type": "bonus",
+        "description": "Prepare to leap up to 30ft in a designated direction. The direction is apparent to other creatures. The preparation lasts until the end of the Gorger’s next turn; it cannot prepare another Leap while one is pending."
+      },
+      {
+        "name": "Leap",
+        "type": "action",
+        "description": "On the turn after Leap Preparation, if able to move, leap along the designated path, stopping at an obstacle or the first creature encountered. Make a melee attack against that creature at +5 to hit. On a hit, latch onto it and savage it for 3d6+2 damage before releasing it."
+      }
+    ],
+    "tactics": "Gorgers attack with their claws while preparing a leap. Avoid the visibly telegraphed path or interrupt the Gorger before it can leap."
+  },
+  {
+    "id": "nydak",
+    "encounterPoints": 35,
+    "name": "Nydak",
+    "faction": "Beasts",
+    "size": "Large",
+    "ac": 14,
+    "hp": 42,
+    "speed": "35ft",
+    "str": 18,
+    "dex": 10,
+    "con": 16,
+    "int": 3,
+    "wis": 10,
+    "cha": 6,
+    "traits": [
+      "Beast"
+    ],
+    "actions": [
+      {
+        "name": "Heavy Swing",
+        "type": "action",
+        "description": "Melee Weapon Attack. +5 to hit, 10ft reach. Hit: 2d8+4 damage."
+      },
+      {
+        "name": "Clumsy Leap",
+        "type": "action",
+        "description": "Move up to 30ft in a straight line without consuming normal movement. After each 10ft of movement, make a cleaving attack against all other creatures within 5ft. Roll separately against each creature: +5 to hit, 1d8+4 damage per hit. A creature may be hit by more than one cleave. After completing the movement or being stopped by an obstacle, fall Prone."
+      }
+    ],
+    "tactics": "Nydaks use Clumsy Leap against clustered prey, attacking recklessly and leaving themselves vulnerable during recovery."
+  },
+  {
+    "id": "mogu",
+    "encounterPoints": 55,
+    "name": "Mogu",
+    "faction": "Beasts",
+    "size": "Large",
+    "ac": 15,
+    "hp": 65,
+    "speed": "35ft",
+    "str": 20,
+    "dex": 12,
+    "con": 18,
+    "int": 4,
+    "wis": 12,
+    "cha": 6,
+    "traits": [
+      "Beast"
+    ],
+    "actions": [
+      {
+        "name": "Clobber",
+        "type": "action",
+        "description": "Melee Weapon Attack. +6 to hit, 10ft reach. Hit: 2d10+5 damage."
+      },
+      {
+        "name": "Grab",
+        "type": "action",
+        "description": "Melee Weapon Attack. +9 to hit, 10ft reach. On a hit, grab a Medium or smaller creature, dealing no damage. The grabbed creature moves with the Mogu, cannot move independently, and has Disadvantage on attack rolls. The Mogu can hold only one creature at a time. If the Mogu takes a cumulative 30 damage while holding it, the target is released immediately. Killing the Mogu also releases the target."
+      },
+      {
+        "name": "Ground Slam",
+        "type": "action",
+        "description": "On the turn following a successful Grab, slam the grabbed creature into the ground for 5d10+5 damage and knock it Prone before releasing it. No additional attack roll is required. If the Mogu does not perform Ground Slam on that turn, release the target at the end of the turn."
+      }
+    ],
+    "tactics": "Mogu isolate prey with Grab and threaten a devastating Ground Slam. Concentrate damage on the Mogu to rescue an ally before its next Action."
+  },
+  {
+    "id": "skriton",
+    "encounterPoints": 120,
+    "name": "Skriton",
+    "faction": "Beasts",
+    "size": "Large",
+    "ac": 16,
+    "hp": 75,
+    "speed": "30ft",
+    "str": 20,
+    "dex": 10,
+    "con": 20,
+    "int": 2,
+    "wis": 12,
+    "cha": 4,
+    "traits": [
+      "Beast"
+    ],
+    "actions": [
+      {
+        "name": "Armored Pincer",
+        "type": "passive",
+        "description": "Immune to damage originating within its forward 90° arc. For area attacks, determine direction from the origin of the effect. Effects without a directional origin deal damage normally. The Skriton may change facing freely during its turn; its facing remains fixed outside its turn."
+      },
+      {
+        "name": "Extra Attack",
+        "type": "passive",
+        "description": "The Skriton may make one Pincer attack and one Tail attack per Action."
+      },
+      {
+        "name": "Pincer",
+        "type": "action",
+        "description": "Melee Weapon Attack. +7 to hit, 10ft reach. Hit: 2d10+5 damage. May only target creatures within its forward 90° arc."
+      },
+      {
+        "name": "Tail",
+        "type": "action",
+        "description": "Melee Weapon Attack. +6 to hit, 15ft reach. Hit: 1d12+4 damage. May target creatures in any direction."
+      }
+    ],
+    "tactics": "Skritons orient their armored pincers toward the greatest immediate threat while using their tails to attack flanking prey. Surround them rather than attempting to overwhelm their frontal immunity."
+  },
+  {
+    "id": "wampa",
+    "encounterPoints": 65,
+    "name": "Wampa",
+    "faction": "Beasts",
+    "size": "Large",
+    "ac": 13,
+    "hp": 60,
+    "speed": "40ft",
+    "str": 20,
+    "dex": 16,
+    "con": 16,
+    "int": 4,
+    "wis": 14,
+    "cha": 6,
+    "traits": [
+      "Beast"
+    ],
+    "actions": [
+      {
+        "name": "Natural Ambusher",
+        "type": "passive",
+        "description": "The Wampa has Advantage on Stealth checks."
+      },
+      {
+        "name": "Extra Attack",
+        "type": "passive",
+        "description": "This creature may attack twice per Action."
+      },
+      {
+        "name": "Rending Claws",
+        "type": "action",
+        "description": "Melee Weapon Attack. +7 to hit, 5ft reach. Hit: 2d8+5 damage."
+      }
+    ],
+    "tactics": "Wampas stalk prey from concealment, favoring isolated targets and relying on devastating attacks rather than prolonged defense."
+  },
+  {
+    "id": "vornskyr",
+    "encounterPoints": 60,
+    "name": "Vornskyr",
+    "faction": "Beasts",
+    "size": "Medium",
+    "ac": 15,
+    "hp": 50,
+    "speed": "45ft",
+    "str": 16,
+    "dex": 18,
+    "con": 14,
+    "int": 4,
+    "wis": 16,
+    "cha": 6,
+    "traits": [
+      "Beast"
+    ],
+    "actions": [
+      {
+        "name": "Extra Attack",
+        "type": "passive",
+        "description": "The Vornskyr may make one Bite attack and one Venomous Tail attack per Action."
+      },
+      {
+        "name": "Bite",
+        "type": "action",
+        "description": "Melee Weapon Attack. +6 to hit, 5ft reach. Hit: 1d8+3 damage."
+      },
+      {
+        "name": "Venomous Tail",
+        "type": "action",
+        "description": "Melee Weapon Attack. +7 to hit, 10ft reach. Hit: 1d6+4 damage. The target must succeed on a DC 14 Constitution saving throw or take an additional 2d6 poison damage."
+      },
+      {
+        "name": "Interrupt",
+        "type": "reaction",
+        "description": "Once per combat. When a hostile creature within 5ft activates an ability, interrupt it, causing the ability to fail before any effects resolve. The triggering Action, Bonus Action, or Reaction and any resources spent are still consumed. Applies to all activated abilities, including Force Abilities, Gadgets and class abilities, but not ordinary weapon attacks, movement or passive features."
+      }
+    ],
+    "tactics": "Vornskyrs close distance quickly and weaken prey with venom. Keep valuable activated abilities out of their immediate reach until Interrupt is spent."
+  },
+  {
+    "id": "gundark",
+    "encounterPoints": 140,
+    "name": "Gundark",
+    "faction": "Beasts",
+    "size": "Large",
+    "ac": 16,
+    "hp": 100,
+    "speed": "50ft",
+    "str": 22,
+    "dex": 16,
+    "con": 20,
+    "int": 5,
+    "wis": 18,
+    "cha": 6,
+    "traits": [
+      "Beast"
+    ],
+    "actions": [
+      {
+        "name": "Keen Senses",
+        "type": "passive",
+        "description": "The Gundark has Advantage on Perception checks."
+      },
+      {
+        "name": "Four-Armed Assault",
+        "type": "passive",
+        "description": "The Gundark may attack four times per Action."
+      },
+      {
+        "name": "Savage Strike",
+        "type": "action",
+        "description": "Melee Weapon Attack. +8 to hit, 10ft reach. Hit: 1d8+6 damage."
+      }
+    ],
+    "tactics": "Gundarks relentlessly pursue prey, relying on speed, reach and repeated attacks. They are particularly dangerous once Enraged."
+  },
+  {
+    "id": "rancor",
+    "encounterPoints": 220,
+    "name": "Rancor",
+    "faction": "Beasts",
+    "size": "Huge",
+    "ac": 17,
+    "hp": 220,
+    "speed": "40ft",
+    "str": 26,
+    "dex": 10,
+    "con": 24,
+    "int": 4,
+    "wis": 14,
+    "cha": 6,
+    "traits": [
+      "Beast",
+      "Boss",
+      "Unrelenting"
+    ],
+    "actions": [
+      {
+        "name": "Extra Attack",
+        "type": "passive",
+        "description": "The Rancor may make two Crushing Claw attacks per Action. It may replace one of these attacks with Sweeping Strike, Grab or Devour, provided the requirements of that special attack are met."
+      },
+      {
+        "name": "Crushing Claw",
+        "type": "action",
+        "description": "Melee Weapon Attack. +10 to hit, 15ft reach. Hit: 2d12+8 damage."
+      },
+      {
+        "name": "Sweeping Strike",
+        "type": "action",
+        "description": "Make a melee attack against every other creature within a 15ft cone. Roll separately against each creature: +10 to hit, 3d8+8 damage on a hit. Creatures hit must succeed on a DC 18 Strength saving throw or fall Prone."
+      },
+      {
+        "name": "Grab",
+        "type": "action",
+        "description": "Melee Weapon Attack. +12 to hit, 15ft reach. Hit: 1d8+8 damage. A Large or smaller creature hit is grabbed. It moves with the Rancor, cannot move independently, and has Disadvantage on attack rolls. The Rancor may hold only one creature at a time and cannot Grab while a creature is swallowed. If the Rancor takes a cumulative 40 damage while holding the target, it releases it immediately. Killing the Rancor also releases the target."
+      },
+      {
+        "name": "Devour",
+        "type": "action",
+        "description": "On the turn following a successful Grab, swallow the grabbed creature for 6d10+8 damage without an additional attack roll. If the Rancor does not Devour it on that turn, release it at the end of the turn. A swallowed creature cannot move independently, attack creatures outside the Rancor or be directly targeted by creatures outside it, but may attack the Rancor from within. At the start of each of the Rancor’s turns, the swallowed creature takes 3d10 damage. If the Rancor takes 40 cumulative damage between its turns while the creature is swallowed, it expels the creature into an adjacent unoccupied space. Killing the Rancor also frees the creature."
+      }
+    ],
+    "tactics": "Rancors use Crushing Claw and Sweeping Strike against prey, and Grab isolated creatures before attempting to Devour them. Rescue grabbed allies immediately. Enrage increases its already devastating offense."
+  },
 ];
 
 export interface EnemyTrait {
@@ -1796,6 +2142,7 @@ export interface EnemyTrait {
 }
 
 export const enemyTraits: EnemyTrait[] = [
+  { id: "beast", name: "Beast", description: "Upon reaching half its maximum HP or less, this creature becomes Enraged for the remainder of combat, losing 2 AC and gaining +2 to attack rolls and damage rolls. Enrage does not end if the creature is healed above half HP." },
   { id: "guerrilla-warfare", name: "Guerrilla Warfare", description: "This creature gains a +2 bonus to Initiative rolls." },
   {
     "id": "imperial",

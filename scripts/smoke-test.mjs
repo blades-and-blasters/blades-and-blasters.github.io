@@ -103,6 +103,17 @@ try {
   assert.equal(talentEntries.length, data.talentTrees.reduce((n,t)=>n+t.tiers.reduce((m,tier)=>m+tier.options.length,0),0));
   for (const t of talentEntries) assert.match(t.href, /^\/classes\/[^/]+\/[^/?]+\?view=talents&talent=/);
   assert.ok(search.searchEntries.filter(e=>e.category==='GM Quick Reference').every(e=>e.href.startsWith('/quick-reference?audience=gm#')));
+  // v0.3.45: beasts use shared canonical data and references.
+  const beasts=data.enemies.filter(e=>e.faction==='Beasts');
+  assert.deepEqual(Object.fromEntries(beasts.map(e=>[e.id,e.encounterPoints])),{'womp-rat':5,gorger:12,nydak:35,mogu:55,skriton:120,wampa:65,vornskyr:60,gundark:140,rancor:220});
+  const beastTrait=data.enemyTraits.find(t=>t.id==='beast');
+  assert.ok(beastTrait.description.includes('losing 2 AC and gaining +2 to attack rolls and damage rolls'));
+  assert.ok(beasts.every(e=>e.traits.includes('Beast')));
+  for(const e of beasts) assert.ok(search.searchEntries.some(x=>x.href===`/enemies?enemy=${e.id}` && x.category==='Enemies'));
+  assert.ok(beasts.find(e=>e.id==='gorger').actions.some(a=>a.name==='Leap Preparation' && a.type==='bonus'));
+  assert.match(beasts.find(e=>e.id==='mogu').actions.find(a=>a.name==='Grab').description,/cumulative 30 damage/);
+  assert.match(beasts.find(e=>e.id==='rancor').actions.find(a=>a.name==='Extra Attack').description,/replace one of these attacks/);
+  assert.match(beasts.find(e=>e.id==='vornskyr').actions.find(a=>a.name==='Interrupt').description,/all activated abilities/);
   // Test GitHub Pages' 404-to-index fallback without a browser or network.
   const script = file => readFileSync(join(root, file), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
   for (const input of ['/classes/jedi-knight/guardian?view=talents&talent=some%20id#section','/gm-quick-reference#environmental-destruction','/search?q=100%25+cover%26exposure','/getting-started?guide=5e#transition-topic-3']) {

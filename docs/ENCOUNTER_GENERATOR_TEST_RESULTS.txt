@@ -1,20 +1,62 @@
+PASS: strict core TypeScript compilation, snapshot parity, EP, equipment, search, canonical references, talent destinations, SPA deep links, planner import/export, clock and persistence smoke checks.
 PASS: UI handler wiring (generate, lock, conflict, alternative preview/accept, stale preview, manual editing, copy, reset). No real browser rendering.
 {
-  "rated": 41,
+  "rated": 50,
   "factions": [
     "Droid Forces",
     "Clones",
     "Galactic Empire",
     "Force Users",
-    "Rebel Alliance"
+    "Rebel Alliance",
+    "Beasts"
   ],
-  "checks": 3719,
-  "valid": 3211,
-  "alternatives": 431,
-  "impossible": 77,
-  "matrix": 2160,
+  "checks": 4963,
+  "valid": 4215,
+  "alternatives": 682,
+  "impossible": 66,
+  "matrix": 2484,
   "randomizedConstraints": 720,
-  "maxMs": 117,
+  "maxMs": 118,
+  "pureChecks": 1043,
+  "mixedFallbacks": 57,
+  "beastVariety": {
+    "Horde": {
+      "unique": 15,
+      "avgCount": 37.9,
+      "species": [
+        "womp-rat",
+        "gorger",
+        "mogu",
+        "wampa"
+      ]
+    },
+    "Mixed": {
+      "unique": 11,
+      "avgCount": 9.65,
+      "species": [
+        "gorger",
+        "nydak",
+        "mogu",
+        "wampa",
+        "vornskyr",
+        "rancor",
+        "womp-rat"
+      ]
+    },
+    "Elite": {
+      "unique": 9,
+      "avgCount": 4.59,
+      "species": [
+        "mogu",
+        "wampa",
+        "vornskyr",
+        "rancor",
+        "womp-rat",
+        "gorger",
+        "nydak"
+      ]
+    }
+  },
   "variety": {
     "Droid Forces": {
       "Horde": {

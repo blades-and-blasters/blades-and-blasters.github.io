@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Shuffle } from "lucide-react";
 import {
-  encounterStyles, encounterTolerance, generateEncounter, generatorFactions, ratedEnemies,
+  availableEncounterStyles, encounterTolerance, generateEncounter, generatorFactions, ratedEnemies,
   type BossPreference, type EncounterStyle, type EnemyCounts, type GenerationResult,
 } from "@/lib/encounterGenerator";
 
@@ -50,12 +50,12 @@ export default function EncounterGenerator({ budget, counts, lockedIds, onApply 
       <h2 className="text-xl font-semibold mb-2"><Shuffle size={18} className="inline mr-2"/>Auto-generate encounter</h2>
       <p className="text-sm text-muted-foreground mb-3">Uses the party's current EP budget. Generates a new roster within ±10% when possible. Lock individual enemy types in the selected roster to keep their exact quantities; all other selections are replaced.</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="text-sm">Faction<select className={field} value={faction} onChange={e => { setFaction(e.target.value); setBosses("automatic"); setFeedback(undefined); }}>{generatorFactions.map(f => <option key={f}>{f}</option>)}</select></label>
-        <label className="text-sm">Composition<select className={field} value={style} onChange={e => {setStyle(e.target.value as EncounterStyle); setFeedback(undefined);}}>{encounterStyles.map(s => <option key={s}>{s}</option>)}</select></label>
+        <label className="text-sm">Faction<select className={field} value={faction} onChange={e => { setFaction(e.target.value); if (!availableEncounterStyles(e.target.value).includes(style)) setStyle("Mixed"); setBosses("automatic"); setFeedback(undefined); }}>{generatorFactions.map(f => <option key={f}>{f}</option>)}</select></label>
+        <label className="text-sm">Composition<select className={field} value={style} onChange={e => {setStyle(e.target.value as EncounterStyle); setFeedback(undefined);}}>{availableEncounterStyles(faction).map(s => <option key={s}>{s}</option>)}</select></label>
         <label className="text-sm">Boss enemies<select className={field} value={bosses} onChange={e => {setBosses(e.target.value as BossPreference); setFeedback(undefined);}}><option value="automatic">Automatic</option><option value="exclude" disabled={!hasNonBoss}>Exclude</option><option value="require" disabled={!hasBoss}>Require at least one</option></select></label>
         <label className="text-sm">Maximum enemies<input type="number" min={1} step={1} className={field} placeholder="Automatic" value={limit} onChange={e => {setLimit(e.target.value); setFeedback(undefined);}} aria-invalid={!validLimit}/></label>
       </div>
-      <p className="text-xs text-muted-foreground mt-2">{styleDescriptions[style]} Composition and doctrine are preferences, not additional EP rules.</p>
+      <p className="text-xs text-muted-foreground mt-2">{faction === "Beasts" ? "Beasts prefer a single species, even in Mixed mode. Different species are generated only when a pure roster cannot meet the EP range and constraints. Command Group is unavailable." : `${styleDescriptions[style]} Composition and doctrine are preferences, not additional EP rules.`}</p>
       <div className="flex flex-wrap items-center gap-3 mt-4">
         <button type="button" className={primary} onClick={generate} disabled={!validLimit || !faction || budget < 1}><Shuffle size={14} className="inline mr-1"/>{result?.status === "success" ? "Regenerate encounter" : "Generate encounter"}</button>
         <span className="text-sm">Target: <strong className="mono">{budget} EP</strong> · Range: <strong className="mono">{minEP}–{maxEP} EP</strong></span>

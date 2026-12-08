@@ -112,5 +112,14 @@ export async function checkEncounterUI(ts, root, generator, data) {
   aria(page,'Lock Jedi Knight quantity for generation').props.onChange(event('',true)); refresh();
   button(page,'Reset roster').props.onClick(); refresh();
   assert.deepEqual(props.counts,{}); assert.deepEqual(props.lockedIds,[]);
+  change(generatorTree,'Faction','Clones');
+  change(generatorTree,'Composition','Command Group');
+  change(generatorTree,'Faction','Beasts');
+  assert.equal(field(generatorTree,'Composition').props.value,'Mixed');
+  assert.ok(!nodes(field(generatorTree,'Composition')).some(n=>n.type==='option' && text(n)==='Command Group'));
+  assert.match(text(generatorTree),/prefer a single species/);
+  click('Generate encounter');
+  assert.equal(Object.keys(props.counts).length,1);
+  assert.equal(data.enemies.find(e=>e.id===Object.keys(props.counts)[0]).faction,'Beasts');
   console.log('PASS: UI handler wiring (generate, lock, conflict, alternative preview/accept, stale preview, manual editing, copy, reset). No real browser rendering.');
 }

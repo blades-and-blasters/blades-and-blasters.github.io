@@ -1,9 +1,10 @@
-// Silhouettes extracted from the four user-supplied faction references.
+// Silhouettes extracted from user-supplied faction references.
 const insignia: Record<string, string> = {
   "Droid Forces": "confederacy",
   "Clones": "republic",
   "Galactic Empire": "empire",
   "Rebel Alliance": "rebel",
+  "Beasts": "beasts",
 };
 export function FactionInsignia({ faction, size = "small" }: { faction: string; size?: "small" | "large" }) {
   const file = insignia[faction];

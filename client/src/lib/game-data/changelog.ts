@@ -14,6 +14,15 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.45",
+    date: "2026-12-07",
+    summary: "Added the Beasts faction and species-aware encounter generation.",
+    changes: [
+      { category: "Enemies", description: "Added Womp Rat (5 EP), Gorger (12), Nydak (35), Mogu (55), Vornskyr (60), Wampa (65), Skriton (120), Gundark (140) and Rancor (220). All have the Beast trait: at half HP, lose 2 AC and gain +2 to attack and damage rolls for the rest of combat." },
+      { category: "Encounter Calculator", description: "Beast generation prioritizes single-species rosters within the existing ±10% tolerance. Mixed-species rosters are a fallback when constraints prevent a pure roster; Command Group is unavailable for Beasts." },
+    ],
+  },
+  {
     version: "0.3.44",
     date: "2026-12-07",
     summary: "Added procedural encounter generation to the Encounter Calculator.",

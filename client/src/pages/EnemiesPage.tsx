@@ -10,7 +10,7 @@ import { enemies, enemyTraits, type Enemy } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
 
 // Preserve the established faction order, but include every faction in the data.
-const preferred = ["Droid Forces", "Clones", "Galactic Empire", "Rebel Alliance", "Force Users"];
+const preferred = ["Droid Forces", "Clones", "Galactic Empire", "Rebel Alliance", "Force Users", "Beasts"];
 const available = [...new Set(enemies.map(e => e.faction))];
 const FACTIONS = [...preferred.filter(f => available.includes(f)), ...available.filter(f => !preferred.includes(f))];
 const FACTION_ACTIVE: Record<string, string> = {
@@ -19,9 +19,11 @@ const FACTION_ACTIVE: Record<string, string> = {
   "Galactic Empire": "border-slate-400/60 bg-slate-400/20 text-slate-300",
   "Rebel Alliance": "border-orange-400/60 bg-orange-400/20 text-orange-300",
   "Force Users": "border-purple-400/60 bg-purple-400/20 text-purple-300",
+  "Beasts": "border-emerald-400/60 bg-emerald-400/20 text-emerald-300",
   "Traits": "border-slate-400/60 bg-slate-400/20 text-slate-300",
 };
 const TRAIT_COLORS: Record<string, string> = {
+  Beast: "text-emerald-400 border-emerald-400/40 bg-emerald-400/10",
   Boss: "text-red-400 border-red-400/40 bg-red-400/10",
   Commander: "text-yellow-400 border-yellow-400/40 bg-yellow-400/10",
   Commando: "text-cyan-400 border-cyan-400/40 bg-cyan-400/10",
@@ -65,6 +67,14 @@ const FACTION_DOCTRINES: Record<string, { title: string; paragraphs: string[] }>
       "Rebel cells are composed of specialists rather than conventional frontline infantry. They rely on reconnaissance, ambushes, prepared demolition charges and concentrated opening attacks. Rocketeers and saboteurs provide anti-vehicle capabilities without Rebel ground combat vehicles.",
       "Rebels are comparatively fragile and lose much of their firepower after expending their limited ordnance. Heavy gunners are uncommon. Cells withdraw once their objective is achieved or an engagement turns against them. Surprise and favorable prepared charge placement can greatly increase the difficulty of an encounter relative to its nominal EP budget.",
       "SpecForce squads combine an Infiltrator, Sniper, Demolitionist and Commander. Each is an independent creature costing 60 EP; the complete four-member squad costs 240 EP. Disrupting their coordination or removing a specialist undermines their available tactics.",
+    ],
+  },
+  "Beasts": {
+    title: "Beast Doctrine",
+    paragraphs: [
+      "Beasts fight instinctively rather than strategically. Most attack the nearest accessible prey; ambush predators may target isolated creatures. They rarely cooperate across species. Favor same-species packs or solitary predators, and use mixed-species encounters only when the circumstances justify them.",
+      "Enraged beasts become more aggressive but easier to hit. Focus fire to avoid leaving several Enraged beasts active at once. Telegraph leaps and grabs, make Skriton facing clear, and give the party a chance to rescue grabbed allies.",
+      "Territorial beasts may fight to the death to defend nests or offspring; hunting predators may retreat when seriously threatened. Consider terrain, Surprise, and access to flanking routes when judging encounter difficulty.",
     ],
   },
   "Force Users": {

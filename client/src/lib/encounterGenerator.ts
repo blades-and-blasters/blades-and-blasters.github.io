@@ -3,6 +3,9 @@ import { encounterProfile, encounterRole } from "./encounterProfiles";
 
 export const encounterStyles = ["Horde", "Mixed", "Elite", "Command Group"] as const;
 export type EncounterStyle = typeof encounterStyles[number];
+export function availableEncounterStyles(faction: string): readonly EncounterStyle[] {
+  return faction === "Beasts" ? ["Horde", "Mixed", "Elite"] : encounterStyles;
+}
 export type BossPreference = "automatic" | "exclude" | "require";
 export type EnemyCounts = Record<string, number>;
 export interface GenerationOptions {
@@ -110,6 +113,7 @@ function describe(counts: EnemyCounts, options: GenerationOptions): GeneratedRos
     if (isBoss(enemy)) bosses += qty;
   }
   const notes: string[] = [];
+  if (options.faction === "Beasts" && Object.keys(counts).length > 1) notes.push("Mixed species: no single-species roster fits the requested range and constraints. Review whether these beasts would plausibly share an encounter; locked quantities are preserved.");
   if (leaders && count - leaders < leaders * encounterProfile(options.faction).commandSupport) notes.push("Commanders have limited subordinate support; review their tactics.");
   if (leaders > 1) notes.push("Multiple commanders: review overlapping command abilities and enemy coordination.");
   if (bosses > 1) notes.push("Multiple Boss enemies: review the combined threat and action economy.");
@@ -125,6 +129,11 @@ function score(roster: GeneratedRoster, options: GenerationOptions, sizeMin: num
   const position = sizeMax === sizeMin ? 0.5 : (roster.count - sizeMin) / (sizeMax - sizeMin);
   const desired = options.style === "Horde" ? 0.9 : options.style === "Elite" ? 0.08 : profile.mixedSize;
   let result = -9 * Math.abs(position - desired) - Math.abs(roster.deviation) * 0.04;
+  if (options.faction === "Beasts") {
+    // Same-species packs are natural; military role diversity is not desirable.
+    const bosses = Object.entries(roster.counts).reduce((n, [id, qty]) => n + (isBoss(byId.get(id)!) ? qty : 0), 0);
+    return result - 12 * (Object.keys(roster.counts).length - 1) - 3 * Math.max(0, bosses - 1);
+  }
   let infantry = 0, leaders = 0, bosses = 0, elites = 0, vehicles = 0;
   const roles = new Set<string>();
   for (const [id, qty] of Object.entries(roster.counts)) {
@@ -174,6 +183,7 @@ export function generateEncounter(options: GenerationOptions, rng: () => number 
   if (!Number.isSafeInteger(budget) || budget < 1 || budget > maxBudget) return impossible(`Target EP must be an integer from 1 to ${maxBudget}.`);
   if (!encounterStyles.includes(options.style) || !["automatic", "exclude", "require"].includes(bosses)) return impossible("Invalid composition or Boss preference.");
   if (!generatorFactions.includes(faction)) return impossible("Choose a faction with rated enemies.");
+  if (!availableEncounterStyles(faction).includes(options.style)) return impossible("Command Group is not available for Beasts.");
   if (maxEnemies !== undefined && (!Number.isSafeInteger(maxEnemies) || maxEnemies < 1)) return impossible("Maximum enemies must be a positive integer.");
   const locked: EnemyCounts = {};
   let lockedEP = 0, lockedCount = 0, lockedBoss = false;
@@ -190,6 +200,33 @@ export function generateEncounter(options: GenerationOptions, rng: () => number 
   const pool = ratedEnemies.filter(e => e.faction === faction && !locked[e.id] && (bosses !== "exclude" || !isBoss(e)));
   if (bosses === "require" && !lockedBoss && !pool.some(isBoss)) return impossible("No eligible Boss is available under these settings.");
   if (!pool.length && !lockedCount) return impossible("No rated enemies match these settings.");
+  // For Beasts, prove pure-species feasibility before sampling any mixed roster.
+  // A locked type has an exact quantity and must never be silently increased.
+  if (faction === "Beasts" && Object.keys(locked).length <= 1) {
+    const pure: GeneratedRoster[] = [];
+    if (lockedCount) {
+      if (lockedEP >= minEP && lockedEP <= maxEP && (bosses !== "require" || lockedBoss)) pure.push(describe(locked, options));
+    } else {
+      for (const e of pool) {
+        if (bosses === "require" && !isBoss(e)) continue;
+        const lo = Math.max(1, Math.ceil(minEP / e.encounterPoints));
+        const hi = Math.min(maxEnemies ?? Infinity, Math.floor(maxEP / e.encounterPoints));
+        for (let n = lo; n <= hi; n++) pure.push(describe({ [e.id]: n }, options));
+      }
+    }
+    if (pure.length) {
+      const sizes = pure.map(r => r.count);
+      const min = Math.min(...sizes), max = Math.max(...sizes);
+      const scores = pure.map(r => score(r, options, min, max));
+      const best = Math.max(...scores);
+      // Normalize by the number of feasible quantities for each species so
+      // cheap species do not dominate merely by having more integer EP matches.
+      const bySpecies = new Map<string, number>();
+      for (const r of pure) { const id = Object.keys(r.counts)[0]; bySpecies.set(id, (bySpecies.get(id) ?? 0) + 1); }
+      const weights = pure.map((r, i) => Math.exp((scores[i] - best) / 1.5) / bySpecies.get(Object.keys(r.counts)[0])!);
+      return { status: "success", roster: weighted(pure, weights, rng), minEP, maxEP };
+    }
+  }
   // A closest feasible total above the target never needs more than one extra
   // maximum-cost enemy beyond the target (or beyond the locked subtotal).
   const biggest = Math.max(0, ...pool.map(e => e.encounterPoints));
@@ -234,7 +271,13 @@ export function generateEncounter(options: GenerationOptions, rng: () => number 
     const key = JSON.stringify(Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)));
     if (!candidates.has(key)) candidates.set(key, describe(counts, options));
   }
-  const rosters = Array.from(candidates.values());
+  let rosters = Array.from(candidates.values());
+  if (faction === "Beasts") {
+    // Within the feasible sampled set, minimize species variety before style.
+    // Outside the EP band, preserve the existing closest-total guarantee.
+    const fewest = Math.min(...rosters.map(r => Object.keys(r.counts).length));
+    rosters = rosters.filter(r => Object.keys(r.counts).length === fewest);
+  }
   const scores = rosters.map(r => score(r, options, sizeMin, sizeMax));
   const best = Math.max(...scores);
   const roster = weighted(rosters, scores.map(s => Math.exp((s - best) / 1.5)), rng);
