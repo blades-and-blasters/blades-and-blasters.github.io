@@ -19,7 +19,7 @@ pnpm check                    # Full application TypeScript check
 node scripts/smoke-test.mjs   # Core logic and data checks, no browser needed
 pnpm build                    # Generate dist/public for GitHub Pages
 pnpm preview                  # Preview the production client
-pnpm start                    # Serve the built site using Express
+pnpm start                    # Preview the built site using Vite
 ```
 
 The GitHub Actions workflow builds from source and publishes `dist/public` on pushes to `main`. The `dist/` directory is generated and ignored; it should not be committed. Build output is not included in this repository. GitHub Actions continues to publish `dist/public`.
@@ -35,6 +35,7 @@ The GitHub Actions workflow builds from source and publishes `dist/public` on pu
 | `client/src/components/operation-planner/` | Planner fields, clock displays, record editors, export dialog |
 | `client/src/lib/operationPlanner.ts` | Planner model, import validation, clocks, exports, EP integration |
 | `client/src/lib/operationPlannerPersistence.ts` | Planner startup storage reads, filenames and file downloads |
+| `client/src/lib/encounterGenerator.ts`, `encounterProfiles.ts` | Procedural roster generation and faction preferences |
 | `client/src/lib/equipmentConfiguration.ts` | Equipment configuration calculations |
 | `client/src/lib/siteSearch.ts` | Search index and ranking |
 | `client/src/lib/ruleSections.ts`, `quickReference.ts`, `glossary.ts` | Core rule presentation and references |
@@ -88,3 +89,7 @@ See `docs/CONSOLIDATION_REPORT.md` for the current cleanup and `docs/history/REF
 - `/rules#skills` contains the skill reference. Download links are also available in Character Creation and Ships, with `/templates` still available.
 - `ruleSections.ts` assembles the canonical combat and core-mechanic reference text; the quick reference and glossary consume those definitions and the domain data. Class resource summaries, guides and adjudication notes remain independently authored when they provide useful context. The game-data snapshot remains unchanged.
 - Run `pnpm test` for the expanded smoke suite, `pnpm check`, and `pnpm build` before deployment.
+
+## Encounter generation
+
+On `/encounter-calculator`, configure the party, select a rated faction and generate a roster. The generator aims for ±10% of the calculated budget; manual editing and copying work as before. Composition preferences are soft, Boss and count restrictions are hard. Lock an enemy type in the selected roster to retain its exact quantity. Unlocked enemies are replaced. If no roster meets the EP band, review the closest feasible alternative before applying it. No changes to EP values or combat rules. See `docs/ENCOUNTER_GENERATOR.md` for algorithm and test details.

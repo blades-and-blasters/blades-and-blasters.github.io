@@ -10,7 +10,8 @@
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
     "format": "prettier --write .",
-    "test": "node scripts/smoke-test.mjs"
+    "test": "node scripts/smoke-test.mjs && node scripts/test-encounter-generator.mjs",
+    "test:encounters": "node scripts/test-encounter-generator.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",

@@ -1830,7 +1830,7 @@ export const enemyTraits: EnemyTrait[] = [
   {
     id: "unrelenting",
     name: "Unrelenting",
-    description: "After losing a turn to Stunned or Confused, the creature immediately recovers from both conditions and cannot be affected by either condition again until the end of its next turn.",
+    description: "After losing a turn to Stunned, the creature immediately recovers from Stunned and cannot be Stunned again until the end of its next turn.",
   },
   {
     id: "fast",

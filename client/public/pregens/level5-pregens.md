@@ -1,5 +1,5 @@
 # Blades & Blasters — Level 5 pregenerated characters
-**Rules baseline:** prepared v0.3.29 `gameData.ts`; character-creation guide from public repository; v0.3.22 RulesPage for unchanged core rules.
+**Rules baseline:** prepared v0.3.29 `gameData.ts`; character-creation guide from public repository; v0.3.22 RulesPage for unchanged core rules. Shadow mental abilities updated for v0.3.43.
 
 All characters are level 5, PB +3, 5 Hit Dice, full HP, zero Exhaustion, no current conditions. Fixed example starting array 16, 15, 14, 13, 12, 10 (possible 4d6-drop-lowest outcomes, not a new character-creation rule); each spends its level 4 ASI and one Tier 1 Talent. HP uses maximum first die, rounded-up average thereafter. Starting packages and 1,500 credits only; no assumed campaign earnings or mods. Supplies assumed fully resupplied (5 per character). Field Kit includes Commlink, Flashlight, 50ft Fibercord, Bacta Patch and normal clothes. Each purchased Bacta Patch is additional to that one. Conditional bonuses are not baked into ordinary attacks or Initiative. Soresu and Charming Rogue are included in listed base AC. Companion HP / unspecified companion attack resolution and ambiguous offhand or Gadget save conventions require GM confirmation; no new rules are implied. Sniper optionally receives a loaned rifle from GM, not bought from starting funds. Sith characters are faction-neutral concepts and may need a different campaign premise than The Fall.
 
@@ -268,7 +268,7 @@ After each Long Rest, start with 5 Focus and 5 Impulse. Whenever you spend Focus
 
 **Walking the Edge (L3).** While Focus and Impulse are equal, you are Centered and gain 10ft of movement. Reaching 0 Focus prevents you from using Force Points. Reaching 0 Impulse gives you Disadvantage on Lightsaber attacks.
 
-**Focus Abilities (L3).** Blanken Mind (2 Focus): As an Action, alter a creature's memories from the past 15 minutes and prevent it from forming new memories for up to 15 minutes. The target may make a Wisdom saving throw to resist; on a Critical Failure, it becomes Mindbroken.
+**Focus Abilities (L3).** Blanken Mind (2 Focus): As an Action, alter a creature's memories from the past 15 minutes and prevent it from forming new memories for up to 15 minutes. The target may make a Wisdom saving throw to resist; on a Critical Failure, the intended effect succeeds, but the target also loses its memories from the 15 minutes immediately preceding the normal memory alteration window.
 
 Cloak of Shadows (3 Focus): Become Invisible for one minute. Attacking or using an ability ends this effect.
 
@@ -276,7 +276,7 @@ Ghost (1 Focus): As a Bonus Action, for one minute you may move through enemy sp
 
 Dampened Field (1 Focus): As an Action, silence all sound within 5ft of you for one minute.
 
-Shroud Minds (2 Focus): As an Action, up to three enemies within 10ft must make a Wisdom saving throw. On a failure, they become Confused for three turns. At the start of each of their turns, they may repeat the saving throw.
+Shroud Minds (2 Focus): As an Action, up to three enemies within 10ft must make a Wisdom saving throw. On a failure, they become Disoriented for three turns. At the start of each of their turns, they may repeat the saving throw, ending the condition on a success.
 
 **Impulse Abilities (L3).** Driven Strike (1 Impulse): Add 1d8 to the damage roll of your next attack.
 

@@ -31,7 +31,7 @@ try {
   }
   compile([snapshot], join(temp, 'snapshot'));
   const out = join(temp, 'modules');
-  compile(['gameData.ts', 'equipmentConfiguration.ts', 'siteSearch.ts', 'operationPlanner.ts', 'operationPlannerPersistence.ts'].map(f => join(source, f)), out);
+  compile(['gameData.ts', 'equipmentConfiguration.ts', 'siteSearch.ts', 'operationPlanner.ts', 'operationPlannerPersistence.ts', 'pregeneratedCharacters.ts'].map(f => join(source, f)), out);
   const data = require(join(out, 'gameData.js'));
   const flat = require(join(temp, 'snapshot/gameData.snapshot.js'));
   assert.deepEqual(Object.keys(data).sort(), Object.keys(flat).sort());
@@ -68,6 +68,33 @@ try {
   for (const condition of rules.conditionDefinitions) {
     assert.ok(player.find(s => s.id === 'conditions').body.includes(condition.description));
     assert.equal(glossary.find(g => g.term === condition.name).definition, condition.description);
+  }
+  // v0.3.43: mental conditions and ability-specific critical failures.
+  assert.equal(data.conditions.length, 6);
+  const disoriented = data.conditions.find(c => c.name === 'Disoriented');
+  assert.ok(disoriented.description.includes('either move willingly or take an Action'));
+  assert.ok(disoriented.description.includes('cannot take Bonus Actions or Reactions'));
+  assert.ok(disoriented.description.includes('Forced movement is unaffected'));
+  assert.ok(!data.conditions.some(c => /^(Confused|Mindbroken)$/.test(c.name)));
+  assert.ok(search.searchEntries.some(e => e.category === 'Conditions' && e.href === '/rules#condition-disoriented'));
+  assert.ok(!glossary.some(g => /^(Confused|Mindbroken)$/.test(g.term)));
+  const mental = id => data.forceAbilities.find(a => a.id === id).description;
+  assert.match(mental('mind-probe'), /incomplete fragments of it and cannot attempt to Mind Probe them again for one day/);
+  assert.match(mental('dominate-will'), /does not receive another saving throw until it takes damage/);
+  assert.match(mental('viral-madness'), /becomes Disoriented/);
+  const shadow = data.classes.flatMap(c => c.subclasses).find(s => s.id === 'shadow');
+  const focus = shadow.features.find(f => f.name === 'Focus Abilities').description;
+  const pregen = require(join(out, 'pregeneratedCharacters.js')).pregeneratedCharacters.find(c => c.id === 'shadow');
+  const pregenText = pregen.sections.flatMap(s => s.lines).join('\n');
+  const markdownPregen = readFileSync(join(root, 'client/public/pregens/level5-pregens.md'), 'utf8');
+  for (const text of [focus, pregenText, markdownPregen]) {
+    assert.ok(text.includes('the target also loses its memories from the 15 minutes immediately preceding the normal memory alteration window'));
+    assert.ok(text.includes('they become Disoriented for three turns'));
+    assert.doesNotMatch(text, /\b(?:Confused|Mindbroken)\b/);
+  }
+  assert.match(data.enemyTraits.find(t => t.id === 'unrelenting').description, /After losing a turn to Stunned,/);
+  for (const name of ['classes','force-abilities','enemies','guides','rules']) {
+    assert.doesNotMatch(readFileSync(join(source, 'game-data', name + '.ts'), 'utf8'), /\b(?:Confused|Mindbroken)\b/);
   }
   for (const property of data.weaponProperties) assert.ok(player.find(s => s.id === 'weapon-properties').body.includes(property.description));
   for (const trait of data.enemyTraits) assert.ok(gm.find(s => s.id === 'enemy-traits').body.includes(trait.description));

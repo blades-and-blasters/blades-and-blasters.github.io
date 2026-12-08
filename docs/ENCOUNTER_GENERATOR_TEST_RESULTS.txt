@@ -1,0 +1,109 @@
+PASS: UI handler wiring (generate, lock, conflict, alternative preview/accept, stale preview, manual editing, copy, reset). No real browser rendering.
+{
+  "rated": 41,
+  "factions": [
+    "Droid Forces",
+    "Clones",
+    "Galactic Empire",
+    "Force Users",
+    "Rebel Alliance"
+  ],
+  "checks": 3719,
+  "valid": 3211,
+  "alternatives": 431,
+  "impossible": 77,
+  "matrix": 2160,
+  "randomizedConstraints": 720,
+  "maxMs": 117,
+  "variety": {
+    "Droid Forces": {
+      "Horde": {
+        "unique": 32,
+        "avgCount": 22.36,
+        "commanderShare": 0.46
+      },
+      "Mixed": {
+        "unique": 48,
+        "avgCount": 14.36,
+        "commanderShare": 0.72
+      },
+      "Elite": {
+        "unique": 38,
+        "avgCount": 5.56,
+        "commanderShare": 0.6
+      },
+      "Command Group": {
+        "unique": 44,
+        "avgCount": 14.62,
+        "commanderShare": 1
+      }
+    },
+    "Clones": {
+      "Horde": {
+        "unique": 35,
+        "avgCount": 9.38,
+        "commanderShare": 0.64
+      },
+      "Mixed": {
+        "unique": 47,
+        "avgCount": 5.52,
+        "commanderShare": 0.46
+      },
+      "Elite": {
+        "unique": 32,
+        "avgCount": 3.62,
+        "commanderShare": 0.36
+      },
+      "Command Group": {
+        "unique": 44,
+        "avgCount": 5.92,
+        "commanderShare": 1
+      }
+    },
+    "Galactic Empire": {
+      "Horde": {
+        "unique": 44,
+        "avgCount": 11.24,
+        "commanderShare": 0.56
+      },
+      "Mixed": {
+        "unique": 50,
+        "avgCount": 7.04,
+        "commanderShare": 0.68
+      },
+      "Elite": {
+        "unique": 44,
+        "avgCount": 3.52,
+        "commanderShare": 0.44
+      },
+      "Command Group": {
+        "unique": 45,
+        "avgCount": 6.94,
+        "commanderShare": 1
+      }
+    },
+    "Rebel Alliance": {
+      "Horde": {
+        "unique": 47,
+        "avgCount": 11.62,
+        "commanderShare": 0.34
+      },
+      "Mixed": {
+        "unique": 50,
+        "avgCount": 7.34,
+        "commanderShare": 0.66
+      },
+      "Elite": {
+        "unique": 46,
+        "avgCount": 5.38,
+        "commanderShare": 0.36
+      },
+      "Command Group": {
+        "unique": 49,
+        "avgCount": 7.18,
+        "commanderShare": 1
+      }
+    }
+  }
+}
+PASS: exact reachability vs independent oracle, EP tolerance, faction, bosses, locks, count limits, seeded determinism, variety and style preferences.

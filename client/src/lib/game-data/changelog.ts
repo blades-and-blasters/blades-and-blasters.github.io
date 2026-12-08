@@ -14,6 +14,25 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.44",
+    date: "2026-12-07",
+    summary: "Added procedural encounter generation to the Encounter Calculator.",
+    changes: [
+      { category: "Website", description: "Generate faction-specific rosters within ±10% of the party EP budget. Supports Horde, Mixed, Elite and Command Group preferences, Boss restrictions, optional enemy-count limits, and locked enemy quantities. Offers the closest feasible alternative for explicit approval when the target range is impossible. Existing EP values and combat rules are unchanged." },
+    ],
+  },
+  {
+    version: "0.3.43",
+    date: "2026-12-05",
+    summary: "Simplified mental control conditions and made critical failures ability-specific.",
+    changes: [
+      { category: "Conditions", description: "Replaced Confused with Disoriented: choose between voluntary movement and an Action; no Bonus Actions or Reactions. Forced movement is unaffected. Removed Mindbroken." },
+      { category: "Shadow", description: "Shroud Minds now inflicts Disoriented; Blanken Mind's critical failure retains the intended effect but erases an additional 15 minutes of memories preceding the normal window." },
+      { category: "Force Abilities", description: "Viral Madness now inflicts Disoriented. Mind Probe's critical failure yields incomplete fragments instead of the chosen information and prevents another attempt for one day. Dominate Will retains its existing critical-failure restriction on repeat saves until damage is taken." },
+      { category: "Enemy Traits", description: "Unrelenting now applies only to Stunned." },
+    ],
+  },
+  {
     version: "0.3.42",
     date: "2026-12-05",
     summary: "Added collapsible operation-wide clocks.",

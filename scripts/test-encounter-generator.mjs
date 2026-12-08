@@ -1,0 +1,150 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { performance } from 'node:perf_hooks';
+import { checkEncounterUI } from './encounter-ui-check.mjs';
+const require = createRequire(import.meta.url);
+const ts = require('typescript');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const temp = mkdtempSync(join(tmpdir(), 'bb-generator-'));
+try {
+  const program = ts.createProgram([join(root, 'client/src/lib/encounterGenerator.ts')], {
+    target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, strict: true,
+    lib: ['lib.es2022.d.ts', 'lib.dom.d.ts'], types: [], skipLibCheck: true, noEmitOnError: true, outDir: temp,
+  });
+  const emit = program.emit();
+  const diagnostics = [...ts.getPreEmitDiagnostics(program), ...emit.diagnostics];
+  if (diagnostics.length) throw new Error(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
+    getCanonicalFileName: f => f, getCurrentDirectory: () => root, getNewLine: () => '\n',
+  }));
+  const { generateEncounter, generatorFactions, ratedEnemies, encounterStyles, encounterTolerance } = require(join(temp, 'encounterGenerator.js'));
+  const { enemies, calculateEncounterBudget, encounterDifficulties } = require(join(temp, 'game-data/enemies.js'));
+  const enemyMap = new Map(enemies.map(e => [e.id, e]));
+  const boss = e => e.traits.includes('Boss');
+  const seeded = seed => () => { seed = (Math.imul(1664525, seed) + 1013904223) >>> 0; return seed / 2**32; };
+  const base = { budget: 125, faction: 'Droid Forces', style: 'Mixed', bosses: 'automatic' };
+  let checks = 0, valid = 0, alternatives = 0, impossible = 0, maxMs = 0;
+  function check(options, seed = 1) {
+    const frozen = Object.freeze({ ...options, locked: Object.freeze({ ...options.locked }) });
+    const start = performance.now();
+    const result = generateEncounter(frozen, seeded(seed));
+    maxMs = Math.max(maxMs, performance.now() - start);
+    checks++;
+    if (result.status === 'impossible') { impossible++; assert.ok(result.reason); return result; }
+    const { roster } = result;
+    let spent = 0, count = 0, bosses = 0;
+    for (const [id, qty] of Object.entries(roster.counts)) {
+      const e = enemyMap.get(id);
+      assert.ok(e && Number.isInteger(e.encounterPoints) && e.encounterPoints > 0);
+      assert.equal(e.faction, options.faction);
+      assert.ok(Number.isSafeInteger(qty) && qty > 0);
+      spent += qty * e.encounterPoints; count += qty; if (boss(e)) bosses += qty;
+    }
+    assert.equal(spent, roster.spent); assert.equal(count, roster.count); assert.ok(count > 0);
+    assert.ok(Math.abs(roster.deviation - (spent - options.budget) * 100 / options.budget) < 1e-9);
+    if (options.maxEnemies !== undefined) assert.ok(count <= options.maxEnemies);
+    if (options.bosses === 'exclude') assert.equal(bosses, 0);
+    if (options.bosses === 'require') assert.ok(bosses > 0);
+    for (const [id, qty] of Object.entries(options.locked ?? {})) if (qty) assert.equal(roster.counts[id], qty);
+    const within = spent * 10 >= options.budget * 9 && spent * 10 <= options.budget * 11;
+    assert.equal(result.status === 'success', within);
+    if (within) valid++; else alternatives++;
+    return result;
+  }
+  // Independent integer DP: minimum count needed for each EP/boss state.
+  function oracle(options) {
+    let spent = 0, count = 0, hasBoss = false;
+    const locked = options.locked ?? {};
+    for (const [id, qty] of Object.entries(locked)) {
+      if (!qty) continue;
+      const e = enemyMap.get(id);
+      if (!e || !e.encounterPoints || e.faction !== options.faction || (options.bosses === 'exclude' && boss(e))) return null;
+      spent += qty * e.encounterPoints; count += qty; hasBoss ||= boss(e);
+    }
+    const pool = ratedEnemies.filter(e => e.faction === options.faction && !locked[e.id] && (options.bosses !== 'exclude' || !boss(e)));
+    const remaining = (options.maxEnemies ?? Infinity) - count;
+    if (remaining < 0) return null;
+    const cap = Math.max(0, Math.floor(options.budget * 11 / 10) - spent) + Math.max(0, ...pool.map(e => e.encounterPoints));
+    const dp = Array.from({length: cap+1}, () => [Infinity, Infinity]);
+    dp[0][Number(hasBoss)] = 0;
+    let best = Infinity, within = false;
+    for (let ep = 0; ep <= cap; ep++) for (let b = 0; b <= 1; b++) {
+      const n = dp[ep][b];
+      if (!Number.isFinite(n) || n > remaining) continue;
+      if (count+n > 0 && (options.bosses !== 'require' || b)) {
+        const total = ep + spent;
+        best = Math.min(best, Math.abs(total - options.budget));
+        if (total * 10 >= options.budget * 9 && total * 10 <= options.budget * 11) within = true;
+      }
+      if (n === remaining) continue;
+      for (const e of pool) {
+        const next = ep + e.encounterPoints, flag = Number(Boolean(b) || boss(e));
+        if (next <= cap) dp[next][flag] = Math.min(dp[next][flag], n+1);
+      }
+    }
+    return Number.isFinite(best) ? { within, best } : null;
+  }
+  function compare(options, seed) {
+    const reference = oracle(options), result = check(options, seed);
+    if (!reference) assert.equal(result.status, 'impossible');
+    else if (reference.within) assert.equal(result.status, 'success');
+    else {
+      assert.equal(result.status, 'outside-range');
+      assert.equal(Math.abs(result.roster.spent - options.budget), reference.best);
+    }
+    return result;
+  }
+  assert.deepEqual(encounterTolerance(125), { minEP: 113, maxEP: 137 });
+  assert.deepEqual(encounterTolerance(100), { minEP: 90, maxEP: 110 });
+  assert.equal(compare({...base, budget: 100, faction: 'Force Users'}).roster.spent, 150);
+  assert.equal(compare({...base, budget: 100, faction: 'Force Users', bosses: 'exclude'}).status, 'impossible');
+  assert.equal(compare({...base, budget: 136, faction: 'Force Users', maxEnemies: 1}).roster.spent, 150);
+  assert.equal(compare({...base, budget: 137, faction: 'Force Users', maxEnemies: 1}).status, 'success');
+  assert.equal(compare({...base, locked: {'clone-trooper': 1}}).status, 'impossible');
+  assert.equal(compare({...base, bosses:'exclude', locked: {'st-x-super-tactical-droid': 1}}).status, 'impossible');
+  assert.equal(compare({...base, maxEnemies: 1, locked: {'b1-battle-droid': 2}}).status, 'impossible');
+  assert.equal(compare({...base, budget: 10, locked: {'b1-battle-droid': 2}}).roster.spent, 16);
+  assert.equal(compare({...base, bosses:'require', maxEnemies: 1, locked: {'b1-battle-droid': 1}}).status, 'impossible');
+  assert.equal(compare({...base, maxEnemies: 1, locked: {'b2-super-battle-droid': 1}}).roster.spent, 22);
+  for (const invalid of [0, -1, 1.5, NaN, Infinity, 2161]) assert.equal(check({...base, budget: invalid}).status, 'impossible');
+  assert.equal(check({...base, maxEnemies: 0}).status, 'impossible');
+  assert.equal(check({...base, locked: {'b1-battle-droid': -2}}).status, 'impossible');
+  assert.equal(check({...base, locked: {'not-an-enemy': 1}}).status, 'impossible');
+  assert.deepEqual(generateEncounter(base, seeded(42)), generateEncounter(base, seeded(42)));
+  let matrix = 0;
+  for (let level = 1; level <= 18; level++) for (const diff of encounterDifficulties) for (const faction of generatorFactions) for (const style of encounterStyles) {
+    compare({ budget: calculateEncounterBudget(Array(4).fill(level), diff.percent), faction, style, bosses: 'automatic' }, ++matrix);
+  }
+  const random = seeded(20261207);
+  for (let i = 0; i < 720; i++) {
+    const faction = generatorFactions[i % generatorFactions.length];
+    const pool = ratedEnemies.filter(e => e.faction === faction);
+    const levels = Array.from({ length: 1+Math.floor(random()*12) }, () => 1+Math.floor(random()*18));
+    compare({ budget: calculateEncounterBudget(levels, encounterDifficulties[i % 6].percent), faction,
+      style: encounterStyles[i % 4], bosses: ['automatic','exclude','require'][Math.floor(random()*3)],
+      maxEnemies: i % 3 === 0 ? undefined : 1+Math.floor(random()*20),
+      locked: i % 4 === 0 ? {[pool[Math.floor(random()*pool.length)].id]: 1+Math.floor(random()*3)} : {} }, i+3333);
+  }
+  for (const faction of generatorFactions) for (const style of encounterStyles) compare({ ...base, faction, style, budget: 2160 }, 42);
+  const key = r => JSON.stringify(Object.entries(r.counts).sort());
+  const variety = {};
+  for (const faction of generatorFactions.filter(f=>f !== 'Force Users')) {
+    const results = {};
+    for (const style of encounterStyles) {
+      const rosters = Array.from({length: 50}, (_,i) => check({...base, faction, style, budget: 200}, i+8000).roster);
+      const unique = new Set(rosters.map(key)).size;
+      assert.ok(unique >= 5, `${faction} ${style} variety: ${unique}`);
+      results[style] = { unique, avgCount: rosters.reduce((a,r)=>a+r.count,0)/50,
+        commanderShare: rosters.filter(r=>Object.keys(r.counts).some(id=>enemyMap.get(id).traits.includes('Commander'))).length/50 };
+    }
+    assert.ok(results.Horde.avgCount > results.Mixed.avgCount && results.Mixed.avgCount > results.Elite.avgCount, JSON.stringify(results));
+    assert.ok(results['Command Group'].commanderShare >= 0.8, JSON.stringify(results));
+    variety[faction] = results;
+  }
+  await checkEncounterUI(ts, root, require(join(temp, 'encounterGenerator.js')), require(join(temp, 'game-data/enemies.js')));
+  console.log(JSON.stringify({ rated: ratedEnemies.length, factions: generatorFactions, checks, valid, alternatives, impossible, matrix, randomizedConstraints:720, maxMs:Math.round(maxMs), variety }, null, 2));
+  console.log('PASS: exact reachability vs independent oracle, EP tolerance, faction, bosses, locks, count limits, seeded determinism, variety and style preferences.');
+} finally { rmSync(temp, { recursive: true, force: true }); }

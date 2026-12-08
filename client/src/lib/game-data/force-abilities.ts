@@ -198,7 +198,7 @@ export const forceAbilities: ForceAbility[] = [
     actionType: "Action",
     range: "Touch",
     description:
-      "Attempt to read the mind of a restrained, unconscious, or willing creature. After one minute, if the creature is not willing, make a contested Wisdom check against their Wisdom saving throw. On a success, read the creature's mind and learn one piece of information of your choosing. On a failure, be ejected from their mind and become unable to attempt to Mind Probe them for one day. If your target critically fails their saving throw, they become Mindbroken.",
+      "Attempt to read the mind of a restrained, unconscious, or willing creature. After one minute, if the creature is not willing, make a contested Wisdom check against their Wisdom saving throw. On a success, read the creature's mind and learn one piece of information of your choosing. On a failure, be ejected from their mind and become unable to attempt to Mind Probe them for one day. If your target critically fails their saving throw, instead of learning the chosen piece of information, you receive only incomplete fragments of it and cannot attempt to Mind Probe them again for one day.",
     tags: ["Mental", "Information"],
   },
   {
@@ -242,7 +242,7 @@ export const forceAbilities: ForceAbility[] = [
     actionType: "Action",
     range: "30ft",
     description:
-      "Attempt to control a creature within 30ft. The target must make a Wisdom saving throw or become controlled for up to one minute. The target may repeat the saving throw at the end of each of its turns. If they critically fail their saving throw, the target does not receive another saving throw until it takes damage, and they become Mindbroken.",
+      "Attempt to control a creature within 30ft. The target must make a Wisdom saving throw or become controlled for up to one minute. The target may repeat the saving throw at the end of each of its turns. If they critically fail their saving throw, the target does not receive another saving throw until it takes damage.",
     tags: ["Mental", "Control", "Concentration", "Dark Side"],
   },
   {
@@ -317,7 +317,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "5 Force Points",
     actionType: "Action",
     range: "30ft",
-    description: "A creature within 30ft makes a Wisdom saving throw. On a failure, it becomes Confused for up to one minute. At the end of each of its turns, it repeats the saving throw. On a failure, each creature within 10ft must make a Wisdom saving throw or become affected by Viral Madness. On a success, the creature is no longer Confused and becomes immune to Viral Madness for 1 hour.",
+    description: "A creature within 30ft makes a Wisdom saving throw. On a failure, it becomes Disoriented for up to one minute. At the end of each of its turns, it repeats the saving throw. On a failure, each creature within 10ft must make a Wisdom saving throw or become affected by Viral Madness. On a success, the creature is no longer Disoriented and becomes immune to Viral Madness for 1 hour.",
     tags: ["Mental", "Control", "Concentration", "AOE", "Dark Side"],
   },
   {

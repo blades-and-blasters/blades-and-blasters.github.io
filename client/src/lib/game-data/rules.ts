@@ -5,12 +5,8 @@ export interface Condition {
 
 export const conditions: Condition[] = [
   {
-    name: "Confused",
-    description: "On each of its turns, the target rolls a d10 to determine behavior: 1 — moves in a random direction; 2–6 — takes no action and uses all movement to move in a random direction; 7–8 — makes a melee attack against a randomly determined creature within reach, or does nothing if no creature is in reach; 9–10 — acts normally.",
-  },
-  {
-    name: "Mindbroken",
-    description: "The target's mind is damaged for 1d4 days. It has Disadvantage on Wisdom saving throws and cannot have its mind read.",
+    name: "Disoriented",
+    description: "A Disoriented creature may either move willingly or take an Action on its turn, but not both. It cannot take Bonus Actions or Reactions. Forced movement is unaffected.",
   },
   {
     name: "Frozen",

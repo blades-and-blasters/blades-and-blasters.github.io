@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import EncounterGenerator from "@/components/EncounterGenerator";
+import type { EnemyCounts } from "@/lib/encounterGenerator";
 import { Crosshair, Minus, Plus, Copy, RotateCcw } from "lucide-react";
 import { enemies, encounterDifficulties, encounterPointsForLevel, calculateEncounterBudget } from "@/lib/gameData";
 
@@ -14,7 +16,8 @@ export default function EncounterCalculatorPage() {
   const [levels, setLevels] = useState<number[]>([5, 5, 5, 5, 5]);
   const [mixed, setMixed] = useState(false);
   const [percent, setPercent] = useState(100);
-  const [counts, setCounts] = useState<Record<string, number>>({});
+  const [counts, setCounts] = useState<EnemyCounts>({});
+  const [lockedIds, setLockedIds] = useState<string[]>([]);
   const [faction, setFaction] = useState("all");
   const [search, setSearch] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
@@ -38,6 +41,7 @@ export default function EncounterCalculatorPage() {
 
   function changeCount(id: string, delta: number) {
     setCounts(previous => ({ ...previous, [id]: Math.max(0, (previous[id] ?? 0) + delta) }));
+    if ((counts[id] ?? 0) + delta <= 0) setLockedIds(previous => previous.filter(locked => locked !== id));
     setCopyStatus("");
   }
   function changeSize(size: number) {
@@ -91,6 +95,9 @@ export default function EncounterCalculatorPage() {
           <p className="text-xs text-muted-foreground mt-2">Large formations of inexpensive enemies can be particularly dangerous. Three consecutive Standard encounters without opportunities for recovery constitute a dangerous operation; four carry a substantial risk of character death.</p>
         </section>
       </div>
+      <EncounterGenerator budget={budget} counts={counts} lockedIds={lockedIds} onApply={(roster, generatedFaction) => {
+        setCounts(roster); setFaction(generatedFaction); setSearch(""); setCopyStatus("");
+      }} />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start">
         <section className={panelClass} aria-label="Available enemies">
           <h2 className="text-xl font-semibold mb-3">Enemy catalogue</h2>
@@ -104,10 +111,10 @@ export default function EncounterCalculatorPage() {
         </section>
         <section className={`${panelClass} xl:sticky xl:top-4`} aria-label="Selected encounter">
           <h2 className="text-xl font-semibold mb-3">Selected encounter</h2>
-          {selected.length===0 && <p className="text-sm text-muted-foreground mb-4">Add enemies from the catalogue to begin.</p>}
-          {selected.map(enemy => <div key={enemy.id} className="flex items-center justify-between gap-2 border-t border-border py-3 text-sm"><div className="min-w-0"><span className="font-medium">{counts[enemy.id]} × {enemy.name}</span><p className="text-xs text-muted-foreground">{enemy.encounterPoints} EP each</p></div><div className="flex items-center gap-2 shrink-0"><span className="mono">{format((enemy.encounterPoints??0)*counts[enemy.id])} EP</span><button type="button" className={buttonClass} onClick={()=>changeCount(enemy.id,-1)} aria-label={`Remove one ${enemy.name}`}><Minus size={14}/></button></div></div>)}
+          {selected.length===0 && <p className="text-sm text-muted-foreground mb-4">Add enemies from the catalogue or generate an encounter to begin.</p>}
+          {selected.map(enemy => <div key={enemy.id} className="flex items-center justify-between gap-2 border-t border-border py-3 text-sm"><div className="min-w-0"><span className="font-medium">{counts[enemy.id]} × {enemy.name}</span><p className="text-xs text-muted-foreground">{enemy.encounterPoints} EP each</p><label className="flex items-center gap-1 text-xs text-muted-foreground mt-1"><input type="checkbox" checked={lockedIds.includes(enemy.id)} onChange={e => setLockedIds(previous => e.target.checked ? [...previous, enemy.id] : previous.filter(id => id !== enemy.id))} aria-label={`Lock ${enemy.name} quantity for generation`}/> Lock for generation</label></div><div className="flex items-center gap-2 shrink-0"><span className="mono">{format((enemy.encounterPoints??0)*counts[enemy.id])} EP</span><button type="button" className={buttonClass} onClick={()=>changeCount(enemy.id,-1)} aria-label={`Remove one ${enemy.name}`}><Minus size={14}/></button></div></div>)}
           <div className="flex justify-between font-semibold border-t border-border py-3"><span>Total</span><span className="mono">{format(spent)} EP</span></div>
-          <div className="flex flex-wrap gap-2"><button type="button" className={buttonClass} onClick={()=>{setCounts({});setCopyStatus("");}} disabled={selected.length===0}><RotateCcw size={14} className="inline mr-1"/>Reset roster</button><button type="button" className="rounded-md bg-primary text-primary-foreground px-3 py-2 text-sm font-semibold disabled:opacity-40" onClick={copyEncounter} disabled={selected.length===0}><Copy size={14} className="inline mr-1"/>Copy encounter</button></div>
+          <div className="flex flex-wrap gap-2"><button type="button" className={buttonClass} onClick={()=>{setCounts({});setLockedIds([]);setCopyStatus("");}} disabled={selected.length===0}><RotateCcw size={14} className="inline mr-1"/>Reset roster</button><button type="button" className="rounded-md bg-primary text-primary-foreground px-3 py-2 text-sm font-semibold disabled:opacity-40" onClick={copyEncounter} disabled={selected.length===0}><Copy size={14} className="inline mr-1"/>Copy encounter</button></div>
           <p className="text-xs text-muted-foreground mt-2" role="status">{copyStatus}</p>
           {copyStatus.startsWith("Clipboard unavailable") && <textarea readOnly aria-label="Encounter text" value={summary} onFocus={e=>e.currentTarget.select()} className={`${selectClass} mt-2 min-h-40`} />}
           <p className="text-xs text-muted-foreground mt-4">The roster is temporary and resets when you leave this page. Copy it to keep it in your GM notes.</p>
