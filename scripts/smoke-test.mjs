@@ -131,6 +131,17 @@ try {
   assert.equal(turret.speed,'0ft');assert.match(turret.actions.find(a=>a.name==='Limited Firing Arc').description,/fixed 90° firing arc/);
   assert.match(turret.actions.find(a=>a.name==='Target Tracking').description,/\+2 to attack rolls/);
   for(const e of security) assert.ok(search.searchEntries.some(x=>x.href===`/enemies?enemy=${e.id}` && x.category==='Enemies'));
+  // v0.3.48: speeder cover, mounting and transport share canonical wording.
+  const speederRule = title => data.speederRules.find(r => r.title === title).description;
+  assert.match(speederRule('Operating a speeder'), /Mounting or dismounting a speeder requires a Bonus Action/);
+  assert.match(speederRule('Operating a speeder'), /pilot may use an Action to move the speeder/);
+  assert.match(speederRule('Damage and destruction'), /Occupants have Half Cover/);
+  assert.equal(speederRule('Starship transport'), data.speederTransportRule);
+  assert.match(data.speederTransportRule, /Light Freighter or larger starship without requiring a Cargo Bay or using additional Module Slots/);
+  for (const phrase of ['dismounting', 'Occupants have Half Cover', 'Light Freighter or larger starship']) {
+    assert.ok(search.searchEntries.some(e => e.href === '/speeders' && e.body.includes(phrase)));
+  }
+  assert.match(readFileSync(join(root, 'client/src/pages/ShipsPage.tsx'), 'utf8'), /\[shipRules\.moduleInstallation,speederTransportRule,/);
   // Test GitHub Pages' 404-to-index fallback without a browser or network.
   const script = file => readFileSync(join(root, file), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
   for (const input of ['/classes/jedi-knight/guardian?view=talents&talent=some%20id#section','/gm-quick-reference#environmental-destruction','/search?q=100%25+cover%26exposure','/getting-started?guide=5e#transition-topic-3']) {
@@ -162,6 +173,70 @@ try {
   assert.equal(persistence.CLOCK_PANEL_KEY, 'bb.operation-planner.clock-panel');
   assert.equal(planner.STORAGE_KEY, 'bb.operation-planner.v1');
   assert.equal(persistence.filename('Operation: Test!'), 'Operation-Test');
+  // Starter operations: first visit, migration, reload, removal and corrupt storage.
+  const tutorialModule = require(join(out, 'operationPlannerWalkthrough.js'));
+  let raw = null;
+  const storage = { getItem: key => { assert.equal(key, planner.STORAGE_KEY); return raw; } };
+  const originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage });
+  try {
+    const first = persistence.initialLibrary();
+    assert.equal(first.needsSave, true);
+    assert.equal(first.library.operations.length, 2);
+    assert.equal(first.library.operations.find(o => o.id === first.library.activeId).name, 'Operation False Flag');
+    const tutorial = first.library.operations.find(o => o.name === tutorialModule.WALKTHROUGH_NAME);
+    assert.ok(tutorial);
+    for (const kind of planner.recordKinds) {
+      assert.ok(tutorial.records[kind].length);
+      const r = tutorial.records[kind][0];
+      for (const [key] of planner.fields[kind]) assert.ok(r.data[key], `${kind}: ${key}`);
+    }
+    assert.equal(tutorial.clocks.length, 2);
+    const encounter = tutorial.records.encounters[0];
+    assert.equal(planner.rosterTotals(encounter.enemies).initial, 16);
+    assert.equal(planner.rosterTotals(encounter.enemies).reinforcements, 8);
+    assert.equal(tutorial.clocks[1].owner, encounter.id);
+    assert.equal(planner.applyEffect(tutorial.clocks[0], encounter.effects[0]).progress, 2);
+    raw = JSON.stringify(first.library);
+    const second = persistence.initialLibrary();
+    assert.equal(second.needsSave, false);
+    assert.deepEqual(second.library.operations.map(o => o.id), first.library.operations.map(o => o.id));
+    const restoredTutorial = second.library.operations.find(o => o.id === tutorial.id);
+    assert.deepEqual(restoredTutorial.records.encounters[0].links, encounter.links);
+    assert.deepEqual(restoredTutorial.records.encounters[0].effects, encounter.effects);
+    assert.ok(!planner.playerExport(restoredTutorial).includes(tutorial.records.objectives[0].notes));
+    assert.ok(planner.playerExport(restoredTutorial).includes('Example public progress: 1/6'));
+    raw = JSON.stringify(library);
+    const migrated = persistence.initialLibrary();
+    assert.equal(migrated.library.activeId, op.id);
+    assert.equal(migrated.library.operations.length, 3);
+    assert.deepEqual(migrated.library.operations[0], planner.normalizeOperation(op));
+    const editedExample = planner.exampleOperation(); editedExample.notes = 'My custom changes';
+    raw = JSON.stringify({...library, operations: [op, editedExample]});
+    const existingExample = persistence.initialLibrary();
+    assert.equal(existingExample.library.operations.length, 3);
+    assert.equal(existingExample.library.operations.find(o => o.id === editedExample.id).notes, 'My custom changes');
+    raw = JSON.stringify({...migrated.library, operations: [op]});
+    assert.equal(persistence.initialLibrary().library.operations.length, 1);
+    assert.equal(persistence.initialLibrary().needsSave, false);
+    raw = JSON.stringify({...migrated.library, activeId: '', operations: []});
+    assert.equal(persistence.initialLibrary().library.operations.length, 0);
+    raw = '{bad JSON';
+    const corrupt = persistence.initialLibrary();
+    assert.equal(corrupt.needsSave, false);
+    assert.equal(corrupt.library.operations.length, 0);
+    assert.ok(corrupt.warning);
+    assert.equal(raw, '{bad JSON');
+  } finally {
+    if (originalStorage) Object.defineProperty(globalThis, 'localStorage', originalStorage);
+    else delete globalThis.localStorage;
+  }
+  const plannerPage = readFileSync(join(root, 'client/src/pages/OperationPlannerPage.tsx'), 'utf8');
+  assert.match(plannerPage, /useState\(initial\.needsSave\)/);
+  assert.match(plannerPage, /add\(walkthroughOperation\(\)\).*Load walkthrough/);
+  const plannerSyntax = ts.transpileModule(plannerPage, {fileName: 'OperationPlannerPage.tsx', reportDiagnostics: true, compilerOptions: {jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022}});
+  assert.equal(plannerSyntax.diagnostics.filter(d => d.category === ts.DiagnosticCategory.Error).length, 0);
+  console.log('PASS: starter operation default, walkthrough coverage, links, EP, clocks, exports, one-time migration, deletion and corrupt-storage safety.');
   console.log('PASS: strict core TypeScript compilation, snapshot parity, EP, equipment, search, canonical references, talent destinations, SPA deep links, planner import/export, clock and persistence smoke checks.');
 } finally {
   rmSync(temp, { recursive: true, force: true });

@@ -14,6 +14,22 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.49",
+    date: "2026-12-07",
+    summary: "Added an interactive Operation Planner walkthrough and default example.",
+    changes: [
+      { category: "Website", description: "Operation False Flag is selected automatically in a fresh planner. A separate editable walkthrough explains every section, links, opposition, clocks and exports. Existing local libraries receive missing starters once, preserving saved work and the active operation. Deleted starter operations stay deleted; either can be loaded again manually." },
+    ],
+  },
+  {
+    version: "0.3.48",
+    date: "2026-12-07",
+    summary: "Simplified speeder operation and starship transport.",
+    changes: [
+      { category: "Speeders", description: "Mounting or dismounting a speeder requires a Bonus Action. All occupants have Half Cover. Any speeder fits aboard a Light Freighter or larger starship without a Cargo Bay or additional Module Slots." },
+    ],
+  },
+  {
     version: "0.3.47",
     date: "2026-12-07",
     summary: "Added Security Forces and defensive encounter generation.",

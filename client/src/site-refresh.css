@@ -168,3 +168,29 @@
   .bb-site:has(.bb-print-page) .bb-main,.bb-site:has(.bb-print-page) .bb-dossier,.bb-site:has(.bb-print-page) .bb-doctrine {background:#fff!important;box-shadow:none!important;border-color:#bbb!important;}
   .bb-site .bb-print-page .bb-faction-insignia {background-color:#222!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
 }
+
+/* Site-wide centered page presentation. Scoped to the main reading/work area
+   so the fixed sidebar and global navigation retain their normal geometry. */
+.bb-site .bb-main,
+.bb-site .bb-main * {
+  text-align: center !important;
+}
+/* Center both modern .bb-page wrappers and the older max-w-* page wrappers,
+   including nested class workspaces, guide views, and constrained descriptions. */
+.bb-site .bb-main :is(div,main,section,article,header,nav,p,ul,ol,table)[class*="max-w-"] {
+  margin-inline: auto;
+}
+.bb-site .bb-main > :is(div,section,article,main) {
+  margin-inline: auto;
+  width: 100%;
+  min-width: 0;
+}
+/* Center ordinary horizontal groups without disturbing explicitly arranged
+   split rows, column layouts, stat grids, or full-width form controls. */
+.bb-site .bb-main :is(.flex,.inline-flex):not(.flex-col):not(.flex-col-reverse):not([class*="justify-"]),
+.bb-site .bb-main :is(.bb-faction-tabs,.bb-faction-banner,.bb-faction-tab,.bb-class-nav,.op-actions,.op-tabs) {
+  justify-content: center;
+}
+.bb-site .bb-main :is(.list-disc,.list-decimal,ul,ol):not([class*="grid"]) {
+  list-style-position: inside;
+}
