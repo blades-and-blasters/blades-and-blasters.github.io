@@ -253,6 +253,14 @@ try {
   build.level=5; assert.equal(cw.calculateBuild(build).scores.Constitution,16);
   build.classId='smuggler';build.subclassId='scoundrel';build.level=10;build.armor={id:'',mods:[]};build.base.Charisma=16;assert.equal(cw.calculateBuild(build).ac,16);assert.equal(cw.calculateBuild(build).initiative,5);assert.equal(cw.calculateBuild(build).resources.find(r=>r.name==='Energy').value,150);
   build.classId='agent';build.subclassId='operative';build.level=11;build.skills=['Technology'];build.expertise=['Technology'];build.base.Intelligence=16;build.talents=['operative-t1-b'];build.gadgets={jetpack:2};build.inventory={jetpack:2};stats=cw.calculateBuild(build);assert.equal(stats.gadgetSlots,22);assert.equal(stats.inventorySlots,26);assert.equal(stats.gadgetAttack,7);assert.equal(stats.skillBonuses.find(x=>x.name==='Technology').bonus,11);assert.equal(stats.equipped,2);
+  // Off-subclass talents survive saved builds, but cannot affect the active character.
+  const talentBuild={...cw.newBuild(),classId:'agent',subclassId:'sniper',level:11,talents:['operative-t1-b','sentinel-t1-a','sniper-t1-a']};
+  assert.ok(cp.isBuild(talentBuild));assert.equal(cw.workshopTalentTree(talentBuild).id,'sniper');
+  let talentStats=cw.calculateBuild(talentBuild);assert.deepEqual(talentStats.talents.map(t=>t.id),['sniper-t1-a']);assert.equal(talentStats.inventorySlots,11);assert.equal(talentStats.speed,30);assert.ok(talentStats.warnings.includes('Talent Points: 1 unspent.'));assert.doesNotMatch(cw.buildSummary(talentBuild),/Operative T1|Sentinel T1/);
+  talentBuild.subclassId='operative';talentStats=cw.calculateBuild(talentBuild);assert.deepEqual(talentStats.talents.map(t=>t.id),['operative-t1-b']);assert.equal(talentStats.inventorySlots,26);
+  talentBuild.subclassId='';assert.equal(cw.workshopTalentTree(talentBuild),undefined);assert.equal(cw.calculateBuild(talentBuild).talents.length,0);
+  talentBuild.classId='jedi-knight';talentBuild.subclassId='sentinel';assert.equal(cw.calculateBuild(talentBuild).speed,40);talentBuild.level=2;assert.equal(cw.workshopTalentTree(talentBuild).id,'sentinel');assert.equal(cw.calculateBuild(talentBuild).speed,30);assert.equal(cw.calculateBuild(talentBuild).talents.length,0);
+  assert.equal(talentBuild.talents.length,3);
   build.classId='trooper';build.subclassId='commando';build.level=15;assert.equal(cw.subclassChoices(build).limit,8);assert.equal(cw.calculateBuild(build).gadgetSlots,3);
   build.classId='sith-inquisitor';build.subclassId='alchemist';build.level=13;assert.equal(cw.subclassChoices(build).limit,11);assert.equal(cw.calculateBuild(build).forcePoints,26);
   build.classId='bounty-hunter';build.subclassId='powertech';build.level=13;build.droids[0].plating=3;build.droids[0].chassis='heavy-chassis';build.droids[0].weapon='blaster-rifle';stats=cw.calculateBuild(build);assert.equal(stats.droids.length,2);assert.equal(stats.droids[0].ac,19);assert.equal(stats.droids[0].used,6);assert.equal(stats.droids[0].shields,20);
@@ -260,7 +268,7 @@ try {
   let workshopCases=0;
   for(const c of data.classes)for(const sub of c.subclasses)for(let level=1;level<=18;level++){
     const b={...cw.newBuild(),classId:c.id,subclassId:sub.id,level};const st=cw.calculateBuild(b);
-    assert.ok(Number.isFinite(st.hp)&&Number.isFinite(st.ac)&&Number.isFinite(st.pb));assert.equal(st.sub?.id,level>=3?sub.id:undefined);assert.ok(cp.isBuild(b));assert.ok(cw.buildSummary(b).includes(c.name));workshopCases++;
+    assert.ok(Number.isFinite(st.hp)&&Number.isFinite(st.ac)&&Number.isFinite(st.pb));assert.equal(st.sub?.id,level>=3?sub.id:undefined);assert.ok(cp.isBuild(b));assert.equal(cw.workshopTalentTree(b)?.id,sub.id);assert.ok(cw.buildSummary(b).includes(c.name));workshopCases++;
   }
   const wl=cp.newLibrary();const dup=cp.duplicateBuild(wl.builds[0]);dup.base.Strength=19;assert.notEqual(dup.id,wl.activeId);assert.equal(wl.builds[0].base.Strength,10);
   const restoredW=cp.parseLibrary(JSON.parse(JSON.stringify(wl)));assert.deepEqual(restoredW,wl);

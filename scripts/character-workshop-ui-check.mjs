@@ -22,7 +22,17 @@ export async function checkWorkshopUI(ts,root,data,core,persistence){
   render();assert.equal(library().builds.length,1);set('Level',13);set('Class','bounty-hunter');set('Subclass','powertech');assert.equal(library().builds[0].level,13);
   click('Duplicate');assert.equal(library().builds.length,2);assert.equal(library().builds[1].subclassId,'powertech');
   click('Abilities');assert.ok(nodes(tree).some(n=>typeof n.props.title==='string'&&n.props.title.startsWith('Companion Droids')));
-  click('Skills & talents');click('Equipment');click('Features & notes');click('Compare & export');set('Compare against',library().builds[0].id);assert.ok(nodes(tree).some(n=>n.type==='table'));
+  click('Skills & talents');
+  const treeButtons=()=>nodes(tree).filter(n=>n.type==='button'&&typeof n.props['aria-pressed']==='boolean'&&String(n.props.className).includes('cw-choice'));
+  const expectedTree=id=>data.talentTrees.find(t=>t.id===id).tiers.flatMap(t=>t.options);
+  const checkTree=id=>{assert.equal(treeButtons().length,expectedTree(id).length);for(const o of expectedTree(id))assert.ok(treeButtons().some(n=>text(n).includes(o.description)));assert.ok(!nodes(tree).some(n=>n.props.label==='Tree'));};
+  checkTree('powertech');
+  click('Basics');set('Class','agent');set('Subclass','sniper');click('Skills & talents');checkTree('sniper');treeButtons()[0].props.onClick();render();assert.ok(treeButtons()[0].props['aria-pressed']);
+  click('Basics');set('Subclass','operative');click('Skills & talents');checkTree('operative');assert.ok(treeButtons().every(n=>!n.props['aria-pressed']));
+  click('Basics');set('Subclass','sniper');click('Skills & talents');checkTree('sniper');assert.ok(treeButtons()[0].props['aria-pressed']);
+  click('Basics');set('Level',2);click('Skills & talents');checkTree('sniper');assert.ok(treeButtons().every(n=>n.props.disabled));
+  click('Basics');set('Level',13);set('Subclass','');click('Skills & talents');assert.equal(treeButtons().length,0);assert.match(text(tree),/Choose a subclass in Basics/);
+  click('Basics');set('Class','bounty-hunter');set('Subclass','powertech');click('Skills & talents');checkTree('powertech');click('Equipment');click('Features & notes');click('Compare & export');set('Compare against',library().builds[0].id);assert.ok(nodes(tree).some(n=>n.type==='table'));
   const input=find(n=>n.type==='input'&&n.props.type==='file');input.props.onChange({target:{files:[{size:20,text:async()=>'{bad json'}],value:'x'}});await Promise.resolve();await Promise.resolve();render();assert.equal(library().builds.length,2);
   input.props.onChange({target:{files:[{size:100,text:async()=>JSON.stringify(library())}],value:'x'}});await Promise.resolve();await Promise.resolve();render();assert.equal(library().builds.length,4);
   click('Delete');assert.equal(library().builds.length,3);click('New build');assert.equal(library().builds.length,4);click('Basics');assert.equal(field('Level').props.value,1);

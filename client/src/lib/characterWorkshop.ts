@@ -26,7 +26,12 @@ export function newBuild(): Build {
 export const getClass = (b: Build) => classes.find(c=>c.id===b.classId) ?? classes[0];
 export const getSubclass = (b: Build) => b.level >= 3 ? getClass(b).subclasses.find(s=>s.id===b.subclassId) : undefined;
 export const rollScore = (rng = Math.random) => Array.from({length:4},()=>1+Math.floor(rng()*6)).sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0);
-export const selectedTalents = (b: Build) => talentTrees.flatMap(t=>t.tiers.flatMap(tier=>tier.options.filter(o=>b.talents.includes(o.id)).map(o=>({...o, tree:t.name,tier:tier.tier}))));
+// Match the selected subclass even for a below-level-3 preview, but only apply active subclass talents.
+export const workshopTalentTree = (b: Build) => getClass(b).subclasses.some(s=>s.id===b.subclassId) ? talentTrees.find(t=>t.id===b.subclassId) : undefined;
+export const selectedTalents = (b: Build) => {
+  const t=getSubclass(b)?workshopTalentTree(b):undefined;
+  return t?t.tiers.flatMap(tier=>tier.options.filter(o=>b.talents.includes(o.id)).map(o=>({...o, tree:t.name,tier:tier.tier}))):[];
+};
 export const sumSlots = (p: Record<string,number>) => Object.values(p).reduce((a,b)=>a+b,0);
 export function gadgetCatalog(b: Build) { const sub=getSubclass(b); return [...gadgets,...(sub?.sniperGadgets??[]),...(sub?.operativeGadgets??[])]; }
 export function subclassChoices(b: Build) {
@@ -94,7 +99,7 @@ export function calculateBuild(b: Build) {
   let inventorySlots=gadgetSlots*(sub?.id==='powertech'?2:1);
   const talents=selectedTalents(b);
   // Explicit always-on talent effects; other talent rules remain visible as text.
-  const inventoryTalent=b.talents.includes('operative-t1-b');
+  const inventoryTalent=talents.some(t=>t.id==='operative-t1-b');
   if(inventoryTalent&&gadgetSlots>0)inventorySlots+=pb;
   const gc=gadgetCatalog(b), allowed=new Set(gc.map(g=>g.id));
   const equipped=sumSlots(b.gadgets), inventory=sumSlots(b.inventory);
@@ -102,16 +107,17 @@ export function calculateBuild(b: Build) {
   if(inventory>inventorySlots)warnings.push(`Gadget Inventory: ${inventory}/${inventorySlots}.`);
   if(Object.keys({...b.gadgets,...b.inventory}).some(id=>!allowed.has(id)))warnings.push('Some selected gadgets are not available to the current subclass.');
   for(const [id,n] of Object.entries(b.gadgets)){const g=gc.find(g=>g.id===id);if(g&&n<g.slots)warnings.push(`${g.name}: requires at least ${g.slots} slots.`);if((b.inventory[id]??0)<n)warnings.push(`${g?.name??id}: equipped allocation exceeds stored inventory.`);}
-  if(b.talents.length<unlocked.length)warnings.push(`Talent Points: ${unlocked.length-b.talents.length} unspent.`);
-  if(b.talents.length>unlocked.length)warnings.push(`Talent Points: ${b.talents.length}/${unlocked.length} spent.`);
-  for(const t of talentTrees)for(const tier of t.tiers)if(tier.options.filter(o=>b.talents.includes(o.id)).length>1)warnings.push(`${t.name} tier ${tier.tier}: choose one option.`);
+  if(talents.length<unlocked.length)warnings.push(`Talent Points: ${unlocked.length-talents.length} unspent.`);
+  if(talents.length>unlocked.length)warnings.push(`Talent Points: ${talents.length}/${unlocked.length} spent.`);
+  const activeTree=sub?workshopTalentTree(b):undefined;
+  if(activeTree)for(const tier of activeTree.tiers)if(tier.options.filter(o=>talents.some(t=>t.id===o.id)).length>1)warnings.push(`${activeTree.name} tier ${tier.tier}: choose one option.`);
   const choice=subclassChoices(b), choices=sub?b.choices[sub.id]??[]:[];
   if(choice?.limit!==undefined&&choices.length+(sub?.id==='alchemist'?b.overloads.length:0)!==choice.limit)warnings.push(`${choice.label}: ${choices.length+(sub?.id==='alchemist'?b.overloads.length:0)}/${choice.limit} selections.`);
   if(sub?.id==='alchemist'&&b.overloads.some(id=>!choices.includes(id)))warnings.push('Mutagenic Overload requires its underlying ability.');
   const resources=c.resources.map(r=>({name:r.name,value: r.name==='Force Points'?forcePoints:r.name==='Force Abilities Known'?known:r.name==='Gadget Slots'?gadgetSlots:r.name==='Gadget Inventory'?inventorySlots:r.name==='Energy Cells'?l*2:r.name==='Rage'?scores.Constitution*8:r.name==='Energy'&&sub?.id==='scoundrel'&&l>=10?150:r.maxValue??'See rule',description:r.description}));
   if(c.id==='trooper'&&l>=7) resources.push({name:'Gadget Slots',value:gadgetSlots,description:'Tricks of the Trade.'},{name:'Gadget Inventory',value:inventorySlots,description:'Tricks of the Trade.'});
   if(sub?.classResource){const r=sub.classResource;resources.push({name:r.name,value:sub.id==='mercenary'&&l>=13?120:sub.id==='shadow'?(l>=10?'16 combined':'10 combined'):r.maxValue??'See rule',description:r.description});}
-  const speed=b.baseSpeed+(b.talents.includes('sentinel-t1-a')?10:0);
+  const speed=b.baseSpeed+(talents.some(t=>t.id==='sentinel-t1-a')?10:0);
   const droids=sub?.id==='powertech'?b.droids.slice(0,l>=13?2:1).map((d,i)=>{const ch=sub.droidChassis?.find(c=>c.id===d.chassis);if(!ch)return undefined;const used=d.plating+(d.weapon?3:0)+sumSlots(d.gadgets);const w=weapons.find(w=>w.id===d.weapon);if(w&&ch.id!=='heavy-chassis'&&w.properties.some(p=>p.startsWith('High Recoil')))warnings.push(`Droid ${i+1}: High Recoil requires Heavy Chassis.`);for(const [id,n] of Object.entries(d.gadgets)){const g=gadgets.find(g=>g.id===id);if(g&&n<g.slots)warnings.push(`Droid ${i+1}: ${g.name} requires at least ${g.slots} slots.`);}
     if(d.skills.length!==2)warnings.push(`Droid ${i+1}: choose two skills.`);if(Object.values(d.increases).reduce((a,b)=>a+b,0)!==2*unlocked.length)warnings.push(`Droid ${i+1}: assign ${2*unlocked.length} ASI points.`);return {ch,used,ac:ch.ac+d.plating+(l>=9&&ch.id==='heavy-chassis'?2:0),shields:l>=7?(ch.id==='light-chassis'?12:ch.id==='medium-chassis'?16:20):0};}):[];
   if(droids.reduce((n,d)=>n+(d?.used??0),0)>l&&droids.length)warnings.push('Companion Droids exceed shared Gadget Slots.');
