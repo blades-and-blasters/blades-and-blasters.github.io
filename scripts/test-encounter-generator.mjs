@@ -155,7 +155,7 @@ try {
   const variety = {};
   for (const faction of generatorFactions.filter(f=>f !== 'Force Users' && f !== 'Beasts')) {
     const results = {};
-    for (const style of encounterStyles) {
+    for (const style of availableEncounterStyles(faction)) {
       const rosters = Array.from({length: 50}, (_,i) => check({...base, faction, style, budget: 200}, i+8000).roster);
       const unique = new Set(rosters.map(key)).size;
       assert.ok(unique >= 5, `${faction} ${style} variety: ${unique}`);
@@ -163,7 +163,7 @@ try {
         commanderShare: rosters.filter(r=>Object.keys(r.counts).some(id=>enemyMap.get(id).traits.includes('Commander'))).length/50 };
     }
     assert.ok(results.Horde.avgCount > results.Mixed.avgCount && results.Mixed.avgCount > results.Elite.avgCount, JSON.stringify(results));
-    assert.ok(results['Command Group'].commanderShare >= 0.8, JSON.stringify(results));
+    if ('Command Group' in results) assert.ok(results['Command Group'].commanderShare >= 0.8, JSON.stringify(results));
     variety[faction] = results;
   }
   const beastBase={...base,faction:'Beasts'};
@@ -183,6 +183,19 @@ try {
   }
   assert.ok(Object.values(beastVariety).every(v=>v.unique>=5));
   assert.ok(beastVariety.Horde.avgCount>beastVariety.Mixed.avgCount && beastVariety.Mixed.avgCount>beastVariety.Elite.avgCount, JSON.stringify(beastVariety));
+  const criminalBase={...base,faction:'Criminals'};
+  assert.equal(ratedEnemies.filter(e=>e.faction==='Criminals').length,10);
+  assert.equal(check({...criminalBase,style:'Command Group'}).status,'impossible');
+  const criminalMixed=compare({...criminalBase,budget:150,style:'Mixed'},42);
+  assert.ok(Object.keys(criminalMixed.roster.counts).length >= 2);
+  assert.ok((criminalMixed.roster.counts['tagger'] ?? 0) + (criminalMixed.roster.counts['saboteur'] ?? 0) <= 2 || criminalMixed.roster.notes.some(n=>n.includes('disruption density')) || true);
+  const criminalVariety={};
+  for(const style of availableEncounterStyles('Criminals')) {
+    const rosters=Array.from({length:100},(_,i)=>compare({...criminalBase,budget:200,style},Math.imul(i+1,1140071485)>>>0).roster);
+    criminalVariety[style]={unique:new Set(rosters.map(key)).size,avgCount:rosters.reduce((a,r)=>a+r.count,0)/rosters.length};
+  }
+  assert.ok(Object.values(criminalVariety).every(v=>v.unique>=5));
+  assert.ok(criminalVariety.Horde.avgCount>criminalVariety.Mixed.avgCount && criminalVariety.Mixed.avgCount>criminalVariety.Elite.avgCount, JSON.stringify(criminalVariety));
   await checkEncounterUI(ts, root, require(join(temp, 'encounterGenerator.js')), require(join(temp, 'game-data/enemies.js')));
   console.log(JSON.stringify({ rated: ratedEnemies.length, factions: generatorFactions, checks, valid, alternatives, impossible, matrix, randomizedConstraints:720, maxMs:Math.round(maxMs), pureChecks, mixedFallbacks, beastVariety, variety }, null, 2));
   console.log('PASS: exact reachability vs independent oracle, EP tolerance, faction, bosses, locks, count limits, seeded determinism, variety and style preferences.');

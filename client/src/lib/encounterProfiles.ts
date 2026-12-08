@@ -51,6 +51,16 @@ const roles: Readonly<Record<string, EncounterRole>> = {
   "vornskyr": "specialist",
   "gundark": "elite",
   "rancor": "elite",
+  "gangster": "infantry",
+  "veteran": "elite",
+  "smasher": "heavy",
+  "tagger": "specialist",
+  "torch": "heavy",
+  "saboteur": "support",
+  "enforcer": "heavy",
+  "cutthroat": "specialist",
+  "mercenary": "elite",
+  "underworld-executioner": "elite",
   "sith-assassin": "elite",
   "jedi-knight-enemy": "elite",
 };
@@ -74,6 +84,7 @@ const profiles: Readonly<Record<string, FactionProfile>> = {
   "Galactic Empire": { mixedSize: 0.4, infantryShare: 0.4, commandSupport: 2 },
   "Rebel Alliance": { mixedSize: 0.35, infantryShare: 0.2, commandSupport: 2 },
   "Beasts": { mixedSize: 0.3, infantryShare: 0, commandSupport: 0 },
+  "Criminals": { mixedSize: 0.48, infantryShare: 0.22, commandSupport: 0 },
   "Force Users": { mixedSize: 0.1, infantryShare: 0, commandSupport: 0 },
 };
 export function encounterProfile(faction: string): FactionProfile {

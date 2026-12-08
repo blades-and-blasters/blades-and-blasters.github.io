@@ -5,6 +5,7 @@ const insignia: Record<string, string> = {
   "Galactic Empire": "empire",
   "Rebel Alliance": "rebel",
   "Beasts": "beasts",
+  "Criminals": "criminals",
 };
 export function FactionInsignia({ faction, size = "small" }: { faction: string; size?: "small" | "large" }) {
   const file = insignia[faction];

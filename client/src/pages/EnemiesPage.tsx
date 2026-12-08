@@ -10,7 +10,7 @@ import { enemies, enemyTraits, type Enemy } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
 
 // Preserve the established faction order, but include every faction in the data.
-const preferred = ["Droid Forces", "Clones", "Galactic Empire", "Rebel Alliance", "Force Users", "Beasts"];
+const preferred = ["Droid Forces", "Clones", "Galactic Empire", "Rebel Alliance", "Criminals", "Force Users", "Beasts"];
 const available = [...new Set(enemies.map(e => e.faction))];
 const FACTIONS = [...preferred.filter(f => available.includes(f)), ...available.filter(f => !preferred.includes(f))];
 const FACTION_ACTIVE: Record<string, string> = {
@@ -20,10 +20,12 @@ const FACTION_ACTIVE: Record<string, string> = {
   "Rebel Alliance": "border-orange-400/60 bg-orange-400/20 text-orange-300",
   "Force Users": "border-purple-400/60 bg-purple-400/20 text-purple-300",
   "Beasts": "border-emerald-400/60 bg-emerald-400/20 text-emerald-300",
+  "Criminals": "border-rose-400/60 bg-rose-400/20 text-rose-300",
   "Traits": "border-slate-400/60 bg-slate-400/20 text-slate-300",
 };
 const TRAIT_COLORS: Record<string, string> = {
   Beast: "text-emerald-400 border-emerald-400/40 bg-emerald-400/10",
+  "Dirty Fighter": "text-rose-400 border-rose-400/40 bg-rose-400/10",
   Boss: "text-red-400 border-red-400/40 bg-red-400/10",
   Commander: "text-yellow-400 border-yellow-400/40 bg-yellow-400/10",
   Commando: "text-cyan-400 border-cyan-400/40 bg-cyan-400/10",
@@ -67,6 +69,14 @@ const FACTION_DOCTRINES: Record<string, { title: string; paragraphs: string[] }>
       "Rebel cells are composed of specialists rather than conventional frontline infantry. They rely on reconnaissance, ambushes, prepared demolition charges and concentrated opening attacks. Rocketeers and saboteurs provide anti-vehicle capabilities without Rebel ground combat vehicles.",
       "Rebels are comparatively fragile and lose much of their firepower after expending their limited ordnance. Heavy gunners are uncommon. Cells withdraw once their objective is achieved or an engagement turns against them. Surprise and favorable prepared charge placement can greatly increase the difficulty of an encounter relative to its nominal EP budget.",
       "SpecForce squads combine an Infiltrator, Sniper, Demolitionist and Commander. Each is an independent creature costing 60 EP; the complete four-member squad costs 240 EP. Disrupting their coordination or removing a specialist undermines their available tactics.",
+    ],
+  },
+  "Criminals": {
+    title: "Criminal Doctrine",
+    paragraphs: [
+      "Criminals fight unfairly and opportunistically. Rather than trading fire honorably, they look for any opening: a target who is Prone, Disoriented, Jammed, Tagged, Burning or otherwise impaired. Their Dirty Fighter trait rewards them for exploiting disruption created by the rest of the crew.",
+      "Unlike military factions, Criminals are most dangerous in mixed groups. Gangsters provide numbers, Taggers and Saboteurs create action-economy pressure, Smashers and Veterans pin targets in place, and hard hitters like Enforcers, Mercenaries and Underworld Executioners punish anyone who is already compromised.",
+      "They are rarely disciplined. Criminals may retreat, scatter or bargain when a fight turns against them. Use cover, ambushes and crossfires freely, but they should feel like underworld professionals and thugs, not a standing army.",
     ],
   },
   "Beasts": {

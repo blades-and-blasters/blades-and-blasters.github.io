@@ -4,7 +4,7 @@ import { encounterProfile, encounterRole } from "./encounterProfiles";
 export const encounterStyles = ["Horde", "Mixed", "Elite", "Command Group"] as const;
 export type EncounterStyle = typeof encounterStyles[number];
 export function availableEncounterStyles(faction: string): readonly EncounterStyle[] {
-  return faction === "Beasts" ? ["Horde", "Mixed", "Elite"] : encounterStyles;
+  return faction === "Beasts" || faction === "Criminals" ? ["Horde", "Mixed", "Elite"] : encounterStyles;
 }
 export type BossPreference = "automatic" | "exclude" | "require";
 export type EnemyCounts = Record<string, number>;
@@ -114,6 +114,10 @@ function describe(counts: EnemyCounts, options: GenerationOptions): GeneratedRos
   }
   const notes: string[] = [];
   if (options.faction === "Beasts" && Object.keys(counts).length > 1) notes.push("Mixed species: no single-species roster fits the requested range and constraints. Review whether these beasts would plausibly share an encounter; locked quantities are preserved.");
+  if (options.faction === "Criminals") {
+    const taggers = counts["tagger"] ?? 0, saboteurs = counts["saboteur"] ?? 0;
+    if (taggers + saboteurs >= 3) notes.push("High disruption density: multiple Taggers or Saboteurs can create unusual action-economy pressure.");
+  }
   if (leaders && count - leaders < leaders * encounterProfile(options.faction).commandSupport) notes.push("Commanders have limited subordinate support; review their tactics.");
   if (leaders > 1) notes.push("Multiple commanders: review overlapping command abilities and enemy coordination.");
   if (bosses > 1) notes.push("Multiple Boss enemies: review the combined threat and action economy.");
@@ -151,6 +155,18 @@ function score(roster: GeneratedRoster, options: GenerationOptions, sizeMin: num
     result += Math.min(roles.size, 4) * 0.8;
     result -= 3 * Math.abs(share - profile.infantryShare);
   }
+  if (options.faction === "Criminals") {
+    result += Math.min(roles.size, 5) * 1.1;
+    const supports = (roster.counts["tagger"] ?? 0) + (roster.counts["saboteur"] ?? 0);
+    const heavies = (roster.counts["smasher"] ?? 0) + (roster.counts["veteran"] ?? 0) + (roster.counts["torch"] ?? 0) + (roster.counts["enforcer"] ?? 0);
+    const bossesHere = roster.counts["underworld-executioner"] ?? 0;
+    if (supports && heavies) result += 2.2;
+    if (supports > 2) result -= (supports - 2) * 1.5;
+    if ((roster.counts["mercenary"] ?? 0) > 1) result -= (roster.counts["mercenary"] - 1) * 0.8;
+    if (bossesHere && roster.count > bossesHere) result += Math.min(2, roster.count - bossesHere) * 0.8;
+    if (options.style === "Horde") result += 2.5 * ((roster.counts["gangster"] ?? 0) / roster.count);
+    if (options.style === "Elite") result += 1.8 * ((roster.counts["mercenary"] ?? 0) + (roster.counts["underworld-executioner"] ?? 0) + (roster.counts["enforcer"] ?? 0)) / roster.count;
+  }
   if (options.faction === "Galactic Empire" && (options.style === "Mixed" || options.style === "Command Group")) {
     // Imperial infantry benefits from operating alongside vehicles.
     if (vehicles && infantry) result += 2;
@@ -183,7 +199,7 @@ export function generateEncounter(options: GenerationOptions, rng: () => number 
   if (!Number.isSafeInteger(budget) || budget < 1 || budget > maxBudget) return impossible(`Target EP must be an integer from 1 to ${maxBudget}.`);
   if (!encounterStyles.includes(options.style) || !["automatic", "exclude", "require"].includes(bosses)) return impossible("Invalid composition or Boss preference.");
   if (!generatorFactions.includes(faction)) return impossible("Choose a faction with rated enemies.");
-  if (!availableEncounterStyles(faction).includes(options.style)) return impossible("Command Group is not available for Beasts.");
+  if (!availableEncounterStyles(faction).includes(options.style)) return impossible(faction === "Beasts" ? "Command Group is not available for Beasts." : faction === "Criminals" ? "Command Group is not available for Criminals." : "That composition is not available for this faction.");
   if (maxEnemies !== undefined && (!Number.isSafeInteger(maxEnemies) || maxEnemies < 1)) return impossible("Maximum enemies must be a positive integer.");
   const locked: EnemyCounts = {};
   let lockedEP = 0, lockedCount = 0, lockedBoss = false;

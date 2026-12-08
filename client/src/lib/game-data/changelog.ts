@@ -14,6 +14,15 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.46",
+    date: "2026-12-07",
+    summary: "Added the Criminals faction and mixed-crew encounter generation.",
+    changes: [
+      { category: "Enemies", description: "Added Gangster (12 EP), Tagger (20), Saboteur (20), Smasher (40), Veteran (50), Torch (50), Cutthroat (55), Enforcer (65), Mercenary (100) and Underworld Executioner (150). All have Dirty Fighter: deal +2 damage against enemies suffering a negative condition or other ongoing impairment." },
+      { category: "Encounter Calculator", description: "Criminal generation favors mixed crews with complementary control and payoff roles, discourages overstacking Taggers and Saboteurs, and does not offer Command Group for this faction." },
+    ],
+  },
+  {
     version: "0.3.45",
     date: "2026-12-07",
     summary: "Added the Beasts faction and species-aware encounter generation.",
