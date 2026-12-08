@@ -14,6 +14,15 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.47",
+    date: "2026-12-07",
+    summary: "Added Security Forces and defensive encounter generation.",
+    changes: [
+      { category: "Enemies", description: "Added Security Guard (20 EP), Patrol Droid (20), Riot Officer (30), Detention Officer (30), Security Technician (35), Suppressor (50), Automated Security Turret (75), Security Enforcer Droid (90), Rapid Response Officer (110) and Security Marshal (150). All have Overwatch; the turret has a fixed 90° firing arc and the Marshal’s Lockdown applies only to enemies starting their turns within its zone." },
+      { category: "Encounter Calculator", description: "Security Forces favor defensive mixed formations and mobile support for turrets, discourage turret-only rosters and turret stacking, support Command Group, and warn about Overwatch and fixed firing arcs. EP calculations and other faction profiles are unchanged." },
+    ],
+  },
+  {
     version: "0.3.46",
     date: "2026-12-07",
     summary: "Added the Criminals faction and mixed-crew encounter generation.",

@@ -12,7 +12,7 @@ On `/encounter-calculator`, set the party size, levels and difficulty as usual. 
 
 ## Implementation
 
-`client/src/lib/encounterGenerator.ts` is a pure, seedable module. It reads canonical enemy IDs, costs, factions and traits from `game-data/enemies.ts`. `encounterProfiles.ts` stores generation-only roles and preferences for the seven existing factions (60 rated enemies), with defaults for future factions and enemies. For example, Droid Forces favor larger infantry formations, clones favor coordinated infantry/specialists, Imperial mixed groups favor infantry/vehicle combinations, and Rebels favor mobile specialists. Force Users favor small groups. Beasts favor same-species packs or solitary creatures. None of these preferences modifies game rules or encounter EP calculations.
+`client/src/lib/encounterGenerator.ts` is a pure, seedable module. It reads canonical enemy IDs, costs, factions and traits from `game-data/enemies.ts`. `encounterProfiles.ts` stores generation-only roles and preferences for the eight existing factions (70 rated enemies), with defaults for future factions and enemies. For example, Droid Forces favor larger infantry formations, clones favor coordinated infantry/specialists, Imperial mixed groups favor infantry/vehicle combinations, and Rebels favor mobile specialists. Force Users favor small groups. Beasts favor same-species packs or solitary creatures. None of these preferences modifies game rules or encounter EP calculations.
 
 Reachability is exact: two bitsets per possible additional enemy count represent reachable EP totals without/with a Boss. Locked enemy types are removed from the candidate pool and their exact costs/counts carried into every candidate. The algorithm computes the feasible interval and closest feasible alternatives, then samples up to 96 candidate rosters by backtracking only through reachable states. It deduplicates them, scores composition and doctrine, and selects with weighted randomness. Thus a poor random draw cannot produce a false "no matching encounter" result. Exact EP is only a small scoring factor inside the tolerance. The upper bound includes the largest eligible enemy beyond the target band to allow a closest feasible alternative. This supports the current calculator's maximum budget of 2,160 EP (12 level-18 characters at 200%).
 
@@ -51,3 +51,8 @@ Full React application type check, Vite production build and actual browser rend
 ### Criminals
 
 Criminal generation strongly favors mixed crews. The scorer rewards role diversity, pairings of disruption pieces (Taggers, Saboteurs) with payoff bruisers (Smashers, Veterans, Torches, Enforcers) and slightly discourages overstacking fragile control pieces. Horde leans toward Gangsters. Elite leans toward Mercenaries, Enforcers and Underworld Executioners. Command Group is unavailable because the faction has no commander unit.
+
+
+### Security Forces
+
+All four styles are available, including Command Group (Security Marshal). Mixed and Command Group score complementary Guards/Riot Officers, Riot Officers/Suppressors, Technicians with ranged support, and Detention Officers/Enforcer Droids. Fixed turrets are a soft preference: the scorer strongly penalizes multiple turrets and turret-only rosters, but exact locks, EP tolerance, boss settings and count limits remain authoritative. Every Security Forces roster warns about entrenched Overwatch; turret rosters also warn about fixed 90° firing arcs and terrain.

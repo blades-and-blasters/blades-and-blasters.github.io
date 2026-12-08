@@ -114,6 +114,23 @@ try {
   assert.match(beasts.find(e=>e.id==='mogu').actions.find(a=>a.name==='Grab').description,/cumulative 30 damage/);
   assert.match(beasts.find(e=>e.id==='rancor').actions.find(a=>a.name==='Extra Attack').description,/replace one of these attacks/);
   assert.match(beasts.find(e=>e.id==='vornskyr').actions.find(a=>a.name==='Interrupt').description,/all activated abilities/);
+  // v0.3.47: final Security Forces values and canonical reference integration.
+  const security=data.enemies.filter(e=>e.faction==='Security Forces');
+  assert.deepEqual(Object.fromEntries(security.map(e=>[e.id,e.encounterPoints])),{'security-guard':20,'patrol-droid':20,'riot-officer':30,'detention-officer':30,'security-technician':35,'suppressor':50,'automated-security-turret':75,'security-enforcer-droid':90,'rapid-response-officer':110,'security-marshal':150});
+  assert.ok(security.every(e=>e.traits.includes('Overwatch')));
+  assert.equal(new Set(data.enemies.map(e=>e.id)).size,data.enemies.length);
+  const overwatch=data.enemyTraits.find(t=>t.id==='overwatch');
+  assert.match(overwatch.description,/first completed stationary turn/);
+  assert.match(overwatch.description,/within 30ft/);
+  assert.equal(glossary.find(g=>g.term==='Overwatch').definition,overwatch.description);
+  const marshal=security.find(e=>e.id==='security-marshal');
+  assert.equal(marshal.hp,100);assert.equal(marshal.ac,17);
+  assert.ok(marshal.actions.filter(a=>['Heavy Blaster','Electrostaff'].includes(a.name)).every(a=>a.description.includes('1d10+4')));
+  assert.match(marshal.actions.find(a=>a.name==='Lockdown').description,/start their turn within 15ft.*cannot Dash during that turn/);
+  const turret=security.find(e=>e.id==='automated-security-turret');
+  assert.equal(turret.speed,'0ft');assert.match(turret.actions.find(a=>a.name==='Limited Firing Arc').description,/fixed 90° firing arc/);
+  assert.match(turret.actions.find(a=>a.name==='Target Tracking').description,/\+2 to attack rolls/);
+  for(const e of security) assert.ok(search.searchEntries.some(x=>x.href===`/enemies?enemy=${e.id}` && x.category==='Enemies'));
   // Test GitHub Pages' 404-to-index fallback without a browser or network.
   const script = file => readFileSync(join(root, file), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
   for (const input of ['/classes/jedi-knight/guardian?view=talents&talent=some%20id#section','/gm-quick-reference#environmental-destruction','/search?q=100%25+cover%26exposure','/getting-started?guide=5e#transition-topic-3']) {

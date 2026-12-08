@@ -196,7 +196,28 @@ try {
   }
   assert.ok(Object.values(criminalVariety).every(v=>v.unique>=5));
   assert.ok(criminalVariety.Horde.avgCount>criminalVariety.Mixed.avgCount && criminalVariety.Mixed.avgCount>criminalVariety.Elite.avgCount, JSON.stringify(criminalVariety));
+  // Security Forces: restrictions remain soft preferences, not new EP constraints.
+  const securityBase={...base,faction:'Security Forces'};
+  assert.equal(ratedEnemies.filter(e=>e.faction==='Security Forces').length,10);
+  assert.deepEqual(availableEncounterStyles('Security Forces'),encounterStyles);
+  assert.deepEqual(compare({...securityBase,budget:150,bosses:'require',maxEnemies:1},42).roster.counts,{'security-marshal':1});
+  const fixed=compare({...securityBase,budget:75,maxEnemies:1,locked:{'automated-security-turret':1}},42);
+  assert.equal(fixed.status,'success');assert.match(fixed.roster.notes.join(' '),/Fixed emplacement.*90°/);
+  assert.match(fixed.roster.notes.join(' '),/Entrenched Overwatch/);
+  const lockedTurrets=compare({...securityBase,budget:150,locked:{'automated-security-turret':2},maxEnemies:2},42);
+  assert.deepEqual(lockedTurrets.roster.counts,{'automated-security-turret':2});
+  for(const budget of [1,20,30,35,50,75,90,110,150,200,300,500,1000,2160]) for(const style of availableEncounterStyles('Security Forces')) for(const bosses of ['automatic','require','exclude']) for(const maxEnemies of [undefined,1,3,6]) compare({...securityBase,budget,style,bosses,maxEnemies},budget+37);
+  const securityVariety={};
+  for(const style of availableEncounterStyles('Security Forces')) {
+    const rosters=Array.from({length:100},(_,i)=>compare({...securityBase,budget:300,style},Math.imul(i+1,2654435761)>>>0).roster);
+    securityVariety[style]={unique:new Set(rosters.map(key)).size,avgCount:rosters.reduce((a,r)=>a+r.count,0)/rosters.length,turretOnly:rosters.filter(r=>r.counts['automated-security-turret']===r.count).length,multipleTurrets:rosters.filter(r=>(r.counts['automated-security-turret']??0)>1).length,withTurret:rosters.filter(r=>r.counts['automated-security-turret']).length,commanderShare:rosters.filter(r=>r.counts['security-marshal']).length/rosters.length};
+    assert.ok(securityVariety[style].unique>=5);
+    assert.ok(securityVariety[style].turretOnly<=2);
+    assert.ok(securityVariety[style].multipleTurrets<=10);
+  }
+  assert.ok(securityVariety.Horde.avgCount>securityVariety.Mixed.avgCount && securityVariety.Mixed.avgCount>securityVariety.Elite.avgCount,JSON.stringify(securityVariety));
+  assert.ok(securityVariety['Command Group'].commanderShare>=0.8,JSON.stringify(securityVariety));
   await checkEncounterUI(ts, root, require(join(temp, 'encounterGenerator.js')), require(join(temp, 'game-data/enemies.js')));
-  console.log(JSON.stringify({ rated: ratedEnemies.length, factions: generatorFactions, checks, valid, alternatives, impossible, matrix, randomizedConstraints:720, maxMs:Math.round(maxMs), pureChecks, mixedFallbacks, beastVariety, variety }, null, 2));
+  console.log(JSON.stringify({ rated: ratedEnemies.length, factions: generatorFactions, checks, valid, alternatives, impossible, matrix, randomizedConstraints:720, maxMs:Math.round(maxMs), pureChecks, mixedFallbacks, beastVariety, criminalVariety, securityVariety, variety }, null, 2));
   console.log('PASS: exact reachability vs independent oracle, EP tolerance, faction, bosses, locks, count limits, seeded determinism, variety and style preferences.');
 } finally { rmSync(temp, { recursive: true, force: true }); }

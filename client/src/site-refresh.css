@@ -152,6 +152,7 @@
 .bb-site [data-faction="Rebel Alliance"]{--bb-faction:#ff958b;--bb-faction-deep:#502e35;}
 .bb-site [data-faction="Beasts"]{--bb-faction:#96c9a4;--bb-faction-deep:#264634;}
 .bb-site [data-faction="Criminals"]{--bb-faction:#f0a3ae;--bb-faction-deep:#4e2730;}
+.bb-site [data-faction="Security Forces"]{--bb-faction:#e5cd83;--bb-faction-deep:#453b25;}
 .bb-site [data-faction="Force Users"]{--bb-faction:#d1b0fa;--bb-faction-deep:#3b2b52;}
 .bb-site .bb-faction-insignia {display:inline-block;flex:none;width:1.6rem;height:1.6rem;background-color:var(--bb-faction,currentColor);mask-size:contain;mask-repeat:no-repeat;mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;}
 .bb-site .bb-faction-insignia--large {width:2.4rem;height:2.4rem;}

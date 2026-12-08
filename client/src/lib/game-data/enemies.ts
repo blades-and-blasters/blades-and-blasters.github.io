@@ -2448,6 +2448,430 @@ tactics: "Run the Jedi Knight as a vanguard protecting its allies or an objectiv
     ],
     tactics: "Executioners are infamous because they never fight fair. They create openings with sand, low blows and electro-nets, then punish any weakness mercilessly. They work alone or with an entourage equally well.",
   },
+
+  // ── SECURITY FORCES ─────────────────────────────────────────────────────────
+  {
+    "id": "security-guard",
+    "encounterPoints": 20,
+    "name": "Security Guard",
+    "faction": "Security Forces",
+    "size": "Medium",
+    "ac": 13,
+    "hp": 18,
+    "speed": "30ft",
+    "str": 12,
+    "dex": 12,
+    "con": 12,
+    "int": 10,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Overwatch"
+    ],
+    "actions": [
+      {
+        "name": "Blaster Pistol",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +4 to hit, 60/240ft range. Hit: 1d8+2 damage."
+      },
+      {
+        "name": "Stun Baton",
+        "type": "action",
+        "description": "Melee Weapon Attack. +4 to hit, 5ft reach. Hit: 1d6+2 damage."
+      }
+    ],
+    "tactics": "Guards hold cover and fire on intruders who enter their patrol area. They prefer to stay stationary for Overwatch rather than advance unnecessarily."
+  },
+  {
+    "id": "patrol-droid",
+    "encounterPoints": 20,
+    "name": "Patrol Droid",
+    "faction": "Security Forces",
+    "size": "Medium",
+    "ac": 14,
+    "hp": 22,
+    "speed": "35ft",
+    "str": 10,
+    "dex": 14,
+    "con": 12,
+    "int": 12,
+    "wis": 16,
+    "cha": 6,
+    "traits": [
+      "Overwatch",
+      "Droid"
+    ],
+    "actions": [
+      {
+        "name": "Integrated Blaster",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +4 to hit, 60/240ft range. Hit: 1d6+2 damage."
+      },
+      {
+        "name": "Surveillance",
+        "type": "passive",
+        "description": "Has Advantage on Perception checks and cannot be Surprised while operational."
+      },
+      {
+        "name": "Target Designation",
+        "type": "bonus",
+        "description": "Designate a visible creature within 60ft. Until the start of the Patrol Droid’s next turn, that creature cannot benefit from being Hidden against Security Forces."
+      }
+    ],
+    "tactics": "Patrol Droids identify intruders and deny concealment to targets so other Security Forces can engage them. They favor observation and reporting over pursuing dangerous targets alone."
+  },
+  {
+    "id": "riot-officer",
+    "encounterPoints": 30,
+    "name": "Riot Officer",
+    "faction": "Security Forces",
+    "size": "Medium",
+    "ac": 16,
+    "hp": 36,
+    "speed": "25ft",
+    "str": 16,
+    "dex": 10,
+    "con": 16,
+    "int": 10,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Overwatch"
+    ],
+    "actions": [
+      {
+        "name": "Electrobaton",
+        "type": "action",
+        "description": "Melee Weapon Attack. +5 to hit, 5ft reach. Hit: 1d8+3 damage. The target must succeed on a DC 13 Constitution saving throw or become Slowed until the end of its next turn."
+      },
+      {
+        "name": "Riot Shield",
+        "type": "passive",
+        "description": "Allies within 10ft directly behind the Riot Officer gain Half Cover against attacks from the front when the officer is between the attacker and the ally. The officer may change its facing freely during its turn; its facing remains fixed outside its turn."
+      },
+      {
+        "name": "Shield Bash",
+        "type": "bonus",
+        "description": "Melee Weapon Attack. +5 to hit, 5ft reach. Hit: 1d4+3 damage, and push the target 5ft away."
+      }
+    ],
+    "tactics": "Riot Officers form a shield line, protect allies behind them and use their batons and shield bashes to disrupt creatures trying to break through."
+  },
+  {
+    "id": "detention-officer",
+    "encounterPoints": 30,
+    "name": "Detention Officer",
+    "faction": "Security Forces",
+    "size": "Medium",
+    "ac": 15,
+    "hp": 40,
+    "speed": "30ft",
+    "str": 12,
+    "dex": 16,
+    "con": 14,
+    "int": 12,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Overwatch"
+    ],
+    "actions": [
+      {
+        "name": "Blaster Pistol",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +5 to hit, 60/240ft range. Hit: 1d8+3 damage."
+      },
+      {
+        "name": "Restraint Launcher",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +5 to hit, 30ft range. On a hit, no damage is dealt; the target becomes Frozen until the end of its second turn after the hit or until the restraint is removed. The target or an adjacent ally may use an Action to remove it."
+      },
+      {
+        "name": "Capture",
+        "type": "bonus",
+        "description": "Apply Handcuffs to a Stunned or unconscious creature within 5ft, binding two of its limbs. Use the normal Handcuffs rules. The cuffs do not end other conditions; their physical restrictions depend on the limbs bound."
+      }
+    ],
+    "tactics": "Detention Officers restrain mobile targets and bind incapacitated intruders instead of finishing them off. They favor capturing suspects and protecting escape routes."
+  },
+  {
+    "id": "security-technician",
+    "encounterPoints": 35,
+    "name": "Security Technician",
+    "faction": "Security Forces",
+    "size": "Medium",
+    "ac": 14,
+    "hp": 40,
+    "speed": "30ft",
+    "str": 10,
+    "dex": 14,
+    "con": 14,
+    "int": 16,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Overwatch"
+    ],
+    "actions": [
+      {
+        "name": "Blaster Carbine",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +5 to hit, 80/320ft range. Hit: 1d8+3 damage."
+      },
+      {
+        "name": "Deploy Barricade",
+        "type": "bonus",
+        "description": "Deploy a 10ft-wide portable barricade in unoccupied space within 5ft. It provides Half Cover and has a structural damage threshold of 20. Once per combat."
+      },
+      {
+        "name": "Deploy Ray Shield",
+        "type": "action",
+        "description": "Create a temporary ray shield across an unoccupied 10ft-wide opening within 30ft. Creatures cannot move or attack through it until the start of the Technician’s next turn. Once per combat."
+      }
+    ],
+    "tactics": "Technicians build defensive positions for allies, deploying barricades and temporarily closing openings to divide intruders or delay an advance."
+  },
+  {
+    "id": "suppressor",
+    "encounterPoints": 50,
+    "name": "Suppressor",
+    "faction": "Security Forces",
+    "size": "Medium",
+    "ac": 15,
+    "hp": 42,
+    "speed": "30ft",
+    "str": 14,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10,
+    "traits": [
+      "Overwatch"
+    ],
+    "actions": [
+      {
+        "name": "Heavy Blaster",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +6 to hit, 100/400ft range. Hit: 2d8+3 damage."
+      },
+      {
+        "name": "Suppression",
+        "type": "action",
+        "description": "Choose a visible point within 100ft. Until the start of the Suppressor’s next turn, hostile creatures expend 10ft of movement for each 5ft of voluntary movement starting within 15ft of that point (rather than 5ft). This does not affect forced movement."
+      }
+    ],
+    "tactics": "Suppressors hold firing lanes and slow approaching or retreating groups with Suppression. They favor ordinary attacks when no meaningful area can be controlled."
+  },
+  {
+    "id": "automated-security-turret",
+    "encounterPoints": 75,
+    "name": "Automated Security Turret",
+    "faction": "Security Forces",
+    "size": "Medium",
+    "ac": 17,
+    "hp": 50,
+    "speed": "0ft",
+    "str": 18,
+    "dex": 10,
+    "con": 18,
+    "int": 8,
+    "wis": 14,
+    "cha": 1,
+    "traits": [
+      "Overwatch",
+      "Droid"
+    ],
+    "actions": [
+      {
+        "name": "Twin Blaster Cannons",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +6 to hit, 100/400ft range. Hit: 1d10+3 damage."
+      },
+      {
+        "name": "Fixed Emplacement",
+        "type": "passive",
+        "description": "The Turret cannot move, be forcibly moved or be knocked Prone."
+      },
+      {
+        "name": "Limited Firing Arc",
+        "type": "passive",
+        "description": "The Turret can only target creatures within a fixed 90° firing arc, established when it is placed on the battlefield. It cannot change this arc during combat. This applies to all attacks, including Overwatch."
+      },
+      {
+        "name": "Extra Attack",
+        "type": "passive",
+        "description": "This creature may make two weapon attacks per Action."
+      },
+      {
+        "name": "Target Tracking",
+        "type": "passive",
+        "description": "The Turret gains +2 to attack rolls when making an Overwatch attack."
+      }
+    ],
+    "tactics": "Turrets defend fixed approaches and cannot change their coverage. Make their firing arcs clear; the threat depends heavily on available cover, alternative approaches and overlapping fields of fire."
+  },
+  {
+    "id": "security-enforcer-droid",
+    "encounterPoints": 90,
+    "name": "Security Enforcer Droid",
+    "faction": "Security Forces",
+    "size": "Large",
+    "ac": 17,
+    "hp": 80,
+    "speed": "30ft",
+    "str": 20,
+    "dex": 10,
+    "con": 18,
+    "int": 8,
+    "wis": 12,
+    "cha": 6,
+    "traits": [
+      "Overwatch",
+      "Droid"
+    ],
+    "actions": [
+      {
+        "name": "Heavy Strike",
+        "type": "action",
+        "description": "Melee Weapon Attack. +7 to hit, 10ft reach. Hit: 2d8+5 damage."
+      },
+      {
+        "name": "Extra Attack",
+        "type": "passive",
+        "description": "This creature may make two attacks per Action. It may replace either attack with Seize or Throw."
+      },
+      {
+        "name": "Reinforced Chassis",
+        "type": "passive",
+        "description": "Has Advantage on saving throws made to resist forced movement or being knocked Prone."
+      },
+      {
+        "name": "Seize",
+        "type": "action",
+        "description": "Melee Weapon Attack. +7 to hit, 10ft reach. On a hit, grab a creature of Medium size or smaller, dealing no damage. The target cannot move independently and moves with the Droid. The Droid can hold only one creature. The target may use an Action to make a DC 15 Strength saving throw, escaping on a success. Release the target if the Droid is incapacitated or if they become separated beyond 10ft."
+      },
+      {
+        "name": "Throw",
+        "type": "action",
+        "description": "Release a creature the Droid is holding, throwing it up to 15ft away. It takes 2d6+5 damage and falls Prone. No additional attack roll is required."
+      }
+    ],
+    "tactics": "Enforcer Droids seize intruders and throw them out of cover or away from protected personnel. They can seize and throw a target within the same Action."
+  },
+  {
+    "id": "rapid-response-officer",
+    "encounterPoints": 110,
+    "name": "Rapid Response Officer",
+    "faction": "Security Forces",
+    "size": "Medium",
+    "ac": 17,
+    "hp": 85,
+    "speed": "35ft",
+    "str": 16,
+    "dex": 18,
+    "con": 16,
+    "int": 12,
+    "wis": 14,
+    "cha": 12,
+    "traits": [
+      "Overwatch"
+    ],
+    "actions": [
+      {
+        "name": "Blaster Carbine",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +7 to hit, 80/320ft range. Hit: 2d8+4 damage."
+      },
+      {
+        "name": "Vibroblade",
+        "type": "action",
+        "description": "Melee Weapon Attack. +7 to hit, 5ft reach. Hit: 2d6+4 damage."
+      },
+      {
+        "name": "Extra Attack",
+        "type": "passive",
+        "description": "This creature may make two weapon attacks per Action."
+      },
+      {
+        "name": "Tactical Advance",
+        "type": "bonus",
+        "description": "Move up to 15ft without provoking Opportunity Attacks."
+      },
+      {
+        "name": "Stun Grenade",
+        "type": "action",
+        "description": "Choose a point within 60ft. All creatures within 10ft of that point must succeed on a DC 15 Dexterity saving throw or become Stunned for one turn. Once per combat."
+      },
+      {
+        "name": "Interception",
+        "type": "reaction",
+        "description": "When an ally within 10ft is targeted by an attack, move up to 10ft toward the ally and become the target of that attack instead, provided the attacker can legally target the Officer."
+      }
+    ],
+    "tactics": "Rapid Response Officers move to threatened positions, protect vulnerable allies and use stun grenades when intruders cluster together. Their Interception competes with Overwatch for their Reaction."
+  },
+  {
+    "id": "security-marshal",
+    "encounterPoints": 150,
+    "name": "Security Marshal",
+    "faction": "Security Forces",
+    "size": "Medium",
+    "ac": 17,
+    "hp": 100,
+    "speed": "30ft",
+    "str": 18,
+    "dex": 18,
+    "con": 18,
+    "int": 14,
+    "wis": 16,
+    "cha": 16,
+    "traits": [
+      "Overwatch",
+      "Boss",
+      "Commander",
+      "Unrelenting"
+    ],
+    "actions": [
+      {
+        "name": "Heavy Blaster",
+        "type": "action",
+        "description": "Ranged Weapon Attack. +8 to hit, 100/400ft range. Hit: 1d10+4 damage."
+      },
+      {
+        "name": "Electrostaff",
+        "type": "action",
+        "description": "Melee Weapon Attack. +8 to hit, 10ft reach. Hit: 1d10+4 damage."
+      },
+      {
+        "name": "Extra Attack",
+        "type": "passive",
+        "description": "This creature may make two weapon attacks per Action."
+      },
+      {
+        "name": "Lockdown",
+        "type": "bonus",
+        "description": "Choose a point within 60ft. Until the start of the Marshal’s next turn, hostile creatures that start their turn within 15ft of that point cannot Dash during that turn."
+      },
+      {
+        "name": "Defensive Orders",
+        "type": "bonus",
+        "description": "Up to three allied Security Forces within 60ft may immediately move up to 10ft using their Reactions."
+      },
+      {
+        "name": "Emergency Shields",
+        "type": "bonus",
+        "description": "Gain 25 Shields. Once per combat."
+      },
+      {
+        "name": "Counterattack",
+        "type": "reaction",
+        "description": "When a creature misses the Marshal with a melee attack, the Marshal may immediately make one Electrostaff attack against it if it is within reach."
+      }
+    ],
+    "tactics": "Marshals maintain defensive perimeters, deny rapid escapes and reposition allies. They use Emergency Shields under pressure and choose between Overwatch and Counterattack."
+  },
+
 ];
 
 export interface EnemyTrait {
@@ -2457,6 +2881,7 @@ export interface EnemyTrait {
 }
 
 export const enemyTraits: EnemyTrait[] = [
+  { id: "overwatch", name: "Overwatch", description: "After completing a turn without willingly moving, this creature may use its Reaction to make one weapon attack against a hostile creature that willingly moves within 30ft of it. Normal weapon range, line of sight and any firing arc restrictions apply; resolve the attack at the triggering position. This is not available before its first completed stationary turn. Voluntary movement before its next turn also ends its eligibility; forced movement neither triggers nor removes Overwatch." },
   { id: "beast", name: "Beast", description: "Upon reaching half its maximum HP or less, this creature becomes Enraged for the remainder of combat, losing 2 AC and gaining +2 to attack rolls and damage rolls. Enrage does not end if the creature is healed above half HP." },
   { id: "dirty-fighter", name: "Dirty Fighter", description: "This creature deals an additional 2 damage when attacking a creature affected by a negative condition or ongoing impairment, such as being Prone, Disoriented, Slowed, Frozen, Burning, Tagged or Jammed. This bonus does not stack with itself." },
   { id: "guerrilla-warfare", name: "Guerrilla Warfare", description: "This creature gains a +2 bonus to Initiative rolls." },

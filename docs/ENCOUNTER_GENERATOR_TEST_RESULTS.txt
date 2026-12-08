@@ -1,24 +1,25 @@
-PASS: strict core TypeScript compilation, snapshot parity, EP, equipment, search, canonical references, talent destinations, SPA deep links, planner import/export, clock and persistence smoke checks.
 PASS: UI handler wiring (generate, lock, conflict, alternative preview/accept, stale preview, manual editing, copy, reset). No real browser rendering.
 {
-  "rated": 50,
+  "rated": 70,
   "factions": [
     "Droid Forces",
     "Clones",
     "Galactic Empire",
     "Force Users",
     "Rebel Alliance",
-    "Beasts"
+    "Beasts",
+    "Criminals",
+    "Security Forces"
   ],
-  "checks": 4963,
-  "valid": 4215,
-  "alternatives": 682,
-  "impossible": 66,
-  "matrix": 2484,
+  "checks": 7453,
+  "valid": 6444,
+  "alternatives": 953,
+  "impossible": 56,
+  "matrix": 3240,
   "randomizedConstraints": 720,
-  "maxMs": 118,
-  "pureChecks": 1043,
-  "mixedFallbacks": 57,
+  "maxMs": 128,
+  "pureChecks": 1020,
+  "mixedFallbacks": 51,
   "beastVariety": {
     "Horde": {
       "unique": 15,
@@ -55,6 +56,54 @@ PASS: UI handler wiring (generate, lock, conflict, alternative preview/accept, s
         "gorger",
         "nydak"
       ]
+    }
+  },
+  "criminalVariety": {
+    "Horde": {
+      "unique": 52,
+      "avgCount": 14.49
+    },
+    "Mixed": {
+      "unique": 92,
+      "avgCount": 8.93
+    },
+    "Elite": {
+      "unique": 80,
+      "avgCount": 4.38
+    }
+  },
+  "securityVariety": {
+    "Horde": {
+      "unique": 85,
+      "avgCount": 14.2,
+      "turretOnly": 0,
+      "multipleTurrets": 0,
+      "withTurret": 1,
+      "commanderShare": 0
+    },
+    "Mixed": {
+      "unique": 90,
+      "avgCount": 7.97,
+      "turretOnly": 0,
+      "multipleTurrets": 0,
+      "withTurret": 28,
+      "commanderShare": 0.31
+    },
+    "Elite": {
+      "unique": 66,
+      "avgCount": 4.04,
+      "turretOnly": 0,
+      "multipleTurrets": 0,
+      "withTurret": 36,
+      "commanderShare": 0.72
+    },
+    "Command Group": {
+      "unique": 70,
+      "avgCount": 6.96,
+      "turretOnly": 0,
+      "multipleTurrets": 0,
+      "withTurret": 3,
+      "commanderShare": 1
     }
   },
   "variety": {
@@ -144,6 +193,45 @@ PASS: UI handler wiring (generate, lock, conflict, alternative preview/accept, s
         "unique": 49,
         "avgCount": 7.18,
         "commanderShare": 1
+      }
+    },
+    "Criminals": {
+      "Horde": {
+        "unique": 35,
+        "avgCount": 13.98,
+        "commanderShare": 0
+      },
+      "Mixed": {
+        "unique": 47,
+        "avgCount": 8.5,
+        "commanderShare": 0
+      },
+      "Elite": {
+        "unique": 41,
+        "avgCount": 4.56,
+        "commanderShare": 0
+      }
+    },
+    "Security Forces": {
+      "Horde": {
+        "unique": 35,
+        "avgCount": 9.6,
+        "commanderShare": 0
+      },
+      "Mixed": {
+        "unique": 46,
+        "avgCount": 5.92,
+        "commanderShare": 0.02
+      },
+      "Elite": {
+        "unique": 38,
+        "avgCount": 3.4,
+        "commanderShare": 0.32
+      },
+      "Command Group": {
+        "unique": 22,
+        "avgCount": 3.78,
+        "commanderShare": 0.88
       }
     }
   }

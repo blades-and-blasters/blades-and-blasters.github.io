@@ -121,5 +121,12 @@ export async function checkEncounterUI(ts, root, generator, data) {
   click('Generate encounter');
   assert.equal(Object.keys(props.counts).length,1);
   assert.equal(data.enemies.find(e=>e.id===Object.keys(props.counts)[0]).faction,'Beasts');
+  change(generatorTree,'Faction','Security Forces');
+  assert.ok(nodes(field(generatorTree,'Composition')).some(n=>n.type==='option' && text(n)==='Command Group'));
+  assert.match(text(generatorTree),/excessive turret stacking is discouraged/);
+  change(page,'Party level','8');
+  click('Generate encounter');
+  assert.ok(Object.keys(props.counts).every(id=>data.enemies.find(e=>e.id===id).faction==='Security Forces'));
+  assert.match(text(generatorTree),/Entrenched Overwatch/);
   console.log('PASS: UI handler wiring (generate, lock, conflict, alternative preview/accept, stale preview, manual editing, copy, reset). No real browser rendering.');
 }

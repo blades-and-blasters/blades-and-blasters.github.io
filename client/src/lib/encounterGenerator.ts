@@ -118,6 +118,10 @@ function describe(counts: EnemyCounts, options: GenerationOptions): GeneratedRos
     const taggers = counts["tagger"] ?? 0, saboteurs = counts["saboteur"] ?? 0;
     if (taggers + saboteurs >= 3) notes.push("High disruption density: multiple Taggers or Saboteurs can create unusual action-economy pressure.");
   }
+  if (options.faction === "Security Forces") {
+    notes.push("Entrenched Overwatch: stationary defenders can be considerably more dangerous; review cover, approaches and objectives.");
+    if (counts["automated-security-turret"]) notes.push("Fixed emplacement: establish each turret’s 90° firing arc. Review cover, alternate routes and overlapping fields of fire.");
+  }
   if (leaders && count - leaders < leaders * encounterProfile(options.faction).commandSupport) notes.push("Commanders have limited subordinate support; review their tactics.");
   if (leaders > 1) notes.push("Multiple commanders: review overlapping command abilities and enemy coordination.");
   if (bosses > 1) notes.push("Multiple Boss enemies: review the combined threat and action economy.");
@@ -166,6 +170,20 @@ function score(roster: GeneratedRoster, options: GenerationOptions, sizeMin: num
     if (bossesHere && roster.count > bossesHere) result += Math.min(2, roster.count - bossesHere) * 0.8;
     if (options.style === "Horde") result += 2.5 * ((roster.counts["gangster"] ?? 0) / roster.count);
     if (options.style === "Elite") result += 1.8 * ((roster.counts["mercenary"] ?? 0) + (roster.counts["underworld-executioner"] ?? 0) + (roster.counts["enforcer"] ?? 0)) / roster.count;
+  }
+  if (options.faction === "Security Forces") {
+    const qty = (id: string) => roster.counts[id] ?? 0;
+    const turrets = qty("automated-security-turret");
+    // Prefer mobile personnel alongside fixed emplacements, without making terrain assumptions.
+    result -= 5 * Math.max(0, turrets - 1);
+    if (turrets === roster.count) result -= 7;
+    if (options.style === "Mixed" || options.style === "Command Group") {
+      if (qty("security-guard") && qty("riot-officer")) result += 1.8;
+      if (qty("riot-officer") && qty("suppressor")) result += 1.6;
+      if (qty("security-technician") && (qty("security-guard") || qty("suppressor") || turrets || qty("rapid-response-officer") || qty("security-marshal"))) result += 1.8;
+      if (qty("detention-officer") && qty("security-enforcer-droid")) result += 1.6;
+      if (turrets && roster.count > turrets) result += 0.6;
+    }
   }
   if (options.faction === "Galactic Empire" && (options.style === "Mixed" || options.style === "Command Group")) {
     // Imperial infantry benefits from operating alongside vehicles.

@@ -61,6 +61,16 @@ const roles: Readonly<Record<string, EncounterRole>> = {
   "cutthroat": "specialist",
   "mercenary": "elite",
   "underworld-executioner": "elite",
+  "security-guard": "infantry",
+  "patrol-droid": "specialist",
+  "riot-officer": "support",
+  "suppressor": "heavy",
+  "detention-officer": "specialist",
+  "security-technician": "support",
+  "automated-security-turret": "support",
+  "security-enforcer-droid": "heavy",
+  "rapid-response-officer": "elite",
+  "security-marshal": "commander",
   "sith-assassin": "elite",
   "jedi-knight-enemy": "elite",
 };
@@ -85,6 +95,7 @@ const profiles: Readonly<Record<string, FactionProfile>> = {
   "Rebel Alliance": { mixedSize: 0.35, infantryShare: 0.2, commandSupport: 2 },
   "Beasts": { mixedSize: 0.3, infantryShare: 0, commandSupport: 0 },
   "Criminals": { mixedSize: 0.48, infantryShare: 0.22, commandSupport: 0 },
+  "Security Forces": { mixedSize: 0.4, infantryShare: 0.35, commandSupport: 2 },
   "Force Users": { mixedSize: 0.1, infantryShare: 0, commandSupport: 0 },
 };
 export function encounterProfile(faction: string): FactionProfile {
