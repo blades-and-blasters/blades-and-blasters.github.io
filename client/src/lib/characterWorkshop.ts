@@ -23,6 +23,7 @@ export const freshDroid = (): DroidPlan => ({chassis:'medium-chassis',weapon:'',
 export function newBuild(): Build {
   return {id:freshId(),name:'Untitled build',classId:'jedi-knight',subclassId:'',level:1,base:blankScores(),asi:{},hpAdjustment:0,baseSpeed:30,skills:[],expertise:[],style:'',talents:[],force:[],gadgets:{},inventory:{},choices:{},overloads:[],droids:[freshDroid(),freshDroid()],armor:{id:'',mods:[]},weapons:[{id:'',mods:[]},{id:'',mods:[]}],items:[],notes:''};
 }
+export const classSkillOptions = (c: typeof classes[number]) => c.skills.from.includes('Any') ? skills.map(s=>s.name) : c.skills.from;
 export const getClass = (b: Build) => classes.find(c=>c.id===b.classId) ?? classes[0];
 export const getSubclass = (b: Build) => b.level >= 3 ? getClass(b).subclasses.find(s=>s.id===b.subclassId) : undefined;
 export const rollScore = (rng = Math.random) => Array.from({length:4},()=>1+Math.floor(rng()*6)).sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0);
@@ -64,7 +65,7 @@ export function calculateBuild(b: Build) {
   if(l>=3&&!sub) warnings.push('Choose a subclass.');
   if(b.subclassId&&l<3) warnings.push('Subclass selection retained but inactive before level 3.');
   if(b.skills.length!==c.skills.choose) warnings.push(`Class skills: ${b.skills.length}/${c.skills.choose} selected.`);
-  if(b.skills.some(s=>!c.skills.from.includes(s))) warnings.push('Some skills are outside the class list (experimental).');
+  if(b.skills.some(s=>!classSkillOptions(c).includes(s))) warnings.push('Some skills are outside the class list (experimental).');
   const autoExpert=sub?.id==='shadow'?['Perception','Investigation']:[];
   const expertLimit=c.id==='agent'?(l>=11?2:1):0;
   if(b.expertise.length!==expertLimit) warnings.push(`Tradecraft Expertise: ${b.expertise.length}/${expertLimit} selected.`);
