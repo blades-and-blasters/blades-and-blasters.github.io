@@ -2589,7 +2589,7 @@ tactics: "Run the Jedi Knight as a vanguard protecting its allies or an objectiv
       {
         "name": "Capture",
         "type": "bonus",
-        "description": "Apply Handcuffs to a Stunned or unconscious creature within 5ft, binding two of its limbs. Use the normal Handcuffs rules. The cuffs do not end other conditions; their physical restrictions depend on the limbs bound."
+        "description": "Apply Binders to a Stunned or unconscious creature within 5ft, binding two of its limbs. Use the normal Binders rules. The binders do not end other conditions; their physical restrictions depend on the limbs bound."
       }
     ],
     "tactics": "Detention Officers restrain mobile targets and bind incapacitated intruders instead of finishing them off. They favor capturing suspects and protecting escape routes."

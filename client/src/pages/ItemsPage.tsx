@@ -1,16 +1,20 @@
 // Items reference — category and search filters, with inline rules definitions.
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearch } from "wouter";
 import { Package, Search } from "lucide-react";
 import { items } from "@/lib/gameData";
 import { cn } from "@/lib/utils";
 import { InlineRuleText } from "@/components/InlineRuleText";
 const categoryColors: Record<string,string> = {
- Medical:"text-green-400 border-green-400/40 bg-green-400/10",Grenade:"text-red-400 border-red-400/40 bg-red-400/10",Tool:"text-blue-400 border-blue-400/40 bg-blue-400/10",Survival:"text-teal-400 border-teal-400/40 bg-teal-400/10",Clothing:"text-violet-400 border-violet-400/40 bg-violet-400/10",Illicit:"text-amber-400 border-amber-400/40 bg-amber-400/10",
+ Tactical:"text-orange-400 border-orange-400/40 bg-orange-400/10",Infiltration:"text-indigo-400 border-indigo-400/40 bg-indigo-400/10",Engineering:"text-cyan-400 border-cyan-400/40 bg-cyan-400/10",Medical:"text-green-400 border-green-400/40 bg-green-400/10",Grenade:"text-red-400 border-red-400/40 bg-red-400/10",Tool:"text-blue-400 border-blue-400/40 bg-blue-400/10",Survival:"text-teal-400 border-teal-400/40 bg-teal-400/10",Clothing:"text-violet-400 border-violet-400/40 bg-violet-400/10",Illicit:"text-amber-400 border-amber-400/40 bg-amber-400/10",
 };
-const categoryBorderMap: Record<string,string> = {Medical:"border-l-green-400",Grenade:"border-l-red-400",Tool:"border-l-blue-400",Survival:"border-l-teal-400",Clothing:"border-l-violet-400",Illicit:"border-l-amber-400"};
+const categoryBorderMap: Record<string,string> = {Tactical:"border-l-orange-400",Infiltration:"border-l-indigo-400",Engineering:"border-l-cyan-400",Medical:"border-l-green-400",Grenade:"border-l-red-400",Tool:"border-l-blue-400",Survival:"border-l-teal-400",Clothing:"border-l-violet-400",Illicit:"border-l-amber-400"};
 const allCategories=Array.from(new Set(items.map(i=>i.category))).sort();
 export default function ItemsPage(){
- const [search,setSearch]=useState("");const [activeCategory,setActiveCategory]=useState<string|null>(null);
+ const query=useSearch();
+ const linked=items.find(i=>i.id===new URLSearchParams(query).get("item"));
+ const [search,setSearch]=useState(linked?.name??"");const [activeCategory,setActiveCategory]=useState<string|null>(null);
+ useEffect(()=>{if(linked){setSearch(linked.name);setActiveCategory(null);}},[query]);
  const filtered=items.filter(item=>(!search||item.name.toLowerCase().includes(search.toLowerCase())||item.description.toLowerCase().includes(search.toLowerCase()))&&(!activeCategory||item.category===activeCategory));
  const grouped=allCategories.reduce<Record<string,typeof items>>((acc,cat)=>{const catItems=filtered.filter(i=>i.category===cat);if(catItems.length>0)acc[cat]=catItems;return acc;},{});
  return <div className="p-6 lg:p-8 max-w-5xl">

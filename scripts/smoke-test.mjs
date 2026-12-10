@@ -58,11 +58,40 @@ try {
   const search = require(join(out, 'siteSearch.js'));
   assert.ok(search.searchSite('cover').length);
   assert.equal(new Set(search.searchEntries.map(e => e.id)).size, search.searchEntries.length);
+  // v0.3.52: compact item expansion, stable IDs, healing economy and canonical links.
+  const byItem = id => data.items.find(item => item.id === id);
+  assert.equal(data.items.length,57);
+  assert.equal(new Set(data.items.map(i=>i.id)).size,57);
+  assert.ok(data.items.every(i=>Number.isSafeInteger(i.price)&&i.price>0&&i.description.length>0));
+  assert.deepEqual(data.items.filter(i=>i.category==='Medical').map(i=>[i.id,i.price]),[['bacta-patch',250],['bacta-autoinjector',750],['stim-injector',1500],['medical-kit',500]]);
+  assert.match(byItem('bacta-patch').description,/Bonus Action.*2d4\+2 HP.*Single-use/);
+  assert.match(byItem('bacta-autoinjector').description,/as an Action|As an Action/);
+  assert.match(byItem('bacta-autoinjector').description,/4d4\+4 HP/);
+  assert.match(byItem('stim-injector').description,/following four turns.*1d6 damage.*do not stack/);
+  assert.equal(byItem('portable-holoprojector').price,1000);
+  assert.equal(byItem('commlink').price,500);
+  assert.match(byItem('concussion-grenade').description,/2d4 damage.*pushes them 10ft/);
+  assert.match(byItem('smoke-grenade').description,/start of your second turn/);
+  assert.match(byItem('incendiary-grenade').description,/starts its turn.*first time on a turn.*no more than once per turn/);
+  assert.match(byItem('flash-grenade').description,/DC 13 Constitution.*Disoriented/);
+  assert.match(byItem('portable-barricade').description,/Half Cover.*threshold of 20/);
+  assert.match(byItem('emergency-power-cell').description,/Cannot replenish class resources, Shields or Gadget uses/);
+  assert.equal(data.items.filter(i=>i.category==='Grenade').length,8);
+  assert.ok(data.items.filter(i=>i.category==='Grenade').every(i=>i.description.includes('within 30ft')&&i.description.includes('Single-use')));
+  for (const [id,name,alias] of [['forgery-kit','Disguise Kit','Forgery Kit'],['nvgs','Night Vision Goggles','NVGs'],['firestarter','Igniter','Firestarter'],['handcuffs','Binders','Handcuffs'],['goggles','Protective Goggles','Goggles']]) {
+    assert.equal(byItem(id).name,name);
+    assert.ok(search.searchEntries.some(e=>e.category==='Items'&&e.href===`/items?item=${id}`&&e.keywords.includes(alias)));
+  }
+  for(const item of data.items) assert.ok(search.searchEntries.some(e=>e.category==='Items'&&e.href===`/items?item=${item.id}`&&e.title===item.name));
+  assert.ok(!data.items.some(i=>i.id==='bacta-canister'||data.gadgets.some(g=>g.id===i.id)));
+  for (const file of ['client/src/pages/CharacterCreationPage.tsx','client/src/lib/pregeneratedCharacters.ts','client/public/pregens/level5-pregens.md','client/src/lib/game-data/enemies.ts']) assert.doesNotMatch(readFileSync(join(root,file),'utf8'),/Forgery Kit|Handcuffs/);
+  console.log('PASS: 57-item catalogue, stable names and prices, grenade rules, healing limits, renamed references and item search links.');
   // Consolidated reference surfaces must consume the same source definitions.
   const rules = require(join(out, 'ruleSections.js'));
   const references = require(join(out, 'quickReference.js'));
   const glossary = require(join(out, 'glossary.js')).glossary;
   const player = references.playerQuickReference.flatMap(g => g.sections);
+  for(const grenade of data.items.filter(i=>i.category==='Grenade')) assert.ok(player.find(s=>s.id==='grenades-items').body.includes(grenade.description));
   const gm = references.gmQuickReference.flatMap(g => g.sections);
   assert.equal(gm.find(s => s.id === 'environmental-destruction').body, rules.combatRule('environmental-destruction'));
   assert.equal(glossary.find(g => g.id === 'environmental-destruction').definition, rules.combatRule('environmental-destruction'));

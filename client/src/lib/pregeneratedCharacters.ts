@@ -605,7 +605,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       "**Skills:** Piloting +7; Deception +5; Sleight of Hand +7",
       "**Resources:** Energy 100/100; +10 at turn start and on ordinary hits",
       "**Ability resolution:** Use the relevant ability modifier + PB when proficient; DC = 8 + PB + relevant modifier.",
-      "**Starting gear:** Blaster Pistol, Blaster Pistol, Vibroknife, Unarmored, Portable Holoprojector, Forgery Kit; Field Kit.",
+      "**Starting gear:** Blaster Pistol, Blaster Pistol, Vibroknife, Unarmored, Portable Holoprojector, Disguise Kit; Field Kit.",
       "**Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500."
     ],
     "sections": [
@@ -846,7 +846,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       "**Skills:** Perception +8 (Expertise); Stealth +7; Investigation +5",
       "**Resources:** Gadget slots 5; inventory 5; restore uses on Long Rest; GM loan optional: Blaster Rifle (6,000 cr; no purchase)",
       "**Ability resolution:** Gadget attack/DC: apply relevant ability + PB; Agent has no single Gadget ability specified in class data; use relevant ability.",
-      "**Starting gear:** Blaster Pistol, Vibroknife, Fiber Armor, Forgery Kit; Field Kit.",
+      "**Starting gear:** Blaster Pistol, Vibroknife, Fiber Armor, Disguise Kit; Field Kit.",
       "**Purchases:** Binoculars, Bacta Autoinjector (1,250 cr); **remaining credits:** 250."
     ],
     "sections": [
@@ -938,7 +938,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       "**Skills:** Technology +5; Investigation +5; Survival +4",
       "**Resources:** Personal slots 5; droid slots 5; inventory 10; uses Long Rest",
       "**Ability resolution:** Gadget attack/DC: apply relevant ability + PB; BH uses DEX: +7 / DC 15 where applicable.",
-      "**Starting gear:** Blaster Rifle, Blaster Pistol, Mesh Armor, Handcuffs, Binoculars; Field Kit.",
+      "**Starting gear:** Blaster Rifle, Blaster Pistol, Mesh Armor, Binders, Binoculars; Field Kit.",
       "**Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500."
     ],
     "sections": [
@@ -1032,7 +1032,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       "**Skills:** Athletics +4; Survival +5; Piloting +7",
       "**Resources:** Gadget slots 5; inventory 5; Heat 0/100; Emergency Vent 2/Long Rest",
       "**Ability resolution:** Gadget attack/DC: apply relevant ability + PB; BH uses DEX: +7 / DC 15 where applicable.",
-      "**Starting gear:** Shard Cannon, Blaster Pistol, Mesh Armor, Handcuffs, Binoculars; Field Kit.",
+      "**Starting gear:** Shard Cannon, Blaster Pistol, Mesh Armor, Binders, Binoculars; Field Kit.",
       "**Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500."
     ],
     "sections": [
@@ -1334,7 +1334,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       "**Skills:** Lore +5; Deception +7",
       "**Resources:** FP 10/10; Recklessness 0 stacks; Passion 0 stacks",
       "**Ability resolution:** Force attack +7; DC 15 (CHA)",
-      "**Starting gear:** Lightsaber, Combat Suit, Forgery Kit (armor imposes Stealth Disadvantage); Field Kit.",
+      "**Starting gear:** Lightsaber, Combat Suit, Disguise Kit (armor imposes Stealth Disadvantage); Field Kit.",
       "**Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500."
     ],
     "sections": [

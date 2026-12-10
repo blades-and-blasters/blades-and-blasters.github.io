@@ -13,6 +13,11 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  { version: "0.3.52", date: "2026-12-09", summary: "Expanded and revised purchasable items.", changes: [
+    { category: "Items", description: "Added 23 tactical, infiltration, engineering and survival items, bringing the catalogue to 57. Clarified grenade activation and range, increased Concussion Grenade displacement to 10ft and Smoke Grenade duration to two turns, and specified Incendiary Grenade damage timing. Reduced Portable Holoprojector to 1,000 credits and Commlink to 500 credits." },
+    { category: "Items", description: "Clarified medical activation and Stim Injector timing and non-stacking; healing amounts and prices are unchanged. Renamed Forgery Kit to Disguise Kit, NVGs to Night Vision Goggles, Firestarter to Igniter, Handcuffs to Binders and Goggles to Protective Goggles. Refined existing tool and survival descriptions. Gadgets remain class features, not purchasable items." },
+    { category: "Website", description: "Kept the compact Items layout, added category filters and item search links, and updated starting equipment and pregenerated character references." },
+  ] },
   { version: "0.3.51", date: "2026-12-07", summary: "Restricted Workshop talent trees to the selected subclass.", changes: [{ category: "Website", description: "The Character Workshop displays only the selected subclass’s talent tree. Other saved talent selections are retained but inactive, excluded from statistics, point totals and summaries. No rules changes." }] },
   { version: "0.3.50", date: "2026-12-07", summary: "Added the prototype Character Workshop.", changes: [{ category: "Website", description: "Experiment with level 1–18 builds, ability scores and ASIs, skill choices, talent trees, Force abilities, Gadgets, subclass options and equipment. Includes baseline calculations, advisory build checks, local saving, duplication, comparisons and JSON backup/import. No rules changes." }] },
   {

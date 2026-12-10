@@ -64,9 +64,9 @@ const STARTING_EQUIPMENT: { cls: string; items: string[]; note: string }[] = [
       "1 Vibroknife",
       "1 Portable Holoprojector",
       "1 Field Kit",
-      "Choose one: Thief's Kit or Forgery Kit",
+      "Choose one: Thief's Kit or Disguise Kit",
     ],
-    note: "Smugglers begin without armor, allowing them to immediately benefit from Charming Rogue. The second Blaster Pistol allows two-weapon combat from the start. Choose a Thief's Kit for breaking in, or a Forgery Kit for walking through the front door under a different name.",
+    note: "Smugglers begin without armor, allowing them to immediately benefit from Charming Rogue. The second Blaster Pistol allows two-weapon combat from the start. Choose a Thief's Kit for breaking in, or a Disguise Kit for walking through the front door under a different name.",
   },
   {
     cls: "Agent",
@@ -75,7 +75,7 @@ const STARTING_EQUIPMENT: { cls: string; items: string[]; note: string }[] = [
       "1 Blaster Pistol",
       "1 Vibroknife",
       "1 Field Kit",
-      "Choose one: Thief's Kit, Forgery Kit, or Mechanic's Kit",
+      "Choose one: Thief's Kit, Disguise Kit, or Mechanic's Kit",
       "Starting Gadgets (via Gadget Slots — no credit cost)",
     ],
     note: "The Agent's equipment provides a basic combat loadout while allowing their tools and Gadgets to define their particular method of infiltration.",
@@ -85,7 +85,7 @@ const STARTING_EQUIPMENT: { cls: string; items: string[]; note: string }[] = [
     items: [
       "1 set of Mesh Armor",
       "1 Blaster Pistol",
-      "1 pair of Handcuffs",
+      "1 pair of Binders",
       "1 pair of Binoculars",
       "1 Field Kit",
       "Choose one: Blaster Rifle or Shard Cannon",
@@ -108,9 +108,9 @@ const STARTING_EQUIPMENT: { cls: string; items: string[]; note: string }[] = [
       "1 set of Combat Suit armor",
       "1 Lightsaber",
       "1 Field Kit",
-      "Choose one: Portable Holoprojector or Forgery Kit",
+      "Choose one: Portable Holoprojector or Disguise Kit",
     ],
-    note: "The Sith Inquisitor begins with lighter protection than the Sith Warrior, relying more heavily on Force abilities and offensive power. The Portable Holoprojector provides general utility, while the Forgery Kit favors manipulation and infiltration.",
+    note: "The Sith Inquisitor begins with lighter protection than the Sith Warrior, relying more heavily on Force abilities and offensive power. The Portable Holoprojector provides general utility, while the Disguise Kit favors manipulation and infiltration.",
   },
 ];
 function Section({ number, title, children }: { number?: string; title: string; children: React.ReactNode }) {

@@ -12,38 +12,32 @@ export const items: Item[] = [
     id: "bacta-patch",
     name: "Bacta Patch",
     category: "Medical",
-    description: "Heals 2d4+2 HP.",
+    description: "As a Bonus Action, apply to yourself or an adjacent living creature, restoring 2d4+2 HP. Single-use.",
     price: 250,
-
   },
 
   {
     id: "bacta-autoinjector",
     name: "Bacta Autoinjector",
     category: "Medical",
-    description: "Heals 4d4+4 HP.",
+    description: "As an Action, administer to yourself or an adjacent living creature, restoring 4d4+4 HP. Single-use.",
     price: 750,
-
   },
 
   {
     id: "stim-injector",
     name: "Stim Injector",
     category: "Medical",
-    description:
-      "Heal 1d6 HP and gain an additional 10ft of movement and an additional Bonus Action for five turns. Each turn after the first, take 1d6 damage.",
+    description: "As a Bonus Action, heal 1d6 HP and gain 10ft of additional movement and one additional Bonus Action for five of your turns, including the turn of activation. At the start of each of the following four turns, take 1d6 damage. Single-use. Cannot be used again while the effect is active; multiple doses do not stack.",
     price: 1500,
-
   },
 
   {
     id: "medical-kit",
     name: "Medical Kit",
     category: "Medical",
-    description:
-      "A medical kit containing basic first aid supplies. Grants Advantage on Medicine checks.",
+    description: "A reusable kit containing basic first aid tools. Grants Advantage on Medicine checks. Does not independently restore HP.",
     price: 500,
-
   },
 
   // ── Grenades ─────────────────────────────────────────────────────────────
@@ -51,50 +45,40 @@ export const items: Item[] = [
     id: "thermal-detonator",
     name: "Thermal Detonator",
     category: "Grenade",
-    description:
-      "Deals 2d6+2 damage in a 10ft area.",
+    description: "As an Action, throw to a point within 30ft. Deals 2d6+2 damage to all creatures within a 10ft radius. Single-use.",
     price: 1250,
-
   },
 
   {
     id: "concussion-grenade",
     name: "Concussion Grenade",
     category: "Grenade",
-    description:
-      "Deals 2d4 damage in a 10ft area. Propels all hit targets 5ft away from the grenade.",
+    description: "As an Action, throw to a point within 30ft. Deals 2d4 damage to all creatures within a 10ft radius and pushes them 10ft away from the center. Single-use.",
     price: 500,
-
   },
 
   {
     id: "ion-grenade",
     name: "Ion Grenade",
     category: "Grenade",
-    description:
-      "Deals 1d6 damage in a 10ft area. Deals double damage to Shields and droids.",
+    description: "As an Action, throw to a point within 30ft. Deals 1d6 damage to all creatures within a 10ft radius. Deals double damage to Shields and droids. Single-use.",
     price: 750,
-
   },
 
   {
     id: "incendiary-grenade",
     name: "Incendiary Grenade",
     category: "Grenade",
-    description:
-      "Creates a 10ft-radius patch of fire that lasts for 3 turns. Creatures in the fire take 1d6 damage.",
+    description: "As an Action, throw to a point within 30ft. Creates a 10ft-radius patch of fire that lasts for three turns. A creature takes 1d6 damage when it starts its turn in the fire or enters it for the first time on a turn; a creature takes this damage no more than once per turn. Single-use.",
     price: 750,
-
   },
 
   {
     id: "smoke-grenade",
     name: "Smoke Grenade",
     category: "Grenade",
-    description:
-      "Creates a 10ft-radius smoke cloud that lasts for one turn. Normal vision is obscured, but advanced sensors are unaffected.",
+    description: "As an Action, throw to a point within 30ft. Creates a 10ft-radius smoke cloud until the start of your second turn after throwing it. Normal vision is obscured, but advanced sensors are unaffected. Single-use.",
     price: 250,
-
   },
 
   // ── Gear & Tools ─────────────────────────────────────────────────────────
@@ -102,56 +86,47 @@ export const items: Item[] = [
     id: "mechanic-kit",
     name: "Mechanic's Kit",
     category: "Tool",
-    description:
-      "A kit full of tools. Grants Advantage on Technology rolls to repair mechanical devices.",
+    description: "Contains reusable tools for ordinary mechanical repairs and disassembly. Grants Advantage on Technology checks to repair mechanical devices.",
     price: 2500,
-
   },
 
   {
     id: "thiefs-kit",
     name: "Thief's Kit",
     category: "Tool",
-    description:
-      "A kit full of lockpicks, shims, and all other devices needed to break into places. Grants Advantage on Sleight of Hand rolls to break into physically locked places.",
+    description: "Contains lockpicks, shims and other tools for bypassing physical locks. Grants Advantage on Sleight of Hand checks to bypass physical locks. Does not bypass electronic security systems.",
     price: 2500,
-
   },
 
   {
     id: "forgery-kit",
-    name: "Forgery Kit",
+    name: "Disguise Kit",
     category: "Tool",
-    description:
-      "A kit full of makeup, wigs, and all other necessities for disguises. Grants Advantage on Deception checks to maintain a disguise.",
+    description: "Contains makeup, wigs and other tools for altering physical appearance. Grants Advantage on Deception checks to maintain a disguise.",
     price: 2500,
-
   },
 
   {
     id: "nvgs",
-    name: "NVGs",
-	category: "Tool",
-    description: "Gain 60ft of Darkvision.",
+    name: "Night Vision Goggles",
+    category: "Tool",
+    description: "While worn, gain 60ft of Darkvision. Does not allow vision through smoke or solid surfaces.",
     price: 2000,
   },
   
   {
     id: "rebreather",
     name: "Rebreather",
-	category: "Tool",
-    description:
-      "Gain the ability to breathe in low or no-oxygen environments, including underwater and in space.",
-	  price: 1500,
+    category: "Tool",
+    description: "Gain the ability to breathe in low- or no-oxygen environments, including underwater and in space. Does not protect against other environmental hazards of vacuum.",
+    price: 1500,
   },
   {
     id: "motion-sensor",
     name: "Motion Sensor",
     category: "Tool",
-    description:
-      "A motion sensor capable of detecting any motion within 30ft. Does not see through walls, and lasts for 8 hours once placed. May be configured for remote or direct warning.",
+    description: "Detects movement within 30ft and reports its approximate direction, but cannot identify creatures or see through walls. Lasts for 8 hours once placed. May be configured for remote or direct warning.",
     price: 1500,
-
   },
 
   {
@@ -168,88 +143,72 @@ export const items: Item[] = [
     id: "portable-holoprojector",
     name: "Portable Holoprojector",
     category: "Tool",
-    description:
-      "A small, hand-sized holoprojector capable of configuration to display data or images in a 1ft cube.",
-    price: 3000,
-
+    description: "A hand-sized holoprojector capable of displaying stored maps, recordings and three-dimensional models within a 1ft cube. Cannot create convincing interactive decoys.",
+    price: 1000,
   },
 
   {
     id: "personal-locator-beacon",
     name: "Personal Locator Beacon",
     category: "Tool",
-    description:
-      "A locator beacon visible on all emergency comm systems, capable of broadcasting your location for 50 miles in all directions, including up.",
+    description: "Broadcasts your location for 50 miles in all directions, including up. Can be activated manually or at a preset time. Its signal can be detected by anyone monitoring emergency comm frequencies.",
     price: 1200,
-
   },
 
   {
     id: "commlink",
     name: "Commlink",
     category: "Tool",
-    description:
-      "An earpiece capable of communication with other tuned-in comms systems. It may only transmit up to 25mi away, but more powerful transmitters may be received by it further, depending on the transmitter.",
-    price: 1000,
-
+    description: "An earpiece capable of communication with other tuned-in comms systems. Transmits up to 25 miles away, but can receive more powerful transmitters from farther away, depending on the transmitter.",
+    price: 500,
   },
 
   {
     id: "firestarter",
-    name: "Firestarter",
+    name: "Igniter",
     category: "Tool",
-    description:
-      "A small tinderbox capable of lighting small fires on appropriate material.",
+    description: "A compact electronic device capable of igniting suitable combustible materials.",
     price: 100,
-
   },
 
   {
     id: "binoculars",
     name: "Binoculars",
     category: "Tool",
-    description: "Binoculars capable of 5x zoom.",
+    description: "Allows distant visual details to be examined at five times their apparent size. Does not grant a general bonus to Perception checks.",
     price: 500,
-
   },
 
   {
     id: "flashlight",
     name: "Flashlight",
     category: "Tool",
-    description: "Capable of creating a 30ft cone of light.",
+    description: "Creates an adjustable cone of light up to 30ft long. Can be mounted on clothing or armor, leaving both hands free.",
     price: 300,
-
   },
 
   {
     id: "fibercord",
     name: "Fibercord (50ft)",
     category: "Tool",
-    description:
-      "50ft of fibercord rope. May be ripped with a DC 17 Strength check.",
+    description: "50ft of fibercord rope. Supports up to 500lbs when properly secured. May be ripped with a DC 17 Strength check.",
     price: 300,
-
   },
 
   {
     id: "handcuffs",
-    name: "Handcuffs",
+    name: "Binders",
     category: "Tool",
-    description:
-      "Metal handcuffs capable of holding two limbs together. May be broken with a DC 19 Strength check.",
+    description: "Metal restraints capable of holding two limbs together. A resisting creature must first be subdued before the binders can be applied. May be broken with a DC 19 Strength check. The physical restrictions depend on which limbs are bound; binders do not independently inflict a condition.",
     price: 500,
-
   },
 
   {
     id: "signal-flare",
     name: "Signal Flare",
     category: "Tool",
-    description:
-      "A flare that shoots up 50ft, creating a flare visible for up to five miles away.",
+    description: "Shoots up 50ft and creates a signal visible for up to five miles away for one minute. Single-use.",
     price: 250,
-
   },
 
   // ── Survival & Misc ───────────────────────────────────────────────────────
@@ -257,30 +216,24 @@ export const items: Item[] = [
     id: "thermal-cloak",
     name: "Thermal Cloak",
     category: "Survival",
-    description:
-      "An insulated, heated cloak capable of keeping warm in extreme cold.",
+    description: "An insulated, heated cloak that protects against extreme environmental cold. Does not reduce damage from cold-based attacks.",
     price: 800,
-
   },
 
   {
     id: "emergency-raft",
     name: "Emergency Raft",
     category: "Survival",
-    description:
-      "An inflatable raft capable of holding four people. This raft has 5 HP, but autoinflates.",
+    description: "An inflatable raft capable of holding four people. Automatically inflates when deployed. Has 5 HP.",
     price: 1200,
-
   },
 
   {
     id: "anti-grav-chute",
     name: "Anti-Grav Chute",
     category: "Survival",
-    description:
-      "A backpack-sized safety device allowing for the complete elimination of falling damage, no matter the height. May only be used once.",
+    description: "A backpack-sized safety device. May be activated as a Reaction while falling to eliminate falling damage, no matter the height. Single-use.",
     price: 1000,
-
   },
 
   {
@@ -295,12 +248,10 @@ export const items: Item[] = [
 
   {
     id: "goggles",
-    name: "Goggles",
+    name: "Protective Goggles",
     category: "Survival",
-    description:
-      "Basic plastic goggles capable of keeping most things out of your eyes.",
+    description: "Protects the eyes against ordinary dust, debris and environmental irritants, but does not prevent combat-inflicted conditions.",
     price: 200,
-
   },
 
   // ── Clothing ─────────────────────────────────────────────────────────────
@@ -336,10 +287,171 @@ export const items: Item[] = [
     id: "spice",
     name: "Spice",
     category: "Illicit",
-    description:
-      "Illicit stimulants, highly prized on the black market.",
+    description: "One standard trade package of illicit spice, highly prized on the black market. The listed price is per package; no additional drug or stimulant mechanics are implied.",
     price: 1000,
+  },
 
+  // Additional mission-preparation equipment
+  {
+    id: "portable-barricade",
+    name: "Portable Barricade",
+    category: "Tactical",
+    description: "Deploy as an Action in an adjacent unoccupied space, creating a 5ft-wide barrier that provides Half Cover against attacks it obstructs. It has a structural damage threshold of 20 and follows Environmental Destruction rules. Requires an Action to pack away if not destroyed.",
+    price: 2500,
+  },
+  {
+    id: "land-mine",
+    name: "Land Mine",
+    category: "Tactical",
+    description: "Place in an adjacent unoccupied space as an Action. Once placed, the mine detonates when a creature, including an ally, subsequently passes within 5ft. Deals 2d6+2 damage to creatures within a 10ft radius centered on the mine. Single-use.",
+    price: 1500,
+  },
+  {
+    id: "flash-grenade",
+    name: "Flash Grenade",
+    category: "Grenade",
+    description: "As an Action, throw to a point within 30ft. All creatures within a 10ft radius must succeed on a DC 13 Constitution saving throw or become Disoriented until the end of their next turn. Deals no damage. Single-use.",
+    price: 1000,
+  },
+  {
+    id: "marker-grenade",
+    name: "Marker Grenade",
+    category: "Grenade",
+    description: "As an Action, throw to a point within 30ft. Coats creatures and surfaces within a 10ft radius with brightly colored fluorescent dye that remains until washed off. Does not reveal Invisible creatures. Deals no damage. Single-use.",
+    price: 500,
+  },
+  {
+    id: "fire-suppressant-grenade",
+    name: "Fire Suppressant Grenade",
+    category: "Grenade",
+    description: "As an Action, throw to a point within 30ft. Extinguishes ordinary flames within a 15ft radius, including fire created by Incendiary Grenades, but does not prevent new fires from being ignited. Deals no damage. Single-use.",
+    price: 500,
+  },
+  {
+    id: "fiberoptic-probe",
+    name: "Fiberoptic Probe",
+    category: "Infiltration",
+    description: "A flexible 10ft camera probe capable of inspecting areas through small openings. Cannot see through solid surfaces.",
+    price: 750,
+  },
+  {
+    id: "concealed-recorder",
+    name: "Concealed Recorder",
+    category: "Infiltration",
+    description: "A miniature device capable of recording nearby audio for up to 24 hours. Must be physically recovered to retrieve recordings.",
+    price: 1000,
+  },
+  {
+    id: "blank-code-cylinder",
+    name: "Blank Code Cylinder",
+    category: "Infiltration",
+    description: "Can be programmed with access credentials already obtained by the user. Does not generate credentials or bypass security independently.",
+    price: 1500,
+  },
+  {
+    id: "encrypted-datachip",
+    name: "Encrypted Datachip",
+    category: "Infiltration",
+    description: "Stores encrypted information and may be configured to erase its contents after failed access attempts.",
+    price: 500,
+  },
+  {
+    id: "concealed-holster",
+    name: "Concealed Holster",
+    category: "Infiltration",
+    description: "Grants Advantage on Sleight of Hand checks to conceal a pistol or similarly sized weapon during a physical search.",
+    price: 750,
+  },
+  {
+    id: "false-bottom-case",
+    name: "False-Bottom Case",
+    category: "Infiltration",
+    description: "An ordinary-looking carrying case with a concealed compartment. Grants Advantage on checks to conceal its contents from physical inspection, but does not defeat electronic scanners.",
+    price: 1000,
+  },
+  {
+    id: "forensic-scanner",
+    name: "Forensic Scanner",
+    category: "Infiltration",
+    description: "Analyzes collected physical samples, identifying their chemical composition and comparing biological samples against available reference data.",
+    price: 2000,
+  },
+  {
+    id: "translation-unit",
+    name: "Translation Unit",
+    category: "Infiltration",
+    description: "Translates spoken and written languages from its installed database. Cannot decipher encrypted messages or unknown languages.",
+    price: 1500,
+  },
+  {
+    id: "emergency-power-cell",
+    name: "Emergency Power Cell",
+    category: "Engineering",
+    description: "Powers a compatible unpowered electronic device for up to one hour. Cannot replenish class resources, Shields or Gadget uses. Single-use.",
+    price: 750,
+  },
+  {
+    id: "remote-inspection-rover",
+    name: "Remote Inspection Rover",
+    category: "Engineering",
+    description: "A small wheeled camera with a 100ft operating range and 20ft movement speed. Requires continuous manual control; controlling its movement during combat requires the operator’s Action. Has 10 AC and 5 HP. Cannot attack or manipulate objects.",
+    price: 2000,
+  },
+  {
+    id: "portable-floodlight",
+    name: "Portable Floodlight",
+    category: "Engineering",
+    description: "A freestanding light illuminating a 60ft cone for up to eight hours. Can be positioned independently of its owner.",
+    price: 750,
+  },
+  {
+    id: "collapsible-stretcher",
+    name: "Collapsible Stretcher",
+    category: "Engineering",
+    description: "Allows two creatures to carry an incapacitated Medium or smaller creature without reducing their movement speed, provided both move together and each has a free hand.",
+    price: 500,
+  },
+  {
+    id: "portable-winch",
+    name: "Portable Winch",
+    category: "Engineering",
+    description: "Requires one minute to securely install. Capable of lifting or pulling objects weighing up to 500lbs at 10ft per round. Cannot forcibly move resisting creatures.",
+    price: 2000,
+  },
+  {
+    id: "camouflage-net",
+    name: "Camouflage Net",
+    category: "Engineering",
+    description: "Requires one minute to deploy. Grants Advantage on checks to conceal stationary vehicles, equipment or encampments. Provides no combat concealment or protection against advanced sensors.",
+    price: 1500,
+  },
+  {
+    id: "cooling-suit",
+    name: "Cooling Suit",
+    category: "Survival",
+    description: "Protects the wearer against extreme environmental heat. Does not reduce direct fire damage.",
+    price: 800,
+  },
+  {
+    id: "atmospheric-analyzer",
+    name: "Atmospheric Analyzer",
+    category: "Survival",
+    description: "Identifies atmospheric composition, pressure and hazardous gases in the immediate environment.",
+    price: 750,
+  },
+  {
+    id: "emergency-shelter",
+    name: "Emergency Shelter",
+    category: "Survival",
+    description: "A portable insulated shelter accommodating four Medium creatures. Requires ten minutes to assemble and protects against severe weather. Does not provide ballistic Cover.",
+    price: 2500,
+  },
+  {
+    id: "underwater-propulsion-unit",
+    name: "Underwater Propulsion Unit",
+    category: "Survival",
+    description: "Grants a 30ft swimming speed while held in both hands. Cannot operate outside water.",
+    price: 3000,
   },
 
 ];
