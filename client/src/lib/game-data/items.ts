@@ -296,7 +296,7 @@ export const items: Item[] = [
     id: "portable-barricade",
     name: "Portable Barricade",
     category: "Tactical",
-    description: "Deploy as an Action in an adjacent unoccupied space, creating a 5ft-wide barrier that provides Half Cover against attacks it obstructs. It has a structural damage threshold of 20 and follows Environmental Destruction rules. Requires an Action to pack away if not destroyed.",
+    description: "Deploy as an Action in an adjacent unoccupied space, creating a 5ft-wide barrier that provides Light Cover against attacks it obstructs. It has a structural damage threshold of 20 and follows Environmental Destruction rules. Requires an Action to pack away if not destroyed.",
     price: 2500,
   },
   {

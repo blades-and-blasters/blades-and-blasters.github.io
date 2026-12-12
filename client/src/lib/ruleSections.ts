@@ -48,11 +48,13 @@ export const combatRules: CombatSection[] = [
   {
     id: "cover",
     title: "Cover",
-    content: `In general, combat should revolve heavily around cover and displacement. Only two forms of cover exist — half cover and three-quarters cover.
+    content: `In general, combat should revolve heavily around cover and displacement. There are two grades of partial cover — Light Cover and Heavy Cover.
 
-Half cover covers you partially, or provides concealment. A car you're hiding behind, or a bush, provides half cover in different ways — but in either case you are less likely to be hit. Half cover provides +2 to AC and saving throws against area effects.
+Light Cover covers you partially, or provides concealment. A car you're hiding behind, or a bush, provides Light Cover in different ways — but in either case you are less likely to be hit. Light Cover provides +2 to AC and saving throws against area effects.
 
-Three-Quarters cover is solid objects that you can hide the vast majority of your body behind — the corner of a building, a structural pillar, etc. Three-Quarters cover provides +4 to AC and saving throws against area effects.`,
+Heavy Cover is solid objects that you can hide the vast majority of your body behind — the corner of a building, a structural pillar, etc. Heavy Cover provides +4 to AC and saving throws against area effects.
+
+Total Cover completely obstructs line of sight; apply the normal Line of Sight and Exposure rules.`,
   },
   {
     id: "environmental-destruction",

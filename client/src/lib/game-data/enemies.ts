@@ -309,7 +309,7 @@ export const enemies: Enemy[] = [
       {
         name: "Analyze Vulnerabilities",
         type: "action",
-        description: "Choose up to three enemies within 300 feet. Until the start of the ST-X's next turn, Networked Droids gain +2 on weapon attacks against them and ignore half cover.",
+        description: "Choose up to three enemies within 300 feet. Until the start of the ST-X's next turn, Networked Droids gain +2 on weapon attacks against them and ignore Light Cover.",
       },
       {
         name: "Call Artillery",
@@ -462,7 +462,7 @@ tactics: "The ST-X’s EP cost includes its Emergency Reinforcements. Count its 
       {
         name: "Riot Shield",
         type: "passive",
-        description: "Serves as half cover for a single friendly hiding behind it. Upon losing 20 HP, the shield is destroyed — the Shieldbearer loses 4 AC, gains 10ft movement, and may no longer serve as cover. Even if healed, the shield is not repaired.",
+        description: "Serves as Light Cover for a single friendly hiding behind it. Upon losing 20 HP, the shield is destroyed — the Shieldbearer loses 4 AC, gains 10ft movement, and may no longer serve as cover. Even if healed, the shield is not repaired.",
       },
       {
         name: "Blaster Pistol",
@@ -807,7 +807,7 @@ tactics: "Run a four-member squad as versatile, independent soldiers working tow
       {
         "name": "Exposed Pilot",
         "type": "passive",
-        "description": "The pilot is a Stormtrooper with 24 HP and AC 15, benefiting from Three-Quarters Cover while mounted. The pilot may be targeted separately. If the pilot is incapacitated, the walker becomes inoperable. Pilot and walker share one turn and one set of Actions, Bonus Actions and Reactions. The pilot is included in the AT-RT’s EP cost. If the walker is destroyed, the full excess damage is dealt to its pilot; a surviving pilot may continue fighting as a Stormtrooper."
+        "description": "The pilot is a Stormtrooper with 24 HP and AC 15, benefiting from Heavy Cover while mounted. The pilot may be targeted separately. If the pilot is incapacitated, the walker becomes inoperable. Pilot and walker share one turn and one set of Actions, Bonus Actions and Reactions. The pilot is included in the AT-RT’s EP cost. If the walker is destroyed, the full excess damage is dealt to its pilot; a surviving pilot may continue fighting as a Stormtrooper."
       },
       {
         "name": "Terrain Adaptation",
@@ -948,7 +948,7 @@ tactics: "Run a four-member squad as versatile, independent soldiers working tow
       {
         "name": "Charged Shot",
         "type": "action",
-        "description": "Designate a visible creature within weapon range (150/600ft) and Concentrate until the start of your next turn. If Concentration is maintained, make a ranged weapon attack against that creature at +7 to hit, dealing 5d10+4 damage on a hit. The attack ignores Half Cover and Three-Quarters Cover; normal line of sight and Exposure rules still apply. Charging consumes the entire Action and cannot be substituted for one attack through Extra Attack. Releasing the shot requires no additional Action. The charge is visibly and audibly apparent."
+        "description": "Designate a visible creature within weapon range (150/600ft) and Concentrate until the start of your next turn. If Concentration is maintained, make a ranged weapon attack against that creature at +7 to hit, dealing 5d10+4 damage on a hit. The attack ignores Light Cover and Heavy Cover; normal line of sight and Exposure rules still apply. Charging consumes the entire Action and cannot be substituted for one attack through Extra Attack. Releasing the shot requires no additional Action. The charge is visibly and audibly apparent."
       },
       {
         "name": "Concussion Grenade",
@@ -1361,7 +1361,7 @@ tactics: "Run the Jedi Knight as a vanguard protecting its allies or an objectiv
       {
         "name": "Prepared Shot",
         "type": "action",
-        "description": "Once per combat. Designate a visible creature within weapon range (300/900ft) and Concentrate until the start of your next turn. If Concentration is maintained, make a ranged weapon attack against that creature at +7 to hit, dealing 3d10+3 damage on a hit. This attack ignores Half Cover. Normal line of sight and Exposure rules still apply. Moving while lining up the shot breaks Concentration. Charging consumes the entire Action; releasing the shot requires no additional Action. The preparation is visibly apparent. The use is expended when charging begins."
+        "description": "Once per combat. Designate a visible creature within weapon range (300/900ft) and Concentrate until the start of your next turn. If Concentration is maintained, make a ranged weapon attack against that creature at +7 to hit, dealing 3d10+3 damage on a hit. This attack ignores Light Cover. Normal line of sight and Exposure rules still apply. Moving while lining up the shot breaks Concentration. Charging consumes the entire Action; releasing the shot requires no additional Action. The preparation is visibly apparent. The use is expended when charging begins."
       },
       {
         "name": "Camouflage",
@@ -1726,7 +1726,7 @@ tactics: "Run the Jedi Knight as a vanguard protecting its allies or an objectiv
       {
         "name": "Sniper — Precision Elimination",
         "type": "action",
-        "description": "Once per combat. Designate a visible creature within weapon range (300/900ft) and Concentrate until the start of your next turn. If Concentration is maintained, make a ranged weapon attack against that creature at +9 to hit, dealing 4d12+4 damage on a hit. This attack ignores Half Cover and Three-Quarters Cover. Normal line of sight and Exposure rules still apply. Moving while lining up the shot breaks Concentration. Charging consumes the entire Action; releasing the shot requires no additional Action. The preparation is visibly apparent. The use is expended when charging begins."
+        "description": "Once per combat. Designate a visible creature within weapon range (300/900ft) and Concentrate until the start of your next turn. If Concentration is maintained, make a ranged weapon attack against that creature at +9 to hit, dealing 4d12+4 damage on a hit. This attack ignores Light Cover and Heavy Cover. Normal line of sight and Exposure rules still apply. Moving while lining up the shot breaks Concentration. Charging consumes the entire Action; releasing the shot requires no additional Action. The preparation is visibly apparent. The use is expended when charging begins."
       },
       {
         "name": "Sniper — Concealed Position",
@@ -2547,7 +2547,7 @@ tactics: "Run the Jedi Knight as a vanguard protecting its allies or an objectiv
       {
         "name": "Riot Shield",
         "type": "passive",
-        "description": "Allies within 10ft directly behind the Riot Officer gain Half Cover against attacks from the front when the officer is between the attacker and the ally. The officer may change its facing freely during its turn; its facing remains fixed outside its turn."
+        "description": "Allies within 10ft directly behind the Riot Officer gain Light Cover against attacks from the front when the officer is between the attacker and the ally. The officer may change its facing freely during its turn; its facing remains fixed outside its turn."
       },
       {
         "name": "Shield Bash",
@@ -2621,7 +2621,7 @@ tactics: "Run the Jedi Knight as a vanguard protecting its allies or an objectiv
       {
         "name": "Deploy Barricade",
         "type": "bonus",
-        "description": "Deploy a 10ft-wide portable barricade in unoccupied space within 5ft. It provides Half Cover and has a structural damage threshold of 20. Once per combat."
+        "description": "Deploy a 10ft-wide portable barricade in unoccupied space within 5ft. It provides Light Cover and has a structural damage threshold of 20. Once per combat."
       },
       {
         "name": "Deploy Ray Shield",

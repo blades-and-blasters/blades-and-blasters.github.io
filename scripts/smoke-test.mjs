@@ -74,7 +74,7 @@ try {
   assert.match(byItem('smoke-grenade').description,/start of your second turn/);
   assert.match(byItem('incendiary-grenade').description,/starts its turn.*first time on a turn.*no more than once per turn/);
   assert.match(byItem('flash-grenade').description,/DC 13 Constitution.*Disoriented/);
-  assert.match(byItem('portable-barricade').description,/Half Cover.*threshold of 20/);
+  assert.match(byItem('portable-barricade').description,/Light Cover.*threshold of 20/);
   assert.match(byItem('emergency-power-cell').description,/Cannot replenish class resources, Shields or Gadget uses/);
   assert.equal(data.items.filter(i=>i.category==='Grenade').length,8);
   assert.ok(data.items.filter(i=>i.category==='Grenade').every(i=>i.description.includes('within 30ft')&&i.description.includes('Single-use')));
@@ -90,6 +90,42 @@ try {
   const rules = require(join(out, 'ruleSections.js'));
   const references = require(join(out, 'quickReference.js'));
   const glossary = require(join(out, 'glossary.js')).glossary;
+  const {splitRuleText} = require(join(out,'glossary.js'));
+  const linked = text => splitRuleText(text).filter(p=>p.entry).map(p=>p.entry.id);
+  const checks = [
+    ['Establish a cover identity and use Light Cover.', ['light-cover']],
+    ['Cover an extraction route. Frontal mounts cover 90°.', ['frontal']],
+    ['Cover story, cover fire, cover identities.', []],
+    ['Behind cover, ignore Heavy Cover and Total Cover.', ['cover','heavy-cover','total-cover']],
+    ['Half Cover or Three-Quarters Cover or Full Cover.', ['light-cover','heavy-cover','total-cover']],
+    ['Light Cover, Light Cover, Heavy Cover.\n\nLight Cover.', ['light-cover','heavy-cover','light-cover']],
+    ['Bonus Action, Free Action, Extra Attack.', ['bonus-action','free-action','extra-attack']],
+    ['Death saving throws, then saving throws.', ['death-saving-throw','saving-throw']],
+    ['Loading cargo, a clumsy leap, a versatile soldier, an Imperial officer.', []],
+    ['Clumsy Leap. Jetpack Charge. Overwatch.', []],
+    ['Loading, High Recoil, Blast, Spread Shot.', ['loading','high-recoil','blast','spread-shot']],
+    ['Equip Jetpack and Flamethrower. Use Bodyguard.', ['jetpack','flamethrower','bodyguard']],
+    ['Use a jetpack or a flamethrower as a bodyguard.', []],
+    ['Overwatch (Sniper) and Suppressor (Fighting Style).', ['overwatch-sniper','suppressor-fighting-style']],
+    ['Concentrating, Dash, Disengage, ASI.', ['concentration','dash','disengage','ability-score-improvement']],
+  ];
+  for(const [text,expected] of checks){assert.deepEqual(linked(text),expected,text);assert.equal(splitRuleText(text).map(p=>p.text).join(''),text);}
+  for(const [alias,id] of [['Half Cover','light-cover'],['Three-Quarters Cover','heavy-cover'],['Full Cover','total-cover']]) assert.ok(search.searchSite(alias).some(e=>e.href===`/glossary/${id}`),alias);
+  assert.match(rules.combatRule('cover'),/Light Cover provides \+2 to AC and saving throws against area effects/);
+  assert.match(rules.combatRule('cover'),/Heavy Cover provides \+4 to AC and saving throws against area effects/);
+  assert.match(rules.combatRule('cover'),/Total Cover completely obstructs line of sight; apply the normal Line of Sight and Exposure rules/);
+  const knight=data.classes.find(c=>c.id==='jedi-knight');const trooper=data.classes.find(c=>c.id==='trooper');
+  assert.match(knight.features.find(f=>f.level===7&&f.name==='Adaptive Stance').description,/Short Rest.*replace.*Lightsaber Stance/);
+  assert.match(trooper.features.find(f=>f.name==='Tricks of the Trade'&&f.level===7).description,/Gain 3 Gadget Slots and a Gadget Inventory of 3.*Short Rest.*replace.*Fighting Style/);
+  assert.match(data.lightsaberStances.find(s=>s.name==='Makashi').description,/\+2.*does not stack with itself/);
+  assert.ok(data.fightingStyles.every(s=>s.availableTo.every(c=>['Trooper','Bounty Hunter'].includes(c))));
+  const walkText=x=>typeof x==='string'?[x]:x&&typeof x==='object'?Object.values(x).flatMap(walkText):[];
+  for(const [key,value] of Object.entries(data)) if(key!=='changelog') for(const text of walkText(value)) {
+    assert.doesNotMatch(text,/\b(?:half[- ]cover|three[- ]quarters?[- ]cover|3\/4(?:ths?)? cover|full cover)\b/i,key);
+    assert.equal(splitRuleText(text).map(p=>p.text).join(''),text,key);
+  }
+  console.log('PASS: v0.3.55 style progression, cover terminology, glossary aliases, contextual matching and text preservation across canonical game data.');
+
   const player = references.playerQuickReference.flatMap(g => g.sections);
   for(const grenade of data.items.filter(i=>i.category==='Grenade')) assert.ok(player.find(s=>s.id==='grenades-items').body.includes(grenade.description));
   const gm = references.gmQuickReference.flatMap(g => g.sections);
@@ -165,10 +201,10 @@ try {
   const speederRule = title => data.speederRules.find(r => r.title === title).description;
   assert.match(speederRule('Operating a speeder'), /Mounting or dismounting a speeder requires a Bonus Action/);
   assert.match(speederRule('Operating a speeder'), /pilot may use an Action to move the speeder/);
-  assert.match(speederRule('Damage and destruction'), /Occupants have Half Cover/);
+  assert.match(speederRule('Damage and destruction'), /Occupants have Light Cover/);
   assert.equal(speederRule('Starship transport'), data.speederTransportRule);
   assert.match(data.speederTransportRule, /Light Freighter or larger starship without requiring a Cargo Bay or using additional Module Slots/);
-  for (const phrase of ['dismounting', 'Occupants have Half Cover', 'Light Freighter or larger starship']) {
+  for (const phrase of ['dismounting', 'Occupants have Light Cover', 'Light Freighter or larger starship']) {
     assert.ok(search.searchEntries.some(e => e.href === '/speeders' && e.body.includes(phrase)));
   }
   assert.match(readFileSync(join(root, 'client/src/pages/ShipsPage.tsx'), 'utf8'), /\[shipRules\.moduleInstallation,speederTransportRule,/);

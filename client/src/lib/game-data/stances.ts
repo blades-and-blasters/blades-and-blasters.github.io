@@ -40,7 +40,7 @@ export const fightingStyles: FightingStyle[] = [
     id: "close-quarters-shooter",
     name: "Close Quarters Shooter",
     description:
-      "You do not suffer Disadvantage on ranged attacks while within 5ft of a hostile creature. Ignore Half Cover and Three-Quarters Cover within 15ft.",
+      "You do not suffer Disadvantage on ranged attacks while within 5ft of a hostile creature. Ignore Light Cover and Heavy Cover within 15ft.",
     availableTo: ["Trooper", "Bounty Hunter"],
   },
   {
@@ -118,7 +118,7 @@ export const lightsaberStances: Stance[] = [
   },
   {
     name: "Makashi",
-    description: "When you hit a creature with a Lightsaber attack, gain +2 to subsequent Lightsaber attack rolls against that creature until the end of your next turn. This effect ends if you attack a different creature or miss the original target.",
+    description: "When you hit a creature with a Lightsaber attack, gain +2 to subsequent Lightsaber attack rolls against that creature until the end of your next turn. This bonus does not stack with itself. This effect ends if you attack a different creature or miss the original target.",
   },
   {
     name: "Soresu",

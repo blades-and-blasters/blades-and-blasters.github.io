@@ -310,7 +310,7 @@ export const talentTrees: TalentTree[] = [
           {
             id: "commando-t1-b",
             name: "",
-            description: "Overcharged shots ignore Half Cover and treat Three-Quarters Cover as Half Cover.",
+            description: "Overcharged shots ignore Light Cover and treat Heavy Cover as Light Cover.",
           },
         ],
       },
@@ -403,7 +403,7 @@ export const talentTrees: TalentTree[] = [
           {
             id: "vanguard-t3-a",
             name: "",
-            description: "While you have any Shields, allies within 10ft gain Half Cover. While Shield Pulse is active, they instead gain Three-Quarters Cover.",
+            description: "While you have any Shields, allies within 10ft gain Light Cover. While Shield Pulse is active, they instead gain Heavy Cover.",
           },
           {
             id: "vanguard-t3-b",
@@ -597,7 +597,7 @@ export const talentTrees: TalentTree[] = [
           {
             id: "operative-t2-b",
             name: "",
-            description: "You may Hide as a Bonus Action. If you are behind Three-Quarters Cover or Full Cover, gain Advantage on the check.",
+            description: "You may Hide as a Bonus Action. If you are behind Heavy Cover or Total Cover, gain Advantage on the check.",
           },
         ],
       },
@@ -650,7 +650,7 @@ export const talentTrees: TalentTree[] = [
           {
             id: "sniper-t1-b",
             name: "",
-            description: "While Steady Aim is active, your attacks ignore Half Cover.",
+            description: "While Steady Aim is active, your attacks ignore Light Cover.",
           },
         ],
       },
@@ -1073,7 +1073,7 @@ export const talentTrees: TalentTree[] = [
           {
             id: "sorcerer-t2-b",
             name: "",
-            description: "Your Force Abilities ignore Half Cover and treat Three-Quarters Cover as Half Cover.",
+            description: "Your Force Abilities ignore Light Cover and treat Heavy Cover as Light Cover.",
           },
         ],
       },

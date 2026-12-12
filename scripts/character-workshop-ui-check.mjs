@@ -3,11 +3,11 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 // Execute the actual page with lightweight hook/JSX mocks. Not a browser render.
 export async function checkWorkshopUI(ts,root,data,core,persistence){
-  const values=[];let cursor=0,effects=[];const store=new Map();
+  const values=[];let cursor=0,effects=[],search="";const store=new Map();
   const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
   const react={useState(initial){const i=cursor++;if(!(i in values))values[i]=typeof initial==='function'?initial():initial;return [values[i],v=>{values[i]=typeof v==='function'?v(values[i]):v;}];},useRef(initial){const i=cursor++;if(!(i in values))values[i]={current:initial};return values[i];},useEffect(cb){effects.push(cb);}};
   const jsx=(type,props)=>({type,props:props??{}});
-  const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link'},'@/lib/gameData':data,'@/lib/characterWorkshop':core,'@/lib/characterWorkshopPersistence':persistence,'@/components/InlineRuleText':{InlineRuleText:'InlineRuleText'},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'./character-workshop.css':{}};
+  const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link',useSearch:()=>search},'@/lib/gameData':data,'@/lib/characterWorkshop':core,'@/lib/characterWorkshopPersistence':persistence,'@/components/InlineRuleText':{InlineRuleText:'InlineRuleText'},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'./character-workshop.css':{}};
   const file='client/src/pages/CharacterWorkshopPage.tsx';const transpiled=ts.transpileModule(readFileSync(join(root,file),'utf8'),{fileName:file,reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,strict:true}});assert.equal(transpiled.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);
   const module={exports:{}};new Function('require','module','exports','window','navigator',transpiled.outputText)(id=>{assert.ok(id in imports,id);return imports[id];},module,module.exports,{localStorage:storage,confirm:()=>true},{clipboard:{writeText:async()=>{}}});
   const Page=module.exports.default;
@@ -36,5 +36,21 @@ export async function checkWorkshopUI(ts,root,data,core,persistence){
   const input=find(n=>n.type==='input'&&n.props.type==='file');input.props.onChange({target:{files:[{size:20,text:async()=>'{bad json'}],value:'x'}});await Promise.resolve();await Promise.resolve();render();assert.equal(library().builds.length,2);
   input.props.onChange({target:{files:[{size:100,text:async()=>JSON.stringify(library())}],value:'x'}});await Promise.resolve();await Promise.resolve();render();assert.equal(library().builds.length,4);
   click('Delete');assert.equal(library().builds.length,3);click('New build');assert.equal(library().builds.length,4);click('Basics');assert.equal(field('Level').props.value,1);
+  const before=JSON.parse(JSON.stringify(library().builds));
+  // Exercise the actual shared class/subclass navigation component, not a hardcoded URL.
+  let location='';
+  const classFile='client/src/components/ClassWorkspace.tsx';
+  const classCode=ts.transpileModule(readFileSync(join(root,classFile),'utf8'),{fileName:classFile,reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,strict:true}});
+  assert.equal(classCode.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);
+  const classModule={exports:{}};
+  const classImports={...imports,'wouter':{Link:'Link',useSearch:()=>search,useLocation:()=>[location]},'./TalentTreePanel':{TalentTreePanel:'TalentTreePanel',talentTreeIntro:''}};
+  new Function('require','module','exports',classCode.outputText)(id=>{assert.ok(id in classImports,id);return classImports[id];},classModule,classModule.exports);
+  const classLink=(c,sub)=>{location=`/classes/${c.id}${sub?`/${sub.id}`:''}`;search='';const wrapper=classModule.exports.default({children:null});const workspace=wrapper.type(wrapper.props);const link=nodes(workspace).find(n=>n.type==='Link'&&text(n)==='Build a Character');assert.ok(link);return link.props.href;};
+  for(const c of data.classes){search=classLink(c).split('?')[1];assert.equal(search,`class=${c.id}`);render();assert.deepEqual(library().builds.slice(0,before.length),before);click(`New ${c.name} build`);assert.equal(library().builds.find(b=>b.id===library().activeId).classId,c.id);}
+  for(const c of data.classes)for(const sub of c.subclasses){search=classLink(c,sub).split('?')[1];assert.equal(search,`class=${c.id}&subclass=${sub.id}`);render();click(`New ${sub.name} build`);const b=library().builds.find(b=>b.id===library().activeId);assert.equal(b.classId,c.id);assert.equal(b.subclassId,sub.id);assert.equal(b.level,1);}
+  search='?class=trooper&subclass=sniper';render();click('New Trooper build');assert.equal(library().builds.find(b=>b.id===library().activeId).subclassId,'');
+  search='?class=not-a-class';render();click('New build');assert.equal(library().builds.find(b=>b.id===library().activeId).classId,'jedi-knight');
+  assert.deepEqual(library().builds.slice(0,before.length),before);
+  console.log('PASS: all 8 class and 16 subclass Workshop deep-link creation flows, invalid URL fallback and preservation of existing builds.');
   console.log('PASS: Workshop mocked page handlers — edits, duplicate, tabs, comparison, invalid/valid import, delete, new build and autosave.');
 }

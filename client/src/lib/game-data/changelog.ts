@@ -13,6 +13,12 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  { version: "0.3.55", date: "2026-12-12", summary: "Refined combat styles, cover terminology and rule navigation.", changes: [
+    { category: "Classes", description: "At level 7, Jedi Knights gain Adaptive Stance, allowing a Lightsaber Stance change on a Short Rest. Troopers gain the equivalent Fighting Style flexibility through Tricks of the Trade; existing Gadget benefits remain unchanged." },
+    { category: "Styles", description: "Clarified Fighting Style eligibility as Trooper and Bounty Hunter. Makashi’s +2 attack bonus does not stack with itself." },
+    { category: "Rules", description: "Renamed Half Cover to Light Cover and Three-Quarters Cover to Heavy Cover, retaining +2 and +4 bonuses respectively. Standardized complete obstruction as Total Cover; Line of Sight and Exposure continue to apply normally." },
+    { category: "Website", description: "Audited inline glossary matching, clarified ambiguous terms and added class and subclass links to start preselected Character Workshop builds without overwriting saved characters." },
+  ] },
   { version: "0.3.54", date: "2026-12-09", summary: "Replaced the import-dependent Roll20 prototype with a native MVP.", changes: [{category:"Website",description:"Removed legacy Roll20 import buttons and GM commands. The native Roll20 sheet builds characters and NPCs within Roll20 using bundled B&B rules, without Mod Scripts or runtime website access. Corrected Agent skill selection in the Workshop so Any permits the actual skill list. No mechanical changes."}] },
   { version: "0.3.53", date: "2026-12-09", summary: "Added Roll20 alpha export support.", changes: [{category:"Website", description:"Character Workshop and Bestiary provide versioned Roll20 import packets; the Encounter Calculator and Operation Planner provide GM roster commands for the optional B&B Roll20 Mod. A separate custom-sheet package includes native rolls, baseline statistics and the NPC library. No mechanical changes."}] },
   { version: "0.3.52", date: "2026-12-09", summary: "Expanded and revised purchasable items.", changes: [

@@ -94,6 +94,12 @@ export const classes: CharacterClass[] = [
         type: "passive",
       },
       {
+        level: 7,
+        name: "Adaptive Stance",
+        description: "Whenever you complete a Short Rest, you may replace your selected Lightsaber Stance with another Lightsaber Stance.",
+        type: "passive",
+      },
+      {
         level: 8,
         name: "Ability Score Improvement",
         description:
@@ -567,7 +573,7 @@ description:
       {
         level: 7,
         name: "Tricks of the Trade",
-        description: "Gain 3 Gadget Slots and a Gadget Inventory of 3.",
+        description: "Gain 3 Gadget Slots and a Gadget Inventory of 3. Whenever you complete a Short Rest, you may replace your selected Fighting Style with another Fighting Style available to Troopers.",
         type: "passive",
       },
       {
@@ -740,7 +746,7 @@ description:
           { id: "divert-energy", name: "Divert Energy", cost: "2 EC", actionType: "Bonus Action", description: "Lose 5 Shields and cause your next attack to deal an additional 10 damage.", overcharge: "4 EC: Leech 10 Shields." },
           { id: "neural-jolt", name: "Neural Jolt", cost: "3 EC", actionType: "Action", description: "Your next attack forces the target to make a Wisdom saving throw. On a failure, it must attack you on its next turn if able. If that attack misses, gain 10 Shields.", overcharge: "6 EC: Grant a 5ft radius to the effect." },
           { id: "ion-pulse", name: "Ion Pulse", cost: "2 EC", actionType: "Action", description: "Lose 10 Shields. All targets within 5ft must make an Intelligence saving throw. On a failure, their weapons become Jammed until the start of your next turn. Vibroweapons deal half damage while Jammed; droids take 1d6 damage.", overcharge: "6 EC: Increase radius to 10ft." },
-          { id: "shield-pulse", name: "Shield Pulse", cost: "3 EC", actionType: "Action", description: "Lose all of your Shields. Allies within 30ft gain Half Cover for two turns.", overcharge: "5 EC: Grant 3/4ths cover." },
+          { id: "shield-pulse", name: "Shield Pulse", cost: "3 EC", actionType: "Action", description: "Lose all of your Shields. Allies within 30ft gain Light Cover for two turns.", overcharge: "5 EC: Grant Heavy Cover." },
         ],
       },
     ],
@@ -1475,7 +1481,7 @@ description:
           { id: "spare-tibanna-canister", name: "Spare Tibanna Canister", heatCost: 10, description: "Throw a canister up to 45ft, creating a 10ft cloud. The next ranged attack that passes through this cloud detonates it for 1d6 damage to all in area.", tier50: "2d6.", tier70: "15ft diameter." },
           { id: "ionic-tether", name: "Ionic Tether", heatCost: 15, description: "Make a proficient Dexterity-based ranged attack roll against a target within 30ft. On a hit, deal 1d8 damage and reduce their movement by 15ft until the start of your next turn.", tier50: "Movement reduced to 0.", tier70: "2d8 damage, and remove Reactions." },
           { id: "magnetic-imploder", name: "Magnetic Imploder", heatCost: 25, description: "Throw the imploder at a space within 30ft. Enemies within 10ft of the imploder must pass a Strength saving throw or be sucked to the center, dealing 2d6 damage, or half on a successful saving throw.", tier50: "2d10.", tier70: "15ft radius." },
-          { id: "railgun", name: "Railgun", heatCost: 20, description: "Fire a bolt in a 5ft wide, 30ft long line, making a separate attack roll against each target in the line. Deals 1d10 damage per hit. The bolt stops when it misses or if it impacts into full cover.", tier50: "2d8.", tier70: "10ft wide." },
+          { id: "railgun", name: "Railgun", heatCost: 20, description: "Fire a bolt in a 5ft wide, 30ft long line, making a separate attack roll against each target in the line. Deals 1d10 damage per hit. The bolt stops when it misses or if it impacts into Total Cover.", tier50: "2d8.", tier70: "10ft wide." },
           { id: "fragmentation-flechette", name: "Fragmentation Flechette", heatCost: 15, description: "Make a ranged attack roll against a target within 60ft. On a hit, deal 1d8 damage to the primary target, then 1d6 to all creatures in a 15ft cone extending behind the primary target. Both primary and secondary targets may make a Dexterity saving throw to take half damage.", tier50: "1d12 primary, 1d10 secondary.", tier70: "30ft cone." },
           { id: "magnetic-exploder", name: "Magnetic Exploder", heatCost: 25, description: "Throw the exploder at a space within 30ft. Enemies within 10ft of the exploder must pass a Strength saving throw. On a failure, they are pushed 10ft away, dealing 2d6 damage, or half on a successful saving throw.", tier50: "2d10.", tier70: "15ft radius." },
           { id: "overdrive", name: "Overdrive", heatCost: 10, description: "Requires 50+ Heat. For two turns, add 1d8 to every damage instance caused by your Arsenal Abilities, and all abilities generate an additional 5 Heat. During this time, you may continue using abilities while Overheated and your Heat may exceed its normal maximum. Emergency Vent ends this effect immediately.", noAction: true },

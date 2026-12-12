@@ -602,13 +602,13 @@ Starting array: 10, 16, 14, 15, 13, 12 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 - Blaster Pistol: +7 to hit; 1d4+4; 30/60 ft; Light, Stun Rounds
 - Vibroknife: +7 to hit; 1d6+4; 5ft reach; Finesse, Light, Vibrocutter
 - Blaster Rifle (GM loan): +7 to hit; 1d8+4; 150/600 ft; Stun Rounds
-- Steady Aim: +2 to next ranged attack; +3d8 damage on hit once/turn; speed 0; ignores Half Cover (talent).
+- Steady Aim: +2 to next ranged attack; +3d8 damage on hit once/turn; speed 0; ignores Light Cover (talent).
 
 ### Tier 1 Talent B
-While Steady Aim is active, your attacks ignore Half Cover.
+While Steady Aim is active, your attacks ignore Light Cover.
 
 ### How to play
-Scout and establish a firing position before using Steady Aim; it fixes movement at zero. Analyze a priority target with Targeting Visor. At level 5, Steady Aim adds 3d8 once per turn and talent ignores Half Cover. A loaned rifle is recommended for long-range missions.
+Scout and establish a firing position before using Steady Aim; it fixes movement at zero. Analyze a priority target with Targeting Visor. At level 5, Steady Aim adds 3d8 once per turn and talent ignores Light Cover. A loaned rifle is recommended for long-range missions.
 
 ### Class and subclass features (levels 1–5)
 
@@ -731,7 +731,7 @@ Starting array: 12, 16, 14, 13, 15, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 - Blaster Pistol: +7 to hit; 1d4+4; 30/60 ft; Light, Stun Rounds
 
 ### Close Quarters Shooter
-You do not suffer Disadvantage on ranged attacks while within 5ft of a hostile creature. Ignore Half Cover and Three-Quarters Cover within 15ft.
+You do not suffer Disadvantage on ranged attacks while within 5ft of a hostile creature. Ignore Light Cover and Heavy Cover within 15ft.
 
 ### Tier 1 Talent A
 Gain one additional use of Emergency Vent per Long Rest.

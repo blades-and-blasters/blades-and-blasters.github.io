@@ -856,19 +856,19 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "- Blaster Pistol: +7 to hit; 1d4+4; 30/60 ft; Light, Stun Rounds",
           "- Vibroknife: +7 to hit; 1d6+4; 5ft reach; Finesse, Light, Vibrocutter",
           "- Blaster Rifle (GM loan): +7 to hit; 1d8+4; 150/600 ft; Stun Rounds",
-          "- Steady Aim: +2 to next ranged attack; +3d8 damage on hit once/turn; speed 0; ignores Half Cover (talent)."
+          "- Steady Aim: +2 to next ranged attack; +3d8 damage on hit once/turn; speed 0; ignores Light Cover (talent)."
         ]
       },
       {
         "title": "Tier 1 Talent B",
         "lines": [
-          "While Steady Aim is active, your attacks ignore Half Cover."
+          "While Steady Aim is active, your attacks ignore Light Cover."
         ]
       },
       {
         "title": "How to play",
         "lines": [
-          "Scout and establish a firing position before using Steady Aim; it fixes movement at zero. Analyze a priority target with Targeting Visor. At level 5, Steady Aim adds 3d8 once per turn and talent ignores Half Cover. A loaned rifle is recommended for long-range missions."
+          "Scout and establish a firing position before using Steady Aim; it fixes movement at zero. Analyze a priority target with Targeting Visor. At level 5, Steady Aim adds 3d8 once per turn and talent ignores Light Cover. A loaned rifle is recommended for long-range missions."
         ]
       },
       {
@@ -1046,7 +1046,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       {
         "title": "Close Quarters Shooter",
         "lines": [
-          "You do not suffer Disadvantage on ranged attacks while within 5ft of a hostile creature. Ignore Half Cover and Three-Quarters Cover within 15ft."
+          "You do not suffer Disadvantage on ranged attacks while within 5ft of a hostile creature. Ignore Light Cover and Heavy Cover within 15ft."
         ]
       },
       {
