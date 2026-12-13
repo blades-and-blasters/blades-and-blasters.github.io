@@ -12,10 +12,9 @@
 .mg-form {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.7rem;align-items:end}
 .mg-field {display:flex;flex-direction:column;gap:.35rem;font-size:.8rem;color:var(--muted-foreground);min-width:0}
 .mg-field .bb-input {width:100%;min-width:0;text-align:center}
-.mg-context,.mg-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem;margin-top:1rem}
-.mg-context>div,.mg-stats>div {padding:.65rem;border:1px solid var(--border);border-radius:.4rem;background:var(--background);font-size:.8rem;color:var(--muted-foreground)}
-.mg-context strong,.mg-stats strong {display:block;color:var(--foreground);font-size:.9rem}
-.mg-stats strong {font-size:1.15rem}
+.mg-context {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem;margin-top:1rem}
+.mg-context>div {padding:.65rem;border:1px solid var(--border);border-radius:.4rem;background:var(--background);font-size:.8rem;color:var(--muted-foreground)}
+.mg-context strong {display:block;color:var(--foreground);font-size:.9rem}
 .mg-scroll {overflow-x:auto;max-width:100%}
 .mg-table {width:100%;border-collapse:collapse;font-size:.85rem;text-align:center}
 .mg-table th {font-size:.75rem;color:var(--muted-foreground);background:var(--background);padding:.55rem;font-weight:600}

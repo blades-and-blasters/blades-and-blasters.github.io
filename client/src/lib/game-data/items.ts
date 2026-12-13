@@ -311,10 +311,18 @@ export const items: Item[] = [
     id: "spice",
     name: "Spice",
     category: "Illicit",
-    description: "One standard trade package of illicit spice, highly prized on the black market. The listed price is per package; no additional drug or stimulant mechanics are implied.",
+    description: "Illicit spice cargo. Price per trade lot. For trading only; no direct mechanical benefit.",
     price: 1000,
   },
 
+  {"id": "trade-tibanna-gas", "name": "Tibanna Gas", "category": "Trade Goods", "price": 1200, "description": "Regulated industrial gas cargo; local licensing and restrictions are determined by the GM. Price per trade lot. For trading only; no direct mechanical benefit."},
+  {"id": "trade-death-sticks", "name": "Death Sticks", "category": "Illicit", "price": 750, "description": "Contraband death stick cargo. Price per trade lot. For trading only; no direct mechanical benefit."},
+  {"id": "trade-glitterstim", "name": "Glitterstim Spice", "category": "Illicit", "price": 2500, "description": "Premium illicit spice cargo. Price per trade lot. For trading only; no direct mechanical benefit."},
+  {"id": "trade-ryll", "name": "Ryll Spice", "category": "Illicit", "price": 1500, "description": "Restricted spice cargo traded through illicit contacts. Price per trade lot. For trading only; no direct mechanical benefit."},
+  {"id": "trade-stolen-droid-cores", "name": "Stolen Droid Cores", "category": "Illicit", "price": 1800, "description": "Illicitly acquired droid components. Price per trade lot. For trading only; no direct mechanical benefit."},
+  {"id": "trade-forged-identities", "name": "Forged Identity Records", "category": "Illicit", "price": 1600, "description": "Contraband identity records; not usable as a Disguise Kit. Price per trade lot. For trading only; no direct mechanical benefit."},
+  {"id": "trade-stolen-intelligence", "name": "Stolen Military Intelligence", "category": "Illicit", "price": 3500, "description": "Restricted intelligence cargo; conveys no automatic mission information. Price per trade lot. For trading only; no direct mechanical benefit."},
+  {"id": "trade-smuggled-kyber", "name": "Smuggled Kyber Crystals", "category": "Illicit", "price": 5000, "description": "Illicit crystal cargo; cannot substitute for lightsaber equipment or modifications. Price per trade lot. For trading only; no direct mechanical benefit."},
   // Additional mission-preparation equipment
   {
     id: "portable-barricade",
