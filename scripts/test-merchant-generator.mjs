@@ -29,12 +29,27 @@ try{
  for(const id of ['flashlight','fibercord','commlink'])assert.ok(g.isRoutineStock(byKey.get('item:'+id)));
  for(const id of ['bacta-patch','smoke-grenade','trade-raw-ore','emergency-shield-generator'])assert.ok(!g.isRoutineStock(byKey.get('item:'+id)));
  const routineLine={key:'item:flashlight',quantity:2,price:300,locked:true};
- const routineMerchant={...newMerchant(defaults),selling:[routineLine]};
- assert.ok(p.isMerchant(routineMerchant));assert.deepEqual(generateMerchant(routineMerchant,seededRandom(4)).selling[0],routineLine);
- assert.ok(!generateMerchant({...routineMerchant,selling:[{...routineLine,locked:false}]},seededRandom(4)).selling.some(l=>l.key===routineLine.key));
+ const nonRoutineLine={key:'item:bacta-patch',quantity:1,price:250,locked:true};
+ const routineMerchant={...newMerchant(defaults),selling:[routineLine,nonRoutineLine],buying:[routineLine],orders:[routineLine]};
+ assert.equal(g.rollableCatalogue.length,catalogue.length-routine.length);
+ assert.ok(g.rollableCatalogue.every(e=>!g.isRoutineStock(e)));
+ assert.ok(p.isMerchant(routineMerchant)); // Old backups remain valid.
+ const clean=g.withoutRoutineStock(routineMerchant);
+ assert.deepEqual(clean.selling,[nonRoutineLine]);assert.deepEqual(clean.buying,[]);assert.deepEqual(clean.orders,[]);
+ for(const side of ['selling','buying','orders']){
+   const m=generateSide(routineMerchant,side,seededRandom(4));
+   assert.ok(m.selling.some(l=>l.key===nonRoutineLine.key&&l.locked&&l.price===250));
+   for(const s of ['selling','buying','orders'])assert.ok(m[s].every(l=>!g.isRoutineStock(byKey.get(l.key))));
+ }
+ const legacy={version:1,activeId:routineMerchant.id,merchants:[routineMerchant]};
+ assert.deepEqual(p.parseLibrary(legacy).merchants,[clean]);
+ assert.deepEqual(p.loadLibrary({getItem:()=>JSON.stringify(legacy)}).library.merchants,[clean]);
+ assert.deepEqual(p.importMerchants(legacy,legacy).merchants[1].selling,[nonRoutineLine]);
+ assert.deepEqual(generateMerchant(routineMerchant,seededRandom(4)),generateMerchant(clean,seededRandom(4)));
  assert.match(g.merchantText(routineMerchant),/Everyday gear is normally available/);
+ assert.doesNotMatch(g.merchantText(routineMerchant),/Flashlight/);
  for(const e of routine)for(const side of ['selling','buying','orders'])for(const circumstance of circumstances)assert.ok(!eligible(e,{...defaults,circumstance},side));
- console.log('PASS: Routine gear excluded from automatic lists, canonical prices and manual/locked rows retained.');
+ console.log('PASS: Routine gear excluded from all rolled lists, migrated legacy rows and exports; non-routine locks and canonical prices retained.');
  let count=0,empty=0,exceptionalOrders=0,exceptionalStock=0;
  for(const location of locations)for(const specialty of specialties)for(const circumstance of circumstances)for(const quality of qualities){const config={...defaults,location,specialty,circumstance,quality};const m=generateMerchant(newMerchant(config),seededRandom(++count));assert.ok(p.isMerchant(m));assert.deepEqual(merchantWarnings(m),[]);if(!m.selling.length)empty++;for(const side of ['selling','buying','orders']){assert.equal(new Set(m[side].map(l=>l.key)).size,m[side].length);for(const l of m[side]){const e=byKey.get(l.key);assert.ok(eligible(e,config,side));assert.ok(!g.isRoutineStock(e));assert.ok(l.quantity>0&&l.quantity<=30);assert.ok(l.price>0);if(side==='buying'){assert.ok(l.price>=Math.ceil(e.basePrice*1.05)&&l.price>e.basePrice);assert.ok(![...m.selling,...m.orders].some(x=>x.key===l.key));}if(side==='selling'){assert.ok(e.rarity==='Exceptional'||rarities.indexOf(e.rarity)<=g.rarityCap(config));if(!e.trade&&['Rare','Very Rare'].includes(e.rarity))assert.equal(l.quantity,1);}if(e.rarity==='Exceptional'){assert.equal(quality,'Exclusive');if(side==='orders')exceptionalOrders++;else{assert.equal(side,'selling');exceptionalStock++;assert.ok(g.exceptionalStockChance(config)>0);assert.equal(l.quantity,1);}}}}assert.ok(!m.orders.some(l=>m.selling.some(s=>s.key===l.key)));assert.ok(m.selling.filter(l=>byKey.get(l.key).rarity==='Exceptional').length<=1);}
  assert.ok(exceptionalOrders>0);assert.ok(exceptionalStock>0);
@@ -79,8 +94,8 @@ try{
  const libNow=()=>p.parseLibrary(JSON.parse(store.get(p.STORAGE_KEY)));const active=()=>libNow().merchants.find(m=>m.id===libNow().activeId);
  const click=label=>{find(n=>n.type==='button'&&text(n)===label).props.onClick();render();};
  const change=(label,value)=>{find(n=>n.props.label===label&&typeof n.props.onChange==='function').props.onChange(value);render();};
- render();assert.ok(!nodes(tree).some(n=>typeof n.type==='function'&&n.type.name==='ProfitCalculator'));assert.ok(!text(tree).includes('Trade run calculator'));assert.equal(libNow().merchants.length,1);change('Location','Mining colony');change('Specialization','Commodities');change('Merchant quality','Established');click('Generate all unlocked lists');assert.ok(active().selling.every(l=>byKey.get(l.key).trade));
- const rowComponent=find(n=>typeof n.type==='function'&&n.props.side==='selling');const rowTree=rowComponent.type(rowComponent.props);const first=active().selling[0];const name=byKey.get(first.key).name;const lock=nodes(rowTree).find(n=>n.props['aria-label']===`Lock ${name}`);assert.ok(lock);lock.props.onChange({target:{checked:true}});render();assert.ok(active().selling[0].locked);click('Generate all unlocked lists');assert.deepEqual(active().selling.find(l=>l.key===first.key),{...first,locked:true});
+ render();assert.ok(!text(tree).includes('Everyday gear — normally available without rolling'));assert.ok(!nodes(tree).some(n=>typeof n.type==='function'&&n.type.name==='ProfitCalculator'));assert.ok(!text(tree).includes('Trade run calculator'));assert.equal(libNow().merchants.length,1);change('Location','Mining colony');change('Specialization','Commodities');change('Merchant quality','Established');click('Generate all unlocked lists');assert.ok(active().selling.every(l=>byKey.get(l.key).trade));
+ const rowComponent=find(n=>typeof n.type==='function'&&n.props.side==='selling');const rowTree=rowComponent.type(rowComponent.props);const override=nodes(rowTree).find(n=>n.type==='input'&&n.props.type==='checkbox'&&text(n)===''&&n.props['aria-label']===undefined);assert.ok(override);const rowCursor=cursor-3;override.props.onChange({target:{checked:true}});cursor=rowCursor;const overrideTree=rowComponent.type(rowComponent.props);assert.ok(nodes(overrideTree).some(n=>n.type==='option'&&n.props.value==='item:bacta-patch'));assert.ok(!nodes(overrideTree).some(n=>n.type==='option'&&g.routineStock.some(e=>e.key===n.props.value)));const first=active().selling[0];const name=byKey.get(first.key).name;const lock=nodes(rowTree).find(n=>n.props['aria-label']===`Lock ${name}`);assert.ok(lock);lock.props.onChange({target:{checked:true}});render();assert.ok(active().selling[0].locked);click('Generate all unlocked lists');assert.deepEqual(active().selling.find(l=>l.key===first.key),{...first,locked:true});
  click('Duplicate');assert.equal(libNow().merchants.length,2);click('New');assert.equal(libNow().merchants.length,3);click('Delete');assert.equal(libNow().merchants.length,2);
  await find(n=>n.type==='button'&&text(n)==='Copy for VTT').props.onClick();render();assert.match(copied,/SELLING TO PLAYERS/);
  const file=find(n=>n.type==='input'&&n.props.type==='file');file.props.onChange({target:{files:[{size:20,text:async()=>'{bad'}],value:'x'}});await Promise.resolve();await Promise.resolve();render();assert.equal(libNow().merchants.length,2);
