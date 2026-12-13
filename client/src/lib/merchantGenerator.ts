@@ -63,7 +63,7 @@ export function marketFor(e:Merchandise,c:Config):Market {
  if(c.location==='Industrial center'&&(e.category==='Engineering'||e.kind==='speeder-module')||c.location==='Military installation'&&e.kind==='weapon'&&!e.restricted)return 'Abundant';
  return 'Normal';
 }
-const ranges:Record<Market,[[number,number],[number,number]]>={Surplus:[[60,85],[40,60]],Abundant:[[85,100],[60,80]],Normal:[[100,120],[75,95]],Scarce:[[125,160],[100,140]],'Critical shortage':[[160,225],[140,200]]};
+const ranges:Record<Market,[[number,number],[number,number]]>={Surplus:[[60,85],[105,110]],Abundant:[[85,100],[105,115]],Normal:[[100,120],[110,125]],Scarce:[[125,160],[125,150]],'Critical shortage':[[160,225],[150,200]]};
 export type Side='selling'|'buying'|'orders';
 export interface Line { key:string; quantity:number; price:number; locked:boolean; }
 export interface Merchant { id:string; name:string; notes:string; config:Config; selling:Line[]; buying:Line[]; orders:Line[]; }
@@ -115,10 +115,12 @@ function quantity(e:Merchandise,c:Config,side:Side,r:()=>number){if(side==='orde
  if(side==='buying'&&m==='Surplus')n=Math.max(1,Math.floor(n/3));
  return n;
 }
-export function quote(e:Merchandise,c:Config,side:Side,r:()=>number){const [lo,hi]=ranges[marketFor(e,c)][side==='buying'?1:0];return Math.max(1,Math.round(e.basePrice*randInt(r,lo,hi)*c.pricePercent/10000*(side==='orders'?1.25:1)));}
+export function quote(e:Merchandise,c:Config,side:Side,r:()=>number){const [lo,hi]=ranges[marketFor(e,c)][side==='buying'?1:0];const price=Math.round(e.basePrice*randInt(r,lo,hi)*c.pricePercent/10000*(side==='orders'?1.25:1));return Math.max(side==='buying'?Math.max(e.basePrice+1,Math.ceil(e.basePrice*1.05)):1,price);}
 function pick(pool:Merchandise[],c:Config,side:Side,r:()=>number){let total=pool.reduce((s,e)=>s+weight(e,c,side),0);let x=r()*total;return pool.find(e=>(x-=weight(e,c,side))<0)??pool[pool.length-1];}
 export function generateSide(m:Merchant,side:Side,r:()=>number=Math.random):Merchant {
  const c=m.config;const keep=m[side].filter(l=>l.locked);const opposite=side==='buying'?[...m.selling,...m.orders]:m.buying;const excluded=new Set(keep.map(l=>l.key));
+ // Wanted goods are distinct from the merchant's own offers. Preserve existing locked/manual entries.
+ for(const l of opposite)excluded.add(l.key);
  // Do not offer an item as a special order if it is already in stock (or vice versa).
  if(side!=='buying')for(const l of m[side==='selling'?'orders':'selling'])excluded.add(l.key);
  const sizes=[[3,6],[6,10],[10,15],[8,12]];const [min,max]=sizes[qualities.indexOf(c.quality)];const target=side==='orders'?randInt(r,1,3):side==='buying'?(c.demandSize||randInt(r,3,6)):(c.stockSize||randInt(r,min,max));
@@ -126,17 +128,17 @@ export function generateSide(m:Merchant,side:Side,r:()=>number=Math.random):Merc
  if(side==='selling'){
   const rare=pool.filter(e=>e.rarity==='Exceptional');pool=pool.filter(e=>e.rarity!=='Exceptional');
   if(lines.length<target&&rare.length&&!keep.some(l=>byKey.get(l.key)?.rarity==='Exceptional')&&r()<exceptionalStockChance(c)){
-   const e=pick(rare,c,side,r);const price=Math.max(quote(e,c,side,r),...opposite.filter(l=>l.key===e.key).map(l=>l.price+1));
+   const e=pick(rare,c,side,r);const price=quote(e,c,side,r);
    lines.push({key:e.key,price,quantity:1,locked:false});
   }
  }
- while(lines.length<target&&pool.length){const e=pick(pool,c,side,r);pool.splice(pool.indexOf(e),1);let price=quote(e,c,side,r);const matches=opposite.filter(l=>l.key===e.key);if(matches.length){if(side==='buying'){const ceiling=Math.min(...matches.map(l=>l.price))-1;if(ceiling<1)continue;price=Math.min(price,ceiling);}else price=Math.max(price,...matches.map(l=>l.price+1));}
+ while(lines.length<target&&pool.length){const e=pick(pool,c,side,r);pool.splice(pool.indexOf(e),1);const price=quote(e,c,side,r);
  lines.push({key:e.key,price,quantity:quantity(e,c,side,r),locked:false});}
  return {...m,[side]:lines};
 }
 export const newId=()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export function newMerchant(config:Config=defaults):Merchant {return {id:newId(),name:'Unnamed merchant',notes:'',config:{...config},selling:[],buying:[],orders:[]};}
 export function generateMerchant(m:Merchant,r:()=>number=Math.random){const locked={...m,selling:m.selling.filter(l=>l.locked),buying:m.buying.filter(l=>l.locked),orders:m.orders.filter(l=>l.locked)};return generateSide(generateSide(generateSide(locked,'selling',r),'buying',r),'orders',r);}
-export function merchantWarnings(m:Merchant):string[]{const warnings:string[]=[];for(const l of m.buying){const e=byKey.get(l.key)!;if([...m.selling,...m.orders].some(s=>s.key===l.key&&s.price<=l.price))warnings.push(`${e.name}: buying offer equals or exceeds selling price. Review to prevent immediate resale profit.`);}for(const s of ['selling','buying','orders'] as const){const n=m[s].filter(l=>!eligible(byKey.get(l.key)!,m.config,s)).length;if(n)warnings.push(`${n} ${s} entr${n===1?'y':'ies'} outside current context (manual or locked).`);}if(m.orders.some(l=>m.selling.some(s=>s.key===l.key)))warnings.push('Some special orders are also in stock. Review availability.');if(m.config.stockSize&&m.selling.length!==m.config.stockSize)warnings.push('Stock count differs from requested size; eligible stock may be limited or locked.');if(m.config.demandSize&&m.buying.length!==m.config.demandSize)warnings.push('Demand count differs from requested size; eligible demand may be limited or locked.');return warnings;}
+export function merchantWarnings(m:Merchant):string[]{const warnings:string[]=[];for(const l of m.buying){const e=byKey.get(l.key)!;if(l.price<=e.basePrice)warnings.push(`${e.name}: buying offer does not exceed base value. Regenerate unlocked demand or adjust manually.`);if([...m.selling,...m.orders].some(s=>s.key===l.key&&s.price<=l.price))warnings.push(`${e.name}: buying offer equals or exceeds selling price. Review to prevent immediate resale profit.`);}for(const s of ['selling','buying','orders'] as const){const n=m[s].filter(l=>!eligible(byKey.get(l.key)!,m.config,s)).length;if(n)warnings.push(`${n} ${s} entr${n===1?'y':'ies'} outside current context (manual or locked).`);}if(m.orders.some(l=>m.selling.some(s=>s.key===l.key)))warnings.push('Some special orders are also in stock. Review availability.');if(m.config.stockSize&&m.selling.length!==m.config.stockSize)warnings.push('Stock count differs from requested size; eligible stock may be limited or locked.');if(m.config.demandSize&&m.buying.length!==m.config.demandSize)warnings.push('Demand count differs from requested size; eligible demand may be limited or locked.');return warnings;}
 export function merchantText(m:Merchant){return [m.name,`${m.config.location} · ${m.config.specialty} · ${m.config.circumstance} · ${m.config.quality}`,m.notes,...(['selling','buying','orders'] as const).flatMap(s=>[ '',s==='selling'?'SELLING TO PLAYERS':s==='buying'?'BUYING FROM PLAYERS':'SPECIAL ORDERS (delivery time set by GM)',...m[s].map(l=>`${byKey.get(l.key)!.name} — ${l.quantity} ${byKey.get(l.key)!.trade?'lot(s)':'available'} @ ${l.price.toLocaleString('en-US')} cr each`)]),'Trade goods have no mechanical use. Quantities and offers are finite.'].join('\n');}
 export function tradeProfit(qty:number,buy:number,sell:number,expenses:number){return {investment:qty*buy,proceeds:qty*sell,net:qty*(sell-buy)-expenses};}
