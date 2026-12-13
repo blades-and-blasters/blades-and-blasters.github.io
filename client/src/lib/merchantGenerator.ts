@@ -1,0 +1,142 @@
+import { items, weapons, armors, weaponModifications, armorModifications, speeders, speederModules, ships, shipModules } from './gameData';
+
+export const rarities = ['Common','Uncommon','Rare','Very Rare','Exceptional'] as const;
+export type Rarity = typeof rarities[number];
+export const locations = ['Remote outpost','Rural settlement','Agricultural world','Mining colony','Industrial center','Technology center','Research colony','Fuel refinery','Major city','Trade hub','Military installation','Criminal stronghold'] as const;
+export const specialties = ['General goods','Arms & armor','Modifications','Medical','Technology','Commodities','Vehicles','Starships','Black market'] as const;
+export const circumstances = ['Stable','Prosperous','Impoverished','At war','Blockaded','Recovering from disaster'] as const;
+export const qualities = ['Small-time','Ordinary','Established','Exclusive'] as const;
+export type Config = { location:typeof locations[number]; specialty:typeof specialties[number]; circumstance:typeof circumstances[number]; quality:typeof qualities[number]; stockSize:number; demandSize:number; pricePercent:number };
+export const defaults:Config = {location:'Remote outpost',specialty:'General goods',circumstance:'Stable',quality:'Ordinary',stockSize:0,demandSize:0,pricePercent:100};
+export type Kind = 'item'|'weapon'|'armor'|'weapon-mod'|'armor-mod'|'speeder'|'speeder-module'|'ship'|'ship-module';
+export interface Merchandise { key:string; id:string; name:string; kind:Kind; category:string; basePrice:number; rarity:Rarity; restricted:boolean; trade:boolean; consumable:boolean; href:string; }
+// Merchant-specific availability metadata; does not change the item's mechanical rules.
+const exceptional = new Set(['heavy-beskar-armor','light-beskar-armor','crossguard-saber','disruptive-bolts','interdictor-field','frigate','heavy-freighter']);
+const veryRare = new Set(['disruptor-rifle','sonic-cannon','blaster-cannon','auto-grenade-launcher','bowcaster','saberstaff','lightpike','composite-durasteel-armor','tractor-beam','offensive-ecm','defensive-ecm','corvette','trade-historical-artifacts','trade-rare-crystals','trade-restricted-technology']);
+const restrictedIds = new Set(['spice','land-mine','thermal-detonator','disruptor-rifle','auto-grenade-launcher','blaster-cannon','sonic-cannon','micro-grenade-launcher','disruptive-bolts','explosive-bolts','blank-code-cylinder','trade-restricted-technology','ion-cannon','concussion-missile-battery','light-missile-pod','turbolaser-battery','interdictor-field','offensive-ecm','corvette','frigate','tractor-beam']);
+function classify(kind:Kind,id:string,p:number,category:string):Rarity {
+  if(exceptional.has(id))return 'Exceptional';
+  if(veryRare.has(id))return 'Very Rare';
+  if(kind==='ship')return 'Rare';
+  if(kind==='ship-module')return p>=90000?'Very Rare':p>=45000?'Rare':'Uncommon';
+  if(kind==='speeder')return p>=15000?'Rare':'Uncommon';
+  if(kind==='speeder-module')return p>=5000?'Rare':'Uncommon';
+  if(kind==='weapon-mod'||kind==='armor-mod')return p>=8000?'Very Rare':p>=5000?'Rare':'Uncommon';
+  if(category==='lightsaber')return 'Very Rare';
+  if(kind==='weapon'||kind==='armor')return p>=8000?'Rare':p>=3500?'Uncommon':'Common';
+  if(category==='Trade Goods')return p>=2000?'Rare':p>=1000?'Uncommon':'Common';
+  if(category==='Illicit'||id==='emergency-shield-generator'||id==='blank-code-cylinder')return 'Rare';
+  return p>=3000?'Rare':p>=1000?'Uncommon':'Common';
+}
+function from(kind:Kind,rows:readonly {id:string;name:string;price?:number;cost?:number;category?:string;description?:string}[],path:string,category:string,query=''):Merchandise[]{
+ return rows.flatMap(r=>{const p=r.price??r.cost;if(!p||p<=0)return [];const cat=r.category??category;return [{key:`${kind}:${r.id}`,id:r.id,name:r.name,kind,category:cat,basePrice:p,rarity:classify(kind,r.id,p,cat),restricted:restrictedIds.has(r.id)||cat==='Illicit',trade:cat==='Trade Goods',consumable:/single-use|consumable/i.test(r.description??''),href:path+(query?`?${query}=${encodeURIComponent(r.id)}`:'')}];});
+}
+export const catalogue:readonly Merchandise[]=[...from('item',items,'/items','Items','item'),...from('weapon',weapons,'/weapons','Weapons','weapon'),...from('armor',armors,'/armor','Armor','armor'),...from('weapon-mod',weaponModifications,'/weapons','Weapon modifications','mod'),...from('armor-mod',armorModifications,'/armor','Armor modifications','mod'),...from('speeder',speeders,'/speeders','Speeders'),...from('speeder-module',speederModules,'/speeders','Speeder modules'),...from('ship',ships,'/ships','Starships'),...from('ship-module',shipModules,'/ships','Ship modules')];
+export const byKey = new Map(catalogue.map(e=>[e.key,e]));
+const trade=(...ids:string[])=>ids.map(id=>`trade-${id}`);
+interface Profile { exports:string[]; imports:string[]; cap:number; }
+const profile=(exports:string[],imports:string[],cap:number):Profile=>({exports,imports,cap});
+export const profiles:Record<Config['location'],Profile>={
+ 'Remote outpost':profile(trade('raw-ore','agricultural-produce'),trade('processed-foodstuffs','water-reserves','medical-cargo','machine-components'),1),
+ 'Rural settlement':profile(trade('agricultural-produce','processed-foodstuffs','fine-textiles'),trade('machine-components','medical-cargo','fuel-cells'),1),
+ 'Agricultural world':profile(trade('agricultural-produce','processed-foodstuffs','water-reserves','exotic-spices'),trade('machine-components','microelectronics','industrial-chemicals'),2),
+ 'Mining colony':profile(trade('raw-ore','precious-metals','rare-crystals'),trade('processed-foodstuffs','water-reserves','medical-cargo','machine-components'),2),
+ 'Industrial center':profile(trade('refined-alloys','construction-materials','machine-components','industrial-chemicals'),trade('raw-ore','fuel-cells','microelectronics'),3),
+ 'Technology center':profile(trade('droid-components','microelectronics','scientific-instruments'),trade('refined-alloys','rare-crystals','industrial-chemicals'),3),
+ 'Research colony':profile(trade('scientific-instruments','pharmaceutical-compounds','medical-cargo'),trade('rare-crystals','microelectronics','water-reserves'),3),
+ 'Fuel refinery':profile(trade('fuel-cells','industrial-chemicals'),trade('raw-ore','machine-components','processed-foodstuffs'),2),
+ 'Major city':profile(trade('fine-textiles','luxury-spirits','luxury-goods','medical-cargo'),trade('exotic-spices','historical-artifacts','rare-crystals'),3),
+ 'Trade hub':profile(trade('fine-textiles','processed-foodstuffs','fuel-cells'),trade('luxury-goods','precious-metals','droid-components'),3),
+ 'Military installation':profile(trade('machine-components','restricted-technology','fuel-cells'),trade('medical-cargo','processed-foodstuffs','refined-alloys'),3),
+ 'Criminal stronghold':profile(trade('restricted-technology','luxury-spirits','historical-artifacts'),trade('exotic-spices','precious-metals','microelectronics'),3),
+};
+export type Market = 'Surplus'|'Abundant'|'Normal'|'Scarce'|'Critical shortage';
+export function marketFor(e:Merchandise,c:Config):Market {
+ const p=profiles[c.location];const need=p.imports.includes(e.id);const local=p.exports.includes(e.id);
+ const relief=e.category==='Medical'||e.category==='Survival'||trade('medical-cargo','pharmaceutical-compounds','water-reserves','agricultural-produce','processed-foodstuffs','construction-materials').includes(e.id);
+ const war=e.kind==='weapon'||e.kind==='armor'||e.category==='Grenade'||e.category==='Tactical'||e.category==='Medical'||trade('medical-cargo','fuel-cells','refined-alloys').includes(e.id);
+ if(c.circumstance==='At war'&&war||c.circumstance==='Recovering from disaster'&&relief||c.circumstance==='Blockaded'&&!local&&e.trade)return 'Critical shortage';
+ if(need||c.circumstance==='Blockaded'&&!local||c.circumstance==='At war'&&e.trade&&!local)return 'Scarce';
+ if(local)return 'Surplus';
+ if(c.circumstance==='Prosperous'&&trade('luxury-goods','luxury-spirits','exotic-spices','historical-artifacts').includes(e.id))return 'Scarce';
+ if(c.circumstance==='Impoverished'&&trade('luxury-goods','luxury-spirits','fine-textiles').includes(e.id))return 'Abundant';
+ if(c.location==='Industrial center'&&(e.category==='Engineering'||e.kind==='speeder-module')||c.location==='Military installation'&&e.kind==='weapon'&&!e.restricted)return 'Abundant';
+ return 'Normal';
+}
+const ranges:Record<Market,[[number,number],[number,number]]>={Surplus:[[60,85],[40,60]],Abundant:[[85,100],[60,80]],Normal:[[100,120],[75,95]],Scarce:[[125,160],[100,140]],'Critical shortage':[[160,225],[140,200]]};
+export type Side='selling'|'buying'|'orders';
+export interface Line { key:string; quantity:number; price:number; locked:boolean; }
+export interface Merchant { id:string; name:string; notes:string; config:Config; selling:Line[]; buying:Line[]; orders:Line[]; }
+// Context controls stock; selecting an unusual merchant represents finding a contact, not a guaranteed storefront.
+export function dealerAccess(c:Config):string {
+ if(c.specialty==='Black market')return 'Restricted contact';
+ if(c.quality==='Exclusive')return profiles[c.location].cap<3?'Unusual contact (limited local stock)':'Exclusive contact';
+ if(c.specialty==='Starships'&&!['Trade hub','Industrial center','Major city','Military installation','Technology center'].includes(c.location))return 'Unusual specialist contact';
+ if(c.specialty==='General goods'||c.specialty==='Commodities')return 'Ordinary local merchant';
+ return profiles[c.location].cap<2?'Specialist contact (limited local stock)':'Local specialist';
+}
+export const rarityCap=(c:Config)=>Math.min(profiles[c.location].cap,qualities.indexOf(c.quality)+(c.specialty==='General goods'?0:1));
+function access(e:Merchandise,c:Config){return !e.restricted||c.specialty==='Black market'||c.location==='Military installation'&&['Arms & armor','Modifications','Starships','Technology'].includes(c.specialty);}
+function fits(e:Merchandise,c:Config):number {
+ const k=e.kind;const item=k==='item';const mod=k==='weapon-mod'||k==='armor-mod';const vehicle=k==='speeder'||k==='speeder-module';const ship=k==='ship'||k==='ship-module';
+ switch(c.specialty){
+ case 'General goods':return item?(e.trade?2:e.category==='Grenade'?1:5):k==='weapon'||k==='armor'?1:0;
+ case 'Arms & armor':return k==='weapon'||k==='armor'?8:mod?3:item&&['Grenade','Tactical'].includes(e.category)?4:0;
+ case 'Modifications':return mod?9:k==='weapon'||k==='armor'?1:0;
+ case 'Medical':return item&&(e.category==='Medical'||trade('medical-cargo','pharmaceutical-compounds').includes(e.id))?10:item&&['Survival','Engineering'].includes(e.category)?1:0;
+ case 'Technology':return item&&(['Engineering','Infiltration','Tool'].includes(e.category)||trade('droid-components','microelectronics','scientific-instruments','restricted-technology').includes(e.id))?6:mod?2:0;
+ case 'Commodities':return e.trade?10:0;
+ case 'Vehicles':return vehicle?10:item&&e.category==='Engineering'?2:0;
+ case 'Starships':return ship?10:e.trade&&trade('fuel-cells','machine-components','refined-alloys').includes(e.id)?3:0;
+ case 'Black market':return e.restricted?12:mod||k==='weapon'||k==='armor'||item&&(['Illicit','Infiltration','Trade Goods','Tactical'].includes(e.category))?3:0;
+ }
+}
+// One roll per selling-list generation, not one roll per stock slot.
+function exceptionalAccess(c:Config):boolean {return c.quality==='Exclusive'&&profiles[c.location].cap>=3&&c.specialty!=='General goods';}
+export function exceptionalStockChance(c:Config):number {
+ if(!exceptionalAccess(c)||!catalogue.some(e=>e.rarity==='Exceptional'&&access(e,c)&&fits(e,c)>0))return 0;
+ return c.circumstance==='Prosperous'?0.20:c.circumstance==='Stable'?0.10:0.05;
+}
+export function eligible(e:Merchandise,c:Config,side:Side):boolean {
+ if(!access(e,c)||!fits(e,c))return false;
+ const r=rarities.indexOf(e.rarity);const cap=rarityCap(c);
+ if(side==='orders')return r>=2&&r<=Math.min(4,cap+1)&&(r!==4||exceptionalAccess(c));
+ // Exceptional stock is eligible only through the separate merchant-level chance.
+ if(r===4)return side==='selling'&&exceptionalStockChance(c)>0;
+ return r<=Math.min(3,cap+(side==='buying'?1:0));
+}
+const randInt=(r:()=>number,min:number,max:number)=>min+Math.floor(r()*(max-min+1));
+export function seededRandom(seed:number):()=>number {let n=seed>>>0;return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296;};}
+function weight(e:Merchandise,c:Config,side:Side){const r=rarities.indexOf(e.rarity);const m=marketFor(e,c);const preference=side==='buying'?({Surplus:0.08,Abundant:0.5,Normal:1,Scarce:7,'Critical shortage':12})[m]:side==='orders'?1:({Surplus:9,Abundant:3,Normal:1,Scarce:0.32,'Critical shortage':0.12})[m];return fits(e,c)*preference*[12,6,2,0.45,0.1][r]*(side==='buying'&&e.trade?2:1);}
+function quantity(e:Merchandise,c:Config,side:Side,r:()=>number){if(side==='orders'||e.kind==='ship'||e.rarity==='Exceptional'||e.rarity==='Very Rare')return 1;
+ const m=marketFor(e,c);let n=e.trade?randInt(r,5,30):e.kind==='weapon'||e.kind==='weapon-mod'||e.kind==='armor-mod'?randInt(r,1,3):e.kind==='armor'||e.kind==='speeder'||e.kind==='ship-module'||e.kind==='speeder-module'?randInt(r,1,2):e.consumable?randInt(r,2,8):randInt(r,3,12);
+ if(e.rarity==='Rare'&&!e.trade)n=1;
+ if(side==='selling'&&(m==='Scarce'||m==='Critical shortage'||c.quality==='Small-time'))n=Math.max(1,Math.floor(n/2));
+ if(side==='buying'&&m==='Surplus')n=Math.max(1,Math.floor(n/3));
+ return n;
+}
+export function quote(e:Merchandise,c:Config,side:Side,r:()=>number){const [lo,hi]=ranges[marketFor(e,c)][side==='buying'?1:0];return Math.max(1,Math.round(e.basePrice*randInt(r,lo,hi)*c.pricePercent/10000*(side==='orders'?1.25:1)));}
+function pick(pool:Merchandise[],c:Config,side:Side,r:()=>number){let total=pool.reduce((s,e)=>s+weight(e,c,side),0);let x=r()*total;return pool.find(e=>(x-=weight(e,c,side))<0)??pool[pool.length-1];}
+export function generateSide(m:Merchant,side:Side,r:()=>number=Math.random):Merchant {
+ const c=m.config;const keep=m[side].filter(l=>l.locked);const opposite=side==='buying'?[...m.selling,...m.orders]:m.buying;const excluded=new Set(keep.map(l=>l.key));
+ // Do not offer an item as a special order if it is already in stock (or vice versa).
+ if(side!=='buying')for(const l of m[side==='selling'?'orders':'selling'])excluded.add(l.key);
+ const sizes=[[3,6],[6,10],[10,15],[8,12]];const [min,max]=sizes[qualities.indexOf(c.quality)];const target=side==='orders'?randInt(r,1,3):side==='buying'?(c.demandSize||randInt(r,3,6)):(c.stockSize||randInt(r,min,max));
+ let pool=catalogue.filter(e=>eligible(e,c,side)&&!excluded.has(e.key));const lines=[...keep];
+ if(side==='selling'){
+  const rare=pool.filter(e=>e.rarity==='Exceptional');pool=pool.filter(e=>e.rarity!=='Exceptional');
+  if(lines.length<target&&rare.length&&!keep.some(l=>byKey.get(l.key)?.rarity==='Exceptional')&&r()<exceptionalStockChance(c)){
+   const e=pick(rare,c,side,r);const price=Math.max(quote(e,c,side,r),...opposite.filter(l=>l.key===e.key).map(l=>l.price+1));
+   lines.push({key:e.key,price,quantity:1,locked:false});
+  }
+ }
+ while(lines.length<target&&pool.length){const e=pick(pool,c,side,r);pool.splice(pool.indexOf(e),1);let price=quote(e,c,side,r);const matches=opposite.filter(l=>l.key===e.key);if(matches.length){if(side==='buying'){const ceiling=Math.min(...matches.map(l=>l.price))-1;if(ceiling<1)continue;price=Math.min(price,ceiling);}else price=Math.max(price,...matches.map(l=>l.price+1));}
+ lines.push({key:e.key,price,quantity:quantity(e,c,side,r),locked:false});}
+ return {...m,[side]:lines};
+}
+export const newId=()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random().toString(36).slice(2)}`;
+export function newMerchant(config:Config=defaults):Merchant {return {id:newId(),name:'Unnamed merchant',notes:'',config:{...config},selling:[],buying:[],orders:[]};}
+export function generateMerchant(m:Merchant,r:()=>number=Math.random){const locked={...m,selling:m.selling.filter(l=>l.locked),buying:m.buying.filter(l=>l.locked),orders:m.orders.filter(l=>l.locked)};return generateSide(generateSide(generateSide(locked,'selling',r),'buying',r),'orders',r);}
+export function merchantWarnings(m:Merchant):string[]{const warnings:string[]=[];for(const l of m.buying){const e=byKey.get(l.key)!;if([...m.selling,...m.orders].some(s=>s.key===l.key&&s.price<=l.price))warnings.push(`${e.name}: buying offer equals or exceeds selling price. Review to prevent immediate resale profit.`);}for(const s of ['selling','buying','orders'] as const){const n=m[s].filter(l=>!eligible(byKey.get(l.key)!,m.config,s)).length;if(n)warnings.push(`${n} ${s} entr${n===1?'y':'ies'} outside current context (manual or locked).`);}if(m.orders.some(l=>m.selling.some(s=>s.key===l.key)))warnings.push('Some special orders are also in stock. Review availability.');if(m.config.stockSize&&m.selling.length!==m.config.stockSize)warnings.push('Stock count differs from requested size; eligible stock may be limited or locked.');if(m.config.demandSize&&m.buying.length!==m.config.demandSize)warnings.push('Demand count differs from requested size; eligible demand may be limited or locked.');return warnings;}
+export function merchantText(m:Merchant){return [m.name,`${m.config.location} · ${m.config.specialty} · ${m.config.circumstance} · ${m.config.quality}`,m.notes,...(['selling','buying','orders'] as const).flatMap(s=>[ '',s==='selling'?'SELLING TO PLAYERS':s==='buying'?'BUYING FROM PLAYERS':'SPECIAL ORDERS (delivery time set by GM)',...m[s].map(l=>`${byKey.get(l.key)!.name} — ${l.quantity} ${byKey.get(l.key)!.trade?'lot(s)':'available'} @ ${l.price.toLocaleString('en-US')} cr each`)]),'Trade goods have no mechanical use. Quantities and offers are finite.'].join('\n');}
+export function tradeProfit(qty:number,buy:number,sell:number,expenses:number){return {investment:qty*buy,proceeds:qty*sell,net:qty*(sell-buy)-expenses};}

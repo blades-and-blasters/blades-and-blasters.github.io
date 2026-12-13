@@ -39,6 +39,7 @@ import GMGuidePage from "./pages/GMGuidePage";
 import PlayerGuidePage from "./pages/PlayerGuidePage";
 import CombinedQuickReferencePage from "./pages/QuickReferencePage";
 import EquipmentToolsPage from "./pages/EquipmentToolsPage";
+import MerchantGeneratorPage from "./pages/MerchantGeneratorPage";
 import GlossaryPage from "./pages/GlossaryPage";
 function LegacyRoute({path, params = {}, hash}: {path:string; params?:Record<string,string>; hash?:string}) {
   const search = new URLSearchParams(useSearch());
@@ -72,6 +73,7 @@ function Router() {
         <Route path="/talent-trees" component={TalentTreesPage} />
         <Route path="/enemies" component={EnemiesPage} />
         <Route path="/configuration-calculator" component={EquipmentToolsPage} />
+        <Route path="/merchant-generator" component={MerchantGeneratorPage} />
         <Route path="/operation-planner" component={OperationPlannerPage} />
         <Route path="/encounter-calculator" component={EncounterCalculatorPage} />
         <Route path="/character-workshop" component={CharacterWorkshopPage} />

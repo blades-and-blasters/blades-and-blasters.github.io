@@ -60,8 +60,8 @@ try {
   assert.equal(new Set(search.searchEntries.map(e => e.id)).size, search.searchEntries.length);
   // v0.3.52: compact item expansion, stable IDs, healing economy and canonical links.
   const byItem = id => data.items.find(item => item.id === id);
-  assert.equal(data.items.length,58);
-  assert.equal(new Set(data.items.map(i=>i.id)).size,58);
+  assert.equal(data.items.length,80);
+  assert.equal(new Set(data.items.map(i=>i.id)).size,80);
   assert.ok(data.items.every(i=>Number.isSafeInteger(i.price)&&i.price>0&&i.description.length>0));
   assert.deepEqual(data.items.filter(i=>i.category==='Medical').map(i=>[i.id,i.price]),[['bacta-patch',250],['bacta-autoinjector',750],['stim-injector',1500],['medical-kit',500]]);
   assert.match(byItem('bacta-patch').description,/Bonus Action.*2d4\+2 HP.*Single-use/);
@@ -85,7 +85,7 @@ try {
   for(const item of data.items) assert.ok(search.searchEntries.some(e=>e.category==='Items'&&e.href===`/items?item=${item.id}`&&e.title===item.name));
   assert.ok(!data.items.some(i=>i.id==='bacta-canister'||data.gadgets.some(g=>g.id===i.id)));
   for (const file of ['client/src/pages/CharacterCreationPage.tsx','client/src/lib/pregeneratedCharacters.ts','client/public/pregens/level5-pregens.md','client/src/lib/game-data/enemies.ts']) assert.doesNotMatch(readFileSync(join(root,file),'utf8'),/Forgery Kit|Handcuffs/);
-  console.log('PASS: 58-item catalogue, stable names and prices, grenade rules, healing limits, renamed references and item search links.');
+  console.log('PASS: 80-item catalogue, stable names and prices, grenade rules, healing limits, renamed references and item search links.');
   // Consolidated reference surfaces must consume the same source definitions.
   const rules = require(join(out, 'ruleSections.js'));
   const references = require(join(out, 'quickReference.js'));

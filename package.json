@@ -10,7 +10,7 @@
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
     "format": "prettier --write .",
-    "test": "node scripts/smoke-test.mjs && node scripts/test-encounter-generator.mjs",
+    "test": "node scripts/smoke-test.mjs && node scripts/test-encounter-generator.mjs && node scripts/test-merchant-generator.mjs",
     "test:encounters": "node scripts/test-encounter-generator.mjs"
   },
   "dependencies": {

@@ -13,6 +13,7 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  {version:"0.3.57", date:"2026-12-12", summary:"Added contextual merchants and trade goods.", changes:[{category:"GM Tools", description:"Generate finite selling stock, purchasing demand and special orders from location, specialty, circumstances and dealer quality. Save, lock, edit, regenerate and export merchants locally. Eligible Exclusive specialists have a single 5–20% chance of stocking one Exceptional item."},{category:"Equipment",description:"Added 22 trade-only goods with per-lot base values; merchant availability and prices vary by market. Gadgets remain excluded. No existing item prices or combat rules changed."}]},
   { version: "0.3.56", date: "2026-12-12", summary: "Mechanical consistency audit and rules revision.", changes: [
     {category:"Rules",description:"Reworked recovery, removed expendable Hit Dice, defined missing conditions and standard actions, clarified timing, stacking, flat Resistance, personal Shields, critical hits and Exhaustion."},
     {category:"Classes",description:"Clarified class resources, action economy, companion commands and recovery, Force alignment restrictions, Presents and Sith abilities."},
