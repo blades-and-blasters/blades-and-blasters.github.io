@@ -54,11 +54,11 @@ export const weaponProperties: WeaponProperty[] = [
   },
   {
     name: "Blast",
-    description: "When this weapon hits, creatures within the listed radius take damage equal to half the damage dealt to the primary target.",
+    description: "When this weapon hits, all other creatures within the listed radius (including the wielder) take half the primary attack’s damage before any target-specific reduction, rounded down. Apply each secondary target’s own damage reductions. Total Cover from the point of impact blocks the blast. A secondary target with Light or Heavy Cover from that point may make a Dexterity saving throw against DC 8 + the attacker’s Proficiency Bonus + the weapon’s attack ability modifier, with its normal Cover bonus; on success it takes no blast damage. Uncovered secondary targets take the blast damage automatically.",
   },
   {
     name: "Spread Shot",
-    description: "This weapon does not make normal weapon attacks. Instead, all creatures in the listed cone must make a Dexterity saving throw against the weapon's normal attack DC.",
+    description: "This weapon does not make normal weapon attacks. Instead, all creatures in the listed cone make a Dexterity saving throw against DC 8 + the wielder’s Proficiency Bonus + the weapon’s applicable attack ability modifier (e.g. Strength for High Recoil). Failure deals normal weapon damage; success negates damage.",
   },
   {
     name: "Vibrocutter",

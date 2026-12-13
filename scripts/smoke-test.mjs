@@ -60,8 +60,8 @@ try {
   assert.equal(new Set(search.searchEntries.map(e => e.id)).size, search.searchEntries.length);
   // v0.3.52: compact item expansion, stable IDs, healing economy and canonical links.
   const byItem = id => data.items.find(item => item.id === id);
-  assert.equal(data.items.length,57);
-  assert.equal(new Set(data.items.map(i=>i.id)).size,57);
+  assert.equal(data.items.length,58);
+  assert.equal(new Set(data.items.map(i=>i.id)).size,58);
   assert.ok(data.items.every(i=>Number.isSafeInteger(i.price)&&i.price>0&&i.description.length>0));
   assert.deepEqual(data.items.filter(i=>i.category==='Medical').map(i=>[i.id,i.price]),[['bacta-patch',250],['bacta-autoinjector',750],['stim-injector',1500],['medical-kit',500]]);
   assert.match(byItem('bacta-patch').description,/Bonus Action.*2d4\+2 HP.*Single-use/);
@@ -85,7 +85,7 @@ try {
   for(const item of data.items) assert.ok(search.searchEntries.some(e=>e.category==='Items'&&e.href===`/items?item=${item.id}`&&e.title===item.name));
   assert.ok(!data.items.some(i=>i.id==='bacta-canister'||data.gadgets.some(g=>g.id===i.id)));
   for (const file of ['client/src/pages/CharacterCreationPage.tsx','client/src/lib/pregeneratedCharacters.ts','client/public/pregens/level5-pregens.md','client/src/lib/game-data/enemies.ts']) assert.doesNotMatch(readFileSync(join(root,file),'utf8'),/Forgery Kit|Handcuffs/);
-  console.log('PASS: 57-item catalogue, stable names and prices, grenade rules, healing limits, renamed references and item search links.');
+  console.log('PASS: 58-item catalogue, stable names and prices, grenade rules, healing limits, renamed references and item search links.');
   // Consolidated reference surfaces must consume the same source definitions.
   const rules = require(join(out, 'ruleSections.js'));
   const references = require(join(out, 'quickReference.js'));
@@ -136,7 +136,7 @@ try {
     assert.equal(glossary.find(g => g.term === condition.name).definition, condition.description);
   }
   // v0.3.43: mental conditions and ability-specific critical failures.
-  assert.equal(data.conditions.length, 6);
+  assert.equal(data.conditions.length, 15);
   const disoriented = data.conditions.find(c => c.name === 'Disoriented');
   assert.ok(disoriented.description.includes('either move willingly or take an Action'));
   assert.ok(disoriented.description.includes('cannot take Bonus Actions or Reactions'));
@@ -324,7 +324,7 @@ try {
   let talentStats=cw.calculateBuild(talentBuild);assert.deepEqual(talentStats.talents.map(t=>t.id),['sniper-t1-a']);assert.equal(talentStats.inventorySlots,11);assert.equal(talentStats.speed,30);assert.ok(talentStats.warnings.includes('Talent Points: 1 unspent.'));assert.doesNotMatch(cw.buildSummary(talentBuild),/Operative T1|Sentinel T1/);
   talentBuild.subclassId='operative';talentStats=cw.calculateBuild(talentBuild);assert.deepEqual(talentStats.talents.map(t=>t.id),['operative-t1-b']);assert.equal(talentStats.inventorySlots,26);
   talentBuild.subclassId='';assert.equal(cw.workshopTalentTree(talentBuild),undefined);assert.equal(cw.calculateBuild(talentBuild).talents.length,0);
-  talentBuild.classId='jedi-knight';talentBuild.subclassId='sentinel';assert.equal(cw.calculateBuild(talentBuild).speed,40);talentBuild.level=2;assert.equal(cw.workshopTalentTree(talentBuild).id,'sentinel');assert.equal(cw.calculateBuild(talentBuild).speed,30);assert.equal(cw.calculateBuild(talentBuild).talents.length,0);
+  talentBuild.classId='jedi-knight';talentBuild.subclassId='sentinel';assert.equal(cw.calculateBuild(talentBuild).speed,50);talentBuild.level=2;assert.equal(cw.workshopTalentTree(talentBuild).id,'sentinel');assert.equal(cw.calculateBuild(talentBuild).speed,30);assert.equal(cw.calculateBuild(talentBuild).talents.length,0);
   assert.equal(talentBuild.talents.length,3);
   build.classId='trooper';build.subclassId='commando';build.level=15;assert.equal(cw.subclassChoices(build).limit,8);assert.equal(cw.calculateBuild(build).gadgetSlots,3);
   build.classId='sith-inquisitor';build.subclassId='alchemist';build.level=13;assert.equal(cw.subclassChoices(build).limit,11);assert.equal(cw.calculateBuild(build).forcePoints,26);
@@ -335,6 +335,33 @@ try {
     const b={...cw.newBuild(),classId:c.id,subclassId:sub.id,level};const st=cw.calculateBuild(b);
     assert.ok(Number.isFinite(st.hp)&&Number.isFinite(st.ac)&&Number.isFinite(st.pb));assert.equal(st.sub?.id,level>=3?sub.id:undefined);assert.ok(cp.isBuild(b));assert.equal(cw.workshopTalentTree(b)?.id,sub.id);assert.ok(cw.buildSummary(b).includes(c.name));workshopCases++;
   }
+  // v0.3.56: targeted audit decisions, not just representative build coverage.
+  const auditRules=require(join(out,'ruleSections.js'));
+  assert.match(auditRules.coreMechanic('Short Rest vs. Long Rest'),/half maximum HP.*1 Supplies.*only Short Rest benefits/);
+  assert.match(auditRules.combatRule('damage'),/Resistance X subtracts X/);
+  assert.match(auditRules.combatRule('death'),/failed Death Saving Throw/);
+  assert.match(auditRules.combatRule('duration-rounding'),/applying creature's Xth subsequent turn/);
+  assert.match(auditRules.combatRule('attack-resolution'),/applicable Critical Hit range automatically hits/);
+  assert.equal(data.items.find(i=>i.id==='emergency-shield-generator').price,1500);
+  assert.match(data.items.find(i=>i.id==='emergency-shield-generator').description,/15 Shields lasting three turns/);
+  assert.equal(data.forceAbilities.find(a=>a.id==='force-crush').range,'30ft');
+  assert.match(data.forceAbilities.find(a=>a.id==='force-leap').description,/20ft.*without spending normal movement/);
+  assert.match(data.forceAbilities.find(a=>a.id==='energy-absorption').description,/Resistance 5/);
+  assert.match(data.gadgets.find(a=>a.id==='flamethrower').description,/five turns.*once per turn/);
+  assert.match(data.weaponProperties.find(a=>a.name==='Spread Shot').description,/success negates damage/);
+  const auditBuild=cw.newBuild();
+  assert.ok(!cw.calculateBuild(auditBuild).resources.some(r=>r.name==='Focus'));
+  auditBuild.level=2;assert.ok(cw.calculateBuild(auditBuild).resources.some(r=>r.name==='Focus'));
+  auditBuild.level=16;auditBuild.subclassId='sentinel';auditBuild.talents=['sentinel-t4-a'];auditBuild.force=['force-lightning','force-leap'];
+  let ast=cw.calculateBuild(auditBuild);assert.deepEqual(ast.grantedForce,['force-leap']);assert.equal(ast.activeForce.length,0);assert.ok(ast.warnings.some(w=>w.includes('Ineligible Force')));assert.ok(ast.allowedForce.every(a=>a.alignment!=='dark'));
+  auditBuild.base.Strength=19;auditBuild.asi[4]={...cw.blankScores(0),Strength:2};ast=cw.calculateBuild(auditBuild);assert.equal(ast.scores.Strength,20);assert.ok(ast.warnings.some(w=>w.includes('cannot exceed 20')));
+  auditBuild.classId='sith-warrior';auditBuild.subclassId='juggernaut';auditBuild.level=5;ast=cw.calculateBuild(auditBuild);assert.equal(ast.resources.find(r=>r.name==='Channel Hatred').value,2);assert.ok(ast.allowedForce.every(a=>a.alignment!=='light'));
+  auditBuild.classId='trooper';auditBuild.subclassId='vanguard';ast=cw.calculateBuild(auditBuild);assert.equal(ast.resources.find(r=>r.name==='Shields').value,50);
+  auditBuild.classId='bounty-hunter';auditBuild.subclassId='mercenary';auditBuild.level=11;auditBuild.skills=[];ast=cw.calculateBuild(auditBuild);assert.ok(ast.skillBonuses.filter(x=>cw.classSkillOptions(ast.c).includes(x.name)).every(x=>x.proficient));
+  auditBuild.classId='jedi-consular';auditBuild.subclassId='sage';auditBuild.base.Charisma=8;auditBuild.base.Wisdom=16;ast=cw.calculateBuild(auditBuild);assert.equal(ast.skillBonuses.find(x=>x.name==='Persuasion').wisdomBonus,3);
+  const allPregens=require(join(out,'pregeneratedCharacters.js')).pregeneratedCharacters;
+  for(const c of allPregens){assert.ok(!('hitDice' in c));for(const line of c.sections.flatMap(s=>s.lines)){const name=line.match(/^\*\*(.+?)\*\* — Cost: .*Force Point/)?.[1];if(name){const a=data.forceAbilities.find(a=>a.name===name);assert.ok(a, name);assert.ok(a.alignment==='universal'||a.alignment===(c.className.startsWith('Jedi')?'light':'dark'),name);}}}
+  console.log('PASS: v0.3.56 recovery, resistance, action timing, weapon/Gadget rules, alignment, granted abilities, ASI cap, resource and proficiency corrections.');
   const wl=cp.newLibrary();const dup=cp.duplicateBuild(wl.builds[0]);dup.base.Strength=19;assert.notEqual(dup.id,wl.activeId);assert.equal(wl.builds[0].base.Strength,10);
   const restoredW=cp.parseLibrary(JSON.parse(JSON.stringify(wl)));assert.deepEqual(restoredW,wl);
   const mergedW=cp.importBuilds(wl,restoredW);assert.equal(mergedW.builds.length,2);assert.notEqual(mergedW.activeId,wl.activeId);assert.equal(wl.builds.length,1);

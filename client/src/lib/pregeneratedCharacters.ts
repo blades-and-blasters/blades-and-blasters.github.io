@@ -3,10 +3,10 @@
 export interface PregenSection { title: string; lines: string[] }
 export interface PregeneratedCharacter {
   id: string; name: string; className: string; subclass: string; concept: string;
-  hp: number; ac: number; initiative: number; speed: number; hitDice: string;
+  hp: number; ac: number; initiative: number; speed: number;
   scores: number[]; details: string[]; sections: PregenSection[];
 }
-export const pregenNotes = "All characters are level 5, PB +3, 5 Hit Dice, full HP, zero Exhaustion, no current conditions. Fixed example starting array 16, 15, 14, 13, 12, 10 (possible 4d6-drop-lowest outcomes, not a new character-creation rule); each spends its level 4 ASI and one Tier 1 Talent. HP uses maximum first die, rounded-up average thereafter. Starting packages and 1,500 credits only; no assumed campaign earnings or mods. Supplies assumed fully resupplied (5 per character). Field Kit includes Commlink, Flashlight, 50ft Fibercord, Bacta Patch and normal clothes. Each purchased Bacta Patch is additional to that one. Conditional bonuses are not baked into ordinary attacks or Initiative. Soresu and Charming Rogue are included in listed base AC. Companion HP / unspecified companion attack resolution and ambiguous offhand or Gadget save conventions require GM confirmation; no new rules are implied. Sniper optionally receives a loaned rifle from GM, not bought from starting funds. Sith characters are faction-neutral concepts and may need a different campaign premise than The Fall.";
+export const pregenNotes = "All characters are level 5, PB +3, full HP, zero Exhaustion, no current conditions. Fixed example starting array 16, 15, 14, 13, 12, 10 (possible 4d6-drop-lowest outcomes, not a new character-creation rule); each spends its level 4 ASI and one Tier 1 Talent. HP uses maximum first die, rounded-up average thereafter. Starting packages and 1,500 credits only; no assumed campaign earnings or mods. Supplies assumed fully resupplied (5 per character). Field Kit includes Commlink, Flashlight, 50ft Fibercord, Bacta Patch and normal clothes. Each purchased Bacta Patch is additional to that one. Conditional bonuses are not baked into ordinary attacks or Initiative. Soresu and Charming Rogue are included in listed base AC. Companion commands, HP and proficiency, offhand attacks, Gadget saves and recovery follow the current core and class rules. Sniper optionally receives a loaned rifle from GM, not bought from starting funds. Sith characters are faction-neutral concepts and may need a different campaign premise than The Fall.";
 export const pregeneratedCharacters: PregeneratedCharacter[] = [
   {
     "id": "sentinel",
@@ -18,7 +18,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 15,
     "initiative": 4,
     "speed": 50,
-    "hitDice": "5d10",
     "scores": [
       12,
       18,
@@ -64,7 +63,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       {
         "title": "Class and subclass features (levels 1–5)",
         "lines": [
-          "**Focus (L2).** Focus starts at 0 and can increase to a maximum of 100. Gain 20 Focus when you land a hit while below 50 Focus, or 10 Focus when you land a hit while at or above 50 Focus. You may exchange 20 Focus for one Force Point.",
+          "**Focus (L2).** Focus unlocks at level 2, starts at 0 and can increase to a maximum of 100. Gain 20 Focus when you land a hit while below 50 Focus, or 10 Focus when you land a hit while at or above 50 Focus. After combat, reduce Focus to 50 if above 50. Focus gains resolve after the attack. As a Free Action, exchange 20 Focus for one Force Point, up to your maximum.",
           "",
           "**Extra Attack (L5).** You can attack twice whenever you take the Attack action.",
           "",
@@ -81,7 +80,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
         "title": "Selected abilities and Gadgets",
         "lines": [
           "**Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self",
-          "Gain an additional 30ft of jump distance.",
+          "Jump up to 20ft as a Bonus Action without spending normal movement.",
           "",
           "**Saber Throw** — Cost: 1 Force Point; Timing: Attack; Range: 30ft",
           "Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.",
@@ -93,7 +92,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "Touch a creature and spend any number of Force Points. The target regains 1d4 HP per Force Point spent.",
           "",
           "**Energy Absorption** — Cost: 1 Force Point; Timing: Reaction; Range: Self",
-          "When you would take energy, lightning, or blaster damage, make a Wisdom saving throw against DC 10 or half the incoming damage, whichever is higher. On success, take no damage. On failure, take half damage."
+          "When you would take damage, use your Reaction to gain Resistance 5 against that damage instance."
         ]
       }
     ]
@@ -108,7 +107,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 16,
     "initiative": 4,
     "speed": 30,
-    "hitDice": "5d10",
     "scores": [
       12,
       18,
@@ -154,13 +152,13 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       {
         "title": "Class and subclass features (levels 1–5)",
         "lines": [
-          "**Focus (L2).** Focus starts at 0 and can increase to a maximum of 100. Gain 20 Focus when you land a hit while below 50 Focus, or 10 Focus when you land a hit while at or above 50 Focus. You may exchange 20 Focus for one Force Point.",
+          "**Focus (L2).** Focus unlocks at level 2, starts at 0 and can increase to a maximum of 100. Gain 20 Focus when you land a hit while below 50 Focus, or 10 Focus when you land a hit while at or above 50 Focus. After combat, reduce Focus to 50 if above 50. Focus gains resolve after the attack. As a Free Action, exchange 20 Focus for one Force Point, up to your maximum.",
           "",
           "**Extra Attack (L5).** You can attack twice whenever you take the Attack action.",
           "",
-          "**Inner Stillness (L3).** While above 50 Focus, when an attack targets you, make a Dexterity saving throw against the attack roll. On a success, deflect the attack. While above 70 Focus, gain +2 to this saving throw; while above 90 Focus, gain +4 instead. This applies to both ranged and melee attacks. After successfully deflecting an attack, you may use your Reaction to make one attack against a target in range.",
+          "**Inner Stillness (L3).** While above 50 Focus, when an attack targets you (even if it would otherwise miss), make a Dexterity saving throw against the attack roll. On a success, deflect the attack. While above 70 Focus, gain +2 to this saving throw; while above 90 Focus, gain +4 instead. This applies to both ranged and melee attacks. After successfully deflecting an attack, you may use your Reaction to make one attack against a target in range.",
           "",
-          "**Defensive Ward (L3).** As an Action, create a 5ft-radius Defensive Ward until the start of your next turn. You may attempt to deflect any incoming projectile whose path passes within the Ward by making a Dexterity saving throw against its attack roll. On a success, the projectile is deflected. You may spend 15 Focus to reflect a deflected projectile, making a proficient Dexterity-based ranged attack against a target within the projectile's original range; on a hit, it deals the projectile's original damage. Each projectile you reflect grants 5 Focus."
+          "**Defensive Ward (L3).** As an Action, create a 5ft-radius Defensive Ward until the start of your next turn. Retain all Inner Stillness high-Focus benefits. You may attempt to deflect any incoming projectile, including missed attacks, whose path passes within the Ward by making a Dexterity saving throw against its attack roll. On a success, the projectile is deflected. You may spend 15 Focus to reflect a deflected projectile, making a proficient Dexterity-based ranged attack against a target within the projectile's original range; on a hit, it deals the projectile's original damage. Each projectile you reflect grants 5 Focus."
         ]
       },
       {
@@ -176,7 +174,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "Push or pull an object weighing up to 200 lbs or a Medium creature up to 15ft. If you target a creature, it must make a Strength saving throw. On a failure, it takes 4d6 damage and is moved 15ft. On a success, it takes half damage and is not moved.",
           "",
           "**Energy Absorption** — Cost: 1 Force Point; Timing: Reaction; Range: Self",
-          "When you would take energy, lightning, or blaster damage, make a Wisdom saving throw against DC 10 or half the incoming damage, whichever is higher. On success, take no damage. On failure, take half damage.",
+          "When you would take damage, use your Reaction to gain Resistance 5 against that damage instance.",
           "",
           "**Battle Precognition** — Cost: 1 Force Point; Timing: Bonus Action; Range: 300ft",
           "Choose up to three visible creatures. The GM tells you their current intended movement, target, and Action for their next turn. Their intentions may change if circumstances materially change before they act."
@@ -194,7 +192,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 15,
     "initiative": 2,
     "speed": 30,
-    "hitDice": "5d8",
     "scores": [
       10,
       14,
@@ -240,7 +237,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       {
         "title": "Balance",
         "lines": [
-          "Gain +10 Balance from Lightsaber strikes. Lose 5 Balance per Force Point spent. Balance ranges from 0 to 100 and begins at 50."
+          "Gain +10 Balance after a Lightsaber hit resolves. Lose 5 Balance per Force Point spent after the Force Ability resolves; determine its benefits using the pre-activation Balance. Balance ranges from 0 to 100 and begins at 50."
         ]
       },
       {
@@ -250,9 +247,9 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "",
           "**Saber Ward (L2).** As an Action, until the start of your next turn, you may attempt to deflect incoming blaster attacks by making a Dexterity saving throw against each attack roll. On a success, you take no damage from that attack.",
           "",
-          "**Synergy (L5).** Each time you make an attack that was not generated through Synergy, you may use one Force Ability without using an Action or Bonus Action. This can occur once per attack. Attacks generated by a Force Ability activated through Synergy cannot themselves trigger Synergy.",
+          "**Synergy (L5).** On your turn, each time you make an attack that was not generated through Synergy, you may activate one Action or Bonus Action Force Ability without using its Action or Bonus Action. All other requirements, costs and charge-up periods still apply. This can occur once per attack. Attacks generated by a Force Ability activated through Synergy cannot themselves trigger Synergy.",
           "",
-          "**Balance Thresholds (L3).** 86–100: Downgrade Lightsaber damage by two die sizes. Double targets and range of all Force Abilities, gain +3 to Force Ability modifier.",
+          "**Balance Thresholds (L3).** 86–100: Downgrade Lightsaber damage by two die sizes. Double targets and range of all Force Abilities (including multi-target and area effects; a Self ability can also affect an ally within 30ft), gain +3 to Force Ability modifier.",
           "",
           "71–85: Downgrade Lightsaber damage by one die size. Gain +2 to Force Ability modifier.",
           "",
@@ -266,7 +263,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "",
           "0–14: Lose the ability to use Force Abilities. Gain +2 to Dexterity saving throws and Saber Ward for free. Gain +3 to hit and to damage for Lightsabers.",
           "",
-          "**One with the Force (L3).** During a Short Rest, regain 1 Force Point for each Hit Die you spend. You may spend Hit Dice this way even while at full HP.",
+          "**One with the Force (L3).** On a Short Rest, recover Force Points equal to one-third of your level, rounded down, without exceeding half your maximum Force Points (rounded down).",
           "",
           "**Restorative Balance (L5).** While below 40 Balance, gain Extra Attack but lose the effects of Synergy."
         ]
@@ -284,13 +281,13 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.",
           "",
           "**Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self",
-          "Gain an additional 30ft of jump distance.",
+          "Jump up to 20ft as a Bonus Action without spending normal movement.",
           "",
           "**Battle Precognition** — Cost: 1 Force Point; Timing: Bonus Action; Range: 300ft",
           "Choose up to three visible creatures. The GM tells you their current intended movement, target, and Action for their next turn. Their intentions may change if circumstances materially change before they act.",
           "",
           "**Mind Trick** — Cost: 1 Force Point; Timing: Action; Range: Touch/Close",
-          "The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it.",
+          "The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it for one minute.",
           "",
           "**Force Stasis** — Cost: 3 Force Points; Timing: Action; Range: 30ft",
           "Choose one creature or object within range for up to two turns. A creature makes a Strength saving throw when the ability is used and at the start of each of its turns. On a failure, it is Stunned until the start of its next turn. An affected object is suspended in place for the duration."
@@ -308,7 +305,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 17,
     "initiative": 4,
     "speed": 40,
-    "hitDice": "5d8",
     "scores": [
       10,
       18,
@@ -364,7 +360,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "",
           "**Saber Ward (L2).** As an Action, until the start of your next turn, you may attempt to deflect incoming blaster attacks by making a Dexterity saving throw against each attack roll. On a success, you take no damage from that attack.",
           "",
-          "**Synergy (L5).** Each time you make an attack that was not generated through Synergy, you may use one Force Ability without using an Action or Bonus Action. This can occur once per attack. Attacks generated by a Force Ability activated through Synergy cannot themselves trigger Synergy.",
+          "**Synergy (L5).** On your turn, each time you make an attack that was not generated through Synergy, you may activate one Action or Bonus Action Force Ability without using its Action or Bonus Action. All other requirements, costs and charge-up periods still apply. This can occur once per attack. Attacks generated by a Force Ability activated through Synergy cannot themselves trigger Synergy.",
           "",
           "**See the Unseen (L3).** Gain Expertise in Perception and Investigation.",
           "",
@@ -397,7 +393,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
         "title": "Selected abilities and Gadgets",
         "lines": [
           "**Mind Trick** — Cost: 1 Force Point; Timing: Action; Range: Touch/Close",
-          "The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it.",
+          "The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it for one minute.",
           "",
           "**Induce Sleep** — Cost: 2 Force Points; Timing: Action; Range: 10ft",
           "Attempt to induce sleep in an enemy for 10 minutes. They may make a Wisdom saving throw to attempt to remain awake. Any damage, a loud noise, or an ally using the Help action will wake them up.",
@@ -406,7 +402,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "For 1 minute, detect all living creatures within 30ft and know their location. This does not remove the effects of Invisibility.",
           "",
           "**Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self",
-          "Gain an additional 30ft of jump distance.",
+          "Jump up to 20ft as a Bonus Action without spending normal movement.",
           "",
           "**Saber Throw** — Cost: 1 Force Point; Timing: Attack; Range: 30ft",
           "Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.",
@@ -430,7 +426,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 15,
     "initiative": 4,
     "speed": 30,
-    "hitDice": "5d10",
     "scores": [
       13,
       18,
@@ -479,7 +474,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
         "lines": [
           "**Action Surge (L2).** Once per Short Rest, take one additional Action on your turn.",
           "",
-          "**Specialized Shots (L3).** Select two Specialized Shots. Specialized Shots modify existing ranged weapon attacks and require no additional Action. Select two additional shots at levels 7, 10, and 15.",
+          "**Specialized Shots (L3).** Select two Specialized Shots. Specialized Shots modify existing ranged weapon attacks and require no additional Action. Only one may modify an attack; attacks generated by Specialized Shots cannot themselves use Specialized Shots. Select two additional shots at levels 7, 10, and 15.",
           "",
           "**Extra Attack (L5).** You can attack twice whenever you take the Attack action."
         ]
@@ -508,7 +503,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 15,
     "initiative": 2,
     "speed": 30,
-    "hitDice": "5d10",
     "scores": [
       18,
       14,
@@ -557,13 +551,13 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
         "lines": [
           "**Action Surge (L2).** Once per Short Rest, take one additional Action on your turn.",
           "",
-          "**Shield Charge (L3).** Spend 2 Energy Cells to gain 10 Shields. Overcharge (4 EC): Gain 20 Shields. Your maximum Shields from all sources are equal to ten times your character level. Any Shields gained above this maximum are lost.",
+          "**Shield Charge (L3).** As a Bonus Action, spend 2 Energy Cells to gain 10 Shields. Overcharge (4 EC): Gain 20 Shields. Your maximum Shields from all sources are equal to ten times your character level. Shields gained through Vanguard abilities accumulate up to this maximum. Any Shields gained above this maximum are lost.",
           "",
           "**Reactive Armor (L3).** When enemy damage removes all of your Shields, deal 2d6 damage to all creatures within 5ft. Voluntarily removing or spending your Shields does not trigger this effect.",
           "",
           "**Vanguard Abilities (L3).** Select 2 of the following Energy Cell abilities. Gain additional Energy Cell abilities at levels 7, 9, and 13.",
           "",
-          "**Power Redistribution (L5).** Once per turn after making an attack, you may use one Vanguard Ability without using its normal Action or Bonus Action. Alternatively, reserve this benefit for Riot Strike: before the start of your next turn, you may activate Riot Strike once when its normal triggering conditions are met without using your Reaction. You can have only one such reservation at a time. You still pay the Energy Cell cost. This does not apply to Overcharges."
+          "**Power Redistribution (L5).** Once per turn after making an attack, you may use one Vanguard Ability (including Shield Charge) without using its normal Action or Bonus Action. Alternatively, reserve this benefit for Riot Strike: before the start of your next turn, you may activate Riot Strike once when its normal triggering conditions are met without using your Reaction. You can have only one such reservation at a time. You still pay the Energy Cell cost. This does not apply to Overcharges."
         ]
       },
       {
@@ -590,7 +584,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 16,
     "initiative": 6,
     "speed": 30,
-    "hitDice": "5d8",
     "scores": [
       10,
       18,
@@ -642,7 +635,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "",
           "**Fastest Hand Alive (L3).** When an enemy within 30ft makes an attack, you may use your Reaction and spend 20 Energy to make one attack with your main-hand weapon and one attack with your offhand weapon against that enemy.",
           "",
-          "**Quick Turnaround (L3).** When an enemy misses you with an attack, you may spend 15 Energy to make one attack with your main-hand weapon against it. On a hit, gain +1 AC until the start of your next turn. This requires no Reaction and may be used alongside Fastest Hand Alive."
+          "**Quick Turnaround (L3).** When an enemy misses you with an attack, you may spend 15 Energy to make one attack with your main-hand weapon against it. On a hit, gain +1 AC until the start of your next turn. This bonus stacks with itself. This requires no Reaction and may be used alongside Fastest Hand Alive."
         ]
       }
     ]
@@ -657,7 +650,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 16,
     "initiative": 6,
     "speed": 30,
-    "hitDice": "5d8",
     "scores": [
       10,
       18,
@@ -693,7 +685,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       {
         "title": "How to play",
         "lines": [
-          "Use one melee attack to plant a Present and the second to deal weapon damage and trigger it. Ticklestick works against droids; Icecube controls movement. Let allies trigger a planted Present if needed. Keep some Energy for the next target."
+          "Use one melee attack to plant a Present on a hit and the second to deal damage and trigger it. Ticklestick works against droids; Icecube controls movement. Let allies trigger a planted Present if needed. Keep some Energy for the next target."
         ]
       },
       {
@@ -705,7 +697,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "",
           "**Extra Attack (L5).** You can attack twice whenever you take the Attack action.",
           "",
-          "**Present in Your Pocket (L3).** In place of one melee attack, plant a Present on the target. When the target next takes weapon damage, you may detonate the Present, causing its listed effect."
+          "**Present in Your Pocket (L3).** In place of one melee attack, pay the Present’s Energy cost and make a melee attack roll. On a hit, plant the Present for 10 minutes. You may plant any number on a creature. When the target takes damage from another source, all planted Presents detonate automatically with no additional action or cost. The GM adjudicates discovery and removal."
         ]
       },
       {
@@ -718,7 +710,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "Plant an ion charge. Deals 2d6 damage and forces an Intelligence saving throw or weapons are Jammed for one turn. Vibroweapons deal half damage; droids take double damage.",
           "",
           "**Icecube** — Cost: 30 Energy",
-          "Plant a cryobomb. Deals 2d6 damage and forces a Constitution saving throw or the target is Frozen in place (movement 0, all enemies gain Advantage on attacks against them).",
+          "Plant a cryobomb. Deals 2d6 damage and forces a Constitution saving throw or the target is Frozen for one turn; all enemies gain Advantage on attacks against it for that duration.",
           "",
           "**Kick up the Ass** — Cost: 20 Energy",
           "Plant a concussion bomb. Deals 2d6 damage and propels them 5ft in a direction of your choosing.",
@@ -745,7 +737,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 14,
     "initiative": 2,
     "speed": 30,
-    "hitDice": "5d8",
     "scores": [
       10,
       15,
@@ -816,7 +807,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "Release microscopic adhesive particles that cling to a chosen target within 15ft and transmit a weak tracking signal for 1d4 hours.",
           "",
           "**Web Launcher** — Slots: 1; Uses: 1 use; Timing: Bonus Action",
-          "Launch a web, entangling all targets in a 10ft radius. All targets may make a Strength saving throw to break free, or free an entangled ally with the Help action, but cannot move until free."
+          "Launch a web at a point within 30ft, entangling all targets in a 10ft radius. Entangled targets cannot move until free. As an Action, a target may make a Strength saving throw to break free, or an ally may use Help to free it."
         ]
       }
     ]
@@ -831,7 +822,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 16,
     "initiative": 4,
     "speed": 30,
-    "hitDice": "5d8",
     "scores": [
       10,
       18,
@@ -923,7 +913,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 15,
     "initiative": 4,
     "speed": 30,
-    "hitDice": "5d8",
     "scores": [
       12,
       18,
@@ -936,7 +925,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       "Starting array: 12, 16, 14, 15, 13, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.",
       "**Saving throws:** STR +1; DEX +7; CON +2; INT +5; WIS +1; CHA +0",
       "**Skills:** Technology +5; Investigation +5; Survival +4",
-      "**Resources:** Personal slots 5; droid slots 5; inventory 10; uses Long Rest",
+      "**Resources:** Personal slots 5; personal inventory 10; droid slots 5; separate droid inventory 5; uses Long Rest",
       "**Ability resolution:** Gadget attack/DC: apply relevant ability + PB; BH uses DEX: +7 / DC 15 where applicable.",
       "**Starting gear:** Blaster Rifle, Blaster Pistol, Mesh Armor, Binders, Binoculars; Field Kit.",
       "**Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500."
@@ -980,7 +969,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "",
           "**Extra Attack (L5).** You can attack twice whenever you take the Attack action.",
           "",
-          "**Companion Droid (L3).** Double your Gadget Inventory. Gain a Companion Droid that you may command as a Bonus Action. When you command it, either you or the droid may activate one equipped Gadget as part of that Bonus Action. Your Companion Droid gains 1 Gadget Slot per Bounty Hunter level. It may carry a weapon for 3 Gadget Slots; only a Heavy Chassis may carry weapons with High Recoil. It may spend up to 3 Gadget Slots on armor plating, gaining +1 AC per slot. Choose two skill proficiencies for it. Whenever you gain an Ability Score Improvement, your Companion Droid gains one as well. Choose its chassis below."
+          "**Companion Droid (L3).** Double your Gadget Inventory. Gain a Companion Droid that you may command as a Bonus Action. When you command it, either you or the droid may activate one equipped Gadget as part of that Bonus Action. Your Companion Droid gains 1 Gadget Slot per Bounty Hunter level. It may carry a weapon for 3 Gadget Slots; only a Heavy Chassis may carry weapons with High Recoil. It may spend up to 3 Gadget Slots on armor plating, gaining +1 AC per slot. Choose two skill proficiencies for it. Whenever you gain an Ability Score Improvement, your Companion Droid gains one as well. Choose its chassis below. The Droid acts on your turn only when commanded, with its movement and either one Action or one Bonus Action total (the Gadget activation above counts toward this allowance if performed by the Droid). Its HP scales with its chassis HP die and Constitution modifier per level; it is proficient in its actions, using your Proficiency Bonus. Its Gadget Inventory equals its separate Gadget Slot allocation, independent of yours. A supplied Long Rest restores its HP; a destroyed Droid takes one week to repair."
         ]
       },
       {
@@ -990,7 +979,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "Launch a micro-missile up to 60ft, dealing 2d6 damage in a 10ft radius. Targets may make a Dexterity saving throw for half damage.",
           "",
           "**Web Launcher** — Slots: 1; Uses: 1 use; Timing: Bonus Action",
-          "Launch a web, entangling all targets in a 10ft radius. All targets may make a Strength saving throw to break free, or free an entangled ally with the Help action, but cannot move until free.",
+          "Launch a web at a point within 30ft, entangling all targets in a 10ft radius. Entangled targets cannot move until free. As an Action, a target may make a Strength saving throw to break free, or an ally may use Help to free it.",
           "",
           "**Jetpack** — Slots: 2; Uses: 3 uses; Timing: Bonus Action",
           "Gain 45ft of flying speed for 1 round.",
@@ -1017,7 +1006,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 15,
     "initiative": 4,
     "speed": 30,
-    "hitDice": "5d8",
     "scores": [
       12,
       18,
@@ -1070,7 +1058,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       {
         "title": "Heat",
         "lines": [
-          "At the start of each of your turns, vent 5 Heat. Maximum Heat is 100. Take 1d8 self-damage at the start of each of your turns while above 80 Heat, or 2d8 while above 90 Heat. At 100 Heat, your abilities are disabled until your Heat is reduced to 50 or lower."
+          "Maximum Heat is 100. At the start of each of your turns, take 1d8 self-damage while above 80 Heat, or 2d8 while above 90 Heat, then vent 5 Heat. At 100 Heat, your abilities are disabled until Heat is reduced to 50 or lower, except Emergency Vent. Determine Arsenal Ability benefits before activation; generate Heat after it resolves."
         ]
       },
       {
@@ -1080,7 +1068,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "",
           "**Extra Attack (L5).** You can attack twice whenever you take the Attack action.",
           "",
-          "**Emergency Vent (L3).** As an Action, once per Long Rest, vent 50 Heat and deal 2d6 damage to every creature within 10ft.",
+          "**Emergency Vent (L3).** As an Action, once per Long Rest, even while Overheated, vent 50 Heat and deal 2d6 damage to every creature within 10ft.",
           "",
           "**Mercenary Arsenal (L3).** Gain access to two of the following Heat-based abilities. These may be used as an Attack."
         ]
@@ -1095,10 +1083,10 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "Launch a micro-missile up to 60ft, dealing 2d6 damage in a 10ft radius. Targets may make a Dexterity saving throw for half damage.",
           "",
           "**Web Launcher** — Slots: 1; Uses: 1 use; Timing: Bonus Action",
-          "Launch a web, entangling all targets in a 10ft radius. All targets may make a Strength saving throw to break free, or free an entangled ally with the Help action, but cannot move until free.",
+          "Launch a web at a point within 30ft, entangling all targets in a 10ft radius. Entangled targets cannot move until free. As an Action, a target may make a Strength saving throw to break free, or an ally may use Help to free it.",
           "",
-          "**Grappling Hook** — Slots: 1; Uses: 5 uses/day; Timing: Bonus Action",
-          "Pull a Large or smaller creature up to 15 feet toward you, or launch a grappling hook up to 30ft to create a rope for climbing. A creature larger than you has Advantage on the Strength saving throw.",
+          "**Grappling Hook** — Slots: 1; Uses: 5 uses per Long Rest; Timing: Bonus Action",
+          "Choose a Large or smaller creature within 15ft. It makes a Strength saving throw; on failure, pull it adjacent to you. A creature larger than you has Advantage on this save. Alternatively, launch the hook up to 30ft to create a rope for climbing.",
           "",
           "**Ionic Tether** — Heat: 15",
           "Make a proficient Dexterity-based ranged attack roll against a target within 30ft. On a hit, deal 1d8 damage and reduce their movement by 15ft until the start of your next turn.",
@@ -1123,7 +1111,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 15,
     "initiative": 1,
     "speed": 30,
-    "hitDice": "5d10",
     "scores": [
       18,
       12,
@@ -1179,7 +1166,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "",
           "**Contemptuous Reflection (L2).** After hitting with a Lightsaber attack, until the start of your next turn you may use your Reaction when targeted by a blaster attack. Make a Dexterity saving throw against the attack roll. On a success, deflect the attack and take no damage.",
           "",
-          "**Channel Hatred (L3).** When you activate Channel Hatred, immediately gain 40 Rage, up to your maximum Rage. While Channeling Hatred, once per turn when you make an attack, make one additional attack. Increase your Critical Hit range by 1. While Channeling Hatred, Brutal Execution, Frenzied Strike, Bloodthirst, and Predation require no Action. You may activate only one of these four abilities per turn.",
+          "**Channel Hatred (L3).** When you activate Channel Hatred, immediately gain 40 Rage, up to your maximum Rage. While Channeling Hatred, once per turn when you make an attack, make one additional attack. Increase your Critical Hit range by 1. Brutal Execution, Frenzied Strike, Bloodthirst, and Predation share a limit of one activation per turn.",
           "",
           "**Hatred Abilities (L3).** Select two Channel Hatred abilities."
         ]
@@ -1188,7 +1175,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
         "title": "Selected abilities and Gadgets",
         "lines": [
           "**Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self",
-          "Gain an additional 30ft of jump distance.",
+          "Jump up to 20ft as a Bonus Action without spending normal movement.",
           "",
           "**Saber Throw** — Cost: 1 Force Point; Timing: Attack; Range: 30ft",
           "Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.",
@@ -1200,13 +1187,13 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "Make an attack against a target within 60ft with lightning, dealing 3d10 lightning damage. The target may make a Dexterity saving throw; on a failed saving throw they cannot take Reactions until the start of their next turn.",
           "",
           "**Energy Absorption** — Cost: 1 Force Point; Timing: Reaction; Range: Self",
-          "When you would take energy, lightning, or blaster damage, make a Wisdom saving throw against DC 10 or half the incoming damage, whichever is higher. On success, take no damage. On failure, take half damage.",
+          "When you would take damage, use your Reaction to gain Resistance 5 against that damage instance.",
           "",
           "**Predation** — Rage: 40; Timing: Free Action",
-          "When you land a Critical Hit or reduce a creature to 0 HP, your attacks deal an additional 1d8 damage for two turns. While Channeling Hatred, this requires no Action and shares a limit of one activation per turn with the other three triggered Hatred Abilities.",
+          "When you land a Critical Hit or reduce a creature to 0 HP, your attacks deal an additional 1d8 damage for two turns. Reapplication refreshes duration without stacking. This shares a limit of one activation per turn with the other three triggered Hatred Abilities.",
           "",
           "**Bloodthirst** — Rage: 40; Timing: Free Action",
-          "When you land a Critical Hit or reduce a creature to 0 HP, regain HP equal to half the damage rolled. While Channeling Hatred, this requires no Action and shares a limit of one activation per turn with the other three triggered Hatred Abilities."
+          "When you land a Critical Hit or reduce a creature to 0 HP, regain HP equal to half the damage rolled. This shares a limit of one activation per turn with the other three triggered Hatred Abilities."
         ]
       }
     ]
@@ -1221,7 +1208,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 16,
     "initiative": 1,
     "speed": 30,
-    "hitDice": "5d10",
     "scores": [
       18,
       12,
@@ -1261,7 +1247,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       {
         "title": "How to play",
         "lines": [
-          "Channel Hatred for resistance to all damage, then hold a critical route. Use Master of Terror in response to damage or Pain upon Pain when the damage threshold is met. Use Soresu and talent damage reduction to survive, rather than chase damage."
+          "Channel Hatred for Resistance 6, then hold a critical route. Use Master of Terror in response to damage or Pain upon Pain when the damage threshold is met. Use Soresu and talent damage reduction to survive, rather than chase damage."
         ]
       },
       {
@@ -1277,7 +1263,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
           "",
           "**Contemptuous Reflection (L2).** After hitting with a Lightsaber attack, until the start of your next turn you may use your Reaction when targeted by a blaster attack. Make a Dexterity saving throw against the attack roll. On a success, deflect the attack and take no damage.",
           "",
-          "**Channel Hatred (L3).** While Channeling Hatred, gain Resistance to all damage.",
+          "**Channel Hatred (L3).** While Channeling Hatred, gain Resistance 6.",
           "",
           "**Hatred Abilities (L3).** Select two Channel Hatred abilities."
         ]
@@ -1286,21 +1272,21 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
         "title": "Selected abilities and Gadgets",
         "lines": [
           "**Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self",
-          "Gain an additional 30ft of jump distance.",
+          "Jump up to 20ft as a Bonus Action without spending normal movement.",
           "",
           "**Saber Throw** — Cost: 1 Force Point; Timing: Attack; Range: 30ft",
           "Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.",
           "",
           "**Force Choke** — Cost: 4 Force Points; Timing: Action; Range: 30ft",
-          "Choose a creature within 30ft. It makes a Constitution saving throw. On a failure, it becomes Restrained for up to one minute, takes 3d8 force damage at the start of each of its turns, and cannot speak. As a Bonus Action, you may deal an additional 1d8 force damage to it. At the start of each of its turns, it repeats the saving throw, ending the effect on a success.",
+          "Choose a creature within 30ft. It makes a Constitution saving throw. On a failure, it becomes Restrained for up to one minute, takes 3d8 force damage at the start of each of its turns, and cannot speak. As a Bonus Action, you may deal an additional 1d8 force damage to it. At the start of each of its turns, it repeats the saving throw before taking recurring damage, ending the effect without that damage on a success.",
           "",
           "**Dread Mark** — Cost: 2 Force Points; Timing: Bonus Action; Range: 60ft",
           "Mark a creature within 60ft for one minute. The first time each turn you damage it, deal an additional 1d6 damage. Once during the duration, you may impose Disadvantage on any one saving throw the target makes. If the target dies while marked, all enemies within 10ft must make a Wisdom saving throw; on a failure, they become Frightened until the start of your next turn.",
           "",
           "**Energy Absorption** — Cost: 1 Force Point; Timing: Reaction; Range: Self",
-          "When you would take energy, lightning, or blaster damage, make a Wisdom saving throw against DC 10 or half the incoming damage, whichever is higher. On success, take no damage. On failure, take half damage.",
+          "When you would take damage, use your Reaction to gain Resistance 5 against that damage instance.",
           "",
-          "**Pain upon Pain** — Rage: 40; Timing: Bonus Action",
+          "**Pain upon Pain** — Rage: 40; Timing: Free Action",
           "Once per round, after taking damage equal to more than 1/10th of your maximum HP during that round, deal 1d8 damage to all enemies within 10ft of you.",
           "",
           "**Master of Terror** — Rage: 40; Timing: Reaction",
@@ -1319,7 +1305,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 13,
     "initiative": 2,
     "speed": 30,
-    "hitDice": "5d8",
     "scores": [
       10,
       14,
@@ -1371,11 +1356,11 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       {
         "title": "Class and subclass features (levels 1–5)",
         "lines": [
-          "**Recklessness (L2).** Sacrifice 2 AC until the end of your next turn. Gain +2 to Force Ability attack rolls and +1 to Force Ability save DCs. If you use Recklessness again on the following turn, increase both the penalty and bonuses by the same amounts, stacking with each consecutive use.",
+          "**Recklessness (L2).** As a Free Action once per turn, sacrifice 2 AC until the end of your next turn. Gain +2 to Force Ability attack rolls and +1 to Force Ability save DCs. If you use Recklessness again on the following turn, increase both the penalty and bonuses by the same amounts, stacking with each consecutive use.",
           "",
           "**Peace is a Lie, There is only Passion (L5).** The first time each turn you deal Force Ability damage, gain +1 to Force Ability attack rolls and save DCs until the end of your next turn. This bonus stacks up to +2.",
           "",
-          "**Alchemical Horror (L3).** Using the dark side of the Force, create an Alchemical Horror completely under your control that may be commanded as a Bonus Action. It has the following base stats: HP 1d12 per level, AC 12, STR 16, DEX 14, CON 16, WIS 6, INT 8, CHA 10. Upon creation, choose two Mutagenic Abilities from the pool below. If a Talent grants you personal Mutagenic Abilities, you may choose a Mutagenic Overload instead of a new ability if you already possess its underlying personal ability. You cannot select Weirdling for yourself. Recklessness also applies to attack rolls made with your personal Mutagenic Abilities."
+          "**Alchemical Horror (L3).** Using the dark side of the Force, create an Alchemical Horror completely under your control that may be commanded as a Bonus Action. It has the following base stats: HP 1d12 + Constitution modifier per level, movement 30ft, AC 12, STR 16, DEX 14, CON 16, WIS 6, INT 8, CHA 10. The Horror acts on your turn only when commanded, with movement and either one Action or one Bonus Action. It is proficient in its actions, using your Proficiency Bonus. A Long Rest with full recovery restores its HP. If destroyed, it takes one week to regenerate. Upon creation, choose two Mutagenic Abilities from the pool below. If a Talent grants you personal Mutagenic Abilities, you may choose a Mutagenic Overload instead of a new ability if you already possess its underlying personal ability. You cannot select Weirdling for yourself. Recklessness also applies to attack rolls made with your personal Mutagenic Abilities."
         ]
       },
       {
@@ -1418,7 +1403,6 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "ac": 13,
     "initiative": 2,
     "speed": 30,
-    "hitDice": "5d8",
     "scores": [
       10,
       14,
@@ -1464,15 +1448,15 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
       {
         "title": "Class and subclass features (levels 1–5)",
         "lines": [
-          "**Recklessness (L2).** Sacrifice 2 AC until the end of your next turn. Gain +2 to Force Ability attack rolls and +1 to Force Ability save DCs. If you use Recklessness again on the following turn, increase both the penalty and bonuses by the same amounts, stacking with each consecutive use.",
+          "**Recklessness (L2).** As a Free Action once per turn, sacrifice 2 AC until the end of your next turn. Gain +2 to Force Ability attack rolls and +1 to Force Ability save DCs. If you use Recklessness again on the following turn, increase both the penalty and bonuses by the same amounts, stacking with each consecutive use.",
           "",
           "**Peace is a Lie, There is only Passion (L5).** The first time each turn you deal Force Ability damage, gain +1 to Force Ability attack rolls and save DCs until the end of your next turn. This bonus stacks up to +2.",
           "",
-          "**Ionizing Potential (L3).** Force Lightning gains an additional +2 damage. Critical Hits cause Force Lightning to bounce to another target within 60ft of the original target, making a new attack roll against them. Bounces do not apply Power Overcharge. This chain may continue indefinitely.",
+          "**Ionizing Potential (L3).** Force Lightning gains an additional +2 damage. Critical Hits cause Force Lightning to bounce to another target within 60ft of the original target, making a new attack roll against them. Bounces do not apply Power Overcharge. This chain may continue indefinitely; only bounce to a previously affected target if no other suitable previously unaffected target is in range.",
           "",
           "**Unlimited Power (L3).** While Recklessness is active, increase the Critical Hit range of all Force Abilities by 1 (e.g. crits on 19–20 instead of 20).",
           "",
-          "**Power Overcharge (L3).** When using a damaging Force Ability, you may spend additional Force Points up to your Proficiency Bonus. For each additional Force Point spent beyond the base cost, deal an additional 1d10 damage to one affected creature. These additional dice are part of the ability's damage roll."
+          "**Power Overcharge (L3).** When using a damaging Force Ability, you may spend additional Force Points up to your Proficiency Bonus. For each additional Force Point spent beyond the base cost, deal an additional 1d10 damage to one affected creature. These additional dice apply once, to the first damage instance against one affected creature, and are part of the ability’s damage roll. They do not repeat on later ticks, attacks, or targets."
         ]
       },
       {

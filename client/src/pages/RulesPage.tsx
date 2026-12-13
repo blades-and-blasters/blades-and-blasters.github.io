@@ -151,7 +151,7 @@ export default function RulesPage() {
                 Max carried:
               </span>{" "}
               <span className="font-semibold text-foreground">
-                {suppliesSystem.maxCarried} days
+                {suppliesSystem.maxCarried} units
               </span>
             </div>
 
@@ -160,7 +160,7 @@ export default function RulesPage() {
                 Ship storage:
               </span>{" "}
               <span className="font-semibold text-foreground">
-                {suppliesSystem.shipStorage} days
+                {suppliesSystem.shipStorage} units
               </span>
             </div>
           </div>

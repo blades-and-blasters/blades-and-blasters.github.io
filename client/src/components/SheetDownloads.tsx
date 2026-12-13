@@ -21,7 +21,7 @@ const templates: Template[] = [
     id: "character-sheet",
     name: "Character Sheet",
     description:
-      "The official Blades & Blasters character sheet. Tracks ability scores, HP, resources, class features, equipment, and notes.",
+      "The official Blades & Blasters character sheet. Tracks ability scores, HP, resources, class features, equipment, and notes. Legacy layout: ignore the expendable Hit Dice fields under v0.3.56.",
     version: "v4.1",
     filename: "Blades_and_Blasters_Character_Sheet_v4-1.pdf",
     icon: <User size={28} />,

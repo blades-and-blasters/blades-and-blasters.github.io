@@ -20,7 +20,7 @@ export const playerQuickReference: QuickReferenceGroup[] = [
       {
         "id": "common-activities",
         "title": "Common activities",
-        "body": combat("turn-structure", "movement") + "\n\n**Loading:** " + weaponProperties.find(p=>p.name==="Loading")!.description
+        "body": combat("turn-structure", "movement", "standard-actions") + "\n\n**Loading:** " + weaponProperties.find(p=>p.name==="Loading")!.description
       },
       {
         "id": "attacks-saving-throws",
@@ -55,12 +55,12 @@ export const playerQuickReference: QuickReferenceGroup[] = [
       {
         "id": "damage-healing-concentration",
         "title": "Damage, healing & Concentration",
-        "body": combat("damage", "healing", "concentration", "stacking-effects")
+        "body": combat("damage", "healing", "concentration", "stacking-effects", "duration-rounding", "senses")
       },
       {
         "id": "at-0-hp",
         "title": "At 0 HP",
-        "body": combat("death", "healing") + "\n\nDamage at 0 HP adds one death save (the rules do not specify whether this is a failure; confirm with your GM).\n\n**Stun Rounds:** " + weaponProperties.find(p=>p.name==="Stun Rounds")!.description
+        "body": combat("death", "healing") + "\n\n**Stun Rounds:** " + weaponProperties.find(p=>p.name==="Stun Rounds")!.description
       },
       {
         "id": "weapon-properties",
@@ -95,7 +95,7 @@ export const playerQuickReference: QuickReferenceGroup[] = [
       {
         "id": "class-resource-recovery",
         "title": "Class resource recovery",
-        "body": "Use your class, subclass and talent rules for caps, upgrades and exceptions. " + coreMechanic("Resource Regeneration Timing") + "\n\n**Jedi Knight:** Focus 0–100; on a hit gain 20 below 50 Focus, otherwise 10. Exchange 20 Focus for 1 FP. FP: 1/level, Long Rest.\n\n**Jedi Consular:** FP: 2/level, Long Rest. Sage: Balance begins at 50 (0–100); +10 on Lightsaber hits, −5 per FP spent. Centered (45–55): +1 FP per combat round. Short Rest: +1 FP per Hit Die spent, even at full HP. Shadow: 5 Focus / 5 Impulse after Long Rest (Short Rest from level 7); spending either grants equal amount of the other. 0 Focus blocks FP use; 0 Impulse gives Lightsaber attack Disadvantage.\n\n**Trooper:** 2 Energy Cells/level; all recover on Short Rest. Action Surge recovers on Short Rest. Vanguard: track Shields separately using its class features.\n\n**Smuggler:** 100 Energy base; +10 at start of own turn and +10 per non-ability attack hit. Ability-generated attacks do not restore Energy.\n\n**Agent:** Base Gadget Slots = level; Inventory = Slots. Gadget uses recover on Long Rest.\n\n**Bounty Hunter:** Base Gadget Slots and Inventory = level; uses recover on Long Rest. Mercenary: vent 5 Heat at start of own turn; base maximum 100. Above 80 Heat take 1d8 self-damage at start of turn, above 90 take 2d8 instead. At 100, abilities disabled until Heat ≤50. Apply subclass upgrades.\n\n**Sith Warrior:** FP: 1/level, Long Rest. Rage: starts at 0; +20 per Lightsaber hit, +10 when hit, −10 end of own turn; maximum 8 × Constitution score. Channel Hatred charges at levels 3, 5, 7, 9, 11, 13, 15, 17; Long Rest. Spend a charge as Bonus Action for up to 1 minute; ends early on completing a turn without attacking or taking damage.\n\n**Sith Inquisitor:** FP: 2/level, Long Rest. Recklessness: −2 AC until end of next turn; +2 Force attack rolls and +1 Force save DC; consecutive uses stack."
+        "body": "Use your class, subclass and talent rules for caps, upgrades and exceptions. " + coreMechanic("Resource Regeneration Timing") + "\n\n**Jedi Knight:** Focus unlocks at level 2; 0–100. After a hit resolves gain 20 below 50 Focus, otherwise 10. Free Action: exchange 20 Focus for 1 FP. Cap retained Focus at 50 after combat. FP: 1/level, Long Rest.\n\n**Jedi Consular:** FP: 2/level, Long Rest. Sage: Balance begins at 50 (0–100); +10 on Lightsaber hits, −5 per FP spent. Centered (45–55): +1 FP per combat round. Short Rest (from One with the Force): regain floor(level/3) FP, capped at half maximum FP. Shadow: 5 Focus / 5 Impulse after Long Rest (Short Rest from level 7); spending either grants equal amount of the other. 0 Focus blocks FP use; 0 Impulse gives Lightsaber attack Disadvantage.\n\n**Trooper:** 2 Energy Cells/level; all recover on Short Rest. Action Surge recovers on Short Rest. Vanguard: track Shields separately using its class features.\n\n**Smuggler:** 100 Energy base; +10 at start of own turn and +10 per non-ability attack hit. Ability-generated attacks do not restore Energy.\n\n**Agent:** Base Gadget Slots = level; Inventory = Slots. Gadget uses recover on Long Rest.\n\n**Bounty Hunter:** Base Gadget Slots and Inventory = level; uses recover on Long Rest. Mercenary: at start of turn, take 1d8 self-damage above 80 Heat, 2d8 above 90, then vent 5 Heat. Base maximum 100. At 100, abilities disabled except Emergency Vent until Heat ≤50. Generate Heat after resolving Arsenal Abilities. Apply subclass upgrades.\n\n**Sith Warrior:** FP: 1/level, Long Rest. Rage: starts at 0; +20 per Lightsaber hit, +10 when hit, −10 end of own turn; maximum 8 × Constitution score; reset to 0 after combat. Channel Hatred charges at levels 3, 5, 7, 9, 11, 13, 15, 17; Long Rest. Spend a charge as Bonus Action for up to 1 minute; ends early on completing a turn without attacking or taking damage.\n\n**Sith Inquisitor:** FP: 2/level, Long Rest. Recklessness: −2 AC until end of next turn; +2 Force attack rolls and +1 Force save DC; consecutive uses stack."
       },
       {
         "id": "force-ability-save-abilities",
@@ -133,12 +133,12 @@ export const gmQuickReference: QuickReferenceGroup[] = [
       {
         "id": "between-encounters",
         "title": "Between encounters",
-        "body": "Record HP, Hit Dice, Exhaustion, Supplies, resource pools, consumables, equipment damage, elapsed time and objectives. A rest must be feasible in the fiction. Use actual class recovery rules and communicate foreseeable interruption risks."
+        "body": "Record HP, Exhaustion, Supplies, resource pools, consumables, equipment damage, elapsed time and objectives. A rest must be feasible in the fiction. Use actual class recovery rules and communicate foreseeable interruption risks."
       },
       {
         "id": "rules-requiring-adjudication",
         "title": "Rules requiring adjudication",
-        "body": "The current Death rule says damage at 0 HP “adds one death save” without explicitly saying failure. Agree on how to resolve this at your table. The general rules do not specify universal Hit Dice recovery, exact rest healing, a general DC ladder, or generic suffocation/temperature damage. Use GM adjudication where a general rule does not provide a value. Shield-specific rules remain in their granting features."
+        "body": "Damage at 0 HP adds a failed Death Saving Throw. Rest recovery and personal Shields follow the core rules. Use GM adjudication for a general DC ladder, generic suffocation/temperature damage, carrying capacity and electronic objects where no specific rule exists."
       }
     ]
   }

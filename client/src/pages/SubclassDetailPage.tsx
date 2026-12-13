@@ -214,7 +214,7 @@ export default function SubclassDetailPage() {
       {/* Presents */}
       {(level === null || level >= 3) && sub.scoundrelPresents && sub.scoundrelPresents.length > 0 && (
         <>
-          <SectionHeader title="Presents" subtitle="Plant these on enemies as a melee attack. Detonated by dealing any weapon damage." />
+          <SectionHeader title="Presents" subtitle="Pay Energy and make a melee attack to plant. All Presents detonate when the target takes other damage." />
           <div className="space-y-3">
             {sub.scoundrelPresents.map((p: ScoundrelPresent) => (
               <div key={p.id} className="glass-card rounded-lg p-4 border border-border/50">

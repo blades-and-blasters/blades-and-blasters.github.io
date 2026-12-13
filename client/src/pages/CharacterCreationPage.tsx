@@ -190,7 +190,7 @@ export default function CharacterCreationPage() {
         <Link href="/classes" className="bb-secondary inline-block mb-3">Compare classes and subclasses</Link>
         <p className="text-muted-foreground mb-3">Your Class determines your:</p>
         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 mb-4 ml-2">
-          {["Hit Die", "Armor Proficiencies", "Weapon Proficiencies", "Saving Throw Proficiencies", "Available Skill Proficiencies", "Class Resources", "Level 1 Features", "Future Class and Subclass Features"].map((item) => (
+          {["HP die", "Armor Proficiencies", "Weapon Proficiencies", "Saving Throw Proficiencies", "Available Skill Proficiencies", "Class Resources", "Level 1 Features", "Future Class and Subclass Features"].map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
@@ -215,18 +215,18 @@ export default function CharacterCreationPage() {
       </Section>
       {/* Step 4 — Hit Points */}
       <Section number="4" title="Determine Your Hit Points">
-        <p className="text-sm text-muted-foreground mb-3">At Level 1, your maximum HP equals the highest possible result of your Class's Hit Die + your Constitution modifier.</p>
+        <p className="text-sm text-muted-foreground mb-3">At Level 1, your maximum HP equals the highest possible result of your Class's HP die + your Constitution modifier.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
           <div className="glass-card rounded-lg p-3 border border-border/50 text-sm">
-            <span className="font-semibold text-foreground">d8 Hit Die:</span>
+            <span className="font-semibold text-foreground">d8 HP die:</span>
             <span className="text-muted-foreground"> 8 + Constitution modifier at Level 1; 5 + Con mod per level after.</span>
           </div>
           <div className="glass-card rounded-lg p-3 border border-border/50 text-sm">
-            <span className="font-semibold text-foreground">d10 Hit Die:</span>
+            <span className="font-semibold text-foreground">d10 HP die:</span>
             <span className="text-muted-foreground"> 10 + Constitution modifier at Level 1; 6 + Con mod per level after.</span>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground">When you gain a level after Level 1, either roll your Hit Die or take its rounded-up average, then add your Constitution modifier.</p>
+        <p className="text-sm text-muted-foreground">When you gain a level after Level 1, either roll your class HP die or take its rounded-up average, then add your Constitution modifier. There is no minimum HP gain. Class HP dice are for advancement only, not expendable recovery resources.</p>
         <Note>If your Constitution modifier changes later, adjust your maximum HP as though you had possessed the new modifier at every level.</Note>
       </Section>
       {/* Step 5 — Movement */}
@@ -273,7 +273,7 @@ export default function CharacterCreationPage() {
         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 ml-2 mb-3">
           <li>Force-wielding Classes commonly begin by selecting a Lightsaber Stance.</li>
           <li>Troopers and Bounty Hunters select a Fighting Style.</li>
-          <li>If your Class knows Force Abilities at Level 1, choose your starting Force Abilities.</li>
+          <li>If your Class knows Force Abilities at Level 1, choose your starting Force Abilities: Light Side or Universal for Jedi, Dark Side or Universal for Sith.</li>
         </ul>
         <Note>You do not select your Subclass until Level 3, and you cannot select Talents until you have gained the necessary Talent Points.</Note>
         <h3 className="text-lg font-semibold text-foreground mt-6 mb-3" style={{ fontFamily: "Rajdhani, sans-serif" }}>Gadgets</h3>
@@ -337,7 +337,7 @@ export default function CharacterCreationPage() {
         <p className="text-sm text-muted-foreground mb-3">If a campaign begins above Level 1, create your character normally and then advance one level at a time until reaching the campaign's starting level.</p>
         <p className="text-sm text-muted-foreground mb-2">At each level:</p>
         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 ml-2 mb-3">
-          <li>Increase your maximum HP by rolling your Hit Die or taking its rounded-up average, then adding your Constitution modifier.</li>
+          <li>Increase your maximum HP by rolling your HP die or taking its rounded-up average, then adding your Constitution modifier.</li>
           <li>Gain any new Class features and resources.</li>
           <li>Learn any additional Force Abilities, Gadgets, or other selectable abilities.</li>
           <li>Choose your Subclass when you reach Level 3.</li>

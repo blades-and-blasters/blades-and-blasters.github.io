@@ -2883,7 +2883,7 @@ export interface EnemyTrait {
 export const enemyTraits: EnemyTrait[] = [
   { id: "overwatch", name: "Overwatch", description: "After completing a turn without willingly moving, this creature may use its Reaction to make one weapon attack against a hostile creature that willingly moves within 30ft of it. Normal weapon range, line of sight and any firing arc restrictions apply; resolve the attack at the triggering position. This is not available before its first completed stationary turn. Voluntary movement before its next turn also ends its eligibility; forced movement neither triggers nor removes Overwatch." },
   { id: "beast", name: "Beast", description: "Upon reaching half its maximum HP or less, this creature becomes Enraged for the remainder of combat, losing 2 AC and gaining +2 to attack rolls and damage rolls. Enrage does not end if the creature is healed above half HP." },
-  { id: "dirty-fighter", name: "Dirty Fighter", description: "This creature deals an additional 2 damage when attacking a creature affected by a negative condition or ongoing impairment, such as being Prone, Disoriented, Slowed, Frozen, Burning, Tagged or Jammed. This bonus does not stack with itself." },
+  { id: "dirty-fighter", name: "Dirty Fighter", description: "This creature deals an additional 2 damage when attacking a creature affected by a negative condition or ongoing impairment, such as being Prone, Disoriented, Slowed, Frozen, Burning, Tagged or Jammed (including Jammed equipment carried by the target). This bonus does not stack with itself." },
   { id: "guerrilla-warfare", name: "Guerrilla Warfare", description: "This creature gains a +2 bonus to Initiative rolls." },
   {
     "id": "imperial",
@@ -2898,7 +2898,7 @@ export const enemyTraits: EnemyTrait[] = [
   {
     id: "droid",
     name: "Droid",
-    description: "This creature is a droid, and thus is immune to poison and anything that affects flesh specifically.",
+    description: "This creature is a Droid, immune to poison and mental or biological effects. Electronic disruption and other applicable physical effects affect it normally.",
   },
   {
     id: "clone",
@@ -2918,12 +2918,12 @@ export const enemyTraits: EnemyTrait[] = [
   {
     id: "unrelenting",
     name: "Unrelenting",
-    description: "After losing a turn to Stunned, the creature immediately recovers from Stunned and cannot be Stunned again until the end of its next turn.",
+    description: "After losing a turn to Stunned, the creature immediately recovers from Stunned and cannot be Stunned again until the corresponding turn in the following round begins. For a Fast creature, immunity gained on turn A lasts until turn A of the next round, not turn B.",
   },
   {
     id: "fast",
     name: "Fast",
-    description: "This creature is extremely fast, and is able to act more frequently than others. It rolls initiative twice, and acts fully on both of its turns per round.",
+    description: "This creature is extremely fast, and is able to act more frequently than others. It rolls initiative twice, and acts fully on both of its turns per round. Reactions, periodic resource effects and per-turn allowances refresh or resolve normally on both turns.",
   },
   {
     id: "commander",

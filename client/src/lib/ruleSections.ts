@@ -24,17 +24,17 @@ export const coreMechanics: RuleSection[] = [
   {
     title: "Gadget Slots and Inventory",
     content:
-      "Gadget Slots determine how many gadgets you can carry on your person. Gadget Inventory is the total number of gadgets you can store (on your ship or in a safehouse). Gadgets refresh on a long rest and may be freely swapped between inventory and active slots during a rest.",
+      "Gadget Slots determine how many gadgets you can carry on your person. Gadget Inventory is the total number of gadgets you can store (on your ship or in a safehouse). Gadget uses refresh on a supplied Long Rest. Equipped Gadgets may be swapped during a Long Rest or after one hour of downtime with access to stored Gadget Inventory; slot and inventory limits still apply.",
   },
   {
     title: "Short Rest vs. Long Rest",
     content:
-      "A short rest is a period of at least one hour during which you do nothing more strenuous than eating, drinking, reading, and tending to wounds. A long rest is a period of at least 8 hours of sleep or light activity. Most class resources refresh on a long rest unless otherwise stated.",
+      "A short rest is a period of at least one hour during which you do nothing more strenuous than eating, drinking, reading, and tending to wounds. A long rest is a period of at least 8 hours of sleep or light activity. A Short Rest restores HP to half maximum HP (rounded down) if below that amount, and grants specified Short Rest resource and ability recovery. A Long Rest consumes 1 Supplies per creature and restores full HP, resources and uses to their normal rest values, and removes two Exhaustion stacks. Without Supplies, a Long Rest grants only Short Rest benefits. Hit Dice are not an expendable resource.",
   },
   {
     title: "Collective Rolls",
     content:
-      "When multiple characters collectively face a skill check, each player facing it must roll the requisite check. All checks must then be averaged, and that average roll, rounded up, compared to the DC. Saves are always rolled individually.",
+      "When multiple characters collectively face a skill check, each player facing it must roll the requisite check. All checks must then be averaged, and that average roll, rounded down, compared to the DC. Saves are always rolled individually.",
   },
 ];
 
@@ -98,7 +98,7 @@ Some abilities require an Attack to trigger rather than an Action. If you have E
     title: "Attack Resolution",
     content: `To make an attack, roll 1d20 + your attack modifier. If the result equals or exceeds the target's AC, the attack hits. On a hit, roll the weapon or ability's damage.
 
-A natural 1 always misses regardless of modifiers. A natural 20 always hits regardless of AC.
+A natural 1 always misses regardless of modifiers. Every natural roll within the applicable Critical Hit range automatically hits regardless of AC.
 
 On a critical hit (normally a 20, but may be expanded by certain abilities), roll all damage dice twice and add both results together.
 
@@ -113,7 +113,7 @@ Weapons have specified ranges. A blaster rifle with 150/600ft range fires normal
 
 Falling from elevated terrain deals 1d6 damage for each 10 feet fallen, and requires a DC12 Dexterity save (increasing by 2 every 10 feet) to avoid falling prone.
 
-Melee attacks against Prone creatures have advantage, and standing up from prone takes 10ft of movement.`,
+See Prone in Conditions.`,
   },
   {
     id: "area-attacks",
@@ -149,16 +149,16 @@ An enemy cannot use an exposed position it never had line of sight to.`,
     title: "Death",
     content: `Two death mechanics trigger upon reaching 0 HP. Most NPCs (battle droids, random militiamen) die immediately. Important NPCs and player characters instead roll death saving throws — each turn, roll a d20. 10 and above is a success, 9 and below is a failure. Three successes mean the creature stabilizes and recovers to 1 HP in one hour. Three failures means death. 1s count as 2 failures, and 20s restore you to 1 HP.
 
-If restored to consciousness by any means, gather a single point of Exhaustion, stacking until you rest.
+If restored to consciousness by any means, gain one stack of Exhaustion; a supplied Long Rest removes two stacks.
 
 Creatures may also choose to make non-lethal melee attacks (but not ranged). Declare it beforehand — instead of causing enemies to bleed out, they are knocked safely unconscious and regain consciousness in one hour. This does not incur Exhaustion.
 
-Taking any damage while at 0 HP adds one death save.`,
+Taking any damage while at 0 HP incurs one failed Death Saving Throw.`,
   },
   {
     id: "exhaustion",
     title: "Exhaustion",
-    content: `For each stack of exhaustion, gain −2 to all dice rolled. Long Resting removes two stacks of exhaustion per night.`,
+    content: `Each stack of Exhaustion imposes a flat −2 modifier to the total of every roll, not each die (e.g. 4d6−4 with two stacks). Damage and healing cannot become negative. A Long Rest with Supplies removes two stacks.`,
   },
   {
     id: "initiative",
@@ -188,7 +188,7 @@ In most cases, the effect will specify what a successful save grants. If it does
     title: "Damage",
     content: `Damage reduces HP by the specified amount. Temporary HP is layered on top of HP and is depleted first. Temporary HP sources only add to Temporary HP, and healing only adds to HP.
 
-Resistance causes the target to take half damage from the specified source. Immunity causes them to take none at all.`,
+Personal Shields are Temporary HP and expire after ten minutes unless their source specifies a different duration. They absorb damage before HP, are not restored by ordinary healing, and damage absorbed by them still counts as taking damage. Explicit Shield accumulation and caps override the normal non-stacking rule for identical effects. Starship Shields use separate rules. Damage categories are Blaster, Lightsaber and Other. Resistance X subtracts X from each incoming damage instance, to a minimum of 0, regardless of source, after save-based damage reduction and before Shields or HP. Immunity prevents applicable damage entirely.`,
   },
   {
     id: "healing",
@@ -198,14 +198,38 @@ Resistance causes the target to take half damage from the specified source. Immu
   {
     id: "concentration",
     title: "Concentration",
-    content: `You may concentrate on only one ability at a time. Concentrating may be ended at any time by the ability user's will, by the duration running out, by another Concentration ability being used, by falling unconscious, or by incoming damage.
+    content: `Jedi may learn and use only Light Side and Universal Force Abilities; Sith may learn and use only Dark Side and Universal Force Abilities. The Concentration tag is authoritative. You may concentrate on only one ability at a time. Concentrating may be ended at any time by the ability user's will, by the duration running out, by another Concentration ability being used, by falling unconscious, or by incoming damage.
 
 Every time you take damage while Concentrating, roll a Constitution saving throw. The DC is equal to 10 or half of the incoming damage, whichever is higher.`,
   },
   {
     id: "stacking-effects",
     title: "Stacking Effects",
-    content: `Identical effects from the same source don't overlap. If you use two flamethrowers on an area, you don't double the passive burn damage.`,
+    content: `Identical buffs, debuffs and conditions refresh duration but do not stack, even from different sources. Different effects stack. Explicit stacking rules take precedence.`,
+  },
+  {
+    id: "duration-rounding", title: "Duration and Rounding",
+    content: `Unless explicitly stated otherwise, an effect lasting X turns expires at the start of the applying creature's Xth subsequent turn. Recurring effects with no other specified timing resolve at the start of the applying creature's turn. Round fractional results down unless a specific rule says otherwise.`,
+  },
+  {
+    id: "standard-actions", title: "Standard Combat Actions",
+    content: `Grapple: replace one melee attack; you need a free hand and a target in reach no more than one size larger. Contest your Athletics against the target's Strength (Athletics) or Dexterity (Athletics) check (its choice). On success it is Grappled. Escape requires an Action and the same contest. Moving a grappled creature halves your speed unless it is at least two sizes smaller. Release it freely.
+
+Shove: replace one melee attack using the same size, reach and contested check as Grapple; on success push the target 5ft or knock it Prone.
+
+Hide: use an Action and roll Stealth when the GM determines hiding is possible. Compare against opposing passive Perception or an active Perception check. You cannot hide from a creature that clearly sees you. See Hidden and Exposure.
+
+Help: use an Action to grant an ally Advantage on its next relevant ability check before your next turn, or distract a target within 5ft to grant Advantage on the ally's first attack against it before your next turn.
+
+Disengage: use an Action; your movement does not provoke Opportunity Attacks for the rest of your turn.
+
+Unarmed Attack: make a proficient Strength-based melee attack dealing 1 + Strength modifier damage on a hit (minimum 0).
+
+Two-Weapon Fighting: when you take the Attack Action and attack with a Light weapon held in one hand, you may use a Bonus Action to attack with a different Light weapon in the other hand. Do not add a positive ability modifier to the extra attack's damage unless a feature permits it. B&B permits eligible Light ranged weapons; normal weapon restrictions apply.`,
+  },
+  {
+    id: "senses", title: "Senses and Exploration",
+    content: `Darkvision: within its listed range, see in dim light as in bright light and darkness as dim light, without color in darkness. Blindsense: perceive creatures and objects within the specified range without relying on sight, including Invisible creatures. Carrying capacity and weight are GM discretion, as are Saving Throws and susceptibility for unattended electronic objects. Normal jumping uses movement: with a 10ft running start, long jump up to Strength score in feet or high jump up to 3 + Strength modifier feet; standing jumps cover half that distance. GM may call for checks when appropriate.`,
   },
   {
     id: "sizes",

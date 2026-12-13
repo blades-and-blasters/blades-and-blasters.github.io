@@ -36,7 +36,7 @@ function QuickReferencePage({ title, audience, description, groups, links }: Pro
         <p className="text-muted-foreground max-w-2xl"><InlineRuleText text={description} /> The full rules and specific abilities take precedence.</p>
         <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-sm font-semibold text-primary">
           {links.map(link => <Link key={link.href} href={link.href} className="hover:underline">{link.label} →</Link>)}
-          <a href="/reference/bb-quick-reference-draft.pdf" download className="inline-flex items-center gap-1 hover:underline"><FileDown size={16} /> Printable reference (draft PDF)</a>
+          <a href="/reference/bb-quick-reference-draft.pdf" download className="inline-flex items-center gap-1 hover:underline"><FileDown size={16} /> Legacy printable reference (pre-v0.3.56 PDF)</a>
         </div>
         <div className="section-divider mt-5" />
       </header>

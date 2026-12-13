@@ -13,6 +13,13 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  { version: "0.3.56", date: "2026-12-12", summary: "Mechanical consistency audit and rules revision.", changes: [
+    {category:"Rules",description:"Reworked recovery, removed expendable Hit Dice, defined missing conditions and standard actions, clarified timing, stacking, flat Resistance, personal Shields, critical hits and Exhaustion."},
+    {category:"Classes",description:"Clarified class resources, action economy, companion commands and recovery, Force alignment restrictions, Presents and Sith abilities."},
+    {category:"Equipment",description:"Revised Force abilities, Gadgets, Spread Shot, Blast and Gravity Amplifier; added Emergency Shield Generator."},
+    {category:"Vehicles",description:"Clarified ship critical thresholds, Shield regeneration, charge-up, movement and mounted combat."},
+    {category:"Website",description:"Updated rules references, example builds and Character Workshop baseline calculations."},
+  ] },
   { version: "0.3.55", date: "2026-12-12", summary: "Refined combat styles, cover terminology and rule navigation.", changes: [
     { category: "Classes", description: "At level 7, Jedi Knights gain Adaptive Stance, allowing a Lightsaber Stance change on a Short Rest. Troopers gain the equivalent Fighting Style flexibility through Tricks of the Trade; existing Gadget benefits remain unchanged." },
     { category: "Styles", description: "Clarified Fighting Style eligibility as Trooper and Bounty Hunter. Makashi’s +2 attack bonus does not stack with itself." },

@@ -7,6 +7,7 @@ export interface Armor {
   ac: string;
   modificationSlots: number;
   stealthDisadvantage: boolean;
+  minimumStrength?: number;
   notes?: string;
   price?: number;
 }
@@ -141,7 +142,7 @@ export interface ArmorModification {
 export const armorModifications: ArmorModification[] = [
   {"id": "repulsorlift-assist", "name": "Repulsorlift Assist", "slots": 2, "cost": 5000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Double your maximum jumping distance and height."},
   {"id": "antigravity-generator", "name": "Antigravity Generator", "slots": 2, "cost": 6000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Halve your effective weight, including worn and carried equipment. This does not remove armor requirements."},
-  {"id": "gravity-amplifier", "name": "Gravity Amplifier", "slots": 2, "cost": 5000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Double your effective weight. Gain Advantage on checks to resist forced movement or being Grappled."},
+  {"id": "gravity-amplifier", "name": "Gravity Amplifier", "slots": 2, "cost": 5000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Double your effective weight. Gain Advantage on checks and saving throws to resist forced movement or being Grappled. If forced movement normally allows no save or check, make a Strength saving throw against the originating ability’s save DC; success prevents the forced movement. If no DC exists, the GM determines it."},
   {"id": "powered-servomotors", "name": "Powered Servomotors", "slots": 3, "cost": 8000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Double your lifting, carrying, pushing and dragging capacity."},
   {"id": "kinetic-actuators", "name": "Kinetic Actuators", "slots": 2, "cost": 5000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Standing up from Prone costs no movement."},
   {"id": "traction-system", "name": "Traction System", "slots": 1, "cost": 3000, "category": "Mobility and physical augmentation", "compatibility": "All armor", "description": "Gain Advantage on Athletics checks made to climb or maintain your footing."},
@@ -180,6 +181,6 @@ export function isArmorModificationCompatible(armor: Armor, modification: ArmorM
 export const armorModificationRules = [
   { title: "Modification Slots", description: "Installed Modifications cannot exceed the armor’s Modification Slot capacity. Each Modification may only be installed once per suit. Different compatible Modifications may operate simultaneously." },
   { title: "Installation", description: "Modifications affect only the armor in which they are installed, and only while it is worn. They may be installed, removed or transferred between compatible suits at an appropriate workshop." },
-  { title: "Armor restrictions", description: "Modifications do not remove armor proficiency requirements, Strength requirements or Stealth penalties. Any specific compatibility restriction is listed with the Modification." },
+  { title: "Armor restrictions", description: "Modifications do not remove armor proficiency requirements or Stealth penalties, or any Strength requirements specified by the armor. Any specific compatibility restriction is listed with the Modification." },
   { title: "Resolving effects", description: "Damage dealt by an armor Modification is not a separate attack or hit, cannot critically hit, and does not independently trigger Class features that activate on attacks or hits. The GM adjudicates environmental effects and physical positioning when necessary." },
 ];

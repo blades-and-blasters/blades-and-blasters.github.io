@@ -63,7 +63,7 @@ function CharacterCard({ character }: { character: PregeneratedCharacter }) {
         <div className="mt-4 space-y-5">
           <section>
             <h3 className="text-lg font-semibold mb-2">Character details</h3>
-            <p className="text-sm text-muted-foreground mb-2">Hit Dice: {c.hitDice} · Proficiency Bonus: +3 · Supplies: 5</p>
+            <p className="text-sm text-muted-foreground mb-2">Proficiency Bonus: +3 · Supplies: 5</p>
             <ReferenceLines lines={c.details}/>
           </section>
           {c.sections.filter(s=>s.title!=="How to play").map(section => <section key={section.title}>
@@ -92,7 +92,7 @@ export default function PregeneratedCharactersPage() {
         <h1 className="text-4xl font-bold text-foreground mb-2" style={{fontFamily:"Rajdhani, sans-serif"}}><UserPlus size={28} className="inline mr-2"/>Pregenerated Characters</h1>
         <p className="text-muted-foreground max-w-3xl">Sixteen Level 5 example characters, one for each subclass. Pick a character for a one-shot, adapt a build for your campaign, or use these references to learn how the subclasses play.</p>
         <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-sm">
-          <a href={`${assetRoot}level5-pregens.pdf`} download className="inline-flex items-center gap-2 text-primary hover:underline"><FileDown size={16}/> Printable sheets (PDF)</a>
+          <a href={`${assetRoot}level5-pregens.pdf`} download className="inline-flex items-center gap-2 text-primary hover:underline"><FileDown size={16}/> Legacy printable sheets (pre-v0.3.56 PDF)</a>
           <a href={`${assetRoot}level5-pregens.md`} download className="inline-flex items-center gap-2 text-primary hover:underline"><FileDown size={16}/> Detailed reference (Markdown)</a>
           <Link href="/character-creation" className="text-primary hover:underline">Character Creation</Link>
         </div>

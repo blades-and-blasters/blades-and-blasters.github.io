@@ -7,6 +7,7 @@ export interface Item {
 }
 
 export const items: Item[] = [
+  { id: "emergency-shield-generator", name: "Emergency Shield Generator", category: "Tactical", price: 1500, description: "As a Bonus Action, gain 15 Shields lasting three turns. Single-use." },
   // ── Medical ──────────────────────────────────────────────────────────────
   {
     id: "bacta-patch",

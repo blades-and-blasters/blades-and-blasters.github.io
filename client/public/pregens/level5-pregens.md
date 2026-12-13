@@ -1,7 +1,7 @@
 # Blades & Blasters — Level 5 pregenerated characters
-**Rules baseline:** prepared v0.3.29 `gameData.ts`; character-creation guide from public repository; v0.3.22 RulesPage for unchanged core rules. Shadow mental abilities updated for v0.3.43.
+**Rules baseline:** v0.3.56. The website is authoritative.
 
-All characters are level 5, PB +3, 5 Hit Dice, full HP, zero Exhaustion, no current conditions. Fixed example starting array 16, 15, 14, 13, 12, 10 (possible 4d6-drop-lowest outcomes, not a new character-creation rule); each spends its level 4 ASI and one Tier 1 Talent. HP uses maximum first die, rounded-up average thereafter. Starting packages and 1,500 credits only; no assumed campaign earnings or mods. Supplies assumed fully resupplied (5 per character). Field Kit includes Commlink, Flashlight, 50ft Fibercord, Bacta Patch and normal clothes. Each purchased Bacta Patch is additional to that one. Conditional bonuses are not baked into ordinary attacks or Initiative. Soresu and Charming Rogue are included in listed base AC. Companion HP / unspecified companion attack resolution and ambiguous offhand or Gadget save conventions require GM confirmation; no new rules are implied. Sniper optionally receives a loaned rifle from GM, not bought from starting funds. Sith characters are faction-neutral concepts and may need a different campaign premise than The Fall.
+All characters are level 5, PB +3, full HP, zero Exhaustion, no current conditions. Fixed example starting array 16, 15, 14, 13, 12, 10 (possible 4d6-drop-lowest outcomes, not a new character-creation rule); each spends its level 4 ASI and one Tier 1 Talent. HP uses maximum first die, rounded-up average thereafter. Starting packages and 1,500 credits only; no assumed campaign earnings or mods. Supplies assumed fully resupplied (5 per character). Field Kit includes Commlink, Flashlight, 50ft Fibercord, Bacta Patch and normal clothes. Each purchased Bacta Patch is additional to that one. Conditional bonuses are not baked into ordinary attacks or Initiative. Soresu and Charming Rogue are included in listed base AC. Companion commands, HP and proficiency, offhand attacks, Gadget saves and recovery follow the current core and class rules. Sniper optionally receives a loaned rifle from GM, not bought from starting funds. Sith characters are faction-neutral concepts and may need a different campaign premise than The Fall.
 
 ## Roster
 | Class | Subclass | Character | HP | AC |
@@ -26,36 +26,39 @@ All characters are level 5, PB +3, 5 Hit Dice, full HP, zero Exhaustion, no curr
 ## Taren Voss — Sentinel
 *Jedi Knight / Level 5* — A Jedi courier who guides stranded travelers through contested territory.
 
-**HP** 44 · **AC** 15 · **Initiative** +4 · **Movement** 50ft · **Hit Dice** 5d10 · **PB** +3
+**HP** 44 · **AC** 15 · **Initiative** +4 · **Movement** 50ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 12 (+1) | 18 (+4) | 14 (+2) | 13 (+1) | 15 (+2) | 10 (+0) |
-Starting array: 12, 16, 14, 13, 15, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 
+Starting array: 12, 16, 14, 13, 15, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 **Saving throws:** STR +1; DEX +7; CON +2; INT +1; WIS +5; CHA +0
 **Skills:** Athletics +4; Perception +4
 **Resources:** FP 5/5; Focus 0/100
 **Ability resolution:** Force attack +5; DC 13 (WIS)
-
 **Starting gear:** Lightsaber, Mesh Armor, Binoculars; Field Kit.
 **Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Lightsaber: +7 to hit; 1d8+4 / 1d10+4 (2H); 5ft reach; Versatile, Melting, Finesse, Luminous
 
 ### Ataru
+
 Whenever you hit with a Lightsaber attack on your turn, gain 5ft of movement for that turn. If you have moved at least 20ft using your movement before making a Lightsaber attack, the first such attack to hit on that turn deals an additional 1d6 damage.
 
 ### Tier 1 Talent A
+
 Gain 10ft of movement.
 
 ### How to play
+
 Close using movement, land two saber attacks, then choose Dance of Blades or Agile Ward. Move at least 20ft before the first hit to activate Ataru. Build Focus before spending it.
 
 ### Class and subclass features (levels 1–5)
 
-**Focus (L2).** Focus starts at 0 and can increase to a maximum of 100. Gain 20 Focus when you land a hit while below 50 Focus, or 10 Focus when you land a hit while at or above 50 Focus. You may exchange 20 Focus for one Force Point.
+**Focus (L2).** Focus unlocks at level 2, starts at 0 and can increase to a maximum of 100. Gain 20 Focus when you land a hit while below 50 Focus, or 10 Focus when you land a hit while at or above 50 Focus. After combat, reduce Focus to 50 if above 50. Focus gains resolve after the attack. As a Free Action, exchange 20 Focus for one Force Point, up to your maximum.
 
 **Extra Attack (L5).** You can attack twice whenever you take the Attack action.
 
@@ -70,7 +73,7 @@ Close using movement, land two saber attacks, then choose Dance of Blades or Agi
 ### Selected abilities and Gadgets
 
 **Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self
-Gain an additional 30ft of jump distance.
+Jump up to 20ft as a Bonus Action without spending normal movement.
 
 **Saber Throw** — Cost: 1 Force Point; Timing: Attack; Range: 30ft
 Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.
@@ -82,47 +85,50 @@ Push or pull an object weighing up to 20 lbs up to 30ft. If the object impacts a
 Touch a creature and spend any number of Force Points. The target regains 1d4 HP per Force Point spent.
 
 **Energy Absorption** — Cost: 1 Force Point; Timing: Reaction; Range: Self
-When you would take energy, lightning, or blaster damage, make a Wisdom saving throw against DC 10 or half the incoming damage, whichever is higher. On success, take no damage. On failure, take half damage.
+When you would take damage, use your Reaction to gain Resistance 5 against that damage instance.
 
 ## Mira Kess — Guardian
 *Jedi Knight / Level 5* — A temple escort who refuses to leave civilians behind.
 
-**HP** 44 · **AC** 16 · **Initiative** +4 · **Movement** 30ft · **Hit Dice** 5d10 · **PB** +3
+**HP** 44 · **AC** 16 · **Initiative** +4 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 12 (+1) | 18 (+4) | 15 (+2) | 10 (+0) | 14 (+2) | 13 (+1) |
-Starting array: 12, 16, 15, 10, 14, 13 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 
+Starting array: 12, 16, 15, 10, 14, 13 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 **Saving throws:** STR +1; DEX +7; CON +2; INT +0; WIS +5; CHA +1
 **Skills:** Insight +5; Perception +3
 **Resources:** FP 5/5; Focus 0/100; Soresu AC 17 after moving <=10ft on turn
 **Ability resolution:** Force attack +5; DC 13 (WIS)
-
 **Starting gear:** Lightsaber, Mesh Armor, Medical Kit; Field Kit.
 **Purchases:** Bacta Autoinjector (750 cr); **remaining credits:** 750.
 
 ### Weapon attacks
+
 - Lightsaber: +7 to hit; 1d8+4 / 1d10+4 (2H); 5ft reach; Versatile, Melting, Finesse, Luminous
 
 ### Soresu
+
 While wielding a Lightsaber, gain +1 AC. If you move no more than 10ft during your turn, gain an additional +1 AC until the start of your next turn.
 
 ### Tier 1 Talent A
+
 If you do not move during your turn, gain Defensive Ward for free until the start of your next turn.
 
 ### How to play
+
 Stand between allies and blaster fire. Stay stationary to gain Defensive Ward via talent without giving up attacks. Build Focus above 50 to unlock Inner Stillness; reserve reflections for consequential shots.
 
 ### Class and subclass features (levels 1–5)
 
-**Focus (L2).** Focus starts at 0 and can increase to a maximum of 100. Gain 20 Focus when you land a hit while below 50 Focus, or 10 Focus when you land a hit while at or above 50 Focus. You may exchange 20 Focus for one Force Point.
+**Focus (L2).** Focus unlocks at level 2, starts at 0 and can increase to a maximum of 100. Gain 20 Focus when you land a hit while below 50 Focus, or 10 Focus when you land a hit while at or above 50 Focus. After combat, reduce Focus to 50 if above 50. Focus gains resolve after the attack. As a Free Action, exchange 20 Focus for one Force Point, up to your maximum.
 
 **Extra Attack (L5).** You can attack twice whenever you take the Attack action.
 
-**Inner Stillness (L3).** While above 50 Focus, when an attack targets you, make a Dexterity saving throw against the attack roll. On a success, deflect the attack. While above 70 Focus, gain +2 to this saving throw; while above 90 Focus, gain +4 instead. This applies to both ranged and melee attacks. After successfully deflecting an attack, you may use your Reaction to make one attack against a target in range.
+**Inner Stillness (L3).** While above 50 Focus, when an attack targets you (even if it would otherwise miss), make a Dexterity saving throw against the attack roll. On a success, deflect the attack. While above 70 Focus, gain +2 to this saving throw; while above 90 Focus, gain +4 instead. This applies to both ranged and melee attacks. After successfully deflecting an attack, you may use your Reaction to make one attack against a target in range.
 
-**Defensive Ward (L3).** As an Action, create a 5ft-radius Defensive Ward until the start of your next turn. You may attempt to deflect any incoming projectile whose path passes within the Ward by making a Dexterity saving throw against its attack roll. On a success, the projectile is deflected. You may spend 15 Focus to reflect a deflected projectile, making a proficient Dexterity-based ranged attack against a target within the projectile's original range; on a hit, it deals the projectile's original damage. Each projectile you reflect grants 5 Focus.
+**Defensive Ward (L3).** As an Action, create a 5ft-radius Defensive Ward until the start of your next turn. Retain all Inner Stillness high-Focus benefits. You may attempt to deflect any incoming projectile, including missed attacks, whose path passes within the Ward by making a Dexterity saving throw against its attack roll. On a success, the projectile is deflected. You may spend 15 Focus to reflect a deflected projectile, making a proficient Dexterity-based ranged attack against a target within the projectile's original range; on a hit, it deals the projectile's original damage. Each projectile you reflect grants 5 Focus.
 
 ### Selected abilities and Gadgets
 
@@ -136,7 +142,7 @@ Make a normal Lightsaber attack against a target within 30ft. If the attack miss
 Push or pull an object weighing up to 200 lbs or a Medium creature up to 15ft. If you target a creature, it must make a Strength saving throw. On a failure, it takes 4d6 damage and is moved 15ft. On a success, it takes half damage and is not moved.
 
 **Energy Absorption** — Cost: 1 Force Point; Timing: Reaction; Range: Self
-When you would take energy, lightning, or blaster damage, make a Wisdom saving throw against DC 10 or half the incoming damage, whichever is higher. On success, take no damage. On failure, take half damage.
+When you would take damage, use your Reaction to gain Resistance 5 against that damage instance.
 
 **Battle Precognition** — Cost: 1 Force Point; Timing: Bonus Action; Range: 300ft
 Choose up to three visible creatures. The GM tells you their current intended movement, target, and Action for their next turn. Their intentions may change if circumstances materially change before they act.
@@ -144,35 +150,39 @@ Choose up to three visible creatures. The GM tells you their current intended mo
 ## Elen Rho — Sage
 *Jedi Consular / Level 5* — A researcher and field negotiator who uses the Force to solve more than fights.
 
-**HP** 33 · **AC** 15 · **Initiative** +2 · **Movement** 30ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 33 · **AC** 15 · **Initiative** +2 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 10 (+0) | 14 (+2) | 13 (+1) | 15 (+2) | 18 (+4) | 12 (+1) |
-Starting array: 10, 14, 13, 15, 16, 12 (STR/DEX/CON/INT/WIS/CHA). ASI: WIS +2.
 
+Starting array: 10, 14, 13, 15, 16, 12 (STR/DEX/CON/INT/WIS/CHA). ASI: WIS +2.
 **Saving throws:** STR +0; DEX +5; CON +1; INT +2; WIS +7; CHA +1
 **Skills:** Lore +5; Persuasion +7; Wise Negotiator: may use WIS for CHA checks.
 **Resources:** FP 10/10; Balance 50/100
 **Ability resolution:** Force attack +7; DC 15 (WIS)
-
 **Starting gear:** Lightsaber, Advanced Combat Suit, Medical Kit; Field Kit.
 **Purchases:** Bacta Autoinjector (750 cr); **remaining credits:** 750.
 
 ### Weapon attacks
+
 - Lightsaber: +5 to hit; 1d8+2 / 1d10+2 (2H); 5ft reach; Versatile, Melting, Finesse, Luminous
 
 ### Niman
+
 After using a Force Ability that expends at least one Force Point, gain +2 to your next Lightsaber attack roll. After hitting with a Lightsaber attack, increase the range of your next Force Ability by 10ft. Each benefit expires at the end of your next turn and does not stack with itself.
 
 ### Tier 1 Talent A
+
 While Centered and in combat, gain 1 additional Force Point at the start of each of your turns.
 
 ### How to play
+
 Start at Balance 50; a saber hit adds 10, spending 2 FP removes 10. Use Synergy to pair attacks with Force abilities; centered regeneration rewards planning. Below 40, use Extra Attack instead of Synergy.
 
 ### Balance
-Gain +10 Balance from Lightsaber strikes. Lose 5 Balance per Force Point spent. Balance ranges from 0 to 100 and begins at 50.
+
+Gain +10 Balance after a Lightsaber hit resolves. Lose 5 Balance per Force Point spent after the Force Ability resolves; determine its benefits using the pre-activation Balance. Balance ranges from 0 to 100 and begins at 50.
 
 ### Class and subclass features (levels 1–5)
 
@@ -180,9 +190,9 @@ Gain +10 Balance from Lightsaber strikes. Lose 5 Balance per Force Point spent. 
 
 **Saber Ward (L2).** As an Action, until the start of your next turn, you may attempt to deflect incoming blaster attacks by making a Dexterity saving throw against each attack roll. On a success, you take no damage from that attack.
 
-**Synergy (L5).** Each time you make an attack that was not generated through Synergy, you may use one Force Ability without using an Action or Bonus Action. This can occur once per attack. Attacks generated by a Force Ability activated through Synergy cannot themselves trigger Synergy.
+**Synergy (L5).** On your turn, each time you make an attack that was not generated through Synergy, you may activate one Action or Bonus Action Force Ability without using its Action or Bonus Action. All other requirements, costs and charge-up periods still apply. This can occur once per attack. Attacks generated by a Force Ability activated through Synergy cannot themselves trigger Synergy.
 
-**Balance Thresholds (L3).** 86–100: Downgrade Lightsaber damage by two die sizes. Double targets and range of all Force Abilities, gain +3 to Force Ability modifier.
+**Balance Thresholds (L3).** 86–100: Downgrade Lightsaber damage by two die sizes. Double targets and range of all Force Abilities (including multi-target and area effects; a Self ability can also affect an ally within 30ft), gain +3 to Force Ability modifier.
 
 71–85: Downgrade Lightsaber damage by one die size. Gain +2 to Force Ability modifier.
 
@@ -196,7 +206,7 @@ Gain +10 Balance from Lightsaber strikes. Lose 5 Balance per Force Point spent. 
 
 0–14: Lose the ability to use Force Abilities. Gain +2 to Dexterity saving throws and Saber Ward for free. Gain +3 to hit and to damage for Lightsabers.
 
-**One with the Force (L3).** During a Short Rest, regain 1 Force Point for each Hit Die you spend. You may spend Hit Dice this way even while at full HP.
+**One with the Force (L3).** On a Short Rest, recover Force Points equal to one-third of your level, rounded down, without exceeding half your maximum Force Points (rounded down).
 
 **Restorative Balance (L5).** While below 40 Balance, gain Extra Attack but lose the effects of Synergy.
 
@@ -212,13 +222,13 @@ Push or pull an object weighing up to 200 lbs or a Medium creature up to 15ft. I
 Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.
 
 **Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self
-Gain an additional 30ft of jump distance.
+Jump up to 20ft as a Bonus Action without spending normal movement.
 
 **Battle Precognition** — Cost: 1 Force Point; Timing: Bonus Action; Range: 300ft
 Choose up to three visible creatures. The GM tells you their current intended movement, target, and Action for their next turn. Their intentions may change if circumstances materially change before they act.
 
 **Mind Trick** — Cost: 1 Force Point; Timing: Action; Range: Touch/Close
-The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it.
+The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it for one minute.
 
 **Force Stasis** — Cost: 3 Force Points; Timing: Action; Range: 30ft
 Choose one creature or object within range for up to two turns. A creature makes a Strength saving throw when the ability is used and at the start of each of its turns. On a failure, it is Stunned until the start of its next turn. An affected object is suspended in place for the duration.
@@ -226,34 +236,38 @@ Choose one creature or object within range for up to two turns. A creature makes
 ## Sera Nym — Shadow
 *Jedi Consular / Level 5* — An undercover investigator tracing disappearances across the Outer Rim.
 
-**HP** 33 · **AC** 17 · **Initiative** +4 · **Movement** 40ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 33 · **AC** 17 · **Initiative** +4 · **Movement** 40ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 10 (+0) | 18 (+4) | 13 (+1) | 14 (+2) | 15 (+2) | 12 (+1) |
-Starting array: 10, 16, 13, 14, 15, 12 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 
+Starting array: 10, 16, 13, 14, 15, 12 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 **Saving throws:** STR +0; DEX +7; CON +1; INT +2; WIS +5; CHA +1
 **Skills:** Stealth +7; Deception +5 (WIS); Perception +8 (Expertise); Investigation +8 (Expertise); Wise Negotiator: may use WIS for CHA checks.
 **Resources:** FP 10/10; Focus 5 / Impulse 5 (shared total 10); 40ft while Centered, otherwise 30ft
 **Ability resolution:** Force attack +5; DC 13 (WIS)
-
 **Starting gear:** Lightsaber, Advanced Combat Suit, Portable Holoprojector; Field Kit.
 **Purchases:** Smoke Grenade, Bacta Patch (500 cr); **remaining credits:** 1,000.
 
 ### Weapon attacks
+
 - Lightsaber: +7 to hit; 1d8+4 / 1d10+4 (2H); 5ft reach; Versatile, Melting, Finesse, Luminous
 
 ### Niman
+
 After using a Force Ability that expends at least one Force Point, gain +2 to your next Lightsaber attack roll. After hitting with a Lightsaber attack, increase the range of your next Force Ability by 10ft. Each benefit expires at the end of your next turn and does not stack with itself.
 
 ### Tier 1 Talent A
+
 While Focus is greater than or equal to Impulse, gain Advantage on Stealth checks and leave no physical traces of your passage.
 
 ### How to play
+
 Begin 5 Focus/5 Impulse. Cloak or silence a route before infiltrating; spend Impulse to restore Focus when needed. Keep Focus at least equal to Impulse for talent Stealth Advantage. Avoid draining either pool to zero.
 
 ### Focus & Impulse
+
 After each Long Rest, start with 5 Focus and 5 Impulse. Whenever you spend Focus, gain an equal amount of Impulse, and whenever you spend Impulse, gain an equal amount of Focus. Reaching 0 Focus prevents you from using Force Points. Reaching 0 Impulse gives you Disadvantage on Lightsaber attacks.
 
 ### Class and subclass features (levels 1–5)
@@ -262,7 +276,7 @@ After each Long Rest, start with 5 Focus and 5 Impulse. Whenever you spend Focus
 
 **Saber Ward (L2).** As an Action, until the start of your next turn, you may attempt to deflect incoming blaster attacks by making a Dexterity saving throw against each attack roll. On a success, you take no damage from that attack.
 
-**Synergy (L5).** Each time you make an attack that was not generated through Synergy, you may use one Force Ability without using an Action or Bonus Action. This can occur once per attack. Attacks generated by a Force Ability activated through Synergy cannot themselves trigger Synergy.
+**Synergy (L5).** On your turn, each time you make an attack that was not generated through Synergy, you may activate one Action or Bonus Action Force Ability without using its Action or Bonus Action. All other requirements, costs and charge-up periods still apply. This can occur once per attack. Attacks generated by a Force Ability activated through Synergy cannot themselves trigger Synergy.
 
 **See the Unseen (L3).** Gain Expertise in Perception and Investigation.
 
@@ -293,7 +307,7 @@ You may use multiple Impulse Abilities during the same turn, but only one Impuls
 ### Selected abilities and Gadgets
 
 **Mind Trick** — Cost: 1 Force Point; Timing: Action; Range: Touch/Close
-The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it.
+The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it for one minute.
 
 **Induce Sleep** — Cost: 2 Force Points; Timing: Action; Range: 10ft
 Attempt to induce sleep in an enemy for 10 minutes. They may make a Wisdom saving throw to attempt to remain awake. Any damage, a loud noise, or an ally using the Help action will wake them up.
@@ -302,7 +316,7 @@ Attempt to induce sleep in an enemy for 10 minutes. They may make a Wisdom savin
 For 1 minute, detect all living creatures within 30ft and know their location. This does not remove the effects of Invisibility.
 
 **Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self
-Gain an additional 30ft of jump distance.
+Jump up to 20ft as a Bonus Action without spending normal movement.
 
 **Saber Throw** — Cost: 1 Force Point; Timing: Attack; Range: 30ft
 Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.
@@ -316,39 +330,42 @@ For one minute, gain 15ft of Blindsense.
 ## CT-417 "Latch" — Commando
 *Trooper / Level 5* — A clone fire-team specialist who turns enemy barricades into openings.
 
-**HP** 44 · **AC** 15 · **Initiative** +4 · **Movement** 30ft · **Hit Dice** 5d10 · **PB** +3
+**HP** 44 · **AC** 15 · **Initiative** +4 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 13 (+1) | 18 (+4) | 15 (+2) | 12 (+1) | 14 (+2) | 10 (+0) |
-Starting array: 13, 16, 15, 12, 14, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 
+Starting array: 13, 16, 15, 12, 14, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 **Saving throws:** STR +4; DEX +4; CON +5; INT +1; WIS +2; CHA +0
 **Skills:** Perception +4; Survival +5
 **Resources:** EC 10/10 (Short Rest); Action Surge 1/Short Rest
 **Ability resolution:** Use the relevant ability modifier + PB when proficient; DC = 8 + PB + relevant modifier.
-
 **Starting gear:** Blaster Rifle, Vibroknife, Plastoid Armor, Ion Grenade (armor imposes Stealth Disadvantage); Field Kit.
 **Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Blaster Rifle: +7 to hit; 1d8+4; 150/600 ft; Stun Rounds
 - Vibroknife: +7 to hit; 1d6+4; 5ft reach; Finesse, Light, Vibrocutter
 
 ### Rifleman
+
 Gain +2 to ranged weapon attack rolls against creatures from which you currently benefit from physical Cover. Determine Cover from your position when making the attack.
 
 ### Tier 1 Talent A
+
 The first Energy Cell ability you use each turn costs 1 fewer Energy Cell (minimum 1). This does not apply to Overcharges.
 
 ### How to play
+
 Fight from physical Cover, using two rifle attacks. First regular EC ability each turn is discounted. Use Piercing Shot to open sightlines and Full Auto against a second target. Action Surge for urgent objectives.
 
 ### Class and subclass features (levels 1–5)
 
 **Action Surge (L2).** Once per Short Rest, take one additional Action on your turn.
 
-**Specialized Shots (L3).** Select two Specialized Shots. Specialized Shots modify existing ranged weapon attacks and require no additional Action. Select two additional shots at levels 7, 10, and 15.
+**Specialized Shots (L3).** Select two Specialized Shots. Specialized Shots modify existing ranged weapon attacks and require no additional Action. Only one may modify an attack; attacks generated by Specialized Shots cannot themselves use Specialized Shots. Select two additional shots at levels 7, 10, and 15.
 
 **Extra Attack (L5).** You can attack twice whenever you take the Attack action.
 
@@ -365,45 +382,48 @@ Make one additional ranged weapon attack against a different enemy within range.
 ## CT-908 "Bulkhead" — Vanguard
 *Trooper / Level 5* — A clone rescue specialist who holds the line during evacuations.
 
-**HP** 44 · **AC** 15 · **Initiative** +2 · **Movement** 30ft · **Hit Dice** 5d10 · **PB** +3
+**HP** 44 · **AC** 15 · **Initiative** +2 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 18 (+4) | 14 (+2) | 15 (+2) | 12 (+1) | 13 (+1) | 10 (+0) |
-Starting array: 16, 14, 15, 12, 13, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: STR +2.
 
+Starting array: 16, 14, 15, 12, 13, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: STR +2.
 **Saving throws:** STR +7; DEX +2; CON +5; INT +1; WIS +1; CHA +0
 **Skills:** Athletics +7; Perception +4
 **Resources:** EC 10/10 (Short Rest); Action Surge 1/Short Rest; Shields 0/50; while shielded AC 17
 **Ability resolution:** Use the relevant ability modifier + PB when proficient; DC = 8 + PB + relevant modifier.
-
 **Starting gear:** Shard Cannon, Vibroknife, Plastoid Armor, Concussion Grenade (armor imposes Stealth Disadvantage); Field Kit.
 **Purchases:** Bacta Autoinjector, Bacta Patch (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Shard Cannon: +5 to hit; 1d10+2; 20/50 ft; 
 - Vibroknife: +5 to hit; 1d6+2; 5ft reach; Finesse, Light, Vibrocutter
 
 ### Bodyguard
+
 When an allied creature within 5ft of you is hit by an attack, you may use your Reaction to reduce the damage it takes from that attack by 1d6 + your Proficiency Bonus (minimum 0 damage taken).
 
 ### Tier 1 Talent A
+
 While you have any Shields, gain +2 AC.
 
 ### How to play
+
 Charge Shields to gain +2 AC. Attack then use Power Redistribution for Harpoon or reserve a Reaction-free Riot Strike. Bodyguard competes with ordinary Riot Strike for your Reaction. Shield collapse damages nearby allies too.
 
 ### Class and subclass features (levels 1–5)
 
 **Action Surge (L2).** Once per Short Rest, take one additional Action on your turn.
 
-**Shield Charge (L3).** Spend 2 Energy Cells to gain 10 Shields. Overcharge (4 EC): Gain 20 Shields. Your maximum Shields from all sources are equal to ten times your character level. Any Shields gained above this maximum are lost.
+**Shield Charge (L3).** As a Bonus Action, spend 2 Energy Cells to gain 10 Shields. Overcharge (4 EC): Gain 20 Shields. Your maximum Shields from all sources are equal to ten times your character level. Shields gained through Vanguard abilities accumulate up to this maximum. Any Shields gained above this maximum are lost.
 
 **Reactive Armor (L3).** When enemy damage removes all of your Shields, deal 2d6 damage to all creatures within 5ft. Voluntarily removing or spending your Shields does not trigger this effect.
 
 **Vanguard Abilities (L3).** Select 2 of the following Energy Cell abilities. Gain additional Energy Cell abilities at levels 7, 9, and 13.
 
-**Power Redistribution (L5).** Once per turn after making an attack, you may use one Vanguard Ability without using its normal Action or Bonus Action. Alternatively, reserve this benefit for Riot Strike: before the start of your next turn, you may activate Riot Strike once when its normal triggering conditions are met without using your Reaction. You can have only one such reservation at a time. You still pay the Energy Cell cost. This does not apply to Overcharges.
+**Power Redistribution (L5).** Once per turn after making an attack, you may use one Vanguard Ability (including Shield Charge) without using its normal Action or Bonus Action. Alternatively, reserve this benefit for Riot Strike: before the start of your next turn, you may activate Riot Strike once when its normal triggering conditions are met without using your Reaction. You can have only one such reservation at a time. You still pay the Energy Cell cost. This does not apply to Overcharges.
 
 ### Selected abilities and Gadgets
 
@@ -418,30 +438,32 @@ A creature within 30ft must make a Strength saving throw. On a failure, pull it 
 ## Jax Rellan — Gunslinger
 *Smuggler / Level 5* — A freighter pilot who always has an exit route and a spare pistol.
 
-**HP** 38 · **AC** 16 · **Initiative** +6 · **Movement** 30ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 38 · **AC** 16 · **Initiative** +6 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 10 (+0) | 18 (+4) | 14 (+2) | 12 (+1) | 13 (+1) | 15 (+2) |
-Starting array: 10, 16, 14, 12, 13, 15 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 
+Starting array: 10, 16, 14, 12, 13, 15 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 **Saving throws:** STR +0; DEX +7; CON +5; INT +1; WIS +1; CHA +2
 **Skills:** Piloting +7; Deception +5; Sleight of Hand +7
 **Resources:** Energy 100/100; +10 at turn start and on ordinary hits
 **Ability resolution:** Use the relevant ability modifier + PB when proficient; DC = 8 + PB + relevant modifier.
-
 **Starting gear:** Blaster Pistol, Blaster Pistol, Vibroknife, Unarmored, Portable Holoprojector, Disguise Kit; Field Kit.
 **Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Blaster Pistol: +7 to hit; 1d4+4; 30/60 ft; Light, Stun Rounds
 - Vibroknife: +7 to hit; 1d6+4; 5ft reach; Finesse, Light, Vibrocutter
 - Offhand pistol: +7 to hit; 1d4 damage (assuming normal offhand damage excludes ability modifier).
 
 ### Tier 1 Talent A
+
 When you hit with a Reaction attack, the target cannot take Reactions or Bonus Actions for the rest of its turn.
 
 ### How to play
+
 Use two ordinary pistol attacks and an offhand shot when your Bonus Action is free. Stay within 30ft to punish enemy attacks with Fastest Hand Alive. Quick Turnaround costs Energy but not your Reaction; generated attacks do not regenerate Energy.
 
 ### Class and subclass features (levels 1–5)
@@ -456,36 +478,38 @@ Use two ordinary pistol attacks and an offhand shot when your Bonus Action is fr
 
 **Fastest Hand Alive (L3).** When an enemy within 30ft makes an attack, you may use your Reaction and spend 20 Energy to make one attack with your main-hand weapon and one attack with your offhand weapon against that enemy.
 
-**Quick Turnaround (L3).** When an enemy misses you with an attack, you may spend 15 Energy to make one attack with your main-hand weapon against it. On a hit, gain +1 AC until the start of your next turn. This requires no Reaction and may be used alongside Fastest Hand Alive.
+**Quick Turnaround (L3).** When an enemy misses you with an attack, you may spend 15 Energy to make one attack with your main-hand weapon against it. On a hit, gain +1 AC until the start of your next turn. This bonus stacks with itself. This requires no Reaction and may be used alongside Fastest Hand Alive.
 
 ## Nessa Vale — Scoundrel
 *Smuggler / Level 5* — A dockside confidence artist who improvises distractions and close-range sabotage.
 
-**HP** 38 · **AC** 16 · **Initiative** +6 · **Movement** 30ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 38 · **AC** 16 · **Initiative** +6 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 10 (+0) | 18 (+4) | 14 (+2) | 12 (+1) | 13 (+1) | 15 (+2) |
-Starting array: 10, 16, 14, 12, 13, 15 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 
+Starting array: 10, 16, 14, 12, 13, 15 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 **Saving throws:** STR +0; DEX +7; CON +5; INT +1; WIS +1; CHA +2
 **Skills:** Deception +5; Sleight of Hand +7; Technology +4
 **Resources:** Energy 100/100; +10 at turn start and on ordinary hits
 **Ability resolution:** Use the relevant ability modifier + PB when proficient; DC = 8 + PB + relevant modifier.
-
 **Starting gear:** Vibroknife, Blaster Pistol, Blaster Pistol, Unarmored, Portable Holoprojector, Thief's Kit; Field Kit.
 **Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Vibroknife: +7 to hit; 1d6+4; 5ft reach; Finesse, Light, Vibrocutter
 - Blaster Pistol: +7 to hit; 1d4+4; 30/60 ft; Light, Stun Rounds
 - Offhand pistol if used: no Gunslinger proficiency bonus; check normal offhand rules.
 
 ### Tier 1 Talent B
+
 Targets damaged by your Presents lose 10ft of movement speed until the start of your next turn.
 
 ### How to play
-Use one melee attack to plant a Present and the second to deal weapon damage and trigger it. Ticklestick works against droids; Icecube controls movement. Let allies trigger a planted Present if needed. Keep some Energy for the next target.
+
+Use one melee attack to plant a Present on a hit and the second to deal damage and trigger it. Ticklestick works against droids; Icecube controls movement. Let allies trigger a planted Present if needed. Keep some Energy for the next target.
 
 ### Class and subclass features (levels 1–5)
 
@@ -495,7 +519,7 @@ Use one melee attack to plant a Present and the second to deal weapon damage and
 
 **Extra Attack (L5).** You can attack twice whenever you take the Attack action.
 
-**Present in Your Pocket (L3).** In place of one melee attack, plant a Present on the target. When the target next takes weapon damage, you may detonate the Present, causing its listed effect.
+**Present in Your Pocket (L3).** In place of one melee attack, pay the Present’s Energy cost and make a melee attack roll. On a hit, plant the Present for 10 minutes. You may plant any number on a creature. When the target takes damage from another source, all planted Presents detonate automatically with no additional action or cost. The GM adjudicates discovery and removal.
 
 ### Selected abilities and Gadgets (all available Presents)
 
@@ -506,7 +530,7 @@ Plant an incendiary bomb. Deals 2d6 damage and lights them on fire when detonate
 Plant an ion charge. Deals 2d6 damage and forces an Intelligence saving throw or weapons are Jammed for one turn. Vibroweapons deal half damage; droids take double damage.
 
 **Icecube** — Cost: 30 Energy
-Plant a cryobomb. Deals 2d6 damage and forces a Constitution saving throw or the target is Frozen in place (movement 0, all enemies gain Advantage on attacks against them).
+Plant a cryobomb. Deals 2d6 damage and forces a Constitution saving throw or the target is Frozen for one turn; all enemies gain Advantage on attacks against it for that duration.
 
 **Kick up the Ass** — Cost: 20 Energy
 Plant a concussion bomb. Deals 2d6 damage and propels them 5ft in a direction of your choosing.
@@ -523,29 +547,31 @@ Plant a repulsor bomb. Deals 1d6 damage and propels the target 10ft in the air. 
 ## Venn Oris — Operative
 *Agent / Level 5* — A slicer who specializes in extracting information without starting a firefight.
 
-**HP** 33 · **AC** 14 · **Initiative** +2 · **Movement** 30ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 33 · **AC** 14 · **Initiative** +2 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 10 (+0) | 15 (+2) | 13 (+1) | 18 (+4) | 12 (+1) | 14 (+2) |
-Starting array: 10, 15, 13, 16, 12, 14 (STR/DEX/CON/INT/WIS/CHA). ASI: INT +2.
 
+Starting array: 10, 15, 13, 16, 12, 14 (STR/DEX/CON/INT/WIS/CHA). ASI: INT +2.
 **Saving throws:** STR +0; DEX +5; CON +1; INT +7; WIS +1; CHA +2
 **Skills:** Technology +10 (Expertise); Stealth +5; Deception +5
 **Resources:** Gadget slots 10; inventory 10; restore uses on Long Rest
 **Ability resolution:** Gadget attack/DC: apply relevant ability + PB; Agent has no single Gadget ability specified in class data; use relevant ability.
-
 **Starting gear:** Blaster Pistol, Vibroknife, Fiber Armor, Mechanic's Kit; Field Kit.
 **Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Blaster Pistol: +5 to hit; 1d4+2; 30/60 ft; Light, Stun Rounds
 - Vibroknife: +5 to hit; 1d6+2; 5ft reach; Finesse, Light, Vibrocutter
 
 ### Tier 1 Talent A
+
 Whenever you complete a Short Rest, restore one expended use of one equipped Gadget that normally has multiple discrete uses. This cannot restore consumed Gadgets or increase a Gadget’s uses beyond its normal maximum.
 
 ### How to play
+
 Scout first, using cloak or voice mimicry to avoid combat. Sequence Arc Projector and Web Launcher to control enemies; after a Bonus Action Gadget, a different Bonus Action Gadget is free. Recover one eligible use on Short Rest.
 
 ### Class and subclass features (levels 1–5)
@@ -578,36 +604,38 @@ Perfectly mimic someone's voice after collecting a five-minute sample. Can only 
 Release microscopic adhesive particles that cling to a chosen target within 15ft and transmit a weak tracking signal for 1d4 hours.
 
 **Web Launcher** — Slots: 1; Uses: 1 use; Timing: Bonus Action
-Launch a web, entangling all targets in a 10ft radius. All targets may make a Strength saving throw to break free, or free an entangled ally with the Help action, but cannot move until free.
+Launch a web at a point within 30ft, entangling all targets in a 10ft radius. Entangled targets cannot move until free. As an Action, a target may make a Strength saving throw to break free, or an ally may use Help to free it.
 
 ## Kira Sol — Sniper
 *Agent / Level 5* — A patient observer who identifies targets and protects the team from a distance.
 
-**HP** 38 · **AC** 16 · **Initiative** +4 · **Movement** 30ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 38 · **AC** 16 · **Initiative** +4 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 10 (+0) | 18 (+4) | 14 (+2) | 15 (+2) | 13 (+1) | 12 (+1) |
-Starting array: 10, 16, 14, 15, 13, 12 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 
+Starting array: 10, 16, 14, 15, 13, 12 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 **Saving throws:** STR +0; DEX +7; CON +2; INT +5; WIS +1; CHA +1
 **Skills:** Perception +8 (Expertise); Stealth +7; Investigation +5
 **Resources:** Gadget slots 5; inventory 5; restore uses on Long Rest; GM loan optional: Blaster Rifle (6,000 cr; no purchase)
 **Ability resolution:** Gadget attack/DC: apply relevant ability + PB; Agent has no single Gadget ability specified in class data; use relevant ability.
-
 **Starting gear:** Blaster Pistol, Vibroknife, Fiber Armor, Disguise Kit; Field Kit.
 **Purchases:** Binoculars, Bacta Autoinjector (1,250 cr); **remaining credits:** 250.
 
 ### Weapon attacks
+
 - Blaster Pistol: +7 to hit; 1d4+4; 30/60 ft; Light, Stun Rounds
 - Vibroknife: +7 to hit; 1d6+4; 5ft reach; Finesse, Light, Vibrocutter
 - Blaster Rifle (GM loan): +7 to hit; 1d8+4; 150/600 ft; Stun Rounds
 - Steady Aim: +2 to next ranged attack; +3d8 damage on hit once/turn; speed 0; ignores Light Cover (talent).
 
 ### Tier 1 Talent B
+
 While Steady Aim is active, your attacks ignore Light Cover.
 
 ### How to play
+
 Scout and establish a firing position before using Steady Aim; it fixes movement at zero. Analyze a priority target with Targeting Visor. At level 5, Steady Aim adds 3d8 once per turn and talent ignores Light Cover. A loaned rifle is recommended for long-range missions.
 
 ### Class and subclass features (levels 1–5)
@@ -649,35 +677,39 @@ Launch a small spotter droid that can travel up to one mile from you (must remai
 ## Rusk Talo — Powertech
 *Bounty Hunter / Level 5* — A salvage hunter with a tiny scout droid named Pip.
 
-**HP** 38 · **AC** 15 · **Initiative** +4 · **Movement** 30ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 38 · **AC** 15 · **Initiative** +4 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 12 (+1) | 18 (+4) | 14 (+2) | 15 (+2) | 13 (+1) | 10 (+0) |
-Starting array: 12, 16, 14, 15, 13, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 
+Starting array: 12, 16, 14, 15, 13, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 **Saving throws:** STR +1; DEX +7; CON +2; INT +5; WIS +1; CHA +0
 **Skills:** Technology +5; Investigation +5; Survival +4
-**Resources:** Personal slots 5; droid slots 5; inventory 10; uses Long Rest
+**Resources:** Personal slots 5; personal inventory 10; droid slots 5; separate droid inventory 5; uses Long Rest
 **Ability resolution:** Gadget attack/DC: apply relevant ability + PB; BH uses DEX: +7 / DC 15 where applicable.
-
 **Starting gear:** Blaster Rifle, Blaster Pistol, Mesh Armor, Binders, Binoculars; Field Kit.
 **Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Blaster Rifle: +7 to hit; 1d8+4; 150/600 ft; Stun Rounds
 - Blaster Pistol: +7 to hit; 1d4+4; 30/60 ft; Light, Stun Rounds
 
 ### Gadgeteer
+
 Gain +2 to attack and damage rolls made with Gadgets.
 
 ### Tier 1 Talent A
+
 Your Companion Droid gains +2 AC.
 
 ### How to play
+
 Use the light droid to scout ahead and activate surveillance gadgets. Command as a Bonus Action; choose either your own or its Gadget as part of the command. Keep the droid out of direct fire and use rifle attacks for sustained offense.
 
 ### Additional selections / companion
+
 Light Chassis "Pip"; STR 8 DEX 18 CON 10 INT 16 WIS 12 CHA 10 (ASI +2 DEX); Tiny; fly 30ft / ground 15ft; AC 16 (12 +2 plating +2 talent); HP 22 (example d6 progression; companion HP convention needs GM confirmation); 5 slots: Enhanced Sensor Suite (2), Holo-Decoy (1), armor plating (2). Choose Perception and Investigation; chassis proficiency Stealth. No Expertise or Invisibility at level 5. No weapon.
 
 ### Class and subclass features (levels 1–5)
@@ -686,7 +718,7 @@ Light Chassis "Pip"; STR 8 DEX 18 CON 10 INT 16 WIS 12 CHA 10 (ASI +2 DEX); Tiny
 
 **Extra Attack (L5).** You can attack twice whenever you take the Attack action.
 
-**Companion Droid (L3).** Double your Gadget Inventory. Gain a Companion Droid that you may command as a Bonus Action. When you command it, either you or the droid may activate one equipped Gadget as part of that Bonus Action. Your Companion Droid gains 1 Gadget Slot per Bounty Hunter level. It may carry a weapon for 3 Gadget Slots; only a Heavy Chassis may carry weapons with High Recoil. It may spend up to 3 Gadget Slots on armor plating, gaining +1 AC per slot. Choose two skill proficiencies for it. Whenever you gain an Ability Score Improvement, your Companion Droid gains one as well. Choose its chassis below.
+**Companion Droid (L3).** Double your Gadget Inventory. Gain a Companion Droid that you may command as a Bonus Action. When you command it, either you or the droid may activate one equipped Gadget as part of that Bonus Action. Your Companion Droid gains 1 Gadget Slot per Bounty Hunter level. It may carry a weapon for 3 Gadget Slots; only a Heavy Chassis may carry weapons with High Recoil. It may spend up to 3 Gadget Slots on armor plating, gaining +1 AC per slot. Choose two skill proficiencies for it. Whenever you gain an Ability Score Improvement, your Companion Droid gains one as well. Choose its chassis below. The Droid acts on your turn only when commanded, with its movement and either one Action or one Bonus Action total (the Gadget activation above counts toward this allowance if performed by the Droid). Its HP scales with its chassis HP die and Constitution modifier per level; it is proficient in its actions, using your Proficiency Bonus. Its Gadget Inventory equals its separate Gadget Slot allocation, independent of yours. A supplied Long Rest restores its HP; a destroyed Droid takes one week to repair.
 
 ### Selected abilities and Gadgets
 
@@ -694,7 +726,7 @@ Light Chassis "Pip"; STR 8 DEX 18 CON 10 INT 16 WIS 12 CHA 10 (ASI +2 DEX); Tiny
 Launch a micro-missile up to 60ft, dealing 2d6 damage in a 10ft radius. Targets may make a Dexterity saving throw for half damage.
 
 **Web Launcher** — Slots: 1; Uses: 1 use; Timing: Bonus Action
-Launch a web, entangling all targets in a 10ft radius. All targets may make a Strength saving throw to break free, or free an entangled ally with the Help action, but cannot move until free.
+Launch a web at a point within 30ft, entangling all targets in a 10ft radius. Entangled targets cannot move until free. As an Action, a target may make a Strength saving throw to break free, or an ally may use Help to free it.
 
 **Jetpack** — Slots: 2; Uses: 3 uses; Timing: Bonus Action
 Gain 45ft of flying speed for 1 round.
@@ -711,39 +743,44 @@ Create a holographic clone of a person capable of limited action and noise gener
 ## Dara Korr — Mercenary
 *Bounty Hunter / Level 5* — A mobile hunter who specializes in capturing targets at close range.
 
-**HP** 38 · **AC** 15 · **Initiative** +4 · **Movement** 30ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 38 · **AC** 15 · **Initiative** +4 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 12 (+1) | 18 (+4) | 14 (+2) | 13 (+1) | 15 (+2) | 10 (+0) |
-Starting array: 12, 16, 14, 13, 15, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 
+Starting array: 12, 16, 14, 13, 15, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 **Saving throws:** STR +1; DEX +7; CON +2; INT +4; WIS +2; CHA +0
 **Skills:** Athletics +4; Survival +5; Piloting +7
 **Resources:** Gadget slots 5; inventory 5; Heat 0/100; Emergency Vent 2/Long Rest
 **Ability resolution:** Gadget attack/DC: apply relevant ability + PB; BH uses DEX: +7 / DC 15 where applicable.
-
 **Starting gear:** Shard Cannon, Blaster Pistol, Mesh Armor, Binders, Binoculars; Field Kit.
 **Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Shard Cannon: +7 to hit; 1d10+4; 20/50 ft; 
 - Blaster Pistol: +7 to hit; 1d4+4; 30/60 ft; Light, Stun Rounds
 
 ### Close Quarters Shooter
+
 You do not suffer Disadvantage on ranged attacks while within 5ft of a hostile creature. Ignore Light Cover and Heavy Cover within 15ft.
 
 ### Tier 1 Talent A
+
 Gain one additional use of Emergency Vent per Long Rest.
 
 ### How to play
+
 Use two attacks, swapping one for Ionic Tether or Rocket Punch. Build Heat deliberately, use normal weapon attacks to let Heat vent, and use Emergency Vent before overheating. Keep allies clear of the 10ft vent blast.
 
 ### Additional selections / companion
+
 Arsenal: Ionic Tether (15 Heat), Rocket Punch (15 Heat).
 
 ### Heat
-At the start of each of your turns, vent 5 Heat. Maximum Heat is 100. Take 1d8 self-damage at the start of each of your turns while above 80 Heat, or 2d8 while above 90 Heat. At 100 Heat, your abilities are disabled until your Heat is reduced to 50 or lower.
+
+Maximum Heat is 100. At the start of each of your turns, take 1d8 self-damage while above 80 Heat, or 2d8 while above 90 Heat, then vent 5 Heat. At 100 Heat, your abilities are disabled until Heat is reduced to 50 or lower, except Emergency Vent. Determine Arsenal Ability benefits before activation; generate Heat after it resolves.
 
 ### Class and subclass features (levels 1–5)
 
@@ -751,7 +788,7 @@ At the start of each of your turns, vent 5 Heat. Maximum Heat is 100. Take 1d8 s
 
 **Extra Attack (L5).** You can attack twice whenever you take the Attack action.
 
-**Emergency Vent (L3).** As an Action, once per Long Rest, vent 50 Heat and deal 2d6 damage to every creature within 10ft.
+**Emergency Vent (L3).** As an Action, once per Long Rest, even while Overheated, vent 50 Heat and deal 2d6 damage to every creature within 10ft.
 
 **Mercenary Arsenal (L3).** Gain access to two of the following Heat-based abilities. These may be used as an Attack.
 
@@ -764,10 +801,10 @@ Gain 45ft of flying speed for 1 round.
 Launch a micro-missile up to 60ft, dealing 2d6 damage in a 10ft radius. Targets may make a Dexterity saving throw for half damage.
 
 **Web Launcher** — Slots: 1; Uses: 1 use; Timing: Bonus Action
-Launch a web, entangling all targets in a 10ft radius. All targets may make a Strength saving throw to break free, or free an entangled ally with the Help action, but cannot move until free.
+Launch a web at a point within 30ft, entangling all targets in a 10ft radius. Entangled targets cannot move until free. As an Action, a target may make a Strength saving throw to break free, or an ally may use Help to free it.
 
-**Grappling Hook** — Slots: 1; Uses: 5 uses/day; Timing: Bonus Action
-Pull a Large or smaller creature up to 15 feet toward you, or launch a grappling hook up to 30ft to create a rope for climbing. A creature larger than you has Advantage on the Strength saving throw.
+**Grappling Hook** — Slots: 1; Uses: 5 uses per Long Rest; Timing: Bonus Action
+Choose a Large or smaller creature within 15ft. It makes a Strength saving throw; on failure, pull it adjacent to you. A creature larger than you has Advantage on this save. Alternatively, launch the hook up to 30ft to create a rope for climbing.
 
 **Ionic Tether** — Heat: 15
 Make a proficient Dexterity-based ranged attack roll against a target within 30ft. On a hit, deal 1d8 damage and reduce their movement by 15ft until the start of your next turn.
@@ -782,34 +819,38 @@ Launch yourself at an enemy within 30ft. Make a contested Dexterity check agains
 ## Varek Sorn — Marauder
 *Sith Warrior / Level 5* — A former Sith enforcer seeking a new cause, or pursuing a private vendetta.
 
-**HP** 44 · **AC** 15 · **Initiative** +1 · **Movement** 30ft · **Hit Dice** 5d10 · **PB** +3
+**HP** 44 · **AC** 15 · **Initiative** +1 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 18 (+4) | 12 (+1) | 15 (+2) | 10 (+0) | 13 (+1) | 14 (+2) |
-Starting array: 16, 12, 15, 10, 13, 14 (STR/DEX/CON/INT/WIS/CHA). ASI: STR +2.
 
+Starting array: 16, 12, 15, 10, 13, 14 (STR/DEX/CON/INT/WIS/CHA). ASI: STR +2.
 **Saving throws:** STR +7; DEX +1; CON +5; INT +0; WIS +1; CHA +2
 **Skills:** Athletics +7; Intimidation +5
 **Resources:** FP 5/5; Rage 0/120; Channel Hatred 2/Long Rest
 **Ability resolution:** Force attack +7; DC 15 (STR)
-
 **Starting gear:** Crossguard Saber, Plastoid Armor (armor imposes Stealth Disadvantage); Field Kit.
 **Purchases:** Bacta Autoinjector, Bacta Patch (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Crossguard Saber: +7 to hit; 1d12+4; 5ft reach; Melting, Luminous, Heavy, Two-Handed; Saber Throw uses the normal weapon attack
 
 ### Shii-Cho
+
 The first Lightsaber attack you make against each creature on your turn gains +1 to its attack and damage rolls.
 
 ### Tier 1 Talent B
+
 While Channeling Hatred, Rage abilities cost 10 less Rage.
 
 ### How to play
+
 Use Channel Hatred in decisive fights: gain 40 Rage and one additional attack once per turn, with expanded crit range. Use Predation or Bloodthirst on a crit or kill; the talent reduces Rage costs by 10 while channeling. No general Extra Attack at this level.
 
 ### Additional selections / companion
+
 Hatred abilities: Predation and Bloodthirst (40 Rage each before talent).
 
 ### Class and subclass features (levels 1–5)
@@ -818,14 +859,14 @@ Hatred abilities: Predation and Bloodthirst (40 Rage each before talent).
 
 **Contemptuous Reflection (L2).** After hitting with a Lightsaber attack, until the start of your next turn you may use your Reaction when targeted by a blaster attack. Make a Dexterity saving throw against the attack roll. On a success, deflect the attack and take no damage.
 
-**Channel Hatred (L3).** When you activate Channel Hatred, immediately gain 40 Rage, up to your maximum Rage. While Channeling Hatred, once per turn when you make an attack, make one additional attack. Increase your Critical Hit range by 1. While Channeling Hatred, Brutal Execution, Frenzied Strike, Bloodthirst, and Predation require no Action. You may activate only one of these four abilities per turn.
+**Channel Hatred (L3).** When you activate Channel Hatred, immediately gain 40 Rage, up to your maximum Rage. While Channeling Hatred, once per turn when you make an attack, make one additional attack. Increase your Critical Hit range by 1. Brutal Execution, Frenzied Strike, Bloodthirst, and Predation share a limit of one activation per turn.
 
 **Hatred Abilities (L3).** Select two Channel Hatred abilities.
 
 ### Selected abilities and Gadgets
 
 **Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self
-Gain an additional 30ft of jump distance.
+Jump up to 20ft as a Bonus Action without spending normal movement.
 
 **Saber Throw** — Cost: 1 Force Point; Timing: Attack; Range: 30ft
 Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.
@@ -837,45 +878,49 @@ Mark a creature within 60ft for one minute. The first time each turn you damage 
 Make an attack against a target within 60ft with lightning, dealing 3d10 lightning damage. The target may make a Dexterity saving throw; on a failed saving throw they cannot take Reactions until the start of their next turn.
 
 **Energy Absorption** — Cost: 1 Force Point; Timing: Reaction; Range: Self
-When you would take energy, lightning, or blaster damage, make a Wisdom saving throw against DC 10 or half the incoming damage, whichever is higher. On success, take no damage. On failure, take half damage.
+When you would take damage, use your Reaction to gain Resistance 5 against that damage instance.
 
 **Predation** — Rage: 40; Timing: Free Action
-When you land a Critical Hit or reduce a creature to 0 HP, your attacks deal an additional 1d8 damage for two turns. While Channeling Hatred, this requires no Action and shares a limit of one activation per turn with the other three triggered Hatred Abilities.
+When you land a Critical Hit or reduce a creature to 0 HP, your attacks deal an additional 1d8 damage for two turns. Reapplication refreshes duration without stacking. This shares a limit of one activation per turn with the other three triggered Hatred Abilities.
 
 **Bloodthirst** — Rage: 40; Timing: Free Action
-When you land a Critical Hit or reduce a creature to 0 HP, regain HP equal to half the damage rolled. While Channeling Hatred, this requires no Action and shares a limit of one activation per turn with the other three triggered Hatred Abilities.
+When you land a Critical Hit or reduce a creature to 0 HP, regain HP equal to half the damage rolled. This shares a limit of one activation per turn with the other three triggered Hatred Abilities.
 
 ## Keth Malor — Juggernaut
 *Sith Warrior / Level 5* — An imposing former bodyguard who takes dangerous jobs to protect a chosen few.
 
-**HP** 44 · **AC** 16 · **Initiative** +1 · **Movement** 30ft · **Hit Dice** 5d10 · **PB** +3
+**HP** 44 · **AC** 16 · **Initiative** +1 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 18 (+4) | 12 (+1) | 15 (+2) | 10 (+0) | 13 (+1) | 14 (+2) |
-Starting array: 16, 12, 15, 10, 13, 14 (STR/DEX/CON/INT/WIS/CHA). ASI: STR +2.
 
+Starting array: 16, 12, 15, 10, 13, 14 (STR/DEX/CON/INT/WIS/CHA). ASI: STR +2.
 **Saving throws:** STR +7; DEX +1; CON +5; INT +0; WIS +1; CHA +2
 **Skills:** Athletics +7; Intimidation +5
 **Resources:** FP 5/5; Rage 0/120; Channel Hatred 2/Long Rest; Soresu AC 17 after moving <=10ft on turn
 **Ability resolution:** Force attack +7; DC 15 (STR)
-
 **Starting gear:** Crossguard Saber, Plastoid Armor (armor imposes Stealth Disadvantage); Field Kit.
 **Purchases:** Bacta Autoinjector, Bacta Patch (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Crossguard Saber: +7 to hit; 1d12+4; 5ft reach; Melting, Luminous, Heavy, Two-Handed; Saber Throw uses the normal weapon attack
 
 ### Soresu
+
 While wielding a Lightsaber, gain +1 AC. If you move no more than 10ft during your turn, gain an additional +1 AC until the start of your next turn.
 
 ### Tier 1 Talent A
+
 Reduce the first instance of damage you take each turn by 1d6.
 
 ### How to play
-Channel Hatred for resistance to all damage, then hold a critical route. Use Master of Terror in response to damage or Pain upon Pain when the damage threshold is met. Use Soresu and talent damage reduction to survive, rather than chase damage.
+
+Channel Hatred for Resistance 6, then hold a critical route. Use Master of Terror in response to damage or Pain upon Pain when the damage threshold is met. Use Soresu and talent damage reduction to survive, rather than chase damage.
 
 ### Additional selections / companion
+
 Hatred abilities: Pain upon Pain and Master of Terror (40 Rage each).
 
 ### Class and subclass features (levels 1–5)
@@ -884,28 +929,28 @@ Hatred abilities: Pain upon Pain and Master of Terror (40 Rage each).
 
 **Contemptuous Reflection (L2).** After hitting with a Lightsaber attack, until the start of your next turn you may use your Reaction when targeted by a blaster attack. Make a Dexterity saving throw against the attack roll. On a success, deflect the attack and take no damage.
 
-**Channel Hatred (L3).** While Channeling Hatred, gain Resistance to all damage.
+**Channel Hatred (L3).** While Channeling Hatred, gain Resistance 6.
 
 **Hatred Abilities (L3).** Select two Channel Hatred abilities.
 
 ### Selected abilities and Gadgets
 
 **Force Leap** — Cost: 1 Force Point; Timing: Bonus Action; Range: Self
-Gain an additional 30ft of jump distance.
+Jump up to 20ft as a Bonus Action without spending normal movement.
 
 **Saber Throw** — Cost: 1 Force Point; Timing: Attack; Range: 30ft
 Make a normal Lightsaber attack against a target within 30ft. If the attack misses, you may redirect the Lightsaber to a second target within range and make another attack. Afterward, the Lightsaber returns to your hand. These count as Lightsaber attacks for all rules and resource effects. A Versatile Lightsaber uses its one-handed damage die for these attacks.
 
 **Force Choke** — Cost: 4 Force Points; Timing: Action; Range: 30ft
-Choose a creature within 30ft. It makes a Constitution saving throw. On a failure, it becomes Restrained for up to one minute, takes 3d8 force damage at the start of each of its turns, and cannot speak. As a Bonus Action, you may deal an additional 1d8 force damage to it. At the start of each of its turns, it repeats the saving throw, ending the effect on a success.
+Choose a creature within 30ft. It makes a Constitution saving throw. On a failure, it becomes Restrained for up to one minute, takes 3d8 force damage at the start of each of its turns, and cannot speak. As a Bonus Action, you may deal an additional 1d8 force damage to it. At the start of each of its turns, it repeats the saving throw before taking recurring damage, ending the effect without that damage on a success.
 
 **Dread Mark** — Cost: 2 Force Points; Timing: Bonus Action; Range: 60ft
 Mark a creature within 60ft for one minute. The first time each turn you damage it, deal an additional 1d6 damage. Once during the duration, you may impose Disadvantage on any one saving throw the target makes. If the target dies while marked, all enemies within 10ft must make a Wisdom saving throw; on a failure, they become Frightened until the start of your next turn.
 
 **Energy Absorption** — Cost: 1 Force Point; Timing: Reaction; Range: Self
-When you would take energy, lightning, or blaster damage, make a Wisdom saving throw against DC 10 or half the incoming damage, whichever is higher. On success, take no damage. On failure, take half damage.
+When you would take damage, use your Reaction to gain Resistance 5 against that damage instance.
 
-**Pain upon Pain** — Rage: 40; Timing: Bonus Action
+**Pain upon Pain** — Rage: 40; Timing: Free Action
 Once per round, after taking damage equal to more than 1/10th of your maximum HP during that round, deal 1d8 damage to all enemies within 10ft of you.
 
 **Master of Terror** — Rage: 40; Timing: Reaction
@@ -914,43 +959,47 @@ When you take damage, force up to three enemies within 10ft to make a Wisdom sav
 ## Ilyra Nox — Alchemist
 *Sith Inquisitor / Level 5* — A renegade researcher whose unsettling creation is both a companion and a liability.
 
-**HP** 33 · **AC** 13 · **Initiative** +2 · **Movement** 30ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 33 · **AC** 13 · **Initiative** +2 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 10 (+0) | 14 (+2) | 13 (+1) | 15 (+2) | 12 (+1) | 18 (+4) |
-Starting array: 10, 14, 13, 15, 12, 16 (STR/DEX/CON/INT/WIS/CHA). ASI: CHA +2.
 
+Starting array: 10, 14, 13, 15, 12, 16 (STR/DEX/CON/INT/WIS/CHA). ASI: CHA +2.
 **Saving throws:** STR +3; DEX +5; CON +1; INT +2; WIS +1; CHA +4
 **Skills:** Lore +5; Deception +7
 **Resources:** FP 10/10; Recklessness 0 stacks; Passion 0 stacks
 **Ability resolution:** Force attack +7; DC 15 (CHA)
-
 **Starting gear:** Lightsaber, Combat Suit, Disguise Kit (armor imposes Stealth Disadvantage); Field Kit.
 **Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Lightsaber: +5 to hit; 1d8+2 / 1d10+2 (2H); 5ft reach; Versatile, Melting, Finesse, Luminous
 
 ### Niman
+
 After using a Force Ability that expends at least one Force Point, gain +2 to your next Lightsaber attack roll. After hitting with a Lightsaber attack, increase the range of your next Force Ability by 10ft. Each benefit expires at the end of your next turn and does not stack with itself.
 
 ### Tier 1 Talent A
+
 Immediately gain one personal Mutagenic Ability. Whenever your Alchemical Horror gains selections from Mutagenic Evolution, gain half as many selections, rounded down, to apply to yourself. The normal personal mutation restrictions apply.
 
 ### How to play
+
 Command the Horror as a Bonus Action to engage or grapple enemies. Use personal Acid Spines for ranged offense and Warp Flesh to disrupt threats. Recklessness affects personal mutation attack rolls but not the Horror. Avoid exposing yourself while sacrificing AC.
 
 ### Additional selections / companion
+
 Horror "Mote": HP 33 (5d12, rounded expected total; GM may roll), AC 12, STR 16 DEX 14 CON 16 INT 8 WIS 6 CHA 10. Horror mutations: Rending Claws, Grasping Tendrils. Personal mutation (Talent): Acid Spines. Horror movement and attack modifier not specified in its base-stat feature; resolve with GM.
 
 ### Class and subclass features (levels 1–5)
 
-**Recklessness (L2).** Sacrifice 2 AC until the end of your next turn. Gain +2 to Force Ability attack rolls and +1 to Force Ability save DCs. If you use Recklessness again on the following turn, increase both the penalty and bonuses by the same amounts, stacking with each consecutive use.
+**Recklessness (L2).** As a Free Action once per turn, sacrifice 2 AC until the end of your next turn. Gain +2 to Force Ability attack rolls and +1 to Force Ability save DCs. If you use Recklessness again on the following turn, increase both the penalty and bonuses by the same amounts, stacking with each consecutive use.
 
 **Peace is a Lie, There is only Passion (L5).** The first time each turn you deal Force Ability damage, gain +1 to Force Ability attack rolls and save DCs until the end of your next turn. This bonus stacks up to +2.
 
-**Alchemical Horror (L3).** Using the dark side of the Force, create an Alchemical Horror completely under your control that may be commanded as a Bonus Action. It has the following base stats: HP 1d12 per level, AC 12, STR 16, DEX 14, CON 16, WIS 6, INT 8, CHA 10. Upon creation, choose two Mutagenic Abilities from the pool below. If a Talent grants you personal Mutagenic Abilities, you may choose a Mutagenic Overload instead of a new ability if you already possess its underlying personal ability. You cannot select Weirdling for yourself. Recklessness also applies to attack rolls made with your personal Mutagenic Abilities.
+**Alchemical Horror (L3).** Using the dark side of the Force, create an Alchemical Horror completely under your control that may be commanded as a Bonus Action. It has the following base stats: HP 1d12 + Constitution modifier per level, movement 30ft, AC 12, STR 16, DEX 14, CON 16, WIS 6, INT 8, CHA 10. The Horror acts on your turn only when commanded, with movement and either one Action or one Bonus Action. It is proficient in its actions, using your Proficiency Bonus. A Long Rest with full recovery restores its HP. If destroyed, it takes one week to regenerate. Upon creation, choose two Mutagenic Abilities from the pool below. If a Talent grants you personal Mutagenic Abilities, you may choose a Mutagenic Overload instead of a new ability if you already possess its underlying personal ability. You cannot select Weirdling for yourself. Recklessness also applies to attack rolls made with your personal Mutagenic Abilities.
 
 ### Selected abilities and Gadgets
 
@@ -981,44 +1030,47 @@ Grow acidic spines capable of being launched through armor. Gain a 1d8 60ft rang
 ## Sorin Vey — Sorcerer
 *Sith Inquisitor / Level 5* — A dangerous Force adept who alternates restraint with overwhelming bursts of power.
 
-**HP** 33 · **AC** 13 · **Initiative** +2 · **Movement** 30ft · **Hit Dice** 5d8 · **PB** +3
+**HP** 33 · **AC** 13 · **Initiative** +2 · **Movement** 30ft · **PB** +3
 
 | STR | DEX | CON | INT | WIS | CHA |
 |---:|---:|---:|---:|---:|---:|
 | 10 (+0) | 14 (+2) | 13 (+1) | 12 (+1) | 15 (+2) | 18 (+4) |
-Starting array: 10, 14, 13, 12, 15, 16 (STR/DEX/CON/INT/WIS/CHA). ASI: CHA +2.
 
+Starting array: 10, 14, 13, 12, 15, 16 (STR/DEX/CON/INT/WIS/CHA). ASI: CHA +2.
 **Saving throws:** STR +3; DEX +5; CON +1; INT +1; WIS +2; CHA +4
 **Skills:** Intimidation +7; Lore +4
 **Resources:** FP 10/10; Recklessness 0 stacks; Passion 0 stacks
 **Ability resolution:** Force attack +7; DC 15 (CHA)
-
 **Starting gear:** Lightsaber, Combat Suit, Portable Holoprojector (armor imposes Stealth Disadvantage); Field Kit.
 **Purchases:** Bacta Autoinjector, Smoke Grenade (1,000 cr); **remaining credits:** 500.
 
 ### Weapon attacks
+
 - Lightsaber: +5 to hit; 1d8+2 / 1d10+2 (2H); 5ft reach; Versatile, Melting, Finesse, Luminous
 
 ### Niman
+
 After using a Force Ability that expends at least one Force Point, gain +2 to your next Lightsaber attack roll. After hitting with a Lightsaber attack, increase the range of your next Force Ability by 10ft. Each benefit expires at the end of your next turn and does not stack with itself.
 
 ### Tier 1 Talent A
+
 Increase the damage granted by each Force Point spent on Power Overcharge by 1.
 
 ### How to play
+
 Use Recklessness only when you can survive retaliation. Force Lightning gains +2 damage; Power Overcharge adds 1d10+1 per extra FP with talent, up to 3 extra FP. Build Passion bonuses through damaging Force Abilities; use a normal saber strike when conserving FP.
 
 ### Class and subclass features (levels 1–5)
 
-**Recklessness (L2).** Sacrifice 2 AC until the end of your next turn. Gain +2 to Force Ability attack rolls and +1 to Force Ability save DCs. If you use Recklessness again on the following turn, increase both the penalty and bonuses by the same amounts, stacking with each consecutive use.
+**Recklessness (L2).** As a Free Action once per turn, sacrifice 2 AC until the end of your next turn. Gain +2 to Force Ability attack rolls and +1 to Force Ability save DCs. If you use Recklessness again on the following turn, increase both the penalty and bonuses by the same amounts, stacking with each consecutive use.
 
 **Peace is a Lie, There is only Passion (L5).** The first time each turn you deal Force Ability damage, gain +1 to Force Ability attack rolls and save DCs until the end of your next turn. This bonus stacks up to +2.
 
-**Ionizing Potential (L3).** Force Lightning gains an additional +2 damage. Critical Hits cause Force Lightning to bounce to another target within 60ft of the original target, making a new attack roll against them. Bounces do not apply Power Overcharge. This chain may continue indefinitely.
+**Ionizing Potential (L3).** Force Lightning gains an additional +2 damage. Critical Hits cause Force Lightning to bounce to another target within 60ft of the original target, making a new attack roll against them. Bounces do not apply Power Overcharge. This chain may continue indefinitely; only bounce to a previously affected target if no other suitable previously unaffected target is in range.
 
 **Unlimited Power (L3).** While Recklessness is active, increase the Critical Hit range of all Force Abilities by 1 (e.g. crits on 19–20 instead of 20).
 
-**Power Overcharge (L3).** When using a damaging Force Ability, you may spend additional Force Points up to your Proficiency Bonus. For each additional Force Point spent beyond the base cost, deal an additional 1d10 damage to one affected creature. These additional dice are part of the ability's damage roll.
+**Power Overcharge (L3).** When using a damaging Force Ability, you may spend additional Force Points up to your Proficiency Bonus. For each additional Force Point spent beyond the base cost, deal an additional 1d10 damage to one affected creature. These additional dice apply once, to the first damage instance against one affected creature, and are part of the ability’s damage roll. They do not repeat on later ticks, attacks, or targets.
 
 ### Selected abilities and Gadgets
 
@@ -1036,7 +1088,3 @@ Mark a creature within 60ft for one minute. The first time each turn you damage 
 
 **Force Torment** — Cost: 2 Force Points; Timing: Reaction; Range: 30ft
 Choose a target within 30ft that is using an ability or Gadget. It makes a Wisdom saving throw. On a failure, it takes 2d6 damage.
-
-## Validation notes
-All sixteen subclass IDs are present once. Starting ability arrays, one +2 ASI, skill counts and class eligibility, Force Ability count/alignment, active Gadget slot totals, selected talent options, and purchase costs were checked against the prepared data. These are example builds, not optimized builds or playtested character sheets. Companion conventions noted above are not validated rules.
-Character creation reference: https://raw.githubusercontent.com/blades-and-blasters/blades-and-blasters.github.io/main/client/src/pages/CharacterCreationPage.tsx

@@ -18,7 +18,7 @@ export const gadgets: Gadget[] = [
     slots: 1,
     uses: "2 uses",
     description:
-      "create a 10ft diameter patch of fire on the ground (lasts 2 turns), or a 20x5ft wall within 60ft of you. Any enemy who starts their turn in this fire or passes through it takes 3d6 damage",
+      "Create a 10ft diameter patch of fire on the ground or a 20x5ft wall within 60ft of you, lasting five turns. An enemy starting its turn in the fire or passing through it takes 3d6 damage, at most once per turn.",
     tags: ["Damage", "Area"],
     actionType: "Action",
   },
@@ -82,9 +82,9 @@ export const gadgets: Gadget[] = [
     id: "grappling-hook",
     name: "Grappling Hook",
     slots: 1,
-    uses: "5 uses/day",
+    uses: "5 uses per Long Rest",
     description:
-      "Pull a Large or smaller creature up to 15 feet toward you, or launch a grappling hook up to 30ft to create a rope for climbing. A creature larger than you has Advantage on the Strength saving throw.",
+      "Choose a Large or smaller creature within 15ft. It makes a Strength saving throw; on failure, pull it adjacent to you. A creature larger than you has Advantage on this save. Alternatively, launch the hook up to 30ft to create a rope for climbing.",
     tags: ["Movement", "Utility"],
     actionType: "Bonus Action",
   },
@@ -104,7 +104,7 @@ export const gadgets: Gadget[] = [
     slots: 1,
     uses: "1 use",
     description:
-      "Launch a web, entangling all targets in a 10ft radius. All targets may make a Strength saving throw to break free, or free an entangled ally with the Help action, but cannot move until free.",
+      "Launch a web at a point within 30ft, entangling all targets in a 10ft radius. Entangled targets cannot move until free. As an Action, a target may make a Strength saving throw to break free, or an ally may use Help to free it.",
     tags: ["Control", "Area"],
     actionType: "Bonus Action",
   },
@@ -133,7 +133,7 @@ export const gadgets: Gadget[] = [
     slots: 3,
     uses: "1 use",
     description:
-      "Throw a beacon up to 30ft. In a 15ft radius, deal 3d6 damage to all Droids unless they pass a Constitution saving throw. Destroy all non-hardened electronics in the area.",
+      "Throw a beacon up to 30ft. In a 15ft radius, deal 3d6 damage to all Droids unless they pass a Constitution saving throw. Destroy all non-hardened electronics in the area. The GM determines which electronics are hardened and how unattended objects are affected.",
     tags: ["Damage", "Anti-Droid", "Area"],
     actionType: "Bonus Action",
   },
@@ -143,7 +143,7 @@ export const gadgets: Gadget[] = [
     slots: 2,
     uses: "2 uses",
     description:
-      "Create a 10x10ft cloud of multispectral smoke that cannot be seen through except by an Enhanced Sensor Suite that lasts for 6 turns.",
+      "Create a 10x10ft cloud of multispectral smoke lasting six turns. Only an Enhanced Sensor Suite can see through it.",
     tags: ["Utility", "Concealment"],
     actionType: "Bonus Action",
   },
@@ -251,7 +251,7 @@ export const gadgets: Gadget[] = [
     slots: 2,
     uses: "1 use",
     description:
-      "Throw a capsule 45ft, where it explodes into a 10ft radius cloud of freezing carbonite gas. Enemies take 1d8 damage and must pass a Strength saving throw or be frozen solid for two turns. Breaking the ice with kinetic damage deals an additional 1d8 damage.",
+      "Throw a capsule 45ft, where it explodes into a 10ft radius cloud of freezing carbonite gas. Enemies take 1d8 damage and must pass a Strength saving throw or be Frozen for two turns. Breaking the ice with kinetic damage deals an additional 1d8 damage.",
     tags: ["Damage", "Control", "Area"],
     actionType: "Action",
   },

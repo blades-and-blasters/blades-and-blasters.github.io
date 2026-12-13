@@ -23,7 +23,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "1 Force Point",
     actionType: "Action",
     range: "Touch/Close",
-    description: "The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it.",
+    description: "The target makes a Wisdom saving throw. On a success, it becomes aware of your attempt. On a failure, you gain Advantage on Charisma checks against it for one minute.",
     tags: ["Mental", "Social"],
   },
   {
@@ -43,7 +43,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "1 Force Point",
     actionType: "Bonus Action",
     range: "Self",
-    description: "Gain an additional 30ft of jump distance.",
+    description: "Jump up to 20ft as a Bonus Action without spending normal movement.",
     tags: ["Movement", "Utility", "Universal"],
   },
   {
@@ -82,8 +82,8 @@ export const forceAbilities: ForceAbility[] = [
     alignment: "light",
     cost: "4 Force Points",
     actionType: "Action",
-    range: "Close",
-    description: "Choose a creature and Concentrate until the start of your next turn. If you maintain Concentration, the target makes a Strength saving throw. On a failure, it takes 8d6 damage; on a success, it takes half damage.",
+    range: "30ft",
+    description: "Choose a creature within 30ft and Concentrate until the start of your next turn. If you maintain Concentration, the target makes a Strength saving throw. On a failure, it takes 8d6 damage; on a success, it takes half damage.",
     tags: ["Telekinesis", "Damage", "Concentration"],
   },
   {
@@ -209,7 +209,7 @@ export const forceAbilities: ForceAbility[] = [
     actionType: "Reaction",
     range: "Self",
     description:
-      "When you would take energy, lightning, or blaster damage, make a Wisdom saving throw against DC 10 or half the incoming damage, whichever is higher. On success, take no damage. On failure, take half damage.",
+      "When you would take damage, use your Reaction to gain Resistance 5 against that damage instance.",
     tags: ["Defense", "Reaction", "Universal"],
   },
   {
@@ -219,7 +219,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "3 Force Points",
     actionType: "Action",
     range: "Self",
-    description: "Divine a path forward. Make a Wisdom check; on a success, learn the path toward your objective. When used for astrogation, you may identify and plot new hyperspace routes.",
+    description: "Divine a path forward. Make a Wisdom check (DC determined by the GM); on a success, learn the path toward your objective. When used for astrogation, you may identify and plot new hyperspace routes.",
     tags: ["Divination", "Utility", "Universal"],
   },
   // ── Dark Side ──────────────────────────────────────────────────────────────
@@ -242,7 +242,7 @@ export const forceAbilities: ForceAbility[] = [
     actionType: "Action",
     range: "30ft",
     description:
-      "Attempt to control a creature within 30ft. The target must make a Wisdom saving throw or become controlled for up to one minute. The target may repeat the saving throw at the end of each of its turns. If they critically fail their saving throw, the target does not receive another saving throw until it takes damage.",
+      "Attempt to control an NPC within 30ft. The target must make a Wisdom saving throw or you control its actions and movement for up to one minute. The target may repeat the saving throw at the end of each of its turns. If they critically fail their saving throw, the target does not receive another saving throw until it takes damage.",
     tags: ["Mental", "Control", "Concentration", "Dark Side"],
   },
   {
@@ -317,7 +317,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "5 Force Points",
     actionType: "Action",
     range: "30ft",
-    description: "A creature within 30ft makes a Wisdom saving throw. On a failure, it becomes Disoriented for up to one minute. At the end of each of its turns, it repeats the saving throw. On a failure, each creature within 10ft must make a Wisdom saving throw or become affected by Viral Madness. On a success, the creature is no longer Disoriented and becomes immune to Viral Madness for 1 hour.",
+    description: "A creature within 30ft makes a Wisdom saving throw. On a failure, it becomes Disoriented for up to one minute. At the end of each of its turns, it repeats the saving throw. On a failure, each creature within 10ft must make a Wisdom saving throw or become affected by Viral Madness. On a success, the creature is no longer Disoriented and becomes immune to Viral Madness for 1 hour. Secondary infected creatures can spread the effect in the same way. All remaining infections end when this casting’s Concentration ends.",
     tags: ["Mental", "Control", "Concentration", "AOE", "Dark Side"],
   },
   {
@@ -338,7 +338,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "4 Force Points",
     actionType: "Action",
     range: "30ft",
-    description: "Choose a creature within 30ft. It makes a Constitution saving throw. On a failure, it becomes Restrained for up to one minute, takes 3d8 force damage at the start of each of its turns, and cannot speak. As a Bonus Action, you may deal an additional 1d8 force damage to it. At the start of each of its turns, it repeats the saving throw, ending the effect on a success.",
+    description: "Choose a creature within 30ft. It makes a Constitution saving throw. On a failure, it becomes Restrained for up to one minute, takes 3d8 force damage at the start of each of its turns, and cannot speak. As a Bonus Action, you may deal an additional 1d8 force damage to it. At the start of each of its turns, it repeats the saving throw before taking recurring damage, ending the effect without that damage on a success.",
     tags: ["Telekinesis", "Control", "Damage", "Concentration", "Dark Side"],
   },
   {
@@ -370,7 +370,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "2 Force Points",
     actionType: "Bonus Action",
     range: "60ft",
-    description: "Link two targets within 60ft for one minute. Voluntary or involuntary movement affecting one target affects the other equally. Movement caused by Force Tether cannot trigger Force Tether again.",
+    description: "Link two targets within 60ft for one minute. Voluntary or forced movement affecting one linked target also displaces the other by the same distance and direction, subject to normal obstruction rules. Movement caused by Force Tether cannot trigger Force Tether again.",
     tags: ["Control", "Concentration", "Light Side"],
   },
   {
@@ -391,7 +391,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "3 Force Points",
     actionType: "Action",
     range: "60ft",
-    description: "Choose a target within 60ft and Concentrate for up to six hours or until triggered. If its HP would be reduced to 0 or lower, it is instead reduced to 1 HP and cannot be reduced below 1 HP until the start of its next turn.",
+    description: "Choose a target within 60ft and Concentrate for up to six hours or until triggered. If its HP would be reduced to 0 or lower, it is instead reduced to 1 HP and cannot be reduced below 1 HP until the start of its next turn. Concentration ends immediately on triggering; the granted protection persists for its stated duration.",
     tags: ["Protection", "Healing", "Concentration", "Light Side"],
   },
   {
@@ -494,7 +494,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "5 Force Points",
     actionType: "Action",
     range: "30ft",
-    description: "Choose a corpse within 30ft and raise it as a Reanimated Husk until it is destroyed or you complete your next Long Rest. You may control only one Husk at a time. It has HP equal to 5 × your level, AC 10, 20ft movement, and 10 in every ability score. Its attacks use your Force Ability modifier + Proficiency Bonus to hit and deal 1d8 + your Force Ability modifier damage. Commanding it requires a Bonus Action.",
+    description: "Choose a corpse within 30ft and raise it as a Reanimated Husk until it is destroyed or you complete your next Long Rest. You may control only one Husk at a time. It has HP equal to 5 × your level, AC 10, 20ft movement, and 10 in every ability score. Its attacks use your Force Ability modifier + Proficiency Bonus to hit and deal 1d8 + your Force Ability modifier damage. It shares your initiative and acts independently without a command action.",
     tags: ["Summon", "Dark Side"],
   },
   {
@@ -504,7 +504,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "5 Force Points",
     actionType: "Action",
     range: "60ft",
-    description: "Choose a target within 60ft. It makes a Wisdom saving throw. On a failure, reduce its Strength by 1d4 and increase your Strength by the same amount for one minute. This cannot reduce the target's Strength below 1.",
+    description: "Choose a target within 60ft. It makes a Wisdom saving throw. On a failure, reduce its Strength by 1d4 and increase your Strength by the same amount for one minute. This cannot reduce the target's Strength below 1. Repeated castings stack; there is no upper limit to the Strength gained.",
     tags: ["Debuff", "Dark Side"],
   },
   {
@@ -514,7 +514,7 @@ export const forceAbilities: ForceAbility[] = [
     cost: "3 Force Points",
     actionType: "Action",
     range: "60ft",
-    description: "Choose a target within 60ft. It makes a Constitution saving throw. On a failure, reduce its maximum HP by 5d6; on a success, reduce it by half that amount. This cannot reduce its maximum HP below 1. The reduction lasts until its next Long Rest.",
+    description: "Choose a target within 60ft. It makes a Constitution saving throw. On a failure, reduce its maximum HP by 5d6; on a success, reduce it by half that amount. This cannot reduce its maximum HP below 1. The reduction lasts until its next Long Rest. If current HP exceeds the new maximum, reduce current HP to that maximum.",
     tags: ["Debuff", "Dark Side"],
   },
 ];

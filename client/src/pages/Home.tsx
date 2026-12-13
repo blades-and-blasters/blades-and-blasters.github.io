@@ -250,7 +250,7 @@ export default function Home() {
         <PortalLink href="/gm-guide" title="Run an Operation" description="Plan objectives, opposition and battlefields." icon={<Crosshair size={24}/>}/>
         <PortalLink href="/templates" title="Resources & Downloads" description="Printable character and ship sheets." icon={<FileDown size={24}/>}/>
       </div>
-      <div className="flex flex-wrap gap-4 mb-10 text-sm"><Link href="/quick-reference" className="text-primary hover:underline">Player Quick Reference →</Link><Link href="/quick-reference?audience=gm" className="text-primary hover:underline">GM Quick Reference →</Link><Link href="/search" className="text-primary hover:underline">Search all rules →</Link><a href="/reference/bb-quick-reference-draft.pdf" download className="text-primary hover:underline">Printable reference PDF →</a></div>
+      <div className="flex flex-wrap gap-4 mb-10 text-sm"><Link href="/quick-reference" className="text-primary hover:underline">Player Quick Reference →</Link><Link href="/quick-reference?audience=gm" className="text-primary hover:underline">GM Quick Reference →</Link><Link href="/search" className="text-primary hover:underline">Search all rules →</Link><a href="/reference/bb-quick-reference-draft.pdf" download className="text-primary hover:underline">Legacy reference PDF (pre-v0.3.56) →</a></div>
       <h2 className="bb-section-title mb-6">Explore the full rulebook</h2>
       {/* Section groups use the same order as the sidebar. */}
       {navigationGroups.map((group) => (

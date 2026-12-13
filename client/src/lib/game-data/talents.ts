@@ -418,7 +418,7 @@ export const talentTrees: TalentTree[] = [
           {
             id: "vanguard-t4-a",
             name: "",
-            description: "While you have any Shields, gain Resistance to all damage.",
+            description: "While you have any Shields, gain Resistance 5.",
           },
           {
             id: "vanguard-t4-b",

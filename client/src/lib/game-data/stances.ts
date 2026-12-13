@@ -27,7 +27,7 @@ export const fightingStyles: FightingStyle[] = [
     id: "heavy-weapon-fighting",
     name: "Heavy Weapon Fighting",
     description:
-      "When rolling damage with a two-handed weapon, melee or ranged, you may reroll damage dice that roll a 1 or 2.",
+      "When rolling damage with a two-handed weapon, melee or ranged, you may reroll each damage die that rolls a 1 or 2 once, accepting the new result.",
     availableTo: ["Trooper", "Bounty Hunter"],
   },
   {
