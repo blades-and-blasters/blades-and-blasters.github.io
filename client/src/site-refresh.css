@@ -194,3 +194,18 @@
 .bb-site .bb-main :is(.list-disc,.list-decimal,ul,ol):not([class*="grid"]) {
   list-style-position: inside;
 }
+
+/* v0.3.63: content-sized conditions and compact, scannable rule references. */
+.bb-condition-columns { columns: 2; column-gap: .75rem; }
+.bb-condition-card { break-inside: avoid; margin-bottom: .75rem; display: inline-block; width: 100%; }
+@media(max-width:767px){.bb-condition-columns { columns: 1; }}
+.bb-hazard-table { width:100%; border-collapse:collapse; font-size:.875rem; line-height:1.5; }
+.bb-hazard-table th,.bb-hazard-table td { padding:.6rem .75rem; border-bottom:1px solid var(--border); vertical-align:top; }
+.bb-hazard-table thead th { color:var(--muted-foreground); font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; }
+.bb-hazard-table tbody th { font-weight:600; min-width:8rem; }
+.bb-hazard-table td { color:var(--muted-foreground); }
+.bb-hazard-table tr:hover { background:var(--card); }
+.bb-site .bb-main .bb-hazard-table :is(th,td),.bb-site .bb-main .bb-hazard-table :is(th,td) *,.bb-site .bb-main .bb-quick-scan,.bb-site .bb-main .bb-quick-scan * { text-align:left !important; }
+.bb-quick-scan { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:.75rem; align-items:start; }
+.bb-quick-scan summary { cursor:pointer; font-weight:600; color:var(--primary); }
+.bb-quick-scan > section:has(details[open]), .bb-quick-scan > .bb-quick-wide { grid-column:1/-1; }

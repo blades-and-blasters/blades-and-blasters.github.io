@@ -7,6 +7,11 @@ export interface Item {
 }
 
 export const items: Item[] = [
+  {"id": "insulated-clothing", "name": "Insulated Clothing", "category": "Survival", "price": 800, "description": "Protects against extreme environmental cold. Does not reduce direct cold damage."},
+  {"id": "atmospheric-filter-mask", "name": "Atmospheric Filter Mask", "category": "Survival", "price": 750, "description": "Protects against ordinary airborne pollution and particulates, but not toxic gases or oxygen deprivation."},
+  {"id": "magnetic-boots", "name": "Magnetic Boots", "category": "Survival", "price": 2000, "description": "Allow normal walking along suitable metallic surfaces in zero gravity."},
+  {"id": "environmental-suit", "name": "Environmental Suit", "category": "Survival", "price": 4000, "description": "Non-armored protective garment worn instead of combat armor. Protects against corrosive atmospheres, airborne contaminants and extreme temperatures. Requires breathable air or a separate Rebreather. Does not prevent direct damaging attacks or vacuum decompression."},
+  {"id": "vacuum-suit", "name": "Vacuum Suit", "category": "Survival", "price": 5000, "description": "Non-armored protective garment worn instead of combat armor. Provides breathable air and protects against vacuum and decompression while sealed."},
   // Trade lots are commercial abstractions, not usable equipment.
   {"id": "trade-agricultural-produce", "name": "Agricultural Produce", "category": "Trade Goods", "price": 100, "description": "Bulk fresh crops. Typical source: Agricultural worlds. Price per trade lot. For trading only; no direct mechanical benefit or Supplies recovery."},
   {"id": "trade-processed-foodstuffs", "name": "Processed Foodstuffs", "category": "Trade Goods", "price": 200, "description": "Preserved commercial food shipments. Typical source: Agricultural worlds. Price per trade lot. For trading only; no direct mechanical benefit or Supplies recovery."},

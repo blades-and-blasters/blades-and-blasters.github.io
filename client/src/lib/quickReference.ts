@@ -1,4 +1,5 @@
-import { classes, encounterDifficulties, encounterPointsForLevel, enemyTraits, items, weaponProperties, weaponModificationRules, armorModificationRules } from "./gameData";
+import { exposureLevels, environmentalHazards } from "./environmentalHazards";
+import { classes, encounterDifficulties, encounterPointsForLevel, enemyTraits, items, weaponProperties, weaponModificationRules, armorModificationRules, speederRules, systemsCriticals } from "./gameData";
 import { combatRule, coreMechanic, conditionDefinitions, suppliesDefinition, skillsByAbility } from "./ruleSections";
 const named = (entries: readonly {name:string; description:string}[]) => entries.map(entry => `**${entry.name}:** ${entry.description}`).join("\n\n");
 const combat = (...ids:string[]) => ids.map(combatRule).join("\n\n");
@@ -138,8 +139,45 @@ export const gmQuickReference: QuickReferenceGroup[] = [
       {
         "id": "rules-requiring-adjudication",
         "title": "Rules requiring adjudication",
-        "body": "Damage at 0 HP adds a failed Death Saving Throw. Rest recovery and personal Shields follow the core rules. Use GM adjudication for a general DC ladder, generic suffocation/temperature damage, carrying capacity and electronic objects where no specific rule exists."
+        "body": "Damage at 0 HP adds a failed Death Saving Throw. Rest recovery and personal Shields follow the core rules. Use GM adjudication for a general DC ladder, generic suffocation and unspecified environmental effects, carrying capacity and electronic objects where no specific rule exists."
       }
     ]
   }
 ];
+
+// Compact summaries supplement the complete, searchable reference bodies above.
+export const referenceScanRows: Record<string,readonly (readonly [string,string])[]> = {
+ 'turn-order': [['Initiative','d20 + Dexterity modifier; highest first.']],
+ 'common-activities': [['Turn','1 Action, 1 Bonus Action, movement. Reaction refreshes at start of next turn.'],['Dash','Double movement speed; Action.'],['Disengage','Action; no Opportunity Attacks from movement that turn.'],['Grapple / Shove','Replace a melee attack; contested Athletics. Shove 5ft or Prone.'],['Hide / Help','Action.'],['Unarmed','1 + STR modifier damage (minimum 0).']],
+ 'attacks-saving-throws': [['Hit','d20 + attack modifier ≥ AC. Natural 1 misses.'],['Critical','Roll damage dice twice; natural critical range automatically hits.'],['Save DC','8 + PB + relevant ability modifier.'],['Advantage / Disadvantage','2d20, higher / lower; cancel each other.']],
+ 'cover-exposure': [['Light Cover','+2 AC and area-effect saves.'],['Heavy Cover','+4 AC and area-effect saves.'],['Total Cover','Blocks line of sight; Exposure may still apply.'],['Exposure','Use a previously exposed position until start of target’s next turn.'],['Defense style','+1 AC against attackers from whom you benefit from physical Cover.']],
+ 'range-movement': [['Long range','Disadvantage beyond normal range.'],['Difficult Terrain','2ft movement per 1ft traveled.'],['Elevation ≥5ft','+1 to ranged attacks, +10ft range.'],['Falling','1d6 per 10ft; DEX save DC 12 +2 per additional 10ft to avoid Prone.'],['Forced movement','No Opportunity Attacks.']],
+ 'area-effects': [['Radius','Circle centered at source.'],['Cone','Width at end equals length.'],['Line','5ft wide.'],['Targets','Any occupied space in area; allies and enemies unless stated.']],
+ 'conditions': conditionDefinitions.map(c=>[c.name,c.description] as const),
+ 'damage-healing-concentration': [['Resistance X','Subtract X per damage instance after reductions, minimum 0.'],['Shields','Temporary HP; default 10 minutes.'],['Concentration','CON save DC 10 or half incoming damage, whichever is higher.'],['Stacking','Identical effects refresh; different effects stack. Explicit exceptions apply.']],
+ 'at-0-hp': [['Death save','10+ success; 9 or lower failure.'],['Natural 1 / 20','Two failures / regain 1 HP.'],['Three successes / failures','Stabilize and regain 1 HP in one hour / death.'],['Damage at 0','One failed death save.'],['Regain consciousness','One Exhaustion stack (nonlethal exception).']],
+ 'weapon-properties': weaponProperties.map(p=>[p.name,p.description] as const),
+ 'grenades-items': items.filter(i=>i.category==='Grenade').map(i=>[i.name,i.description] as const),
+ 'skills-by-ability': skillsByAbility.map(g=>[g.ability,g.skills.map(s=>s.name).join(', ')||'None'] as const),
+ 'resting-supplies': [['Short Rest (1h)','Restore HP to half maximum (round down) if below; specified resource recovery.'],['Long Rest (8h)','1 Supplies per creature; full HP and normal recovery, remove 2 Exhaustion stacks. Without Supplies: Short Rest benefits.'],['Exhaustion','−2 per stack to roll totals.']],
+ 'equipment-upkeep': [['Gadget swaps','Long Rest or 1 hour downtime with stored inventory access.'],['Modifications','Stay within slot capacity; use appropriate workshop.']],
+ 'class-resource-recovery': [['Jedi Knight / Sith Warrior','FP 1/level, Long Rest.'],['Consular / Inquisitor','FP 2/level, Long Rest.'],['Trooper','2 Energy Cells/level, Short Rest.'],['Agent / Bounty Hunter','Base Gadget Slots = level; uses Long Rest.'],['Smuggler','+10 Energy start of turn and non-ability hits.']],
+ 'force-ability-save-abilities': classes.filter(c=>c.spellcastingAbility).map(c=>[c.name,c.spellcastingAbility!] as const),
+ 'encounter-points-ep': [['Budget','Sum character EP, multiply difficulty, round down once.'],['Enemies','Add costs directly; no count multiplier.'],['Operation','3 consecutive Standard encounters without recovery are dangerous; 4 potentially lethal.']],
+ 'enemy-traits': enemyTraits.map(e=>[e.name,e.description] as const),
+ 'environmental-destruction': [['Fragile / Light','5 / 10'],['Standard / Reinforced / Fortified','20 / 30 / 50'],['Threshold','One qualifying hit damages; twice threshold or a qualifying hit on damaged object destroys.']],
+ 'size-movement-hazards': [['Difficult Terrain','Double movement cost.'],['Forced movement','Stops at obstruction; no Opportunity Attacks.'],['Hazards','See dedicated environmental reference.']],
+ 'between-encounters': [['Track','HP, Exhaustion, Supplies, resources, consumables, equipment damage, time and objectives.']],
+ 'rules-requiring-adjudication': [['GM discretion','Unspecified DCs, suffocation, carrying capacity, electronics.']],
+ 'environmental-exposure': exposureLevels.map(e=>[e.severity,`CON DC ${e.dc} every ${e.interval}`] as const),
+ 'tactical-hazards': environmentalHazards.filter(h=>['electrified-water','fuel-spills','exposed-power-conduits','coolant-leaks','structural-collapse','lava','flash-floods'].includes(h.id)).map(h=>[h.name,h.effect] as const),
+};
+const environmentalReference:QuickReferenceGroup={title:'Environmental Hazards',sections:[{id:'environmental-exposure',title:'Strategic exposure',body:'Make the listed Constitution save after each unprotected interval; failure adds one Exhaustion stack. Appropriate protection negates the relevant save. See Environmental Hazards for full rules and countermeasures.'},{id:'tactical-hazards',title:'Tactical hazard examples',body:'Local hazards use the specified triggers and saving throws. See Environmental Hazards for the full list, protection and timing.'}]};
+playerQuickReference.push(environmentalReference);
+gmQuickReference.push(environmentalReference);
+
+const vehicleReference:QuickReferenceGroup={title:'Vehicle combat',sections:[{id:'speeder-operation',title:'Speeder operation',body:speederRules.map(r=>`**${r.title}:** ${r.description}`).join("\n\n")},{id:'ship-system-criticals',title:'Systems Criticals',body:systemsCriticals.map(r=>`**${r.roll} — ${r.name}:** ${r.description}`).join("\n\n")}]};
+referenceScanRows['speeder-operation']=speederRules.map(r=>[r.title,r.description] as const);
+referenceScanRows['ship-system-criticals']=systemsCriticals.map(r=>[`${r.roll} — ${r.name}`,r.description] as const);
+playerQuickReference.push(vehicleReference);
+gmQuickReference.push(vehicleReference);

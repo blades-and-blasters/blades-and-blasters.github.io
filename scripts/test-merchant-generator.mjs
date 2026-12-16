@@ -43,6 +43,11 @@ try{
  }
  const legacy={version:1,activeId:routineMerchant.id,merchants:[routineMerchant]};
  assert.deepEqual(p.parseLibrary(legacy).merchants,[clean]);
+ const retired={key:'armor-mod:compression-frame',quantity:1,price:7000,locked:true};
+ const retiredMerchant={...clean,selling:[...clean.selling,retired],buying:[retired],orders:[retired]};
+ assert.deepEqual(p.parseLibrary({...legacy,merchants:[retiredMerchant]}).merchants,[clean]);
+ assert.ok(!byKey.has(retired.key));assert.equal(byKey.get('armor-mod:blast-dampeners').basePrice,20000);assert.equal(byKey.get('armor-mod:airtight-seals').basePrice,10000);
+
  assert.deepEqual(p.loadLibrary({getItem:()=>JSON.stringify(legacy)}).library.merchants,[clean]);
  assert.deepEqual(p.importMerchants(legacy,legacy).merchants[1].selling,[nonRoutineLine]);
  assert.deepEqual(generateMerchant(routineMerchant,seededRandom(4)),generateMerchant(clean,seededRandom(4)));

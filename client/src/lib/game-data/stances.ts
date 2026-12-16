@@ -20,7 +20,7 @@ export const fightingStyles: FightingStyle[] = [
   {
     id: "defense",
     name: "Defense",
-    description: "Gain +1 AC.",
+    description: "Gain +1 AC against attacks from creatures against which you currently benefit from physical Cover. This does not increase Saving Throws.",
     availableTo: ["Trooper", "Bounty Hunter"],
   },
   {
@@ -105,8 +105,8 @@ export const fightingStyles: FightingStyle[] = [
   },
   {
     id: "gadgeteer",
-    name: "Gadgeteer",
-    description: "Gain +2 to attack and damage rolls made with Gadgets.",
+    name: "Combined Arsenal",
+    description: "After damaging a creature with a weapon attack, increase your Gadget Saving Throw DC by 2 against that creature until the end of your current turn. This bonus does not stack with itself.",
     availableTo: ["Bounty Hunter"],
   },
 ];

@@ -696,9 +696,9 @@ Starting array: 12, 16, 14, 15, 13, 10 (STR/DEX/CON/INT/WIS/CHA). ASI: DEX +2.
 - Blaster Rifle: +7 to hit; 1d8+4; 150/600 ft; Stun Rounds
 - Blaster Pistol: +7 to hit; 1d4+4; 30/60 ft; Light, Stun Rounds
 
-### Gadgeteer
+### Combined Arsenal
 
-Gain +2 to attack and damage rolls made with Gadgets.
+After damaging a creature with a weapon attack, increase your Gadget Saving Throw DC by 2 against that creature until the end of your current turn. This bonus does not stack with itself.
 
 ### Tier 1 Talent A
 

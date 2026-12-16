@@ -55,13 +55,36 @@ try {
   ]) for (const base of data[bases]) for (const mod of data[mods]) {
     assert.equal(data[fn](base, mod), flat[fn](base, mod));
   }
+  const hazardData=require(join(out,'environmentalHazards.js'));
+  const modsById=new Map(data.armorModifications.map(m=>[m.id,m]));
+  assert.equal(modsById.size,32);
+  assert.ok(!modsById.has('compression-frame'));
+  for(const [id,slots,cost] of [['powered-servomotors',4,8000],['grounding-circuit',3,6000],['blast-dampeners',4,20000],['cortosis-plating',4,15000],['load-distribution',2,5000],['airtight-seals',3,10000],['volatile-plating',3,8000],['kinetic-actuators',1,3000],['impact-transfer-system',3,10000]]){assert.equal(modsById.get(id).slots,slots,id);assert.equal(modsById.get(id).cost,cost,id);}
+  assert.equal(modsById.get('load-distribution').name,'Adaptive Suspension');
+  assert.match(modsById.get('reactive-plating').description,/stacking Resistance 2.*start of your next turn/);
+  assert.match(modsById.get('grounding-circuit').description,/Jammed.*Stunned/);
+  assert.equal(data.fightingStyles.find(s=>s.id==='gadgeteer').name,'Combined Arsenal');
+  assert.equal(hazardData.environmentalHazards.length,66);
+  assert.equal(new Set(hazardData.environmentalHazards.map(h=>h.id)).size,66);
+  assert.equal(hazardData.environmentalHazards.filter(h=>h.layer==='Strategic').length,36);
+  for(const id of ['thin-ice','flash-floods','extreme-noise','fuel-spills','exposed-power-conduits','electrified-water','coolant-leaks','industrial-machinery','structural-collapse','dense-crowds','magnetic-fields','gravity-fluctuations','hallucinogenic-spores','explosive-flora'])assert.equal(hazardData.environmentalHazards.find(h=>h.id===id)?.layer,'Tactical');
+  assert.equal(hazardData.environmentalHazards.find(h=>h.id==='dark-side-corruption')?.layer,'Strategic');
+  assert.deepEqual(hazardData.exposureLevels.map(x=>x.dc),[10,13,16]);
   const search = require(join(out, 'siteSearch.js'));
+  for(const h of hazardData.environmentalHazards)assert.ok(search.searchSite(h.name).some(e=>e.href===`/environmental-hazards#hazard-${h.id}`),h.name);
+  assert.ok(search.searchSite('Load Distribution').some(e=>e.title==='Adaptive Suspension'));
+  assert.ok(search.searchSite('Gadgeteer').some(e=>e.title==='Combined Arsenal'));
+  assert.ok(!search.searchEntries.some(e=>e.href.startsWith('/glossary')));
+  const app=readFileSync(join(root,'client/src/App.tsx'),'utf8');assert.match(app,/path="\/environmental-hazards"/);assert.doesNotMatch(app,/component=\{GlossaryPage\}/);
+  const shipsPage=readFileSync(join(root,'client/src/pages/ShipsPage.tsx'),'utf8');assert.ok(shipsPage.indexOf('id="systems-criticals"')<shipsPage.indexOf('id="crew-actions"'));
+  const speedersPage=readFileSync(join(root,'client/src/pages/SpeedersPage.tsx'),'utf8');assert.ok(speedersPage.indexOf('id="speeder-rules"')<speedersPage.indexOf('id="speeder-modules"'));
+  console.log('PASS: v0.3.63 armor/style changes, hazard counts and classification, hazard search, legacy aliases and vehicle section order.');
   assert.ok(search.searchSite('cover').length);
   assert.equal(new Set(search.searchEntries.map(e => e.id)).size, search.searchEntries.length);
   // v0.3.52: compact item expansion, stable IDs, healing economy and canonical links.
   const byItem = id => data.items.find(item => item.id === id);
-  assert.equal(data.items.length,88);
-  assert.equal(new Set(data.items.map(i=>i.id)).size,88);
+  assert.equal(data.items.length,93);
+  assert.equal(new Set(data.items.map(i=>i.id)).size,93);
   assert.ok(data.items.every(i=>Number.isSafeInteger(i.price)&&i.price>0&&i.description.length>0));
   assert.deepEqual(data.items.filter(i=>i.category==='Medical').map(i=>[i.id,i.price]),[['bacta-patch',250],['bacta-autoinjector',750],['stim-injector',1500],['medical-kit',500]]);
   assert.match(byItem('bacta-patch').description,/Bonus Action.*2d4\+2 HP.*Single-use/);
@@ -85,7 +108,7 @@ try {
   for(const item of data.items) assert.ok(search.searchEntries.some(e=>e.category==='Items'&&e.href===`/items?item=${item.id}`&&e.title===item.name));
   assert.ok(!data.items.some(i=>i.id==='bacta-canister'||data.gadgets.some(g=>g.id===i.id)));
   for (const file of ['client/src/pages/CharacterCreationPage.tsx','client/src/lib/pregeneratedCharacters.ts','client/public/pregens/level5-pregens.md','client/src/lib/game-data/enemies.ts']) assert.doesNotMatch(readFileSync(join(root,file),'utf8'),/Forgery Kit|Handcuffs/);
-  console.log('PASS: 88-item catalogue, stable names and prices, grenade rules, healing limits, renamed references and item search links.');
+  console.log('PASS: 93-item catalogue, stable names and prices, grenade rules, healing limits, renamed references and item search links.');
   // Consolidated reference surfaces must consume the same source definitions.
   const rules = require(join(out, 'ruleSections.js'));
   const references = require(join(out, 'quickReference.js'));
@@ -110,7 +133,7 @@ try {
     ['Concentrating, Dash, Disengage, ASI.', ['concentration','dash','disengage','ability-score-improvement']],
   ];
   for(const [text,expected] of checks){assert.deepEqual(linked(text),expected,text);assert.equal(splitRuleText(text).map(p=>p.text).join(''),text);}
-  for(const [alias,id] of [['Half Cover','light-cover'],['Three-Quarters Cover','heavy-cover'],['Full Cover','total-cover']]) assert.ok(search.searchSite(alias).some(e=>e.href===`/glossary/${id}`),alias);
+  for(const [alias,id] of [['Half Cover','light-cover'],['Three-Quarters Cover','heavy-cover'],['Full Cover','total-cover']]) assert.ok(search.searchSite(alias).some(e=>e.href===`/rules#cover`),alias);
   assert.match(rules.combatRule('cover'),/Light Cover provides \+2 to AC and saving throws against area effects/);
   assert.match(rules.combatRule('cover'),/Heavy Cover provides \+4 to AC and saving throws against area effects/);
   assert.match(rules.combatRule('cover'),/Total Cover completely obstructs line of sight; apply the normal Line of Sight and Exposure rules/);
@@ -205,7 +228,7 @@ try {
   assert.equal(speederRule('Starship transport'), data.speederTransportRule);
   assert.match(data.speederTransportRule, /Light Freighter or larger starship without requiring a Cargo Bay or using additional Module Slots/);
   for (const phrase of ['dismounting', 'Occupants have Light Cover', 'Light Freighter or larger starship']) {
-    assert.ok(search.searchEntries.some(e => e.href === '/speeders' && e.body.includes(phrase)));
+    assert.ok(search.searchEntries.some(e => e.href === '/speeders#speeder-rules' && e.body.includes(phrase)));
   }
   assert.match(readFileSync(join(root, 'client/src/pages/ShipsPage.tsx'), 'utf8'), /\[shipRules\.moduleInstallation,speederTransportRule,/);
   // Test GitHub Pages' 404-to-index fallback without a browser or network.
@@ -305,6 +328,12 @@ try {
   // v0.3.50 Character Workshop: pure baseline derivation and safe local backups.
   const cw = require(join(out, 'characterWorkshop.js'));
   const cp = require(join(out, 'characterWorkshopPersistence.js'));
+  const defenseBuild={...cw.newBuild(),classId:'trooper',style:'defense'};
+  assert.equal(cw.calculateBuild(defenseBuild).ac,cw.calculateBuild({...defenseBuild,style:''}).ac);
+  const retiredBuild={...defenseBuild,armor:{id:'mesh-armor',mods:['compression-frame','load-distribution']}};
+  const migratedBuild=cp.parseLibrary({version:1,activeId:retiredBuild.id,builds:[retiredBuild]}).builds[0];
+  assert.deepEqual(migratedBuild.armor.mods,['load-distribution']);assert.match(migratedBuild.notes,/retired Compression Frame/);
+
   const build = cw.newBuild();
   assert.ok(cp.isBuild(build));
   assert.equal(cw.calculateBuild(build).hp, 10);

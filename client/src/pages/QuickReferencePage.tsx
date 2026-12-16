@@ -3,7 +3,7 @@ import { Link, useSearch } from "wouter";
 import { BookOpen, FileDown, Search } from "lucide-react";
 import { RuleMarkdown } from "@/components/RuleMarkdown";
 import { InlineRuleText } from "@/components/InlineRuleText";
-import { playerQuickReference, gmQuickReference } from "@/lib/quickReference";
+import { playerQuickReference, gmQuickReference, referenceScanRows } from "@/lib/quickReference";
 import type { QuickReferenceGroup } from "@/lib/quickReference";
 
 interface Props {
@@ -18,14 +18,14 @@ export function filterReference(groups: QuickReferenceGroup[], query: string): Q
   const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   if (!terms.length) return groups;
   return groups.map(group => ({ ...group, sections: group.sections.filter(section => {
-    const text = `${group.title} ${section.title} ${section.body}`.toLocaleLowerCase();
+    const text = `${group.title} ${section.title} ${section.body} ${(referenceScanRows[section.id]??[]).flat().join(" ")}`.toLocaleLowerCase();
     return terms.every(term => text.includes(term));
   }) })).filter(group => group.sections.length > 0);
 }
 
 function QuickReferencePage({ title, audience, description, groups, links }: Props) {
   const [query, setQuery] = useState("");
-  useEffect(()=>{const id=window.location.hash.slice(1);if(id)requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:"start"}));},[]);
+  useEffect(()=>{const id=window.location.hash.slice(1);if(id)requestAnimationFrame(()=>{const el=document.getElementById(id);const detail=el?.querySelector("details");if(detail)detail.open=true;el?.scrollIntoView({block:"start"});});},[]);
   const visible = filterReference(groups, query);
   const count = visible.reduce((total, group) => total + group.sections.length, 0);
   return (
@@ -57,20 +57,23 @@ function QuickReferencePage({ title, audience, description, groups, links }: Pro
           {visible.map(group => <div key={group.title} className="mb-3 last:mb-0">
             <h3 className="px-2 py-1 text-xs font-semibold text-primary">{group.title}</h3>
             <ul className="grid gap-1 sm:grid-cols-2 xl:grid-cols-1">
-              {group.sections.map(section => <li key={section.id}><a href={`#${section.id}`} onClick={event => { event.preventDefault(); document.getElementById(section.id)?.scrollIntoView({ block: "start" }); }} className="block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">{section.title}</a></li>)}
+              {group.sections.map(section => <li key={section.id}><a href={`#${section.id}`} onClick={event => { event.preventDefault(); const el=document.getElementById(section.id);const detail=el?.querySelector("details");if(detail)detail.open=true;el?.scrollIntoView({ block: "start" }); }} className="block rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">{section.title}</a></li>)}
             </ul>
           </div>)}
         </nav>
         <article className="min-w-0 space-y-6">
           {count === 0 && <div className="glass-card border border-border rounded-xl p-6 text-muted-foreground">No matching topics. Try a shorter search or clear the filter.</div>}
-          {visible.map(group => <div key={group.title} className="glass-card rounded-xl border border-border p-4 sm:p-6">
-            <h2 className="text-2xl font-bold text-foreground mb-4" style={{ fontFamily: "Rajdhani, sans-serif" }}>{group.title}</h2>
-            {group.sections.map(section => <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-20 lg:scroll-mt-6 border-t border-border pt-4 pb-3">
-              <h3 id={`${section.id}-heading`} className="text-lg font-semibold text-primary mb-2"><InlineRuleText text={section.title} /></h3>
-              <div className="text-foreground text-sm leading-relaxed [&_p]:my-2 [&_table]:text-sm [&_th]:text-left [&_th]:bg-muted [&_th]:p-2 [&_td]:p-2 [&_td]:border-t [&_td]:border-border [&_strong]:font-semibold overflow-x-auto">
-                <RuleMarkdown>{section.body}</RuleMarkdown>
-              </div>
-            </section>)}
+          {visible.map(group => <div key={group.title}>
+            <h2 className="text-2xl font-bold text-foreground mb-3" style={{ fontFamily: "Rajdhani, sans-serif" }}>{group.title}</h2>
+            <div className="bb-quick-scan">{group.sections.map(section => <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className={`glass-card rounded-lg border border-border p-3 scroll-mt-20 ${["conditions","weapon-properties","enemy-traits","grenades-items","ship-system-criticals","speeder-operation"].includes(section.id)?"bb-quick-wide":""}`}>
+              <h3 id={`${section.id}-heading`} className="text-lg font-semibold mb-2">{section.title}</h3>
+              {referenceScanRows[section.id] && <table className="bb-hazard-table"><tbody>{referenceScanRows[section.id].map(([label,value])=><tr key={label}><th scope="row">{label}</th><td><InlineRuleText text={value}/></td></tr>)}</tbody></table>}
+              {["environmental-exposure","tactical-hazards","speeder-operation","ship-system-criticals"].includes(section.id)&&<Link className="text-primary underline text-sm mt-2 inline-block" href={section.id==="speeder-operation"?"/speeders#speeder-rules":section.id==="ship-system-criticals"?"/ships#systems-criticals":"/environmental-hazards"}>Open source rules</Link>}
+              <details key={`${section.id}:${query}`} open={query.trim()?true:undefined} className="mt-3">
+                <summary className="text-sm">{referenceScanRows[section.id]?'Full details & exceptions':'Read reference'}</summary>
+                <div className="text-foreground text-sm leading-relaxed [&_p]:my-2 [&_table]:text-sm [&_th]:text-left [&_th]:bg-muted [&_th]:p-2 [&_td]:p-2 [&_td]:border-t [&_td]:border-border overflow-x-auto mt-2"><RuleMarkdown>{section.body}</RuleMarkdown></div>
+              </details>
+            </section>)}</div>
           </div>)}
         </article>
       </div>
@@ -81,13 +84,13 @@ function QuickReferencePage({ title, audience, description, groups, links }: Pro
 export function PlayerQuickReferencePage() {
   return <QuickReferencePage title="Player Quick Reference" audience="PLAYER" groups={playerQuickReference}
     description="Frequently used rules for combat, equipment, checks and resource recovery."
-    links={[{ href: "/player-guide", label: "Player Guide" }, { href: "/rules", label: "Full Rules" }, { href: "/glossary", label: "Rules Glossary" }]} />;
+    links={[{ href: "/player-guide", label: "Player Guide" }, { href: "/rules", label: "Core Rules" }, { href: "/environmental-hazards", label: "Environmental Hazards" }]} />;
 }
 
 export function GMQuickReferencePage() {
   return <QuickReferencePage title="GM Quick Reference" audience="GAME MASTER" groups={gmQuickReference}
     description="Encounter budgets, enemy traits, structural damage and adjudication during operations."
-    links={[{ href: "/gm-guide", label: "GM Guide" }, { href: "/encounter-calculator", label: "Encounter Calculator" }, { href: "/enemies", label: "Enemies" }, { href: "/quick-reference", label: "Player Quick Reference" }]} />;
+    links={[{ href: "/gm-guide", label: "GM Guide" }, { href: "/environmental-hazards", label: "Environmental Hazards" }, { href: "/ships#systems-criticals", label: "Systems Criticals" }, { href: "/speeders#speeder-rules", label: "Speeder Rules" }, { href: "/encounter-calculator", label: "Encounter Calculator" }, { href: "/enemies", label: "Enemies" }, { href: "/quick-reference", label: "Player Quick Reference" }]} />;
 }
 
 export default function CombinedQuickReferencePage() {

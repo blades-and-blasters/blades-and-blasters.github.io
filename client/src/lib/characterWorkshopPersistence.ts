@@ -24,6 +24,7 @@ export function isBuild(v:unknown):v is Build {
   return strings(v.overloads,ids(subclasses.flatMap(s=>s.mutagenicAbilities??[])))&&Array.isArray(v.droids)&&v.droids.length===2&&v.droids.every(droid)&&gear(v.armor,'armor')&&Array.isArray(v.weapons)&&v.weapons.length===2&&v.weapons.every(w=>gear(w,'weapon'))&&strings(v.items,ids(items)) ;
 }
 export function parseLibrary(value:unknown):BuildLibrary {
+  if(obj(value)&&Array.isArray(value.builds)) value={...value,builds:value.builds.map(b=>obj(b)&&obj(b.armor)&&Array.isArray(b.armor.mods)&&b.armor.mods.includes("compression-frame")?{...b,armor:{...b.armor,mods:b.armor.mods.filter(m=>m!=="compression-frame")},notes:typeof b.notes==="string"?(b.notes+"\n[v0.3.63: retired Compression Frame removed; review armor configuration.]").slice(0,30000):b.notes}:b)};
   if(!obj(value)||value.version!==1||!Array.isArray(value.builds)||!value.builds.length||value.builds.length>200||!value.builds.every(isBuild)||new Set(value.builds.map(b=>b.id)).size!==value.builds.length||typeof value.activeId!=='string'||!value.builds.some(b=>b.id===value.activeId))throw new Error('Invalid or unsupported Character Workshop backup.');
   return {version:1,activeId:value.activeId,builds:value.builds};
 }

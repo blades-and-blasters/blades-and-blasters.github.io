@@ -1,4 +1,4 @@
-import { glossary } from "@/lib/glossary";
+import { environmentalHazards } from "@/lib/environmentalHazards";
 import { pregeneratedCharacters } from "@/lib/pregeneratedCharacters";
 // =============================================================================
 // Home.tsx — Blades & Blasters landing / dashboard
@@ -197,7 +197,7 @@ const sections = [
     bg: "bg-sky-400/5",
   },
   {
-    label: "Rules",
+    label: "Core Rules",
     href: "/rules",
     icon: <BookOpen size={22} />,
     count: null,
@@ -207,12 +207,12 @@ const sections = [
     bg: "bg-rose-400/5",
   },
   {
-    label: "Rules Glossary",
-    href: "/glossary",
+    label: "Environmental Hazards",
+    href: "/environmental-hazards",
     icon: <BookOpen size={22} />,
-    count: glossary.length,
-    countLabel: "terms",
-    description: "Search mechanical terms, conditions, weapon properties, and named abilities.",
+    count: environmentalHazards.length,
+    countLabel: "hazards",
+    description: "Strategic exposure, weather, tactical hazards and protective equipment.",
     accent: "text-rose-400",
     border: "border-rose-400/30",
     bg: "bg-rose-400/5",

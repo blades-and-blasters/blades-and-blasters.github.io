@@ -40,12 +40,16 @@ import PlayerGuidePage from "./pages/PlayerGuidePage";
 import CombinedQuickReferencePage from "./pages/QuickReferencePage";
 import EquipmentToolsPage from "./pages/EquipmentToolsPage";
 import MerchantGeneratorPage from "./pages/MerchantGeneratorPage";
-import GlossaryPage from "./pages/GlossaryPage";
+import EnvironmentalHazardsPage from "./pages/EnvironmentalHazardsPage";
+import { glossary, glossaryHref } from "./lib/glossary";
 function LegacyRoute({path, params = {}, hash}: {path:string; params?:Record<string,string>; hash?:string}) {
+  const [target, fragment] = path.split("#");
+  const [pathname, targetQuery] = target.split("?");
   const search = new URLSearchParams(useSearch());
+  new URLSearchParams(targetQuery).forEach((value,key)=>search.set(key,value));
   for(const [key,value] of Object.entries(params)) search.set(key,value);
   const query = search.toString();
-  return <Redirect to={`${path}${query?`?${query}`:""}${window.location.hash || hash || ""}`} replace/>;
+  return <Redirect to={`${pathname}${query?`?${query}`:""}${window.location.hash || (fragment?`#${fragment}`:hash) || ""}`} replace/>;
 }
 function Router() {
   return (
@@ -67,8 +71,9 @@ function Router() {
         <Route path="/items" component={ItemsPage} />
         <Route path="/armor" component={ArmorPage} />
         <Route path="/rules" component={RulesPage} />
-        <Route path="/glossary/:term" component={GlossaryPage} />
-        <Route path="/glossary" component={GlossaryPage} />
+        <Route path="/glossary/:term">{params=><LegacyRoute path={glossaryHref(glossary.find(g=>g.id===(params.term==="load-distribution"?"adaptive-suspension":params.term==="gadgeteer"?"combined-arsenal":params.term)))}/>}</Route>
+        <Route path="/glossary"><LegacyRoute path="/rules"/></Route>
+        <Route path="/environmental-hazards" component={EnvironmentalHazardsPage} />
         <Route path="/changelog" component={ChangelogPage} />
         <Route path="/talent-trees" component={TalentTreesPage} />
         <Route path="/enemies" component={EnemiesPage} />

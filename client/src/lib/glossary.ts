@@ -74,7 +74,21 @@ const generated:GlossaryEntry[]=[
 ];
 const unique=new Map<string,GlossaryEntry>();
 for(const x of [...manual,...generated]) if(!unique.has(x.id)) unique.set(x.id,x);
+for(const [id,alias] of [["adaptive-suspension","Load Distribution"],["combined-arsenal","Gadgeteer"]]){const e=unique.get(id);if(e)e.aliases=[...(e.aliases??[]),alias];}
 export const glossary=[...unique.values()].sort((a,b)=>a.term.localeCompare(b.term));
+// Retain glossary IDs for saved search entries and old URLs, but link to source pages.
+export function glossaryHref(g?:GlossaryEntry):string {
+ if(!g)return "/rules";
+ if(g.category==="Conditions")return `/rules#condition-${g.id}`;
+ if(g.category==="Armor modifications"){const m=armorModifications.find(m=>m.name===g.term);return m?`/armor?mod=${m.id}`:g.href;}
+ if(g.category==="Weapon modifications"){const m=weaponModifications.find(m=>m.name===g.term);return m?`/weapons?mod=${m.id}`:g.href;}
+ if(g.category==="Gadgets"){const m=gadgets.find(m=>m.name===g.term);return m?`/gadgets?gadget=${m.id}`:g.href;}
+ if(g.id==="system-critical")return "/ships#systems-criticals";
+ if(g.category==="Speeder modules")return "/speeders#speeder-modules";
+ if(g.href!=="/rules")return g.href;
+ const exact:Record<string,string>={cover:"cover","light-cover":"cover","heavy-cover":"cover","total-cover":"cover",exposure:"exposure","line-of-sight":"line-of-sight",concentration:"concentration",exhaustion:"exhaustion","saving-throw":"saving-throws","death-saving-throw":"death","critical-hit":"attack-resolution",resistance:"damage",shields:"damage",immunity:"damage",displacement:"movement","opportunity-attack":"movement","difficult-terrain":"movement",dash:"movement",elevation:"terrain",darkvision:"senses",blindsense:"senses",action:"turn-structure","bonus-action":"turn-structure",reaction:"turn-structure","extra-attack":"turn-structure","free-action":"turn-structure",attack:"attack-resolution",disengage:"standard-actions","environmental-destruction":"environmental-destruction",advantage:"core-advantage-and-disadvantage",disadvantage:"core-advantage-and-disadvantage","short-rest":"core-short-rest-vs-long-rest","long-rest":"core-short-rest-vs-long-rest","collective-check":"core-collective-rolls","ability-score-improvement":"core-ability-score-improvement-asi-"};
+ return exact[g.id]?`/rules#${exact[g.id]}`:g.href;
+}
 // Prose matching is deliberately conservative. Explicit RuleTerm labels and glossary
 // search still expose excluded entries (including ambiguous property and trait names).
 const excluded=new Set(["action","attack","light","heavy","reach","droid","clone","commando","fast","commander","boss","energy","focus","rage","balance","heat","shields","fp","reaction","resistance","immunity","talent","blaster","defense","suppressor","fear","drain","slow","overload","vehicle","imperial","beast","bodyguard","overwatch","jetpack","flamethrower","versatile","luminous","melting","finesse","blast","clumsy","loading","electrified","wither","interceptor","brawler","duelist","ambusher","grenadier","flanker","skirmisher"]);

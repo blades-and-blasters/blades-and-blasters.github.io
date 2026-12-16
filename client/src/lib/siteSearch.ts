@@ -1,5 +1,6 @@
 import * as data from './gameData';
-import { glossary } from './glossary';
+import { environmentalHazards, environmentalRules } from './environmentalHazards';
+import { glossary, glossaryHref } from './glossary';
 import { playerQuickReference, gmQuickReference } from './quickReference';
 import { pregeneratedCharacters } from './pregeneratedCharacters';
 import { coreMechanics, combatRules } from './ruleSections';
@@ -20,11 +21,11 @@ function add(category: string, key: string, title: string, href: string, value: 
   entries.push({id: `${category}:${key}`, title, category, href, body: typeof value === 'string' ? value : readableFields(value), keywords});
 }
 function list(category: string, href: string, values: readonly { id?: string; name?: string; title?: string }[]) {
-  values.forEach((v, i) => add(category, `${href}:${v.id ?? v.name ?? v.title ?? i}:${i}`, v.name ?? v.title ?? String(i+1), href, v));
+  values.forEach((v, i) => add(category, `${href.split("#")[0]}:${v.id ?? v.name ?? v.title ?? i}:${i}`, v.name ?? v.title ?? String(i+1), href, v));
 }
 export const pageDirectory = [
   ['Home','/'], ['Getting Started','/getting-started'], ['Choose a Class','/choose-a-class'], ['Rules Search','/search'],
-  ['Player Guide','/player-guide'], ['Quick Reference','/quick-reference'], ['Coming from 5e?','/coming-from-5e'], ['Rules','/rules'], ['Rules Glossary','/glossary'],
+  ['Player Guide','/player-guide'], ['Quick Reference','/quick-reference'], ['Coming from 5e?','/coming-from-5e'], ['Core Rules','/rules'], ['Environmental Hazards','/environmental-hazards'],
   ['Character Creation','/character-creation'], ['Character Workshop','/character-workshop'], ['Pregenerated Characters','/pregenerated-characters'], ['Classes','/classes'], ['Talent Trees','/talent-trees'], ['Styles','/stances'], ['Force Abilities','/force-abilities'], ['Gadgets','/gadgets'], ['Skills','/skills'], ['Templates','/templates'],
   ['Weapons','/weapons'], ['Armor','/armor'], ['Items','/items'], ['Configuration Calculator','/configuration-calculator'], ['Equipment Comparison','/equipment-comparison'], ['Speeders','/speeders'], ['Ships','/ships'], ['GM Guide','/gm-guide'], ['GM Quick Reference','/gm-quick-reference'], ['Enemies','/enemies'], ['Encounter Calculator','/encounter-calculator'], ['Operation Planner','/operation-planner'], ['Merchant Generator','/merchant-generator'], ['Changelog','/changelog'],
 ] as const;
@@ -62,18 +63,18 @@ for(const w of data.weapons) add('Weapons',w.id,w.name,`/weapons?weapon=${encode
 list('Weapon properties','/weapons',data.weaponProperties);
 for(const m of data.weaponModifications) add('Weapon modifications',m.id,m.name,`/weapons?mod=${encodeURIComponent(m.id)}`,m);
 for(const a of data.armors) add('Armor',a.id,a.name,`/armor?armor=${encodeURIComponent(a.id)}`,a);
-for(const m of data.armorModifications) add('Armor modifications',m.id,m.name,`/armor?mod=${encodeURIComponent(m.id)}`,m);
+for(const m of data.armorModifications) add('Armor modifications',m.id,m.name,`/armor?mod=${encodeURIComponent(m.id)}`,m,m.id==='load-distribution'?'Load Distribution':'');
 const itemAliases: Record<string,string> = { "forgery-kit":"Forgery Kit", nvgs:"NVGs", firestarter:"Firestarter", handcuffs:"Handcuffs", goggles:"Goggles" };
 for (const item of data.items) add('Items',item.id,item.name,`/items?item=${encodeURIComponent(item.id)}`,item,itemAliases[item.id] ?? '');
 data.skills.forEach((skill,i)=>add('Skills',`/skills:${skill.name}:${i}`,skill.name,'/rules#skills',skill));
 list('Fighting styles','/stances',data.fightingStyles);
 list('Lightsaber stances','/stances',data.lightsaberStances);
 list('Speeders','/speeders',data.speeders);
-list('Speeder modules','/speeders',data.speederModules);
+list('Speeder modules','/speeders#speeder-modules',data.speederModules);
 list('Ships','/ships',data.ships);
-list('Ship modules','/ships',data.shipModules);
+list('Ship modules','/ships#ship-modules',data.shipModules);
 list('Ship weapon mounts','/ships',data.shipWeaponMounts);
-list('Systems criticals','/ships',data.systemsCriticals);
+list('Systems criticals','/ships#systems-criticals',data.systemsCriticals);
 list('Enemy traits','/enemies',data.enemyTraits);
 for(const e of data.enemies) {
   add('Enemies',e.id,e.name,`/enemies?enemy=${encodeURIComponent(e.id)}`,e,e.faction);
@@ -83,12 +84,14 @@ for(const r of coreMechanics) add('Rules',`core:${r.title}`,r.title,`/rules#core
 for(const r of combatRules) add('Rules',`combat:${r.id}`,r.title,`/rules#${r.id}`,r.content);
 // specialRules is an empty legacy export retained for snapshot compatibility.
 for(const c of data.conditions) add('Conditions',c.name,c.name,`/rules#condition-${c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`,c.description);
-list('Rules','/weapons',data.weaponModificationRules); list('Rules','/armor',data.armorModificationRules); list('Rules','/speeders',data.speederRules);
+list('Rules','/weapons',data.weaponModificationRules); list('Rules','/armor',data.armorModificationRules); list('Rules','/speeders#speeder-rules',data.speederRules);
 for(const [key, text] of Object.entries(data.shipRules)) add('Ship rules',key,key.replace(/([a-z])([A-Z])/g,'$1 $2'),'/ships',text);
 add('Rules','supplies','Supplies','/rules',data.suppliesSystem);
 for(const [category, href, chapters] of [['Player guide','/player-guide',data.playerGuide],['GM guide','/gm-guide',data.gmGuide]] as const) for(const c of chapters) add(category,c.id,c.title,`${href}?chapter=${encodeURIComponent(c.id)}`,c.description);
 for(const [category, href, groups] of [['Player Quick Reference','/quick-reference',playerQuickReference],['GM Quick Reference','/gm-quick-reference',gmQuickReference]] as const) for(const group of groups) for(const s of group.sections) add(category,s.id,s.title,`${canonicalPage[href]??href}#${s.id}`,s.body,group.title);
-for(const g of glossary) add('Glossary',g.id,g.term,`/glossary/${g.id}`,g.definition,`${g.category} ${(g.aliases??[]).join(' ')}`);
+for(const g of glossary) add('Glossary',g.id==='adaptive-suspension'?'load-distribution':g.id==='combined-arsenal'?'gadgeteer':g.id,g.term,glossaryHref(g),g.definition,`${g.category} ${(g.aliases??[]).join(' ')}`);
+for(const h of environmentalHazards) add('Environmental hazards',h.id,h.name,`/environmental-hazards#hazard-${h.id}`,h,`${h.layer} ${h.category}`);
+add('Environmental hazards','exposure','Environmental exposure rules','/environmental-hazards#exposure',environmentalRules);
 for(const p of pregeneratedCharacters) add('Pregenerated characters',p.id,p.name,'/pregenerated-characters',p,`${p.className} ${p.subclass}`);
 add('Player guide','5e','Coming from 5e?','/getting-started?guide=5e',data.comingFrom5eGuide);
 export const searchEntries: readonly SearchEntry[] = entries;

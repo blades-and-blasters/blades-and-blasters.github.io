@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import SkillsSection from "@/components/SkillsSection";
 import { InlineRuleText } from "@/components/InlineRuleText";
 // =============================================================================
@@ -18,7 +19,7 @@ export default function RulesPage() {
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
           <span className="ability-tag text-orange-400 border-orange-400/40 bg-orange-400/10">
-            Rules
+            Core Rules
           </span>
         </div>
 
@@ -26,13 +27,14 @@ export default function RulesPage() {
           className="text-4xl font-bold text-foreground mb-2"
           style={{ fontFamily: "Rajdhani, sans-serif" }}
         >
-          Rules Reference
+          Core Rules
         </h1>
 
         <p className="text-muted-foreground max-w-2xl">
           Core mechanics, conditions, and combat rules for the system.
         </p>
 
+        <div className="flex flex-wrap gap-3 mt-3 text-sm text-primary"><Link href="/quick-reference" className="underline">Quick Reference</Link><Link href="/environmental-hazards" className="underline">Environmental Hazards</Link></div>
         <div className="section-divider mt-5" />
       </div>
 
@@ -45,12 +47,12 @@ export default function RulesPage() {
           Conditions
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="bb-condition-columns">
           {conditionDefinitions.map((condition) => (
             <div
               key={condition.name}
               id={`condition-${condition.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`}
-              className="glass-card rounded-lg p-5 border border-border/50"
+              className="glass-card rounded-lg p-5 border border-border/50 bb-condition-card"
             >
               <div className="flex items-center gap-2 mb-2">
                 <AlertCircle

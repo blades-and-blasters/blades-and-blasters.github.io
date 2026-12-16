@@ -80,9 +80,9 @@ export function calculateBuild(b: Build) {
   if(armor?.minimumStrength!==undefined&&scores.Strength<armor.minimumStrength) warnings.push(`${armor.name}: requires Strength ${armor.minimumStrength}.`);
   if(armorConfig) warnings.push(...armorConfig.errors.map(e=>`${armor?.name}: ${e}`));
   const style=c.features.some(f=>f.name==='Fighting Style')?fightingStyles.find(s=>s.id===b.style&&s.availableTo.includes(c.name)):undefined;
+  if(style?.id==='defense') warnings.push('Defense: +1 AC only against attacks from creatures from which you benefit from physical Cover; excluded from baseline AC.');
   const stance=c.features.some(f=>f.name==='Lightsaber Stance')?lightsaberStances.find(s=>s.name===b.style):undefined;
   if(c.features.some(f=>['Fighting Style','Lightsaber Stance'].includes(f.name))&&!style&&!stance) warnings.push('Choose a fighting style or lightsaber stance.');
-  if(style?.id==='defense') ac++;
   // Soresu is conditional on wielding a saber; do not include in unconditional AC.
   const weaponRows=b.weapons.flatMap(g=>{const w=weapons.find(x=>x.id===g.id);if(!w)return [];const cfg=gearInfo(g,'weapon')!;const has=(p:string)=>w.properties.some(x=>x===p||x.startsWith(p+' ('));
     const ability=has('High Recoil')?'Strength':w.category==='blaster'||has('Finesse')?'Dexterity':'Strength';

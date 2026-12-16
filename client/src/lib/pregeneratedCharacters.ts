@@ -939,9 +939,9 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
         ]
       },
       {
-        "title": "Gadgeteer",
+        "title": "Combined Arsenal",
         "lines": [
-          "Gain +2 to attack and damage rolls made with Gadgets."
+          "After damaging a creature with a weapon attack, increase your Gadget Saving Throw DC by 2 against that creature until the end of your current turn. This bonus does not stack with itself."
         ]
       },
       {

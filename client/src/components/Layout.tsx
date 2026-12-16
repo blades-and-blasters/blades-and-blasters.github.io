@@ -58,8 +58,8 @@ const navItems: NavItem[] = [
   { label: "Speeders", href: "/speeders", icon: <Package size={18} /> },
   { label: "Ships", href: "/ships", icon: <Rocket size={18} /> },
   { label: "Templates", href: "/templates", icon: <FileDown size={18} /> },
-  { label: "Rules", href: "/rules", icon: <BookOpen size={18} /> },
-  { label: "Rules Glossary", href: "/glossary", icon: <BookOpen size={18} /> },
+  { label: "Core Rules", href: "/rules", icon: <BookOpen size={18} /> },
+  { label: "Environmental Hazards", href: "/environmental-hazards", icon: <BookOpen size={18} /> },
   { label: "GM Guide", href: "/gm-guide", icon: <BookOpen size={18} /> },
   { label: "Changelog", href: "/changelog", icon: <ScrollText size={18} /> },
 ];

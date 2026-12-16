@@ -13,7 +13,7 @@ const contentStyle = "text-foreground text-sm sm:text-base leading-relaxed [&_h3
 const nextPages = [
   { href: "/character-creation", label: "Create a character" },
   { href: "/classes", label: "Explore classes and subclasses" },
-  { href: "/rules", label: "Read the Rules Reference" },
+  { href: "/rules", label: "Read the Core Rules" },
   { href: "/gm-guide", label: "Explore the GM Guide" },
 ];
 export default function ComingFrom5ePage() {
