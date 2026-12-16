@@ -133,6 +133,27 @@ try {
     ['Concentrating, Dash, Disengage, ASI.', ['concentration','dash','disengage','ability-score-improvement']],
   ];
   for(const [text,expected] of checks){assert.deepEqual(linked(text),expected,text);assert.equal(splitRuleText(text).map(p=>p.text).join(''),text);}
+  // Environmental prose must never resolve to the combat Exposure rule.
+  const envParts = text => splitRuleText(text,"environmental");
+  const envIds = text => envParts(text).filter(p=>p.entry).map(p=>p.entry.id);
+  assert.deepEqual(linked("Line of Sight and Exposure rules."),["line-of-sight","exposure"]);
+  assert.deepEqual(linked("Risk of exposure while outside."),[]);
+  assert.deepEqual(linked("prolonged exposure effects"),["environmental-exposure"]);
+  assert.deepEqual(envIds("Severe cold exposure. Difficult Terrain. Prone."),["environmental-exposure","difficult-terrain","prone"]);
+  assert.deepEqual(envIds("On exposure, DC 13 Dexterity save or become Frozen."),["frozen"]);
+  assert.deepEqual(envIds("A Jetpack and Flamethrower near the site."),[]);
+  const envDefinition=envParts("Severe exposure.").find(p=>p.entry).entry;
+  assert.equal(envDefinition.href,"/environmental-hazards#exposure");
+  for(const e of hazardData.exposureLevels)assert.ok(envDefinition.definition.includes(`${e.severity}: CON DC ${e.dc} every ${e.interval}`));
+  assert.match(envDefinition.definition,/Exhaustion/);
+  for(const text of [...hazardData.environmentalRules,...hazardData.environmentalHazards.flatMap(h=>[h.effect,h.protection]),...data.armorModifications.map(m=>m.description),...data.items.map(m=>m.description)]){
+    const parts=envParts(text);
+    assert.equal(parts.map(p=>p.text).join(""),text);
+    assert.ok(!parts.some(p=>p.entry?.id==="exposure"),text);
+  }
+  const hazardPage=readFileSync(join(root,"client/src/pages/EnvironmentalHazardsPage.tsx"),"utf8");
+  assert.ok([...hazardPage.matchAll(/<InlineRuleText[^>]*>/g)].every(m=>m[0].includes('context="environmental"')));
+  console.log("PASS: Environmental Exposure disambiguation, restricted hazard matching and exact text preservation.");
   for(const [alias,id] of [['Half Cover','light-cover'],['Three-Quarters Cover','heavy-cover'],['Full Cover','total-cover']]) assert.ok(search.searchSite(alias).some(e=>e.href===`/rules#cover`),alias);
   assert.match(rules.combatRule('cover'),/Light Cover provides \+2 to AC and saving throws against area effects/);
   assert.match(rules.combatRule('cover'),/Heavy Cover provides \+4 to AC and saving throws against area effects/);

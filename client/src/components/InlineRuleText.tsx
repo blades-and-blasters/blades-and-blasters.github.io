@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { glossary, splitRuleText, type GlossaryEntry } from "@/lib/glossary";
+import { glossary, splitRuleText, type GlossaryEntry, type RuleTextContext } from "@/lib/glossary";
 
 function Definition({ text, entry, focusable = true }: { text: string; entry: GlossaryEntry; focusable?: boolean }) {
   return <Tooltip>
@@ -15,8 +15,8 @@ function Definition({ text, entry, focusable = true }: { text: string; entry: Gl
 }
 
 /** Automatic matching in prose. Set focusable=false inside selection buttons. */
-export function InlineRuleText({ text, focusable = true }: { text: string; focusable?: boolean }) {
-  return <>{splitRuleText(text).map((part, index) => part.entry ?
+export function InlineRuleText({ text, focusable = true, context = "general" }: { text: string; focusable?: boolean; context?: RuleTextContext }) {
+  return <>{splitRuleText(text, context).map((part, index) => part.entry ?
     <Definition key={index} text={part.text} entry={part.entry} focusable={focusable} /> :
     <Fragment key={index}>{part.text}</Fragment>)}</>;
 }

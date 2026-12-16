@@ -1,9 +1,13 @@
+import { exposureLevels } from "./environmentalHazards";
 import { combatRule, coreMechanic, conditionDefinitions, suppliesDefinition } from "./ruleSections";
 import { classes, weaponProperties, enemyTraits, forceAbilities, gadgets, lightsaberStances, fightingStyles, shipWeaponMounts, coreRules, weaponModifications, armorModifications, speederModules } from "./gameData";
 export interface GlossaryEntry { id:string; term:string; definition:string; category:string; href:string; aliases?:string[] }
 const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const entry=(term:string,definition:string,category:string,href:string,aliases:string[]=[]):GlossaryEntry=>({id:slug(term),term,definition,category,href,aliases});
 const rules=(term:string,definition:string,aliases:string[]=[])=>entry(term,definition,"Core rules","/rules",aliases);
+// Environmental exposure is not the combat Exposure targeting rule.
+const environmentalExposure=entry("Environmental Exposure",`Prolonged unprotected exposure: ${exposureLevels.map(x=>`${x.severity}: CON DC ${x.dc} every ${x.interval}`).join("; ")}. A failed save adds one stack of Exhaustion. Appropriate protection removes the relevant save. Hazards with their own damage, save or timing use their stated rules instead.`,"Environmental hazards","/environmental-hazards#exposure");
+export type RuleTextContext = "general" | "environmental";
 const manual:GlossaryEntry[]=[
  entry("Encounter Points","GM-facing enemy costs used to build encounters. A Standard budget sums each PC’s level-based contribution (5 × level + 0.25 × max(0, level − 5) × (level − 18)). Apply the difficulty percentage to the unrounded sum and round down once; costs and difficulty are provisional.","Game Master","/encounter-calculator",["Encounter Point","EP"]),
  rules("Action","Your primary activity on a turn; an ability's activation text determines whether it consumes an Action."),
@@ -97,6 +101,9 @@ const excluded=new Set(["action","attack","light","heavy","reach","droid","clone
 const capitalizedTerms=new Set(["versatile","luminous","melting","finesse","blast","clumsy","loading","electrified","jetpack","flamethrower","bodyguard","wither","interceptor","brawler","duelist","ambusher","grenadier","flanker","skirmisher"]);
 const names=new Map<string,GlossaryEntry>();
 for(const x of glossary) if(!excluded.has(x.id)||capitalizedTerms.has(x.id)) for(const n of [x.term,...(x.aliases??[])]) if(n.length>2&&!names.has(n.toLowerCase())) names.set(n.toLowerCase(),x);
+// Explicit environmental wording also works on equipment and other pages.
+names.set("environmental exposure",environmentalExposure);
+const environmentalRuleIds=new Set(["advantage","disadvantage","saving-throw","death-saving-throw","exhaustion","cover","light-cover","heavy-cover","total-cover","line-of-sight","displacement","difficult-terrain","darkvision","blindsense","concentration","supplies","bonus-action","extra-attack","free-action","opportunity-attack","action","reaction","dash","disengage","blast"]);
 const escapeRegex=(s:string)=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 // Explicit word boundaries also work for punctuation-ending labels, e.g. (Sniper).
 const pattern=`(?<![\\w])(${[...names.keys()].sort((a,b)=>b.length-a.length).map(escapeRegex).join("|")})(?![\\w])`;
@@ -110,18 +117,27 @@ function contextualMatch(entry:GlossaryEntry,part:string,before:string,after:str
  if(entry.id==="jetpack"&&/^\s+charge\b/i.test(after))return false;
  if(entry.id==="clumsy"&&/^\s+leap\b/i.test(after))return false;
  if(entry.id==="concentration"&&/^\s+(?:of fire|fire|attacks?|on one target)\b/i.test(after))return false;
- if(entry.id==="exposure"&&/^\s+to\s+(?:radiation|vacuum|toxins?|weather|cold|heat|sunlight)\b/i.test(after))return false;
+ // The named combat rule uses capitalized Exposure. Ordinary prose about
+ // exposure is not automatically a reference to combat targeting.
+ if(entry.id==="exposure"&&(part!=="Exposure"||/^\s+to\b/i.test(after)||/\b(?:environmental|prolonged|unprotected|radiation|inhalation|cold|heat|severe|moderate|extreme)\s+$/i.test(before)))return false;
  return true;
 }
-export function splitRuleText(text:string):{text:string;entry?:GlossaryEntry}[]{
+export function splitRuleText(text:string, context:RuleTextContext="general"):{text:string;entry?:GlossaryEntry}[]{
  const parts:{text:string;entry?:GlossaryEntry}[]=[];
  // Link only the first occurrence of a term per paragraph; retain exact text and
  // permit a new link when a separate paragraph discusses the same mechanic.
  for(const paragraph of text.split(/(\n\s*\n)/)) {
   const seen=new Set<string>();let end=0;
   for(const match of paragraph.matchAll(new RegExp(pattern,"gi"))) {
-   const start=match.index!;const part=match[0];const entry=names.get(part.toLowerCase())!;
-   if(seen.has(entry.id)||!contextualMatch(entry,part,paragraph.slice(0,start),paragraph.slice(start+part.length)))continue;
+   const start=match.index!;const part=match[0];let entry=names.get(part.toLowerCase())!;
+   const before=paragraph.slice(0,start),after=paragraph.slice(start+part.length);
+   if(entry.id==="exposure" && (context==="environmental"||/\b(?:environmental|prolonged|unprotected|radiation|inhalation|cold|heat)\s+$/i.test(before))) entry=environmentalExposure;
+   // In environmental prose only actual rules, conditions and explicitly named
+   // armor upgrades are annotated; unrelated ability names are ordinary words.
+   if(context==="environmental"&&entry.id!==environmentalExposure.id&&entry.category!=="Conditions"&&!environmentalRuleIds.has(entry.id)&&!(entry.category==="Armor modifications"&&part===entry.term))continue;
+   // A generic reference to contact with a tactical hazard is not an exposure interval.
+   if(entry.id===environmentalExposure.id&&/^\s*(?:on|upon)\s*$/i.test(before))continue;
+   if(seen.has(entry.id)||!contextualMatch(entry,part,before,after))continue;
    if(start>end)parts.push({text:paragraph.slice(end,start)});
    parts.push({text:part,entry});seen.add(entry.id);end=start+part.length;
   }
