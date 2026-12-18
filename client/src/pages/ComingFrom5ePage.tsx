@@ -10,6 +10,16 @@ const topics = sections.map((section, index) => {
   return { id: `transition-topic-${index + 1}`, title: heading.slice(3), body: body.join("\n").trim() };
 });
 const contentStyle = "text-foreground text-sm sm:text-base leading-relaxed [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:my-3 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_li]:my-1 [&_table]:text-sm [&_th]:text-left [&_th]:bg-muted [&_th]:p-2 [&_td]:p-2 [&_td]:border-t [&_td]:border-border [&_strong]:font-semibold overflow-x-auto";
+const topicReferences: Record<string, { href: string; label: string }[]> = {
+  "transition-topic-1": [{ href: "/rules#skills", label: "Skills" }, { href: "/character-creation", label: "Character Creation" }, { href: "/talent-trees", label: "Talent Trees" }],
+  "transition-topic-2": [{ href: "/force-abilities", label: "Force Abilities" }, { href: "/classes", label: "Class resources" }, { href: "/gadgets", label: "Gadgets" }],
+  "transition-topic-3": [{ href: "/rules#exposure", label: "Exposure" }, { href: "/rules#cover", label: "Cover" }, { href: "/rules#environmental-destruction", label: "Environmental Destruction" }],
+  "transition-topic-4": [{ href: "/rules#turn-structure", label: "Turn Structure" }, { href: "/rules#duration-rounding", label: "Timing" }, { href: "/rules#condition-stunned", label: "Conditions" }, { href: "/enemies", label: "Enemy traits" }],
+  "transition-topic-5": [{ href: "/weapons", label: "Weapons" }, { href: "/armor", label: "Armor" }, { href: "/stances", label: "Styles" }, { href: "/items", label: "Items" }],
+  "transition-topic-6": [{ href: "/rules#damage", label: "Damage & Shields" }, { href: "/rules#core-short-rest-vs-long-rest", label: "Resting" }, { href: "/rules#core-collective-rolls", label: "Collective Rolls" }],
+  "transition-topic-7": [{ href: "/speeders", label: "Speeders" }, { href: "/ships", label: "Starships" }],
+  "transition-topic-8": [{ href: "/environmental-hazards", label: "Environmental Hazards" }, { href: "/quick-reference", label: "Quick Reference" }],
+};
 const nextPages = [
   { href: "/character-creation", label: "Create a character" },
   { href: "/classes", label: "Explore classes and subclasses" },
@@ -23,7 +33,7 @@ export default function ComingFrom5ePage() {
       <header className="mb-8">
         <span className="ability-tag text-blue-400 border-blue-400/40 bg-blue-400/10"><BookOpen size={12} className="inline mr-1" /> Player Guide</span>
         <h1 className="text-4xl font-bold text-foreground mt-3 mb-2" style={{ fontFamily: "Rajdhani, sans-serif" }}>Coming from D&amp;D or SW5e?</h1>
-        <p className="text-muted-foreground max-w-2xl">Familiar d20 fundamentals, different class mechanics, and a new approach to tactical play.</p>
+        <p className="text-muted-foreground max-w-2xl">What changes at the table: ability scores, attacks, positioning, conditions, equipment, recovery and more.</p>
         <div className="section-divider mt-5" />
       </header>
       <div className="grid gap-6 xl:grid-cols-[230px_minmax(0,1fr)] items-start">
@@ -40,9 +50,17 @@ export default function ComingFrom5ePage() {
         <article className="min-w-0 glass-card rounded-xl border border-border p-4 sm:p-6 lg:p-8">
           <div className={contentStyle}><RuleMarkdown>{intro.trim()}</RuleMarkdown></div>
           {topics.map((topic) => (
-            <section key={topic.id} id={topic.id} className="scroll-mt-20 lg:scroll-mt-6 mt-8">
+            <section key={topic.id} id={topic.id} className="scroll-mt-20 lg:scroll-mt-6 mt-8 pt-5 border-t border-border/50">
               <h2 className="text-2xl font-bold text-foreground mb-3" style={{ fontFamily: "Rajdhani, sans-serif" }}>{topic.title}</h2>
               <div className={contentStyle}><RuleMarkdown>{topic.body}</RuleMarkdown></div>
+              {topicReferences[topic.id] && (
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                  <span className="text-muted-foreground font-semibold">Full rules:</span>
+                  {topicReferences[topic.id].map(reference => (
+                    <Link key={reference.href} href={reference.href} className="text-primary hover:underline">{reference.label}</Link>
+                  ))}
+                </div>
+              )}
             </section>
           ))}
           <div className="section-divider my-6" />

@@ -1,5 +1,5 @@
 import * as data from './gameData';
-import { environmentalHazards, environmentalRules } from './environmentalHazards';
+import { environmentalHazards, environmentalRules, vehicleHazardRows, vehicleHazardRules } from './environmentalHazards';
 import { glossary, glossaryHref } from './glossary';
 import { playerQuickReference, gmQuickReference } from './quickReference';
 import { pregeneratedCharacters } from './pregeneratedCharacters';
@@ -90,8 +90,10 @@ add('Rules','supplies','Supplies','/rules',data.suppliesSystem);
 for(const [category, href, chapters] of [['Player guide','/player-guide',data.playerGuide],['GM guide','/gm-guide',data.gmGuide]] as const) for(const c of chapters) add(category,c.id,c.title,`${href}?chapter=${encodeURIComponent(c.id)}`,c.description);
 for(const [category, href, groups] of [['Player Quick Reference','/quick-reference',playerQuickReference],['GM Quick Reference','/gm-quick-reference',gmQuickReference]] as const) for(const group of groups) for(const s of group.sections) add(category,s.id,s.title,`${canonicalPage[href]??href}#${s.id}`,s.body,group.title);
 for(const g of glossary) add('Glossary',g.id==='adaptive-suspension'?'load-distribution':g.id==='combined-arsenal'?'gadgeteer':g.id,g.term,glossaryHref(g),g.definition,`${g.category} ${(g.aliases??[]).join(' ')}`);
-for(const h of environmentalHazards) add('Environmental hazards',h.id,h.name,`/environmental-hazards#hazard-${h.id}`,h,`${h.layer} ${h.category}`);
+for(const h of environmentalHazards) add('Environmental hazards',h.id,h.name,`/environmental-hazards#hazard-${h.id}`,h,`${h.layer} ${h.category} ${h.id.replace(/-/g," ")}`);
 add('Environmental hazards','exposure','Environmental exposure rules','/environmental-hazards#exposure',environmentalRules);
+add('Environmental hazards','vehicle-travel','Vehicle travel and landing','/environmental-hazards#vehicle-travel',vehicleHazardRules,'speeder starship piloting');
+for(const row of vehicleHazardRows) add('Environmental hazards',`vehicle:${row.hazardId}`,`${row.name} — Vehicle effects`,`/environmental-hazards#vehicle-hazard-${row.hazardId}`,row,'strategic travel landing speeder starship piloting');
 for(const p of pregeneratedCharacters) add('Pregenerated characters',p.id,p.name,'/pregenerated-characters',p,`${p.className} ${p.subclass}`);
 add('Player guide','5e','Coming from 5e?','/getting-started?guide=5e',data.comingFrom5eGuide);
 export const searchEntries: readonly SearchEntry[] = entries;

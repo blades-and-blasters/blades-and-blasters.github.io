@@ -1,4 +1,4 @@
-import { weapons, armors, speeders, ships, weaponModifications, armorModifications, speederModules, shipModules, shipWeaponMounts, speederTravel, isWeaponModificationCompatible, isArmorModificationCompatible } from "./gameData";
+import { weapons, armors, speeders, ships, weaponModifications, armorModifications, speederModules, shipModules, shipWeaponMounts, speederTravel, speederLodgingCapacity, isWeaponModificationCompatible, isArmorModificationCompatible } from "./gameData";
 import type { ShipWeaponMount, Weapon } from "./gameData";
 
 export type EquipmentKind = "weapon" | "armor" | "speeder" | "ship";
@@ -107,7 +107,8 @@ export function calculateConfiguration(c: Configuration) {
   } else if (c.kind === "speeder") {
     const v = speeders.find(x => x.id === c.baseId)!;
     for (const m of speederModules) if (!m.repeatable && count(m.id) > 1) errors.push(`${m.name} may only be installed once.`);
-    stats.push(["HP", v.hp + 10 * count("reinforced-chassis")], ["AC", v.ac + count("armor-plating")], ["Tactical movement", `${v.movement + 20 * count("enhanced-engine")}ft`], ["Occupants (including pilot)", v.occupants + 2 * count("passenger-compartment")], ["Extra Supplies", `${2 * count("cargo-bay")} party-days`], ["Extra vertical thrust", `${5 * count("enhanced-repulsors")}ft`], ["Travel", `${speederTravel.roughTerrain} mph rough / ${speederTravel.roads} mph roads`]);
+    stats.push(["HP", v.hp + 10 * count("reinforced-chassis")], ["AC", v.ac + count("armor-plating")], ["Tactical movement", `${v.movement + 20 * count("enhanced-engine")}ft`], ["Occupants (including pilot)", v.occupants + 2 * count("passenger-compartment")], ["Extra Supplies", `${2 * count("cargo-bay")} party-days`], ["Deployed lodging capacity", count("deployable-lodging") ? speederLodgingCapacity : 0], ["Extra vertical thrust", `${5 * count("enhanced-repulsors")}ft`], ["Travel", `${speederTravel.roughTerrain} mph rough / ${speederTravel.roads} mph roads`]);
+    notes.push("Travel speeds are base values; consult Environmental Hazards for travel penalties and Piloting checks.");
   } else {
     const s = ships.find(x => x.id === c.baseId)!;
     const choices = includedChoices(s.id);

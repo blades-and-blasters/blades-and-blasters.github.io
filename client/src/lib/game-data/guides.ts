@@ -440,4 +440,212 @@ export const playerSubclassGuides: Record<string, PlayerSubclassAdvice> = {
   }
 };
 
-export const comingFrom5eGuide = "Already familiar with D&D or SW5e? You know most of the fundamentals. This guide focuses on what works differently in Blades & Blasters, rather than reteaching the d20 system.\n\n## Character Creation and Progression\n\n- Eight Classes, each with two Subclasses, spanning Levels 1–18. Choose your Subclass at Level 3.\n- At Levels 4, 8, 12, and 16, you gain **both an Ability Score Improvement and a Talent Point**. Talents specialize your Subclass mechanics.\n- Perception uses Intelligence, not Wisdom. Technology and Lore also use Intelligence, while Piloting uses Dexterity. Athletics covers physical movement and bodily control; there is no separate Acrobatics skill.\n- Characters begin with their Class's starting equipment and 1,500 credits.\n\nRead the Playstyle descriptions before choosing a Class or Subclass. Familiar character archetypes may have very different mechanics here.\n\n## Class Resources and the Force\n\nClasses have distinct resource economies. Force Abilities use Force Points rather than Spell Slots, so combat and utility abilities draw from the same pool. How you recover those points depends on your Class.\n\n| Class | Resource and playstyle |\n|---|---|\n| Jedi Knight | Builds Focus through successful attacks; can replenish Force Points. |\n| Jedi Consular | Manages Force Points and either Balance (Sage) or Focus and Impulse (Shadow). |\n| Trooper | Spends Energy Cells, recovered on a Short Rest. |\n| Smuggler | Regenerates Energy passively and through conventional attacks. |\n| Agent | Prepares Gadgets with limited uses, recovered on a Long Rest. |\n| Bounty Hunter | Uses Gadgets; the Powertech has a flexible Companion Droid, while the Mercenary manages Heat. |\n| Sith Warrior | Builds Rage through combat and uses limited Channel Hatred charges. |\n| Sith Inquisitor | Spends Force Points and trades defenses for power through Recklessness. |\n\nLearn how your own resources recover. Some characters excel in sustained engagements, while others are strongest when committing limited resources in a short burst. Unless specified otherwise, passive regeneration and venting occur at the end of your turn.\n\n## Tactical Combat\n\n**Exposure:** If an enemy sees you at any point during your turn, it can make ranged attacks against you using that exposed position until the start of your next turn. Range and Cover are determined from that position. Stepping out of a doorway to shoot and retreating behind a wall does not necessarily protect you from return fire.\n\n**Cover:** Light Cover grants +2 AC and +2 to saving throws against area effects. Heavy Cover grants +4 to both. Obstructed line of sight is handled separately.\n\n**Environmental Destruction:** Terrain progresses from Healthy to Damaged to Destroyed. A damaging effect meeting its structural threshold advances one condition; twice the threshold advances two. Damage does not accumulate. Explosives and Lightsabers deal double damage to Cover; High Recoil weapons can damage Cover even on a miss.\n\n**Elevation:** Being at least 5ft above a target grants +1 to ranged attack rolls and +10ft range for applicable attacks, abilities and Gadgets. Standing from Prone costs 10ft of movement. Forced movement near ledges can be especially dangerous.\n\n**Friendly fire:** Area attacks affect allies as well as enemies unless stated otherwise.\n\n## Action Timing and Conditions\n\nAn ability that requires an Attack rather than an Action can replace an individual attack granted by Extra Attack. Reactions generally occur outside your own turn unless a feature explicitly allows otherwise.\n\nConditions do not necessarily work as they do in 5e. In particular:\n\n- **Stunned:** Attacks against the target automatically hit. Against a Boss, they instead have Advantage.\n- **Slowed:** −2 AC and no Bonus Actions.\n- **Frozen:** No movement or Reactions for its specified duration.\n- **Jammed:** Disables or impairs electronic weapons, Gadgets, Droids and vehicles.\n\nConsult the Core Rules for the complete condition effects.\n\n## Equipment and Customization\n\nRead weapon properties before choosing your equipment. High Recoil weapons use Strength instead of Dexterity and can damage physical Cover on misses. Clumsy weapons struggle at close range; Loading requires a Bonus Action to reload; Double Strike attacks two different targets, not the same target twice.\n\nForce-sensitive characters choose a Lightsaber Stance that rewards a particular fighting style. Agents and Bounty Hunters choose Gadgets: Gadget Slots determine their active loadout, while Gadget Inventory determines their stored equipment.\n\nCredits remain important throughout a campaign. Weapons, armor, speeders and starships have limited Modification or Module Slots. Customization can grant new capabilities rather than just better statistics, and heavier personal equipment generally offers greater capacity.\n\n## Attrition and Collective Checks\n\nRecovering consciousness after reaching 0 HP normally incurs a stack of Exhaustion. Each stack imposes −2 to dice rolls; a Long Rest removes two stacks. Preventing incapacitation is important even when healing is available.\n\nLong Rests consume Supplies for their full benefits. Characters can carry five Supplies, with additional storage aboard starships. Major settlements and ports replenish Supplies. Plan recovery around your resources and the operation's objectives.\n\nCollective Skill Checks use the average of the participants' rolls, rounded up, rather than a majority of individual successes. Saving Throws remain individual.\n\n## Vehicles and Starships\n\nSpeeders offer transportation and operational customization without their own elaborate combat system. Their standard travel speed is 30 mph on rough terrain or 60 mph on roads, independent of chassis.\n\nStarship combat uses facing, turning allowances and weapon firing arcs. Frontal and Broadside weapons have restricted arcs, while Turreted weapons cost an additional Module Slot. Fighters are especially maneuverable; larger ships offer greater logistical and customization capabilities.\n\n## Approaching Your First Operation\n\nNot every enemy is meant to be defeated, and not every character is designed for sustained combat. Reconnaissance, infiltration, preparation and withdrawal can accomplish objectives more effectively than a firefight.\n\nStart with your Class and Subclass, your equipment, and the tactical differences above. Use the Core Rules when familiar terms behave differently.\n\nThe Fall is an introductory Order 66 campaign for three to four Level 5 characters, designed to run for approximately five sessions.";
+export const comingFrom5eGuide = `Already familiar with D&D 5e or SW5e? The six ability scores, d20 checks, proficiency, AC, and the basic turn structure will feel familiar. This guide is about the rules that **do not work the way you might expect**, especially when building a character or making tactical decisions. It is not a replacement for the Core Rules. Use a feature's own text when it provides a specific exception.
+
+## Character Creation and Progression
+
+### Reconsider which ability scores you prioritize
+
+Do not copy the ability scores from your previous 5e character without checking what they actually govern here.
+
+| Mechanic | Blades & Blasters |
+|---|---|
+| Perception | **Intelligence, not Wisdom.** Spotting a hidden creature, hearing footsteps, and noticing an ambush all normally use INT. |
+| Athletics | Strength covers both athleticism and bodily control, including climbing, jumping, swimming, vaulting, balancing and safe landings. There is no separate Acrobatics skill. |
+| Technology | Intelligence governs operating, repairing and slicing electronic systems. |
+| Lore | Intelligence covers history, legends, cultures, organizations and galactic knowledge. Use the actual skill list rather than importing separate Arcana, History, Nature or Religion proficiencies. |
+| Piloting | Dexterity determines vehicle handling, evasive maneuvers and flight through dangerous terrain. |
+| Insight, Medicine, Survival | Still Wisdom. Being good at reading people or tracking does not automatically make you good at noticing hidden things. |
+| Gadget attacks and saves | Intelligence, even if your weapons use Dexterity. |
+| High Recoil weapons | Strength, even though they are ranged weapons. |
+
+A former 5e rogue who maximizes Dexterity and dumps Intelligence may still be excellent at shooting and sneaking, but will have worse Perception and Gadget DCs. A Strength-based character can specialize in heavy ranged weapons instead of melee.
+
+### Level advancement
+
+- The game spans Levels 1–18, with a Subclass choice at Level 3.
+- At Levels 4, 8, 12 and 16 you gain **both an Ability Score Improvement and a Talent Point**. Increase one score by 2 or two scores by 1 (normally capped at 20), and choose one of two options from the corresponding tier of your Subclass talent tree. This is not the usual 5e choice between an ASI and a feat.
+- At Level 1, take the maximum of your Class's HP die plus your Constitution modifier. At higher levels, roll that die or take its rounded-up average, then add Constitution. There is no minimum HP gain on leveling; Constitution matters. HP dice are not a healing resource.
+- You begin with your Class's starting equipment, a Field Kit as part of that package, and 1,500 credits in addition to the equipment. Carrying capacity and weight are left to GM discretion.
+
+## Class Resources and the Force
+
+### Force Points are not spell slots
+
+Known Force Abilities have their own Force Point costs, rather than spell-slot levels. Your offensive, defensive and utility abilities draw from the same pool. Read the cost and scaling of each ability; spending more points only improves an ability if its rules permit it.
+
+Jedi may learn and use Light Side and Universal abilities. Sith may learn and use Dark Side and Universal abilities. Do not assume every Force user has access to the entire catalogue.
+
+| Force-using Class | Force ability modifier | Base maximum FP |
+|---|---|---|
+| Jedi Knight | Wisdom | 1 per level |
+| Jedi Consular | Wisdom | 2 per level |
+| Sith Warrior | **Strength** | 1 per level |
+| Sith Inquisitor | Charisma | 2 per level |
+
+Force Abilities known are determined by your Class, rather than picking a prepared spell list every day. A Force attack modifier is normally the appropriate ability modifier + Proficiency Bonus; its save DC is 8 + those two values. A Sith Warrior's Strength therefore improves Force DCs as well as suitable weapon attacks. Gadgets instead use Intelligence for their attack modifier and DC.
+
+### Recovery is feature-specific
+
+Do not assume a resource refreshes merely because a fight ends or because the group takes a Short Rest. For example, Trooper Energy Cells fully recover on a Short Rest, while Gadget uses normally recover on a supplied Long Rest. A Smuggler gains Energy at the start of their turn and on qualifying ordinary attack hits. Jedi Knight Focus can be freely exchanged at 20 Focus per Force Point; up to 50 Focus carries over after combat. Sith Warrior Rage, by contrast, resets when combat ends.
+
+Read your own Class and Subclass for the full economy. In particular, Focus and Balance changes from attacks take effect after the attack resolves, and Heat generated by Mercenary Arsenal Abilities applies after the ability resolves. Check threshold benefits before the triggering attack or ability, not afterward.
+
+## Tactical Combat
+
+### Exposure prevents shooting and retreating out of sight
+
+If an enemy has line of sight to you at any point during your turn, it remembers that exposed position until the start of your next turn. It may make ranged attacks against you using a position where it actually saw you, even if you have since moved out of sight. Determine range and Cover from that position rather than the square you end your turn in.
+
+**Example:** You step through a doorway, fire at a guard, and step back behind the wall. On the guard's turn, it may still fire at the doorway position where it saw you. You have not automatically become untargetable. It cannot use a position it never saw.
+
+### Cover, elevation and falling
+
+| Rule | What changes |
+|---|---|
+| Light Cover | +2 AC and +2 to saving throws against area effects. Partial physical Cover or concealment can qualify. |
+| Heavy Cover | +4 AC and +4 to saving throws against area effects, not the usual 5e +5 for three-quarters cover. |
+| Total Cover | Blocks line of sight, but does not erase a position already eligible under Exposure. |
+| High ground | If at least 5ft above an opponent, gain +1 to hit and +10ft range for applicable ranged attacks, abilities and Gadgets. |
+| Standing from Prone | Costs a flat 10ft of movement, rather than half your movement speed. |
+| Falling | 1d6 damage per 10ft fallen, plus a Dexterity save to avoid Prone: DC 12 for 10ft, increasing by 2 per additional 10ft. |
+
+Physical Cover matters separately from concealment. A missed High Recoil attack damages physical Cover, not concealment alone.
+
+### Cover can be destroyed
+
+Ordinary terrain does not have an HP pool. It progresses from Healthy to Damaged to Destroyed. Compare each damaging effect individually to its structural threshold: Fragile 5, Light 10, Standard 20, Reinforced 30, Fortified 50. A qualifying hit advances one state; twice the threshold advances two. Smaller hits do not accumulate.
+
+For example, three 19-damage attacks do nothing to a Healthy Standard barricade (threshold 20). A 20-damage attack damages it, and another qualifying attack destroys it. A 40-damage attack destroys it immediately.
+
+Explosives deal double damage to physical Cover, and Melting weapons deal double damage to terrain and objects. High Recoil weapons can damage physical Cover on misses. Reassess Cover and line of sight when a structure is damaged or destroyed.
+
+### Area effects and forced movement
+
+All creatures in an area, including allies and potentially yourself, are affected unless the effect says otherwise. Even partial overlap with an occupied space counts. A line is 5ft wide; a cone is as wide as its length at the far end.
+
+Forced movement does not provoke Opportunity Attacks and stops at a suitable obstruction. Use it to dislodge enemies from Cover, push them into hazards or off ledges. Voluntary movement out of melee reach still provokes normally unless you Disengage or have an applicable feature.
+
+## Action Timing and Conditions
+
+### Actions are not the same thing as Attacks
+
+- An ability labeled **Attack** replaces an individual attack rather than consuming your whole Action. With Extra Attack, you could use Saber Throw in place of one attack and make a normal attack with the other.
+- An ability labeled Action normally uses your whole Action. Bonus Actions, Reactions and Free Actions are distinct costs. Reactions ordinarily occur outside your own turn and refresh at the start of your next turn; specific features can allow an in-turn Reaction.
+- Drawing a weapon is a Bonus Action. Loading weapons require a Bonus Action to reload after firing. Be careful when budgeting that same Bonus Action for offhand attacks, healing, Gadgets or class features.
+- Grapple and Shove replace a melee attack. They still use a contest, but the defender chooses Strength (Athletics) or Dexterity (Athletics), since Acrobatics is not a separate skill.
+
+### Rolls, critical hits and saves
+
+- Ranged attacks have Disadvantage whenever an enemy is able to make melee attacks against you, not just within a fixed 5ft distance. Check enemy reach.
+- Natural 1s automatically miss attacks and fail saves; natural 20s automatically succeed on saves. This is a change from ordinary 5e saving throws.
+- Every natural roll in your applicable Critical Hit range automatically hits, regardless of AC. If your weapon or feature expands your range to 19–20, a natural 19 also hits automatically. Roll the damage dice twice on a critical hit.
+- A successful save negates the effect **unless the description says otherwise**. Do not assume all damage-dealing saves result in half damage.
+- Round fractional results down unless specified otherwise.
+- Surprise makes affected creatures skip their first turn and prevents them from reacting at all until round two. Initiative ties are broken by higher Dexterity score, then alphabetically.
+
+### Durations, Concentration and stacking
+
+Unless specifically stated otherwise, an effect lasting X turns expires at the start of the applying creature's Xth subsequent turn, and recurring effects resolve at the start of that creature's turn. For example, Force Crush requires Concentration until the start of your next turn, when its save and damage resolve.
+
+The Concentration tag determines whether an ability requires Concentration. You can only maintain one such ability at a time, and taking damage requires a Constitution saving throw against DC 10 or half the incoming damage, whichever is higher. Damage absorbed by personal Shields still counts as taking damage.
+
+Identical buffs, debuffs and conditions refresh their duration but do not stack, even from different sources. Different effects stack; explicit stacking rules override this. Repeated Burning refreshes its duration and uses the stronger active damage effect, rather than adding a second damage instance.
+
+### Familiar condition names can be misleading
+
+| Condition | Mechanical difference |
+|---|---|
+| Stunned | The target cannot move or take Actions, Bonus Actions or Reactions. Attacks against it automatically hit. Against a Boss, attacks have Advantage instead; Stunned does not itself grant automatic critical hits. |
+| Slowed | −2 AC and no Bonus Actions. It does not halve movement by default. |
+| Frozen | Movement speed becomes 0; no Reactions. Actions and Bonus Actions are not inherently disabled. |
+| Disoriented | Choose between voluntary movement and taking an Action on your turn. No Bonus Actions or Reactions. |
+| Jammed | Blasters and Lightsabers cannot attack; Vibroweapons and Electroweapons deal half damage. Affected Droids, vehicles, Gadgets and electronic systems cannot use electronic actions or abilities. |
+
+Droids are immune to poison and mental or biological effects, but remain susceptible to applicable electronic and physical effects. Bosses gain +4 to all saves; Unrelenting enemies gain temporary immunity to Stunned after losing a turn to it. Fast enemies roll Initiative twice and take two full turns per round, including Reaction refreshes and per-turn effects. Do not assume a powerful enemy operates on the same once-per-round schedule as a player character.
+
+## Equipment and Customization
+
+### Read weapon properties, even when the name is familiar
+
+| Property | What it means here |
+|---|---|
+| Finesse | Uses Dexterity instead of Strength as the primary attribute. |
+| Heavy | Requires Strength 13 to use proficiently. |
+| High Recoil | Uses Strength for ranged attacks; a miss against physical Cover damages the object instead, without triggering on-hit effects. |
+| Melting | +1 to attack rolls and double damage to terrain and objects. |
+| Double Strike | Attacks two different targets as part of one attack, never the same target twice. |
+| Loading | Requires a Bonus Action to reload after firing. |
+| Clumsy | Disadvantage against targets within the weapon's minimum range. |
+| Spread Shot | Replaces an attack roll with a Dexterity saving throw by every creature in the cone. DC = 8 + Proficiency Bonus + the weapon's attack ability modifier (Strength for a High Recoil weapon). Success negates damage. |
+| Blast | On a hit, other creatures in the listed radius take half the primary damage before target-specific reductions, rounded down. Uncovered secondary targets are hit automatically; partial Cover allows a Dexterity save to negate the splash, with its normal bonus. Total Cover from impact blocks it. The wielder can be caught in the blast. |
+
+Two-Weapon Fighting follows the familiar Bonus Action rule for Light weapons, but **eligible ranged weapons can be dual-wielded** too. A second Blaster Pistol works; you do not add your positive ability modifier to its offhand damage unless a feature allows it.
+
+### Equipment is part of your build
+
+Weapons and armor have distinct Modification Slot capacities. Slots are spent on passive bonuses and new capabilities, not just additional damage or AC. Compatible modifications can be combined, but cannot exceed the item's capacity or be installed twice on the same item. Installation, removal and transfer require a suitable workshop.
+
+Do not assume familiar Fighting Styles grant the old bonuses. Defense gives +1 AC only against attackers from whom you benefit from physical Cover; Rifleman similarly rewards firing from physical Cover. Duelist grants accuracy instead of damage. Lightsaber Stances provide unique incentives for how you move, attack and use the Force.
+
+Gadgets are Class features rather than gear you buy with credits. Gadget Slots limit equipped capacity, and Gadget Inventory limits stored capacity. Each equipped Gadget has its own uses. Expending them does not free the slots. Swap during a Long Rest or one hour of downtime with inventory access; swapping does not refill uses.
+
+Companion Droids and Alchemical Horrors are commanded as a Bonus Action. They act on your turn with movement and either one Action or one Bonus Action, not an independent full turn. A full Long Rest restores their HP; destruction requires a week of repair or regeneration.
+
+Bacta Patches restore 2d4 + 2 HP as a Bonus Action on yourself or an adjacent living creature; the Medical Kit instead grants Advantage on Medicine checks and does not heal HP on its own.
+
+Credits buy equipment and modifications. Ordinary utility gear is readily available; high-end equipment may require a specialist or special order rather than being stocked in every settlement.
+
+## Attrition and Collective Checks
+
+### Resistance and Shields
+
+Damage categories are Blaster, Lightsaber and Other. Resistance is flat damage reduction, not half damage: Resistance 5 subtracts 5 from every incoming damage instance regardless of category, after save-based damage reduction and before Shields or HP. Two separate 8-damage hits deal 3 each; one 16-damage hit deals 11.
+
+Personal Shields are Temporary HP, not a handheld shield adding AC. They expire after ten minutes unless their source specifies another duration. The Emergency Shield Generator, for example, grants 15 Shields for three turns as a Bonus Action. Ordinary healing does not replenish Shields, and they absorb damage before regular HP. Explicit features that accumulate Shields may override the normal non-stacking rule.
+
+### Getting knocked down has a lasting cost
+
+Player characters and important NPCs make death saves at 0 HP; most ordinary NPCs simply die. Damage while at 0 HP causes one failed death save, including damage from a critical hit (not two automatic failures as in 5e). When you regain consciousness after being downed, gain an Exhaustion stack. Healing restores consciousness immediately, but does not erase this cost.
+
+Each stack of Exhaustion subtracts 2 from the total of **every roll**, including attack, save, skill, damage and healing rolls. With two stacks, a 4d6 damage roll becomes 4d6 − 4, not 4 dice each reduced by 4. Damage and healing cannot go below zero.
+
+Nonlethal melee attacks must be declared beforehand; a creature knocked out this way recovers consciousness in one hour without Exhaustion. Nonlethal ranged attacks require something that specifically allows them, such as Stun Rounds.
+
+### Resting does not use Hit Dice
+
+| Rest | Benefit |
+|---|---|
+| Short Rest (1 hour) | Raise HP to half its maximum, rounded down, if below that amount. Recover resources that explicitly refresh on a Short Rest. No Hit Dice to spend. |
+| Long Rest (8 hours) with Supplies | Consume 1 Supplies per creature. Restore full HP, normal resource pools and uses, and remove two Exhaustion stacks. |
+| Long Rest without Supplies | Receive Short Rest benefits instead, including only the usual Short Rest resource recovery. |
+
+A character with 41 maximum HP and 7 current HP ends a Short Rest at 20 HP. If they had 28 HP already, it remains 28; they do not gain another 20 HP. Repeated Short Rests cannot heal them above half maximum through the rest rule itself.
+
+Each character can carry five Supplies, and a ship normally stores 50. Supplies automatically replenish when entering a major market, city or port. Make sure each person has Supplies before relying on full recovery.
+
+### Group checks are an average, not majority success
+
+Everyone participating in a Collective Skill Check rolls their check. Average the totals, **round down**, and compare that result to the DC. For a DC 15 check, results of 18, 15 and 11 average to 14 after rounding, so the group fails despite two individuals meeting the DC. Saving Throws are always rolled individually.
+
+## Vehicles and Starships
+
+- Speeders have their own AC, HP, movement and module capacity. Mount or dismount as a Bonus Action. The pilot spends an Action to move the speeder on their own turn; occupants move with it, have Light Cover and otherwise act normally. Personal movement remains separate. Mounted movement provokes Opportunity Attacks normally, and forced movement dismounts occupants.
+- Tactical speed differs from travel speed. Speeders travel at 30 mph over rough terrain or 60 mph on roads outside combat regardless of chassis; engine upgrades improve tactical movement. Weather and difficult terrain may reduce those travel speeds or require Piloting checks. Hazardous landing sites may also require a Piloting check; a suitable, safe clearing or landing pad avoids the check.
+- Starships track facing, total turning allowance and weapon firing arcs. Movement and turning can be split around firing and Crew Actions. Frontal and Broadside weapons have restricted arcs; Turreted mounting costs one additional Module Slot.
+- Starship Shields are a separate resource, not personal Temporary HP. They normally regenerate after six hours and protect against Systems Criticals. For every full multiple of the Critical Damage Threshold in qualifying damage taken in one turn, suffer one Systems Critical; damage absorbed by Shields does not count. An Ion Cannon critical can cause a Systems Critical even through Shields.
+- Starships do not recover hull HP simply by resting. Repairs normally require port access or Repair Systems. Hyperspace requires a one-turn charge-up during which the ship cannot move or fire; only an applicable Systems Critical can interrupt the charge.
+
+## Approaching Your First Operation
+
+### Equipment can prevent exhaustion before combat even starts
+
+Strategic environmental hazards apply over travel and exposure intervals, while tactical hazards affect the immediate battlefield. For unprotected strategic exposure, a failed Constitution save adds an Exhaustion stack: Moderate DC 10 every four hours, Severe DC 13 every hour, Extreme DC 16 every ten minutes by default. Appropriate protection prevents the relevant save.
+
+Cold-weather clothing, Atmospheric Filter Masks, Protective Goggles, Rebreathers and other equipment are mechanically important. Goggles protect your eyes but do not let you see through particles; Darkvision does not see through physical obscuration either. A Rebreather supplies breathable air, not vacuum pressure protection. Tactical hazards such as electrified water, collapsing structures and thin ice have their own local triggers and saves.
+
+A speeder equipped with Deployable Lodging can shelter up to six Medium creatures from environmental hazards while parked, but enemies can still interrupt rests and normal Supplies requirements still apply.
+
+Before leaving a settlement, consider expected hazards, Supplies, equipment and resource recovery. Not every enemy must be defeated. Use reconnaissance, terrain, positioning, withdrawal and alternative approaches when you are outmatched.
+
+The Fall is an introductory Order 66 campaign for three to four Level 5 characters, designed to run for approximately five sessions.`;

@@ -1,5 +1,5 @@
-import { exposureLevels, environmentalHazards } from "./environmentalHazards";
-import { classes, encounterDifficulties, encounterPointsForLevel, enemyTraits, items, weaponProperties, weaponModificationRules, armorModificationRules, speederRules, systemsCriticals } from "./gameData";
+import { exposureLevels, environmentalHazards, vehicleHazardRows, vehicleHazardRules } from "./environmentalHazards";
+import { classes, encounterDifficulties, encounterPointsForLevel, enemyTraits, items, weaponProperties, weaponModificationRules, armorModificationRules, speederRules, speederModules, systemsCriticals } from "./gameData";
 import { combatRule, coreMechanic, conditionDefinitions, suppliesDefinition, skillsByAbility } from "./ruleSections";
 const named = (entries: readonly {name:string; description:string}[]) => entries.map(entry => `**${entry.name}:** ${entry.description}`).join("\n\n");
 const combat = (...ids:string[]) => ids.map(combatRule).join("\n\n");
@@ -172,7 +172,10 @@ export const referenceScanRows: Record<string,readonly (readonly [string,string]
  'environmental-exposure': exposureLevels.map(e=>[e.severity,`CON DC ${e.dc} every ${e.interval}`] as const),
  'tactical-hazards': environmentalHazards.filter(h=>['electrified-water','fuel-spills','exposed-power-conduits','coolant-leaks','structural-collapse','lava','flash-floods'].includes(h.id)).map(h=>[h.name,h.effect] as const),
 };
-const environmentalReference:QuickReferenceGroup={title:'Environmental Hazards',sections:[{id:'environmental-exposure',title:'Strategic exposure',body:'Make the listed Constitution save after each unprotected interval; failure adds one Exhaustion stack. Appropriate protection negates the relevant save. See Environmental Hazards for full rules and countermeasures.'},{id:'tactical-hazards',title:'Tactical hazard examples',body:'Local hazards use the specified triggers and saving throws. See Environmental Hazards for the full list, protection and timing.'}]};
+const lodgingModule=speederModules.find(m=>m.id==='deployable-lodging')!;
+referenceScanRows['environmental-exposure']=[...referenceScanRows['environmental-exposure'],['Deployable Lodging','Parked shelter protects up to six Medium creatures from environmental hazards. Enemy interruptions and Supplies rules still apply.']];
+referenceScanRows['vehicle-travel-landing']=vehicleHazardRows.map(row=>[row.name,`Speeder: ${row.speeder} Starship: ${row.starship}`] as const);
+const environmentalReference:QuickReferenceGroup={title:'Environmental Hazards',sections:[{id:'environmental-exposure',title:'Strategic exposure',body:'Make the listed Constitution save after each unprotected interval; failure adds one Exhaustion stack. Appropriate protection negates the relevant save. See Environmental Hazards for full rules and countermeasures.'+'\n\n**Deployable Lodging:** '+lodgingModule.description},{id:'vehicle-travel-landing',title:'Vehicle travel and landing',body:vehicleHazardRules.join("\n\n")+"\n\n| Hazard | Speeder | Starship |\n|---|---|---|\n"+vehicleHazardRows.map(row=>`| ${row.name} | ${row.speeder} | ${row.starship} |`).join("\n")},{id:'tactical-hazards',title:'Tactical hazard examples',body:'Local hazards use the specified triggers and saving throws. See Environmental Hazards for the full list, protection and timing.'}]};
 playerQuickReference.push(environmentalReference);
 gmQuickReference.push(environmentalReference);
 

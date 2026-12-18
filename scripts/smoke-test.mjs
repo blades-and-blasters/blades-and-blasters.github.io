@@ -64,14 +64,47 @@ try {
   assert.match(modsById.get('reactive-plating').description,/stacking Resistance 2.*start of your next turn/);
   assert.match(modsById.get('grounding-circuit').description,/Jammed.*Stunned/);
   assert.equal(data.fightingStyles.find(s=>s.id==='gadgeteer').name,'Combined Arsenal');
-  assert.equal(hazardData.environmentalHazards.length,66);
-  assert.equal(new Set(hazardData.environmentalHazards.map(h=>h.id)).size,66);
-  assert.equal(hazardData.environmentalHazards.filter(h=>h.layer==='Strategic').length,36);
+  assert.equal(hazardData.environmentalHazards.length,69);
+  assert.equal(new Set(hazardData.environmentalHazards.map(h=>h.id)).size,69);
+  assert.equal(hazardData.environmentalHazards.filter(h=>h.layer==='Strategic').length,39);
   for(const id of ['thin-ice','flash-floods','extreme-noise','fuel-spills','exposed-power-conduits','electrified-water','coolant-leaks','industrial-machinery','structural-collapse','dense-crowds','magnetic-fields','gravity-fluctuations','hallucinogenic-spores','explosive-flora'])assert.equal(hazardData.environmentalHazards.find(h=>h.id===id)?.layer,'Tactical');
   assert.equal(hazardData.environmentalHazards.find(h=>h.id==='dark-side-corruption')?.layer,'Strategic');
   assert.deepEqual(hazardData.exposureLevels.map(x=>x.dc),[10,13,16]);
   const search = require(join(out, 'siteSearch.js'));
   for(const h of hazardData.environmentalHazards)assert.ok(search.searchSite(h.name).some(e=>e.href===`/environmental-hazards#hazard-${h.id}`),h.name);
+  // v0.3.66: strategic vehicle hazards and deployable expedition shelter.
+  const lodging=data.speederModules.find(m=>m.id==='deployable-lodging');
+  assert.deepEqual([lodging.slots,lodging.cost,lodging.repeatable,data.speederLodgingCapacity],[4,25000,false,6]);
+  assert.match(lodging.description,/all environmental hazards/);
+  assert.match(lodging.description,/Enemy actions.*unchanged/);
+  assert.match(lodging.description,/Does not provide Supplies/);
+  for(const [id,name] of [['extreme-cold','Severe Cold'],['extreme-heat','Severe Heat']]){
+    assert.equal(hazardData.environmentalHazards.find(h=>h.id===id).name,name);
+    assert.ok(search.searchSite(id.replace('-', ' ')).some(e=>e.href===`/environmental-hazards#hazard-${id}`));
+  }
+  const expectedVehicleDCs={'extreme-winds':[15,15],'sandstorm':[13,15],'volcanic-ash':[15,17],'blizzard':[15,17],'mud-and-swampland':[15,18],'deep-forest':[15,20],'mountainous-terrain':[15,18],'rubble-and-debris':[13,15],'dense-urban-ruins':[15,18]};
+  assert.equal(hazardData.vehicleHazardRows.length,9);
+  for(const row of hazardData.vehicleHazardRows){
+    const hazard=hazardData.environmentalHazards.find(h=>h.id===row.hazardId);
+    assert.equal(hazard.layer,'Strategic');assert.equal(hazard.name,row.name);
+    assert.deepEqual([row.speeder,row.starship].map(text=>Number(text.match(/DC (\d+)/)[1])),expectedVehicleDCs[row.hazardId]);
+    assert.ok(search.searchSite(row.name+' Piloting').some(e=>e.href===`/environmental-hazards#vehicle-hazard-${row.hazardId}`));
+  }
+  for(const [,names] of hazardData.planetaryProfiles)for(const name of names.split(', '))assert.ok(hazardData.environmentalHazards.some(h=>h.name===name),name);
+  const vehicleConfig=require(join(out,'equipmentConfiguration.js'));
+  for(const baseId of ['speeder-bike','swoop-bike','landspeeder','cargo-speeder']){
+    const config=vehicleConfig.newConfiguration('speeder',baseId);config.additions=[{id:'deployable-lodging'}];
+    const compatible=['landspeeder','cargo-speeder'].includes(baseId);
+    assert.equal(vehicleConfig.isUpgradeCompatibleWithBase(config,'deployable-lodging'),compatible);
+    const result=vehicleConfig.calculateConfiguration(config);
+    assert.equal(result.used,4);assert.equal(result.parts,25000);assert.equal(result.errors.length===0,compatible);
+    assert.equal(new Map(result.stats).get('Deployed lodging capacity'),6);
+    config.additions.push({id:'deployable-lodging'});assert.ok(vehicleConfig.calculateConfiguration(config).errors.some(e=>e.includes('only be installed once')));
+  }
+  const refs=require(join(out,'quickReference.js'));
+  assert.equal(refs.referenceScanRows['vehicle-travel-landing'].length,9);
+  assert.match(refs.playerQuickReference.find(g=>g.title==='Environmental Hazards').sections.find(s=>s.id==='environmental-exposure').body,/Deployable Lodging/);
+  console.log('PASS: Expedition shelter, vehicle hazard DCs, backwards-compatible temperature IDs, search, profiles and references.');
   assert.ok(search.searchSite('Load Distribution').some(e=>e.title==='Adaptive Suspension'));
   assert.ok(search.searchSite('Gadgeteer').some(e=>e.title==='Combined Arsenal'));
   assert.ok(!search.searchEntries.some(e=>e.href.startsWith('/glossary')));
@@ -146,7 +179,7 @@ try {
   assert.equal(envDefinition.href,"/environmental-hazards#exposure");
   for(const e of hazardData.exposureLevels)assert.ok(envDefinition.definition.includes(`${e.severity}: CON DC ${e.dc} every ${e.interval}`));
   assert.match(envDefinition.definition,/Exhaustion/);
-  for(const text of [...hazardData.environmentalRules,...hazardData.environmentalHazards.flatMap(h=>[h.effect,h.protection]),...data.armorModifications.map(m=>m.description),...data.items.map(m=>m.description)]){
+  for(const text of [...hazardData.environmentalRules,...hazardData.environmentalHazards.flatMap(h=>[h.effect,h.protection]),...hazardData.vehicleHazardRules,...hazardData.vehicleHazardRows.flatMap(h=>[h.speeder,h.starship]),...data.armorModifications.map(m=>m.description),...data.items.map(m=>m.description)]){
     const parts=envParts(text);
     assert.equal(parts.map(p=>p.text).join(""),text);
     assert.ok(!parts.some(p=>p.entry?.id==="exposure"),text);

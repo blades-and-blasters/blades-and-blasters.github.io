@@ -14,11 +14,11 @@ export const environmentalRules = [
   'The GM should announce foreseeable hazards before preparation or movement decisions. Values below are defaults, not a requirement to use every hazard on a planet.',
 ] as const;
 export interface EnvironmentalHazard { id:string; name:string; layer:'Strategic'|'Tactical'; category:string; effect:string; protection:string }
-function group(layer:EnvironmentalHazard['layer'],category:string,rows:[string,string,string][]):EnvironmentalHazard[]{return rows.map(([name,effect,protection])=>({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,layer,category,effect,protection}));}
+function group(layer:EnvironmentalHazard['layer'],category:string,rows:[string,string,string,string?][]):EnvironmentalHazard[]{return rows.map(([name,effect,protection,stableId])=>({id:stableId??name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,layer,category,effect,protection}));}
 export const environmentalHazards: EnvironmentalHazard[] = [
  ...group('Strategic','Weather & temperature',[
- ['Extreme Cold','Severe cold exposure.','Thermal Regulation; Insulated Clothing; heated shelter.'],
- ['Extreme Heat','Severe heat exposure.','Thermal Regulation; Cooling Suit; cooled shelter.'],
+ ['Severe Cold','Severe cold exposure.','Thermal Regulation; Insulated Clothing; heated shelter.','extreme-cold'],
+ ['Severe Heat','Severe heat exposure.','Thermal Regulation; Cooling Suit; cooled shelter.','extreme-heat'],
  ['Snowstorm','Visibility 60ft; deep snow is Difficult Terrain; severe cold exposure.','Protective Goggles; Thermal Regulation; Insulated Clothing; Adaptive Suspension.'],
  ['Blizzard','Visibility 20ft; snow-covered ground is Difficult Terrain; extreme cold exposure.','Thermal Regulation; Insulated Clothing; Protective Goggles; Emergency Shelter.'],
  ['Sandstorm','Visibility 30ft; without eye protection, Disadvantage on sight-based Perception checks and attack rolls. Severe exposure to blowing sand unless protected.','Protective Goggles plus Atmospheric Filter Mask (or other appropriate breathing protection); shelter from the storm.'],
@@ -45,6 +45,9 @@ export const environmentalHazards: EnvironmentalHazard[] = [
  ['Mud and Swampland','Difficult Terrain; deep mud may require a DC 13 Strength check to escape.','Adaptive Suspension; Repulsorlift Assist for jumping over patches.'],
  ['Rubble and Debris','Difficult Terrain; unstable debris may collapse.','Adaptive Suspension; jump over obstacles with Repulsorlift Assist.'],
  ['Dense Vegetation','Difficult Terrain; may restrict visibility.','Adaptive Suspension for movement.'],
+ ['Deep Forest','Difficult Terrain where undergrowth is dense. Closely spaced trees and overhead canopy can restrict movement and visibility.','Adaptive Suspension for undergrowth; cleared trails and openings in the canopy.'],
+ ['Mountainous Terrain','Steep or unstable ground may be Difficult Terrain; exposed ridges and cliffs may require Athletics checks.','Traction System; Stabilizing Struts; use passes or level routes.'],
+ ['Dense Urban Ruins','Broken streets and rubble can be Difficult Terrain. Collapsed buildings and unstable structures may obstruct routes.','Adaptive Suspension; reconnaissance and clear routes.'],
  ['Flooding','Submerged terrain may impede movement, create strong currents and trap creatures.','Ballast Plating; Rebreather; Underwater Propulsion Unit.'],
  ]),
  ...group('Strategic','Gravity & extreme environments',[
@@ -102,13 +105,42 @@ export const environmentalHazards: EnvironmentalHazard[] = [
  ]),
 ];
 export const planetaryProfiles = [
- ['Frozen — Hoth, Ilum','Extreme Cold, Snowstorm, Blizzard, Deep Snow, Ice, Thin Ice, Avalanches'],
- ['Desert — Tatooine, Geonosis','Extreme Heat, Sandstorm, Loose Sand, Extreme Winds, Rockfalls'],
- ['Industrial — Nar Shaddaa, Bracca','Heavy Air Pollution, Industrial Smoke, Toxic Gas Pockets, Acid Rain, Radiation, Fuel Spills, Electrified Water'],
- ['Jungle — Felucia, Kashyyyk','Dense Vegetation, Toxic Spores, Parasitic Insects, Heavy Rain, Toxic Vegetation, Explosive Flora'],
- ['Volcanic — Mustafar, Sullust','Extreme Heat, Lava, Volcanic Ash, Geothermal Vents, Earthquakes'],
+ ['Frozen — Hoth, Ilum','Severe Cold, Snowstorm, Blizzard, Deep Snow, Ice, Thin Ice, Avalanches, Mountainous Terrain'],
+ ['Desert — Tatooine, Geonosis','Severe Heat, Sandstorm, Loose Sand, Extreme Winds, Rockfalls'],
+ ['Industrial — Nar Shaddaa, Bracca','Heavy Air Pollution, Industrial Smoke, Toxic Gas Pockets, Acid Rain, Radiation, Fuel Spills, Electrified Water, Dense Urban Ruins'],
+ ['Jungle — Felucia, Kashyyyk','Deep Forest, Dense Vegetation, Toxic Spores, Parasitic Insects, Heavy Rain, Toxic Vegetation, Explosive Flora'],
+ ['Volcanic — Mustafar, Sullust','Severe Heat, Lava, Volcanic Ash, Geothermal Vents, Earthquakes'],
  ['Swamp — Dagobah, Nal Hutta','Dense Fog, Mud and Swampland, Quicksand, Toxic Vegetation, Contaminated Food or Water'],
  ['Ocean — Kamino, Mon Cala','Thunderstorm, Extreme Winds, Flooding, Strong Water Currents, Extreme Atmospheric Pressure'],
  ['Asteroids & space installations','Vacuum, Zero Gravity, Low Gravity, Sudden Decompression, Radiation, Solar Storms, Gravity Fluctuations'],
 ] as const;
 export const weatherFrequency = [['Rare','1'],['Occasional','1–2'],['Frequent','1–3'],['Persistent','Always']] as const;
+
+// Vehicle-specific defaults use the same hazard IDs as the on-foot reference.
+export interface VehicleHazardEffect {
+  hazardId: string;
+  speeder: string;
+  starship: string;
+}
+export const vehicleHazards: readonly VehicleHazardEffect[] = [
+  {hazardId:'extreme-winds', speeder:'DC 15 Piloting check or travel at half speed.', starship:'DC 15 Piloting check to land safely.'},
+  {hazardId:'sandstorm', speeder:'Half travel speed; DC 13 Piloting check to navigate safely.', starship:'DC 15 Piloting check to land safely.'},
+  {hazardId:'volcanic-ash', speeder:'Half travel speed; DC 15 Piloting check to avoid engine complications.', starship:'DC 17 Piloting check to land safely.'},
+  {hazardId:'blizzard', speeder:'Half travel speed; DC 15 Piloting check to navigate safely.', starship:'DC 17 Piloting check to land safely.'},
+  {hazardId:'mud-and-swampland', speeder:'Half travel speed; DC 15 Piloting check to cross particularly difficult terrain.', starship:'DC 18 Piloting check to locate and land on a suitable surface.'},
+  {hazardId:'deep-forest', speeder:'Half travel speed; DC 15 Piloting check to navigate dense woodland.', starship:'DC 20 Piloting check to land among available clearings.'},
+  {hazardId:'mountainous-terrain', speeder:'DC 15 Piloting check to traverse steep or narrow routes.', starship:'DC 18 Piloting check to land safely.'},
+  {hazardId:'rubble-and-debris', speeder:'Half travel speed; DC 13 Piloting check to traverse heavily obstructed areas.', starship:'DC 15 Piloting check to land safely.'},
+  {hazardId:'dense-urban-ruins', speeder:'DC 15 Piloting check to navigate obstructed streets.', starship:'DC 18 Piloting check to find sufficient landing clearance.'},
+];
+export const vehicleHazardRows = vehicleHazards.map(effect => ({
+  ...effect,
+  name: environmentalHazards.find(hazard=>hazard.id===effect.hazardId)!.name,
+}));
+export const vehicleHazardRules = [
+  'These are strategic travel and landing rules. Use the pilot’s Dexterity (Piloting) check, not the vehicle’s Dexterity or a saving throw. The GM calls for a check when crossing a meaningful obstacle or route segment, encountering materially changed conditions, or attempting a hazardous landing; do not roll for every few hundred feet of travel.',
+  'Apply half travel speed to the normal route speed (30 mph rough terrain or 60 mph on roads). A stated half-speed restriction applies even on a successful check unless the row makes it conditional on failure. Multiple half-speed restrictions do not compound; the GM may adjust speed further for exceptional conditions. These rules do not automatically alter tactical movement.',
+  'Unless a more specific result is listed, a failed speeder check may cause a delay, becoming stuck, a detour or turning back. Engine complications and damage on especially dangerous failures are at the GM’s discretion.',
+  'Landing checks are only required when attempting a difficult landing. A genuinely safe, suitable clearing or landing pad bypasses the check; the GM considers the ship’s size, terrain and weather. An impossible landing remains impossible. On failure, the pilot may abort or divert rather than automatically crash; damage on especially dangerous failures is at the GM’s discretion.',
+  'Vehicles do not automatically protect occupants against environmental exposure. Apply the relevant personal hazard rules unless the vehicle or shelter provides suitable protection.',
+] as const;
