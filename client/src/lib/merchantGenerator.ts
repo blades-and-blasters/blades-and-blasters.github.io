@@ -48,6 +48,8 @@ export function withoutRoutineStock(m:Merchant):Merchant {
 export const routineStockNote = 'Everyday gear is normally available at catalogue prices from ordinary shops without a stock roll. The GM may restrict availability or pricing in unusual circumstances. Listed stock is additional, limited merchandise; bulk trade lots, combat consumables and specialist gear still use the generated lists.';
 
 const trade=(...ids:string[])=>ids.map(id=>`trade-${id}`);
+const luxuryGoods=new Set(trade('luxury-goods','luxury-spirits','exotic-spices','historical-artifacts','fine-textiles'));
+const essentialGoods=new Set(trade('agricultural-produce','processed-foodstuffs','water-reserves','medical-cargo','pharmaceutical-compounds'));
 interface Profile { exports:string[]; imports:string[]; cap:number; }
 const profile=(exports:string[],imports:string[],cap:number):Profile=>({exports,imports,cap});
 export const profiles:Record<Config['location'],Profile>={
@@ -70,10 +72,13 @@ export function marketFor(e:Merchandise,c:Config):Market {
  const relief=e.category==='Medical'||e.category==='Survival'||trade('medical-cargo','pharmaceutical-compounds','water-reserves','agricultural-produce','processed-foodstuffs','construction-materials').includes(e.id);
  const war=e.kind==='weapon'||e.kind==='armor'||e.category==='Grenade'||e.category==='Tactical'||e.category==='Medical'||trade('medical-cargo','fuel-cells','refined-alloys').includes(e.id);
  if(c.circumstance==='At war'&&war||c.circumstance==='Recovering from disaster'&&relief||c.circumstance==='Blockaded'&&!local&&e.trade)return 'Critical shortage';
+ // An impoverished market does not generate demand for non-local luxuries,
+ // even when those goods would normally be local imports.
+ if(c.circumstance==='Impoverished'&&luxuryGoods.has(e.id)&&!local)return 'Normal';
+ if(c.circumstance==='Impoverished'&&essentialGoods.has(e.id)&&!local)return 'Scarce';
  if(need||c.circumstance==='Blockaded'&&!local||c.circumstance==='At war'&&e.trade&&!local)return 'Scarce';
  if(local)return 'Surplus';
- if(c.circumstance==='Prosperous'&&trade('luxury-goods','luxury-spirits','exotic-spices','historical-artifacts').includes(e.id))return 'Scarce';
- if(c.circumstance==='Impoverished'&&trade('luxury-goods','luxury-spirits','fine-textiles').includes(e.id))return 'Abundant';
+ if(c.circumstance==='Prosperous'&&luxuryGoods.has(e.id))return 'Scarce';
  if(c.location==='Industrial center'&&(e.category==='Engineering'||e.kind==='speeder-module')||c.location==='Military installation'&&e.kind==='weapon'&&!e.restricted)return 'Abundant';
  return 'Normal';
 }
@@ -82,7 +87,9 @@ export type Side='selling'|'buying'|'orders';
 export interface DemandLine { key:string; price:number; locked:boolean; }
 export interface Line extends DemandLine { quantity:number; }
 export const demandRanges:Record<Config['quality'],[number,number]>={'Small-time':[4,6],Ordinary:[6,10],Established:[10,16],Exclusive:[12,18]};
-export interface Merchant { id:string; name:string; notes:string; config:Config; selling:Line[]; buying:DemandLine[]; orders:Line[]; }
+export interface ProcurementOpportunity { offer:string; requirement:string; additionalPayment:string; complication:string; locked:boolean; }
+export interface Merchant { id:string; name:string; notes:string; config:Config; selling:Line[]; buying:DemandLine[]; orders:Line[]; procurement?:ProcurementOpportunity; }
+export const procurementChance=0.15;
 // Context controls stock; selecting an unusual merchant represents finding a contact, not a guaranteed storefront.
 export function dealerAccess(c:Config):string {
  if(c.specialty==='Black market')return 'Restricted contact';
@@ -121,7 +128,7 @@ const demandInputs:Partial<Record<Config['specialty'],string[]>>={
  'Starships':trade('microelectronics','droid-components','construction-materials','industrial-chemicals'),
 };
 function demandFits(e:Merchandise,c:Config):number {
- return Math.max(fits(e,c),e.trade&&demandInputs[c.specialty]?.includes(e.id)?6:0,e.trade&&profiles[c.location].imports.includes(e.id)?3:0);
+ return Math.max(fits(e,c),e.trade&&demandInputs[c.specialty]?.includes(e.id)?6:0,e.trade&&profiles[c.location].imports.includes(e.id)?3:0,c.circumstance==='Impoverished'&&essentialGoods.has(e.id)&&!profiles[c.location].exports.includes(e.id)?4:0);
 }
 // One roll per selling-list generation, not one roll per stock slot.
 function exceptionalAccess(c:Config):boolean {return c.quality==='Exclusive'&&profiles[c.location].cap>=3&&c.specialty!=='General goods';}
@@ -131,6 +138,11 @@ export function exceptionalStockChance(c:Config):number {
 }
 export function eligible(e:Merchandise,c:Config,side:Side):boolean {
  if(isRoutineStock(e)||!access(e,c)||!(side==='buying'?demandFits(e,c):fits(e,c)))return false;
+ // Bulk trade lots are distinct from unwanted low-value personal equipment.
+ if(c.circumstance==='Prosperous'&&side==='buying'&&!e.trade&&e.rarity==='Common')return false;
+ // Impoverished markets can sell locally produced luxuries, but neither buy
+ // them nor source new imported luxury stock/special orders.
+ if(c.circumstance==='Impoverished'&&luxuryGoods.has(e.id)&&(side==='buying'||!profiles[c.location].exports.includes(e.id)))return false;
  const r=rarities.indexOf(e.rarity);const cap=rarityCap(c);
  if(side==='orders')return r>=2&&r<=Math.min(4,cap+1)&&(r!==4||exceptionalAccess(c));
  // Exceptional stock is eligible only through the separate merchant-level chance.
@@ -139,14 +151,35 @@ export function eligible(e:Merchandise,c:Config,side:Side):boolean {
 }
 const randInt=(r:()=>number,min:number,max:number)=>min+Math.floor(r()*(max-min+1));
 export function seededRandom(seed:number):()=>number {let n=seed>>>0;return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296;};}
-function weight(e:Merchandise,c:Config,side:Side){const r=rarities.indexOf(e.rarity);const m=marketFor(e,c);const preference=side==='buying'?({Surplus:0.08,Abundant:0.5,Normal:1,Scarce:7,'Critical shortage':12})[m]:side==='orders'?1:({Surplus:9,Abundant:3,Normal:1,Scarce:0.32,'Critical shortage':0.12})[m];return (side==='buying'?demandFits(e,c):fits(e,c))*preference*[12,6,2,0.45,0.1][r]*(side==='buying'&&e.trade?2:1);}
+// Circumstances bias equipment selection without changing rarity ceilings.
+export function circumstanceWeight(e:Merchandise,c:Config,side:Side):number {
+ if(e.trade||side==='orders')return 1;
+ if(c.circumstance==='Prosperous'&&side==='selling'&&(e.rarity==='Rare'||e.rarity==='Very Rare'))return 2;
+ if(c.circumstance==='Impoverished'&&(e.rarity==='Common'||e.rarity==='Uncommon'))return 2;
+ return 1;
+}
+function weight(e:Merchandise,c:Config,side:Side){const r=rarities.indexOf(e.rarity);const m=marketFor(e,c);const preference=side==='buying'?({Surplus:0.08,Abundant:0.5,Normal:1,Scarce:7,'Critical shortage':12})[m]:side==='orders'?1:({Surplus:9,Abundant:3,Normal:1,Scarce:0.32,'Critical shortage':0.12})[m];return (side==='buying'?demandFits(e,c):fits(e,c))*preference*[12,6,2,0.45,0.1][r]*(side==='buying'&&e.trade?2:1)*circumstanceWeight(e,c,side);}
+export const stockRanges:Record<Config['quality'],[number,number]>={'Small-time':[3,6],Ordinary:[6,10],Established:[10,15],Exclusive:[8,12]};
+export function stockSizeMultiplier(c:Config):number {return c.circumstance==='Prosperous'?1.25:c.circumstance==='Impoverished'?0.75:1;}
+export function generatedStockSize(c:Config,r:()=>number):number {
+ if(c.stockSize)return c.stockSize;
+ const [min,max]=stockRanges[c.quality];
+ return Math.max(1,Math.round(randInt(r,min,max)*stockSizeMultiplier(c)));
+}
 function quantity(e:Merchandise,c:Config,side:Exclude<Side,'buying'>,r:()=>number){if(side==='orders'||e.kind==='ship'||e.rarity==='Exceptional'||e.rarity==='Very Rare')return 1;
  const m=marketFor(e,c);let n=e.contraband?randInt(r,1,5):e.id==='trade-tibanna-gas'?randInt(r,2,10):e.trade?randInt(r,5,30):e.kind==='weapon'||e.kind==='weapon-mod'||e.kind==='armor-mod'?randInt(r,1,3):e.kind==='armor'||e.kind==='speeder'||e.kind==='ship-module'||e.kind==='speeder-module'?randInt(r,1,2):e.consumable?randInt(r,2,8):randInt(r,3,12);
  if(e.rarity==='Rare'&&!e.trade)n=1;
  if(side==='selling'&&(m==='Scarce'||m==='Critical shortage'||c.quality==='Small-time'))n=Math.max(1,Math.floor(n/2));
  return n;
 }
-export function quote(e:Merchandise,c:Config,side:Side,r:()=>number){const [lo,hi]=ranges[marketFor(e,c)][side==='buying'?1:0];const price=Math.round(e.basePrice*randInt(r,lo,hi)*c.pricePercent/10000*(side==='orders'?1.25:1));return Math.max(side==='buying'?Math.max(e.basePrice+1,Math.ceil(e.basePrice*1.05)):1,price);}
+const roundCredits=(n:number)=>Math.round(n/10)*10;
+export function quote(e:Merchandise,c:Config,side:Side,r:()=>number){
+ const [lo,hi]=ranges[marketFor(e,c)][side==='buying'?1:0];
+ const raw=e.basePrice*randInt(r,lo,hi)*c.pricePercent*(side==='orders'?125:100)/1000000;
+ // Round only generated quotes. Buying prices must still clear the 105% floor.
+ const minimum=side==='buying'?Math.ceil(Math.max((e.basePrice+1)*100,e.basePrice*105)/1000)*10:10;
+ return Math.max(minimum,roundCredits(raw));
+}
 function pick(pool:Merchandise[],c:Config,side:Side,r:()=>number){let total=pool.reduce((s,e)=>s+weight(e,c,side),0);let x=r()*total;return pool.find(e=>(x-=weight(e,c,side))<0)??pool[pool.length-1];}
 export function generateSide(m:Merchant,side:Side,r:()=>number=Math.random):Merchant {
  m=withoutRoutineStock(m);
@@ -161,7 +194,7 @@ export function generateSide(m:Merchant,side:Side,r:()=>number=Math.random):Merc
  }
  const keep=m[side].filter(l=>l.locked);
  const excluded=new Set([...keep,...m.buying,...m[side==='selling'?'orders':'selling']].map(l=>l.key));
- const sizes=[[3,6],[6,10],[10,15],[8,12]];const [min,max]=sizes[qualities.indexOf(c.quality)];const target=side==='orders'?randInt(r,1,3):(c.stockSize||randInt(r,min,max));
+ const target=side==='orders'?randInt(r,1,3):generatedStockSize(c,r);
  let pool=rollableCatalogue.filter(e=>eligible(e,c,side)&&!excluded.has(e.key));const lines=[...keep];
  if(side==='selling'){
   const rare=pool.filter(e=>e.rarity==='Exceptional');pool=pool.filter(e=>e.rarity!=='Exceptional');
@@ -174,14 +207,77 @@ export function generateSide(m:Merchant,side:Side,r:()=>number=Math.random):Merc
  lines.push({key:e.key,price,quantity:quantity(e,c,side,r),locked:false});}
  return {...m,[side]:lines};
 }
+// An opportunity is a proposal, not a transaction or a new source of stock.
+const procurementServices:Record<Config['specialty'],string>={
+ 'General goods':'Arrange a delivery of otherwise unavailable merchandise through the merchant’s supplier network.',
+ 'Arms & armor':'Access to a specialist armorer or weaponsmith to restore recovered equipment.',
+ 'Modifications':'Access to specialist facilities for installing or restoring recovered Modifications.',
+ 'Medical':'Access to a specialist medical supplier for an otherwise unavailable consignment.',
+ 'Technology':'Access to a technical workshop for restoring recovered equipment.',
+ 'Commodities':'Arrange a future consignment of locally sourced Trade Goods on negotiated terms.',
+ 'Vehicles':'Access to a speeder workshop for restoring a recovered vehicle or Module.',
+ 'Starships':'Arrange a shipyard appointment for restoring a recovered starship or Module.',
+ 'Black market':'An introduction to an otherwise inaccessible black-market supplier; normal acquisition restrictions still apply.',
+};
+const recoveryServices:Partial<Record<Config['specialty'],string>>={
+ 'Arms & armor':procurementServices['Arms & armor'],Modifications:procurementServices.Modifications,Technology:procurementServices.Technology, Vehicles:procurementServices.Vehicles,Starships:procurementServices.Starships,
+};
+const cr=(n:number)=>n.toLocaleString('en-US')+' cr';
+export function removeProcurement(m:Merchant):Merchant {const {procurement:_,...rest}=m;return rest;}
+export function generateProcurement(m:Merchant,r:()=>number=Math.random):Merchant {
+ if(m.procurement?.locked)return m;
+ const c=m.config;
+ const choose=<T>(items:readonly T[]):T=>items[Math.floor(r()*items.length)]!;
+ // Only reference a currently eligible special order. A proposal never adds one.
+ const orders=m.orders.filter(l=>l.quantity>0&&eligible(byKey.get(l.key)!,c,'orders')&&!m.selling.some(s=>s.key===l.key)&&!m.buying.some(b=>b.key===l.key));
+ const order=orders.length?choose(orders):undefined;
+ const item=order?byKey.get(order.key):undefined;
+ const offer=item?'Arrange the listed special order for one '+item.name+(item.trade?' trade lot':'')+'.':procurementServices[c.specialty];
+ const listedPayment=order?cr(order.price)+' at the quoted special-order price (GM may negotiate a discount).':'GM determines the remaining cost, if any.';
+ const unavailable=new Set([...m.selling,...m.orders].map(l=>l.key));
+ const needs=rollableCatalogue.filter(e=>e.trade&&eligible(e,c,'buying')&&!unavailable.has(e.key));
+ const wanted=needs.filter(e=>m.buying.some(l=>l.key===e.key));
+ const cargoPool=wanted.length?wanted:needs;
+ const cargo=cargoPool.length?pick(cargoPool,c,'buying',r):undefined;
+ const cargoValue=cargo?(m.buying.find(l=>l.key===cargo.key)?.price??quote(cargo,c,'buying',r)):0;
+ const proposals:ProcurementOpportunity[]=[];
+ const add=(fields:Omit<ProcurementOpportunity,'locked'>)=>proposals.push({...fields,locked:false});
+ // Barter is an alternative to the quoted price, not a second payment or automatic sale.
+ if(cargo&&(!order||cargoValue<=order.price)){
+  const lots=order?randInt(r,1,Math.min(4,Math.floor(order.price/cargoValue))):randInt(r,1,3);
+  const payment=order?cr(Math.max(0,roundCredits(order.price-cargoValue*lots)))+' remaining after the agreed barter credit.':'GM determines the remaining cost after agreeing the cargo’s barter value.';
+  const shipment='Deliver '+lots+' '+(lots===1?'lot':'lots')+' of '+cargo.name;
+  add({offer,requirement:shipment+' as part payment, not a separate sale.',additionalPayment:payment,complication:'The merchant needs these goods to obtain the necessary materials or secure a supplier agreement.'});
+  if(item&&['weapon','armor','weapon-mod','armor-mod','speeder-module','ship-module'].includes(item.kind)&&!cargo.contraband&&demandInputs[c.specialty]?.includes(cargo.id)){
+   add({offer:'Arrange specialist manufacture or sourcing of the listed '+item.name+' special order.',requirement:shipment+' as agreed restoration or manufacturing materials, or as barter for suitable parts.',additionalPayment:payment,complication:'A specialist can obtain the equipment, but requires suitable components. The GM determines whether the offered cargo can be used directly.'});
+  }
+ }
+ add({offer,requirement:'Arrange collection or delivery from a supplier the merchant identifies.',additionalPayment:listedPayment,complication:['Remote outpost','Rural settlement','Agricultural world','Mining colony'].includes(c.location)?'Local freight service is infrequent; the party must arrange transport and a safe return.':'The supplier cannot commit to a delivery date; the party must arrange transport or negotiate collection.'});
+ if(['At war','Blockaded','Recovering from disaster'].includes(c.circumstance)){
+  add({offer,requirement:'Recover a delayed or missing consignment, or arrange an alternative delivery route.',additionalPayment:listedPayment,complication:c.circumstance==='Blockaded'?'The normal freight route is closed by a blockade.':c.circumstance==='At war'?'Conflict has disrupted the merchant’s regular supply route.':'Local infrastructure and transport links have been disrupted.'});
+ }
+ if((item?.restricted||c.specialty==='Black market'||c.location==='Military installation')){
+  add({offer,requirement:'Obtain the appropriate authorization or introduction to the supplier.',additionalPayment:listedPayment,complication:'The merchant has a contact but cannot secure the necessary access on the party’s behalf. The GM determines which permits or faction connections are required.'});
+ }
+ const recovery=recoveryServices[c.specialty];
+ if(recovery){
+  add({offer:recovery,requirement:'Recover the damaged equipment or Module and suitable replacement components.'+(cargo&&!cargo.contraband?' The merchant is also seeking '+cargo.name+' for potential barter.':''),additionalPayment:'GM determines the restoration cost after inspecting the equipment and materials.',complication:'The facilities are available, but the merchant cannot source all the replacement parts or recover the original asset.'});
+ }
+ const procurement=choose(proposals);
+ return {...m,procurement};
+}
+export function rollProcurement(m:Merchant,r:()=>number=Math.random):Merchant {
+ if(m.procurement?.locked)return m;
+ return r()<procurementChance?generateProcurement(m,r):removeProcurement(m);
+}
 export const newId=()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export function newMerchant(config:Config=defaults):Merchant {return {id:newId(),name:'Unnamed merchant',notes:'',config:{...config},selling:[],buying:[],orders:[]};}
-export function generateMerchant(m:Merchant,r:()=>number=Math.random){const locked={...m,selling:m.selling.filter(l=>l.locked),buying:m.buying.filter(l=>l.locked),orders:m.orders.filter(l=>l.locked)};return generateSide(generateSide(generateSide(locked,'selling',r),'orders',r),'buying',r);}
+export function generateMerchant(m:Merchant,r:()=>number=Math.random){const locked={...m,selling:m.selling.filter(l=>l.locked),buying:m.buying.filter(l=>l.locked),orders:m.orders.filter(l=>l.locked)};return rollProcurement(generateSide(generateSide(generateSide(locked,'selling',r),'orders',r),'buying',r),r);}
 export function merchantWarnings(m:Merchant):string[]{const warnings:string[]=[];for(const l of m.buying){const e=byKey.get(l.key)!;if(l.price<=e.basePrice)warnings.push(`${e.name}: buying offer does not exceed base value. Regenerate unlocked demand or adjust manually.`);if([...m.selling,...m.orders].some(s=>s.key===l.key&&s.price<=l.price))warnings.push(`${e.name}: buying offer equals or exceeds selling price. Review to prevent immediate resale profit.`);}for(const s of ['selling','buying','orders'] as const){const n=m[s].filter(l=>!eligible(byKey.get(l.key)!,m.config,s)).length;if(n)warnings.push(`${n} ${s} entr${n===1?'y':'ies'} outside current context (manual or locked).`);}if(m.orders.some(l=>m.selling.some(s=>s.key===l.key)))warnings.push('Some special orders are also in stock. Review availability.');if(m.config.stockSize&&m.selling.length!==m.config.stockSize)warnings.push('Stock count differs from requested size; eligible stock may be limited or locked.');if(m.config.demandSize&&m.buying.length!==m.config.demandSize)warnings.push('Demand count differs from requested size; eligible demand may be limited or locked.');return warnings;}
 export function merchantText(m:Merchant){
  m=withoutRoutineStock(m);
  const label=(l:DemandLine)=>{const e=byKey.get(l.key)!;return e.name+(e.contraband?' (contraband)':e.restricted?' (restricted)':'');};
  const price=(l:DemandLine)=>l.price.toLocaleString('en-US')+' cr per '+(byKey.get(l.key)!.trade?'lot':'item');
  const stock=(l:Line)=>label(l)+' — '+l.quantity+' '+(byKey.get(l.key)!.trade?'lot(s)':'available')+' @ '+price(l);
- return [m.name,`${m.config.location} · ${m.config.specialty} · ${m.config.circumstance} · ${m.config.quality}`,m.notes,routineStockNote,'','SELLING TO PLAYERS',...m.selling.map(stock),'','BUYING FROM PLAYERS',...m.buying.map(l=>label(l)+' — '+price(l)),'','SPECIAL ORDERS (delivery time set by GM)',...m.orders.map(stock),'Selling stock and special-order quantities are limited. Wanted goods have no tracked purchase quantity; unusually large sales and ordinary resale are GM discretion. Trade goods are priced per lot and may be used for barter or GM-approved restoration materials.'].join('\n');
+ return [m.name,`${m.config.location} · ${m.config.specialty} · ${m.config.circumstance} · ${m.config.quality}`,m.notes,routineStockNote,...(m.config.circumstance==='Prosperous'?['Prosperous: generated stock has 25% more entries, higher-end equipment is favored and Common personal equipment is not normally wanted. Trade goods remain eligible.']:m.config.circumstance==='Impoverished'?['Impoverished: generated stock has 25% fewer entries, cheaper equipment is favored, non-local luxuries are not stocked or ordered, and luxury goods are not normally wanted. Essential imports are especially desirable.']:[]),'','SELLING TO PLAYERS',...m.selling.map(stock),'','BUYING FROM PLAYERS',...m.buying.map(l=>label(l)+' — '+price(l)),'','SPECIAL ORDERS (delivery time set by GM)',...m.orders.map(stock),...(m.procurement?['','PROCUREMENT OPPORTUNITY (subject to GM approval)','Offer: '+m.procurement.offer,'Requirement: '+m.procurement.requirement,'Additional payment: '+m.procurement.additionalPayment,'Complication: '+m.procurement.complication]:[]),'Selling stock and special-order quantities are limited. Wanted goods have no tracked purchase quantity; unusually large sales and ordinary resale are GM discretion. Trade goods are priced per lot and may be used for barter or GM-approved restoration materials.'].join('\n');
 }

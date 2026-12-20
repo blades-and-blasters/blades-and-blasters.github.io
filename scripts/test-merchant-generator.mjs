@@ -61,8 +61,8 @@ try{
  assert.doesNotMatch(g.merchantText(routineMerchant),/Flashlight/);
  for(const e of routine)for(const side of ['selling','buying','orders'])for(const circumstance of circumstances)assert.ok(!eligible(e,{...defaults,circumstance},side));
  console.log('PASS: Routine gear excluded from all rolled lists, migrated legacy rows and exports; non-routine locks and canonical prices retained.');
- let count=0,empty=0,exceptionalOrders=0,exceptionalStock=0;
- for(const location of locations)for(const specialty of specialties)for(const circumstance of circumstances)for(const quality of qualities){const config={...defaults,location,specialty,circumstance,quality};const m=generateMerchant(newMerchant(config),seededRandom(++count));assert.ok(p.isMerchant(m));assert.deepEqual(merchantWarnings(m),[]);if(!m.selling.length)empty++;for(const side of ['selling','buying','orders']){assert.equal(new Set(m[side].map(l=>l.key)).size,m[side].length);for(const l of m[side]){const e=byKey.get(l.key);assert.ok(eligible(e,config,side));assert.ok(!g.isRoutineStock(e));if(side==='buying')assert.ok(!('quantity' in l));else assert.ok(l.quantity>0&&l.quantity<=30);assert.ok(l.price>0);if(side==='buying'){assert.ok(l.price>=Math.ceil(e.basePrice*1.05)&&l.price>e.basePrice);assert.ok(![...m.selling,...m.orders].some(x=>x.key===l.key));}if(side==='selling'){assert.ok(e.rarity==='Exceptional'||rarities.indexOf(e.rarity)<=g.rarityCap(config));if(!e.trade&&['Rare','Very Rare'].includes(e.rarity))assert.equal(l.quantity,1);}if(e.rarity==='Exceptional'){assert.equal(quality,'Exclusive');if(side==='orders')exceptionalOrders++;else{assert.equal(side,'selling');exceptionalStock++;assert.ok(g.exceptionalStockChance(config)>0);assert.equal(l.quantity,1);}}}}assert.ok(!m.orders.some(l=>m.selling.some(s=>s.key===l.key)));assert.ok(m.selling.filter(l=>byKey.get(l.key).rarity==='Exceptional').length<=1);}
+ let count=0,empty=0,exceptionalOrders=0,exceptionalStock=0,procurementCount=0;
+ for(const location of locations)for(const specialty of specialties)for(const circumstance of circumstances)for(const quality of qualities){const config={...defaults,location,specialty,circumstance,quality};const m=generateMerchant(newMerchant(config),seededRandom(++count));assert.ok(p.isMerchant(m));if(m.procurement){procurementCount++;assert.ok([m.procurement.offer,m.procurement.requirement,m.procurement.additionalPayment,m.procurement.complication].every(Boolean));}assert.deepEqual(merchantWarnings(m),[]);if(!m.selling.length)empty++;for(const side of ['selling','buying','orders']){assert.equal(new Set(m[side].map(l=>l.key)).size,m[side].length);for(const l of m[side]){const e=byKey.get(l.key);assert.ok(eligible(e,config,side));assert.ok(!g.isRoutineStock(e));if(side==='buying')assert.ok(!('quantity' in l));else assert.ok(l.quantity>0&&l.quantity<=30);assert.ok(l.price>0);assert.equal(l.price%10,0);if(side==='buying'){assert.ok(l.price>=Math.ceil(e.basePrice*105/100)&&l.price>e.basePrice);assert.ok(![...m.selling,...m.orders].some(x=>x.key===l.key));}if(side==='selling'){assert.ok(e.rarity==='Exceptional'||rarities.indexOf(e.rarity)<=g.rarityCap(config));if(!e.trade&&['Rare','Very Rare'].includes(e.rarity))assert.equal(l.quantity,1);}if(e.rarity==='Exceptional'){assert.equal(quality,'Exclusive');if(side==='orders')exceptionalOrders++;else{assert.equal(side,'selling');exceptionalStock++;assert.ok(g.exceptionalStockChance(config)>0);assert.equal(l.quantity,1);}}}}assert.ok(!m.orders.some(l=>m.selling.some(s=>s.key===l.key)));assert.ok(m.selling.filter(l=>byKey.get(l.key).rarity==='Exceptional').length<=1);}
  assert.ok(exceptionalStock>0);
  // Exceptional special orders are rare; exercise eligible contacts directly too.
  const orderRandom=seededRandom(123);
@@ -90,7 +90,7 @@ try{
  const lib={version:1,activeId:source.id,merchants:[source]};let storage='';assert.ok(p.saveLibrary({setItem:(_,v)=>storage=v},lib));assert.deepEqual(p.loadLibrary({getItem:()=>storage}).library,lib);assert.ok(p.loadLibrary({getItem:()=>'{bad'}).warning);assert.ok(!p.saveLibrary({setItem:()=>{throw Error('quota')}},lib));const merged=p.importMerchants(lib,JSON.parse(storage));assert.equal(merged.merchants.length,2);assert.equal(merged.merchants[0].id,source.id);assert.notEqual(merged.activeId,source.id);
  for(const bad of [null,{...lib,version:2},{...lib,activeId:'missing'},{...lib,merchants:[{...source,selling:[{key:'gadget:fake',price:1,quantity:1,locked:false}]}]},{...lib,merchants:[{...source,buying:[{...source.buying[0],quantity:-1}]}]}])assert.throws(()=>p.parseLibrary(bad));
  assert.match(g.merchantText(source),/BUYING FROM PLAYERS/);
- for(const e of catalogue)for(const pricePercent of [25,50,100,300])for(const roll of [0,.999999]){const price=g.quote(e,{...c,pricePercent},'buying',()=>roll);assert.ok(price>=Math.ceil(e.basePrice*1.05)&&price>e.basePrice);}
+ for(const e of catalogue)for(const pricePercent of [25,50,100,300])for(const roll of [0,.999999]){const price=g.quote(e,{...c,pricePercent},'buying',()=>roll);assert.ok(price>=Math.ceil(e.basePrice*105/100)&&price>e.basePrice);assert.equal(price%10,0);}
  const old={...source,buying:[{key:ore.key,price:100,quantity:1,locked:true}]};assert.match(merchantWarnings(old).join(' '),/does not exceed base value/);assert.deepEqual(generateSide(old,'buying',seededRandom(17)).buying[0],{key:ore.key,price:100,locked:true});
  const conflicting={...source,selling:[{key:ore.key,price:100,quantity:1,locked:true}],buying:[{key:ore.key,price:110,quantity:1,locked:true}]};assert.match(merchantWarnings(conflicting).join(' '),/immediate resale profit/);
  // Demand quantity removal, context-specific variety, legacy migration and auto sizes.
@@ -118,6 +118,106 @@ try{
  }
  const overrideDemand=generateSide(newMerchant({...garage,demandSize:3}),'buying',seededRandom(22));assert.equal(overrideDemand.buying.length,3);
  console.log('PASS: Expanded demand ranges and specialty inputs, quantity-free buying rows/text, legacy migration, preserved locks and manual demand count.');
+ // Rounded quotes, including the exact floor for low multipliers and orders.
+ const pricingRanges={Surplus:[[60,85],[105,110]],Abundant:[[85,100],[105,115]],Normal:[[100,120],[110,125]],Scarce:[[125,160],[125,150]],'Critical shortage':[[160,225],[150,200]]};
+ for(const e of catalogue)for(const pricePercent of [25,77,100,300])for(const side of ['selling','buying','orders'])for(const roll of [0,.999999]){
+   const config={...c,pricePercent};
+   const range=pricingRanges[marketFor(e,config)][side==='buying'?1:0];
+   const pct=range[roll===0?0:1];
+   const raw=e.basePrice*pct*pricePercent*(side==='orders'?125:100)/1000000;
+   const floor=side==='buying'?Math.ceil(Math.max(e.basePrice*105,(e.basePrice+1)*100)/1000)*10:10;
+   assert.equal(g.quote(e,config,side,()=>roll),Math.max(floor,Math.round(raw/10)*10));
+ }
+ const odd={...source,selling:[{...source.selling[0],price:1237,locked:true}],buying:[{...source.buying[0],price:983,locked:true}]};
+ assert.deepEqual(p.parseLibrary({version:1,activeId:odd.id,merchants:[odd]}).merchants[0],odd);
+ const oddGenerated=generateMerchant(odd,seededRandom(710));assert.equal(oddGenerated.selling.find(l=>l.key===odd.selling[0].key).price,1237);assert.equal(oddGenerated.buying.find(l=>l.key===odd.buying[0].key).price,983);
+ assert.ok(procurementCount>250&&procurementCount<550,`Procurement opportunities: ${procurementCount}/${count}`);
+ assert.equal(g.procurementChance,.15);
+ // The proposal references an actual eligible order and does not affect inventories.
+ const shipDealer={...defaults,location:'Trade hub',specialty:'Starships',quality:'Exclusive'};
+ const shipOrder=rollableOrder();
+ function rollableOrder(){return catalogue.find(e=>e.kind==='ship-module'&&eligible(e,shipDealer,'orders')&&!e.restricted&&e.basePrice>=10000);}
+ assert.ok(shipOrder);
+ const shipCargo=byKey.get('item:trade-microelectronics');assert.ok(eligible(shipCargo,shipDealer,'buying'));
+ const shipMerchant={...newMerchant(shipDealer),orders:[{key:shipOrder.key,quantity:1,price:20000,locked:true}],buying:[{key:shipCargo.key,price:1500,locked:true}]};
+ const shipProposal=g.generateProcurement(shipMerchant,()=>0);
+ assert.ok(shipProposal.procurement.offer.includes(shipOrder.name));
+ assert.match(shipProposal.procurement.requirement,/1 lot of Microelectronics/);assert.match(shipProposal.procurement.additionalPayment,/18,500 cr/);
+ assert.deepEqual(shipProposal.selling,shipMerchant.selling);assert.deepEqual(shipProposal.buying,shipMerchant.buying);assert.deepEqual(shipProposal.orders,shipMerchant.orders);
+ assert.equal(g.rollProcurement(shipMerchant,()=>.15).procurement,undefined);
+ assert.ok(g.rollProcurement(shipMerchant,()=>.149999).procurement);
+ assert.equal(g.rollProcurement(shipProposal,()=>.99).procurement,undefined);
+ assert.equal(g.removeProcurement(shipProposal).procurement,undefined);
+ const lockedProposal={...shipProposal,procurement:{...shipProposal.procurement,locked:true}};
+ assert.deepEqual(g.generateProcurement(lockedProposal,()=>.99),lockedProposal);
+ assert.deepEqual(generateMerchant(lockedProposal,seededRandom(3)).procurement,lockedProposal.procurement);
+ assert.deepEqual(generateSide(lockedProposal,'buying',seededRandom(5)).procurement,lockedProposal.procurement);
+ const procLib={version:1,activeId:lockedProposal.id,merchants:[lockedProposal]};
+ let procSaved='';assert.ok(p.saveLibrary({setItem:(_,v)=>procSaved=v},procLib));assert.deepEqual(p.loadLibrary({getItem:()=>procSaved}).library,procLib);
+ assert.deepEqual(p.importMerchants(lib,procLib).merchants[1].procurement,lockedProposal.procurement);
+ assert.match(g.merchantText(lockedProposal),/PROCUREMENT OPPORTUNITY/);for(const value of Object.values(lockedProposal.procurement).filter(v=>typeof v==='string'))assert.ok(g.merchantText(lockedProposal).includes(value));
+ assert.throws(()=>p.parseLibrary({...procLib,merchants:[{...lockedProposal,procurement:{...lockedProposal.procurement,offer:123}}]}));
+ assert.ok(!p.parseLibrary({version:1,activeId:shipMerchant.id,merchants:[shipMerchant]}).merchants[0].procurement);
+ const remote={...newMerchant({...defaults,location:'Remote outpost',specialty:'General goods',quality:'Small-time'}),orders:[{key:'ship-module:tractor-beam',quantity:1,price:80000,locked:true}]};
+ assert.doesNotMatch(g.generateProcurement(remote,()=>0).procurement.offer,/Tractor Beam/);
+ assert.match(economy,/Merchant Procurement/);
+ console.log(`PASS: Rounded generated quotes, unchanged manual prices, ${procurementCount}/${count} procurement rolls; contextual order and barter proposal, locks, export and legacy compatibility.`);
+ // Prosperous and Impoverished market distinctions.
+ const rich={...defaults,location:'Trade hub',specialty:'General goods',quality:'Established',circumstance:'Prosperous'};
+ const poor={...rich,circumstance:'Impoverished'};
+ const stable={...rich,circumstance:'Stable'};
+ const common=byKey.get('item:bacta-patch');assert.ok(common.rarity==='Common'&&eligible(common,stable,'buying'));
+ assert.ok(!eligible(common,rich,'buying'));assert.ok(eligible(common,rich,'selling'));
+ assert.ok(eligible(ore,rich,'buying')); // Common trade lots are not secondhand equipment.
+ const luxuryIds=['luxury-goods','luxury-spirits','exotic-spices','historical-artifacts','fine-textiles'];
+ const stapleIds=['agricultural-produce','processed-foodstuffs','water-reserves','medical-cargo','pharmaceutical-compounds'];
+ for(const location of locations)for(const id of luxuryIds){
+   const e=byKey.get('item:trade-'+id),config={...poor,location,specialty:'Commodities',quality:'Exclusive'};
+   assert.ok(!eligible(e,config,'buying'));
+   if(!g.profiles[location].exports.includes(e.id)) {
+     assert.ok(!eligible(e,config,'selling'));assert.ok(!eligible(e,config,'orders'));
+     assert.equal(marketFor(e,config),'Normal');
+   }
+ }
+ const textiles=byKey.get('item:trade-fine-textiles');assert.ok(eligible(textiles,poor,'selling'));assert.equal(marketFor(textiles,poor),'Surplus');
+ assert.equal(marketFor(byKey.get('item:trade-luxury-goods'),rich),'Scarce');
+ for(const id of stapleIds){
+   const e=byKey.get('item:trade-'+id);
+   const mining={...poor,location:'Mining colony',specialty:'Vehicles'};
+   assert.ok(eligible(e,mining,'buying'));assert.equal(marketFor(e,mining),'Scarce');
+ }
+ assert.equal(marketFor(byKey.get('item:trade-agricultural-produce'),{...poor,location:'Agricultural world'}),'Surplus');
+ for(const quality of qualities)for(const [circumstance,multiplier] of [['Stable',1],['Prosperous',1.25],['Impoverished',.75],['At war',1]]){
+   const config={...stable,quality,circumstance};
+   assert.equal(g.stockSizeMultiplier(config),multiplier);
+   for(const [roll,index] of [[0,0],[.999999,1]]){
+     const expected=Math.round(g.stockRanges[quality][index]*multiplier);
+     assert.equal(g.generatedStockSize(config,()=>roll),expected);
+     assert.equal(g.generatedStockSize({...config,stockSize:7},()=>roll),7);
+   }
+ }
+ const dealer={...stable,specialty:'Arms & armor',quality:'Exclusive',stockSize:10};
+ let rareShares={Stable:0,Prosperous:0,Impoverished:0};
+ for(const circumstance of Object.keys(rareShares)){
+   const config={...dealer,circumstance};
+   const rng=seededRandom(376);
+   for(let i=0;i<400;i++){
+     const m=generateSide(newMerchant(config),'selling',rng);
+     assert.equal(m.selling.length,10);
+     rareShares[circumstance]+=m.selling.filter(l=>['Rare','Very Rare'].includes(byKey.get(l.key).rarity)).length;
+   }
+ }
+ assert.ok(rareShares.Prosperous>rareShares.Stable&&rareShares.Stable>rareShares.Impoverished,JSON.stringify(rareShares));
+ assert.equal(g.rarityCap(rich),g.rarityCap(poor));
+ for(const e of catalogue){
+   const r=e.rarity;
+   assert.equal(g.circumstanceWeight(e,rich,'selling'),!e.trade&&['Rare','Very Rare'].includes(r)?2:1);
+   assert.equal(g.circumstanceWeight(e,poor,'buying'),!e.trade&&['Common','Uncommon'].includes(r)?2:1);
+ }
+ const oldCommon={...newMerchant(rich),buying:[{key:common.key,price:257,locked:true}]};
+ assert.deepEqual(generateSide(oldCommon,'buying',seededRandom(1)).buying[0],oldCommon.buying[0]);
+ assert.match(merchantWarnings(oldCommon).join(' '),/outside current context/);
+ console.log('PASS: Prosperous/Impoverished market eligibility, localized luxuries, essential demand, stock count overrides, unchanged rarity ceilings, preserved legacy locks; rarity bias '+JSON.stringify(rareShares));
  // Route integration and TSX syntax (does not substitute for a real browser or production build).
  for(const [path,needle] of [['client/src/App.tsx','path="/merchant-generator"'],['client/src/components/Layout.tsx','href: "/merchant-generator"'],['client/src/pages/Home.tsx','href: "/merchant-generator"'],['client/src/lib/navigation.ts','"/merchant-generator"'],['client/src/lib/siteSearch.ts',"'/merchant-generator'"]])assert.ok(readFileSync(join(root,path),'utf8').includes(needle));
  for(const path of ['client/src/pages/MerchantGeneratorPage.tsx','client/src/pages/ItemsPage.tsx','client/src/App.tsx']){const code=readFileSync(join(root,path),'utf8');const res=ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},reportDiagnostics:true,fileName:path});assert.equal(res.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);}
@@ -141,6 +241,15 @@ try{
  assert.ok(!text(buyTree).includes('total demand value'));assert.ok(text(buyTree).includes('wanted goods'));
  assert.ok(nodes(buyTree).some(n=>String(n.props['aria-label']).endsWith(' unit price')));
  assert.ok(nodes(rowTree).some(n=>String(n.props['aria-label']).endsWith(' quantity')));
+ // The procurement panel has no hooks: exercise its explicit controls and fields.
+ const procurementTree=()=>{const panel=find(n=>typeof n.type==='function'&&n.type.name==='ProcurementPanel');return panel.type(panel.props);};
+ if(active().procurement){nodes(procurementTree()).find(n=>n.type==='button'&&text(n)==='Remove opportunity').props.onClick();render();}
+ nodes(procurementTree()).find(n=>n.type==='button'&&text(n)==='Generate opportunity').props.onClick();render();assert.ok(active().procurement);
+ nodes(procurementTree()).find(n=>n.props['aria-label']==='Offer').props.onChange({target:{value:'Custom offer'}});render();assert.equal(active().procurement.offer,'Custom offer');
+ nodes(procurementTree()).find(n=>n.type==='input'&&n.props.type==='checkbox').props.onChange({target:{checked:true}});render();
+ assert.ok(active().procurement.locked);
+ assert.ok(nodes(procurementTree()).find(n=>n.type==='button'&&text(n)==='Regenerate opportunity').props.disabled);
+ click('Generate all unlocked lists');assert.equal(active().procurement.offer,'Custom offer');
  click('Duplicate');assert.equal(libNow().merchants.length,2);click('New');assert.equal(libNow().merchants.length,3);click('Delete');assert.equal(libNow().merchants.length,2);
  await find(n=>n.type==='button'&&text(n)==='Copy for VTT').props.onClick();render();assert.match(copied,/SELLING TO PLAYERS/);
  const file=find(n=>n.type==='input'&&n.props.type==='file');file.props.onChange({target:{files:[{size:20,text:async()=>'{bad'}],value:'x'}});await Promise.resolve();await Promise.resolve();render();assert.equal(libNow().merchants.length,2);
