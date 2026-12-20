@@ -27,13 +27,13 @@ export const pageDirectory = [
   ['Home','/'], ['Getting Started','/getting-started'], ['Choose a Class','/choose-a-class'], ['Rules Search','/search'],
   ['Player Guide','/player-guide'], ['Quick Reference','/quick-reference'], ['Coming from 5e?','/coming-from-5e'], ['Core Rules','/rules'], ['Environmental Hazards','/environmental-hazards'],
   ['Character Creation','/character-creation'], ['Character Workshop','/character-workshop'], ['Pregenerated Characters','/pregenerated-characters'], ['Classes','/classes'], ['Talent Trees','/talent-trees'], ['Styles','/stances'], ['Force Abilities','/force-abilities'], ['Gadgets','/gadgets'], ['Skills','/skills'], ['Templates','/templates'],
-  ['Weapons','/weapons'], ['Armor','/armor'], ['Items','/items'], ['Configuration Calculator','/configuration-calculator'], ['Equipment Comparison','/equipment-comparison'], ['Speeders','/speeders'], ['Ships','/ships'], ['GM Guide','/gm-guide'], ['GM Quick Reference','/gm-quick-reference'], ['Enemies','/enemies'], ['Encounter Calculator','/encounter-calculator'], ['Operation Planner','/operation-planner'], ['Merchant Generator','/merchant-generator'], ['Changelog','/changelog'],
+  ['Weapons','/weapons'], ['Armor','/armor'], ['Items','/items'], ['Configuration Calculator','/configuration-calculator'], ['Equipment Comparison','/equipment-comparison'], ['Speeders','/speeders'], ['Ships','/ships'], ['GM Guide','/gm-guide'], ['GM Quick Reference','/gm-quick-reference'], ['Enemies','/enemies'], ['Encounter Calculator','/encounter-calculator'], ['Operation Planner','/operation-planner'], ['Merchant Generator','/merchant-generator'], ['Galactic Sector Tracker','/galactic-sector-tracker'], ['Changelog','/changelog'],
 ] as const;
 const canonicalPage: Record<string,string> = {
   "/choose-a-class":"/classes", "/equipment-comparison":"/configuration-calculator?mode=compare",
   "/coming-from-5e":"/getting-started?guide=5e", "/gm-quick-reference":"/quick-reference?audience=gm", "/skills":"/rules#skills",
 };
-for (const [label, href] of pageDirectory) add('Pages', href, label, canonicalPage[href]??href, `Open ${label}.`);
+for (const [label, href] of pageDirectory) add('Pages', href, label, canonicalPage[href]??href, href==='/galactic-sector-tracker'?'Manage campaign regions, political control, factions, trade, security, market events and merchant defaults.':`Open ${label}.`);
 for (const c of data.classes) {
   const href = `/classes/${c.id}`;
   const {features, subclasses, ...overview} = c;

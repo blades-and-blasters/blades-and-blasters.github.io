@@ -6,7 +6,9 @@ export const locations = ['Remote outpost','Rural settlement','Agricultural worl
 export const specialties = ['General goods','Arms & armor','Modifications','Medical','Technology','Commodities','Vehicles','Starships','Black market'] as const;
 export const circumstances = ['Stable','Prosperous','Impoverished','At war','Blockaded','Recovering from disaster'] as const;
 export const qualities = ['Small-time','Ordinary','Established','Exclusive'] as const;
-export type Config = { location:typeof locations[number]; specialty:typeof specialties[number]; circumstance:typeof circumstances[number]; quality:typeof qualities[number]; stockSize:number; demandSize:number; pricePercent:number };
+// Sector settings are a snapshot: applying or refreshing them never regenerates stock.
+export interface RegionalMarket { sectorId:string; sectorName:string; imports:string[]; exports:string[]; restrictedGoods:string[]; }
+export type Config = { location:typeof locations[number]; specialty:typeof specialties[number]; circumstance:typeof circumstances[number]; quality:typeof qualities[number]; stockSize:number; demandSize:number; pricePercent:number; regionalMarket?:RegionalMarket };
 export const defaults:Config = {location:'Remote outpost',specialty:'General goods',circumstance:'Stable',quality:'Ordinary',stockSize:0,demandSize:0,pricePercent:100};
 export type Kind = 'item'|'weapon'|'armor'|'weapon-mod'|'armor-mod'|'speeder'|'speeder-module'|'ship'|'ship-module';
 export interface Merchandise { key:string; id:string; name:string; kind:Kind; category:string; basePrice:number; rarity:Rarity; restricted:boolean; contraband:boolean; trade:boolean; consumable:boolean; href:string; }
@@ -34,6 +36,8 @@ function from(kind:Kind,rows:readonly {id:string;name:string;price?:number;cost?
 }
 export const catalogue:readonly Merchandise[]=[...from('item',items,'/items','Items','item'),...from('weapon',weapons,'/weapons','Weapons','weapon'),...from('armor',armors,'/armor','Armor','armor'),...from('weapon-mod',weaponModifications,'/weapons','Weapon modifications','mod'),...from('armor-mod',armorModifications,'/armor','Armor modifications','mod'),...from('speeder',speeders,'/speeders','Speeders'),...from('speeder-module',speederModules,'/speeders','Speeder modules'),...from('ship',ships,'/ships','Starships'),...from('ship-module',shipModules,'/ships','Ship modules')];
 export const byKey = new Map(catalogue.map(e=>[e.key,e]));
+export const tradeCatalogue=catalogue.filter(e=>e.trade);
+export const tradeIds=new Set(tradeCatalogue.map(e=>e.id));
 // Everyday personal gear is assumed to be available at ordinary shops, not rolled
 // as limited merchandise. Keep its canonical catalogue keys for reading old saves.
 const routineIds = new Set(['medical-kit','commlink','firestarter','binoculars','flashlight','fibercord','handcuffs','signal-flare','goggles','clothes-normal','clothes-ragged','emergency-power-cell','portable-floodlight','collapsible-stretcher']);
@@ -66,9 +70,15 @@ export const profiles:Record<Config['location'],Profile>={
  'Military installation':profile(trade('machine-components','restricted-technology','fuel-cells'),trade('medical-cargo','processed-foodstuffs','refined-alloys','tibanna-gas'),3),
  'Criminal stronghold':profile([...trade('restricted-technology','luxury-spirits','historical-artifacts','death-sticks','stolen-droid-cores','forged-identities'),'spice'],trade('exotic-spices','precious-metals','microelectronics','glitterstim','ryll','stolen-intelligence','smuggled-kyber'),3),
 };
+// Local production and requirements take precedence over broad regional trends.
+export function tradeProfile(c:Config):Profile {
+ const local=profiles[c.location], regional=c.regionalMarket;
+ if(!regional)return local;
+ return {cap:local.cap,exports:[...new Set([...local.exports,...regional.exports.filter(id=>!local.imports.includes(id))])],imports:[...new Set([...local.imports,...regional.imports.filter(id=>!local.exports.includes(id))])]};
+}
 export type Market = 'Surplus'|'Abundant'|'Normal'|'Scarce'|'Critical shortage';
 export function marketFor(e:Merchandise,c:Config):Market {
- const p=profiles[c.location];const need=p.imports.includes(e.id);const local=p.exports.includes(e.id);
+ const p=tradeProfile(c);const need=p.imports.includes(e.id);const local=p.exports.includes(e.id);
  const relief=e.category==='Medical'||e.category==='Survival'||trade('medical-cargo','pharmaceutical-compounds','water-reserves','agricultural-produce','processed-foodstuffs','construction-materials').includes(e.id);
  const war=e.kind==='weapon'||e.kind==='armor'||e.category==='Grenade'||e.category==='Tactical'||e.category==='Medical'||trade('medical-cargo','fuel-cells','refined-alloys').includes(e.id);
  if(c.circumstance==='At war'&&war||c.circumstance==='Recovering from disaster'&&relief||c.circumstance==='Blockaded'&&!local&&e.trade)return 'Critical shortage';
@@ -128,7 +138,7 @@ const demandInputs:Partial<Record<Config['specialty'],string[]>>={
  'Starships':trade('microelectronics','droid-components','construction-materials','industrial-chemicals'),
 };
 function demandFits(e:Merchandise,c:Config):number {
- return Math.max(fits(e,c),e.trade&&demandInputs[c.specialty]?.includes(e.id)?6:0,e.trade&&profiles[c.location].imports.includes(e.id)?3:0,c.circumstance==='Impoverished'&&essentialGoods.has(e.id)&&!profiles[c.location].exports.includes(e.id)?4:0);
+ return Math.max(fits(e,c),e.trade&&demandInputs[c.specialty]?.includes(e.id)?6:0,e.trade&&tradeProfile(c).imports.includes(e.id)?3:0,c.circumstance==='Impoverished'&&essentialGoods.has(e.id)&&!tradeProfile(c).exports.includes(e.id)?4:0);
 }
 // One roll per selling-list generation, not one roll per stock slot.
 function exceptionalAccess(c:Config):boolean {return c.quality==='Exclusive'&&profiles[c.location].cap>=3&&c.specialty!=='General goods';}
@@ -138,6 +148,7 @@ export function exceptionalStockChance(c:Config):number {
 }
 export function eligible(e:Merchandise,c:Config,side:Side):boolean {
  if(isRoutineStock(e)||!access(e,c)||!(side==='buying'?demandFits(e,c):fits(e,c)))return false;
+ if(e.trade&&c.regionalMarket?.restrictedGoods.includes(e.id))return false;
  // Bulk trade lots are distinct from unwanted low-value personal equipment.
  if(c.circumstance==='Prosperous'&&side==='buying'&&!e.trade&&e.rarity==='Common')return false;
  // Impoverished markets can sell locally produced luxuries, but neither buy

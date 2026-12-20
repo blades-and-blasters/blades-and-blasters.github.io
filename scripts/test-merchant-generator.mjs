@@ -7,9 +7,9 @@ import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url),ts=require('typescript');
 const root=fileURLToPath(new URL('../',import.meta.url)),temp=mkdtempSync(join(tmpdir(),'bb-merchant-'));
 try{
- const program=ts.createProgram(['merchantGenerator.ts','merchantPersistence.ts'].map(f=>join(root,'client/src/lib',f)),{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,strict:true,skipLibCheck:true,noEmitOnError:true,lib:['lib.es2022.d.ts','lib.dom.d.ts'],types:[],outDir:temp});
+ const program=ts.createProgram(['merchantGenerator.ts','merchantPersistence.ts','sectorTracker.ts','operationPlanner.ts'].map(f=>join(root,'client/src/lib',f)),{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,strict:true,skipLibCheck:true,noEmitOnError:true,lib:['lib.es2022.d.ts','lib.dom.d.ts'],types:[],outDir:temp});
  const result=program.emit(),errors=[...ts.getPreEmitDiagnostics(program),...result.diagnostics];assert.equal(errors.length,0,ts.formatDiagnosticsWithColorAndContext(errors,{getCanonicalFileName:n=>n,getCurrentDirectory:()=>root,getNewLine:()=> '\n'}));
- const g=require(join(temp,'merchantGenerator.js')),p=require(join(temp,'merchantPersistence.js')),data=require(join(temp,'gameData.js'));
+ const g=require(join(temp,'merchantGenerator.js')),p=require(join(temp,'merchantPersistence.js')),data=require(join(temp,'gameData.js')),sectorTracker=require(join(temp,'sectorTracker.js')),op=require(join(temp,'operationPlanner.js'));
  const {catalogue,byKey,defaults,rarities,locations,specialties,circumstances,qualities,seededRandom,generateMerchant,generateSide,newMerchant,eligible,marketFor,merchantWarnings}=g;
  assert.equal(data.items.filter(i=>i.category==='Trade Goods').length,23);
  assert.ok(data.items.filter(i=>i.category==='Trade Goods').every(i=>i.description.includes('no direct mechanical benefit')));
@@ -218,13 +218,67 @@ try{
  assert.deepEqual(generateSide(oldCommon,'buying',seededRandom(1)).buying[0],oldCommon.buying[0]);
  assert.match(merchantWarnings(oldCommon).join(' '),/outside current context/);
  console.log('PASS: Prosperous/Impoverished market eligibility, localized luxuries, essential demand, stock count overrides, unchanged rarity ceilings, preserved legacy locks; rarity bias '+JSON.stringify(rareShares));
+ // Galactic sector tracker: editable defaults, event precedence, privacy and merchant/operation integration.
+ const st=sectorTracker;
+ const campaign=st.newTracker();assert.equal(campaign.sectors.length,15);assert.deepEqual(st.parseTracker(campaign),campaign);
+ assert.ok(campaign.sectors.every(s=>!s.controller&&s.political==='Unspecified'&&s.economy==='Stable'&&s.security==='Unspecified'));
+ assert.equal(new Set(campaign.sectors.map(s=>s.id)).size,15);
+ assert.ok(campaign.sectors.some(s=>s.name==='Hutt Space'));assert.ok(campaign.sectors.some(s=>s.name==='Corporate Sector'));
+ const publicRegion={...campaign.sectors[0],name:'Known Region',controller:'SECRET CONTROLLER',controllerKnown:false,statusKnown:false,tradeKnown:false,factions:'Known faction',secretFactions:'SECRET FACTION',locations:'Known station',secretLocations:'SECRET STATION',publicNotes:'Known rumor',notes:'SECRET NOTES',economy:'Blockaded',imports:['trade-raw-ore'],exports:[],events:[
+   {...st.newSectorEvent(),name:'Hidden military movement',summary:'SECRET EVENT SUMMARY',notes:'SECRET EVENT NOTES',imports:['trade-luxury-goods']},
+   {...st.newSectorEvent(),name:'Known shortage',public:true,summary:'Public event summary',notes:'PRIVATE CAUSE',exports:['trade-raw-ore']},
+ ]};
+ const hiddenRegion={...campaign.sectors[1],name:'SECRET REGION',public:false,identity:'SECRET DESCRIPTION'};
+ let state=st.updateSector(st.updateSector(campaign,publicRegion),hiddenRegion);
+ const publicText=st.trackerText(state,true),gmText=st.trackerText(state,false);
+ for(const secret of ['SECRET CONTROLLER','SECRET FACTION','SECRET STATION','SECRET NOTES','SECRET EVENT SUMMARY','SECRET EVENT NOTES','PRIVATE CAUSE','SECRET REGION','SECRET DESCRIPTION','Hidden military movement']){assert.ok(!publicText.includes(secret),secret);assert.ok(gmText.includes(secret),secret);}
+ assert.ok(!publicText.includes('Blockaded'));assert.ok(!publicText.split('Known Region')[1].split('Colonies')[0].includes('Imports:')); // hidden trade and status on selected region
+ for(const known of ['Known Region','Known faction','Known station','Public event summary','Known shortage'])assert.ok(publicText.includes(known));
+ // An operation created from a sector puts sensitive information exclusively in GM fields.
+ const operation={...op.makeOperation(),...st.operationSectorContext(state,publicRegion)};
+ assert.match(op.gmExport(operation),/SECRET FACTION/);assert.doesNotMatch(op.playerExport(operation),/SECRET|Known Region/);
+ assert.equal(operation.setting,'Known Region');
+ const initialRegion={...st.newSector('Market test'),economy:'Prosperous',imports:['trade-raw-ore'],exports:['trade-medical-cargo'],restrictedGoods:['trade-tibanna-gas'],events:[{...st.newSectorEvent(),name:'New supply',exports:['trade-raw-ore'],imports:['trade-medical-cargo']}]};
+ const snapshot=st.regionalMarket(initialRegion);
+ assert.deepEqual(snapshot.imports,['trade-medical-cargo']);assert.deepEqual(snapshot.exports,['trade-raw-ore']);
+ const resolved={...initialRegion,events:initialRegion.events.map(e=>({...e,status:'Resolved'}))};
+ assert.deepEqual(st.regionalMarket(resolved).imports,['trade-raw-ore']);assert.deepEqual(st.regionalMarket(resolved).exports,['trade-medical-cargo']);
+ const config=st.applySector({...defaults,location:'Industrial center',specialty:'Commodities',quality:'Exclusive'},initialRegion);
+ assert.equal(config.circumstance,'Prosperous');assert.equal(g.marketFor(ore,config),'Scarce'); // local importer overrides regional surplus
+ const marketConfig=st.applySector({...config,location:'Trade hub'},initialRegion);
+ assert.equal(g.marketFor(ore,marketConfig),'Surplus');assert.equal(g.marketFor(byKey.get('item:trade-medical-cargo'),marketConfig),'Scarce');
+ for(const side of ['selling','buying','orders'])assert.ok(!eligible(gas,marketConfig,side));
+ assert.ok(p.isConfig(config));assert.ok(!p.isConfig({...config,regionalMarket:{...snapshot,exports:['not-a-trade-good']}}));
+ const linked=generateMerchant(newMerchant(marketConfig),seededRandom(40));assert.ok(p.isMerchant(linked));
+ assert.deepEqual(p.parseLibrary({version:1,activeId:linked.id,merchants:[linked]}).merchants,[linked]);
+ const refreshed=st.applySector(linked.config,resolved);assert.equal(g.marketFor(ore,refreshed),'Scarce');assert.equal(g.marketFor(ore,linked.config),'Surplus');assert.equal(st.detachSector(refreshed).regionalMarket,undefined);
+ assert.equal(g.rarityCap(linked.config),g.rarityCap(st.detachSector(linked.config)));
+ // Repeated generation across regions, locations and specialties retains eligibility and price floors.
+ let linkedCount=0;
+ for(const region of campaign.sectors)for(const location of locations)for(const specialty of specialties){
+   const config=st.applySector({...defaults,location,specialty,quality:qualities[linkedCount%4]},region);
+   const merchant=generateMerchant(newMerchant(config),seededRandom(++linkedCount));assert.ok(p.isMerchant(merchant));
+   for(const side of ['selling','buying','orders'])for(const line of merchant[side]){
+    const e=byKey.get(line.key);assert.ok(eligible(e,config,side));assert.equal(line.price%10,0);
+    if(side==='buying')assert.ok(line.price>=Math.ceil(e.basePrice*105/100));
+   }
+ }
+ state=st.connectSectors(state,state.sectors[0].id,state.sectors[2].id,true);assert.ok(state.sectors[0].connections.includes(state.sectors[2].id));assert.ok(state.sectors[2].connections.includes(state.sectors[0].id));
+ const splitState=st.splitSector(state,publicRegion.id);assert.equal(splitState.sectors.length,16);assert.ok(splitState.sectors.find(s=>s.id===splitState.activeId).connections.includes(publicRegion.id));assert.deepEqual(st.parseTracker(splitState),splitState);
+ const mergedState=st.mergeSectors(splitState,publicRegion.id,hiddenRegion.id);assert.equal(mergedState.sectors.length,15);assert.ok(!mergedState.sectors.find(s=>s.id===publicRegion.id).public);assert.equal(mergedState.sectors.find(s=>s.id===publicRegion.id).economy,'Blockaded');assert.deepEqual(st.parseTracker(mergedState),mergedState);
+ const removedState=st.removeSector(mergedState,mergedState.activeId);assert.equal(removedState.sectors.length,14);assert.deepEqual(st.parseTracker(removedState),removedState);
+ let savedTracker='';assert.ok(st.saveTracker({setItem:(_,value)=>savedTracker=value},splitState));assert.deepEqual(st.loadTracker({getItem:()=>savedTracker}).tracker,splitState);assert.ok(st.loadTracker({getItem:()=>'{broken'}).warning);
+ assert.throws(()=>st.parseTracker({...campaign,version:2}));assert.throws(()=>st.parseTracker({...campaign,activeId:'bad'}));
+ for(const t of st.eventTemplates){const event=st.eventFromTemplate(t.name,'Day 1');assert.ok(!event.public);assert.equal(event.date,'Day 1');assert.ok(event.imports.concat(event.exports).every(id=>g.tradeIds.has(id)));}
+ assert.match(economy,/Galactic Sector Tracker/);
+ console.log(`PASS: 15 sector defaults, ${linkedCount} sector-linked merchant contexts, event resolution, local precedence, restricted trade, privacy, operation snapshots, split/merge/delete, validated backups and event templates.`);
  // Route integration and TSX syntax (does not substitute for a real browser or production build).
- for(const [path,needle] of [['client/src/App.tsx','path="/merchant-generator"'],['client/src/components/Layout.tsx','href: "/merchant-generator"'],['client/src/pages/Home.tsx','href: "/merchant-generator"'],['client/src/lib/navigation.ts','"/merchant-generator"'],['client/src/lib/siteSearch.ts',"'/merchant-generator'"]])assert.ok(readFileSync(join(root,path),'utf8').includes(needle));
- for(const path of ['client/src/pages/MerchantGeneratorPage.tsx','client/src/pages/ItemsPage.tsx','client/src/App.tsx']){const code=readFileSync(join(root,path),'utf8');const res=ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},reportDiagnostics:true,fileName:path});assert.equal(res.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);}
+ for(const [path,needle] of [['client/src/App.tsx','path="/galactic-sector-tracker"'],['client/src/components/Layout.tsx','href: "/galactic-sector-tracker"'],['client/src/pages/Home.tsx','href: "/galactic-sector-tracker"'],['client/src/lib/navigation.ts','"/galactic-sector-tracker"'],['client/src/lib/siteSearch.ts',"'/galactic-sector-tracker'"],['client/src/App.tsx','path="/merchant-generator"'],['client/src/components/Layout.tsx','href: "/merchant-generator"'],['client/src/pages/Home.tsx','href: "/merchant-generator"'],['client/src/lib/navigation.ts','"/merchant-generator"'],['client/src/lib/siteSearch.ts',"'/merchant-generator'"]])assert.ok(readFileSync(join(root,path),'utf8').includes(needle));
+ for(const path of ['client/src/pages/MerchantGeneratorPage.tsx','client/src/pages/GalacticSectorTrackerPage.tsx','client/src/pages/OperationPlannerPage.tsx','client/src/pages/ItemsPage.tsx','client/src/App.tsx']){const code=readFileSync(join(root,path),'utf8');const res=ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},reportDiagnostics:true,fileName:path});assert.equal(res.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);}
  // Exercise actual page and row controls with hook mocks, not a real browser.
  const values=[];let cursor=0,effects=[];const store=new Map();let copied='';
  const react={useState(initial){const i=cursor++;if(!(i in values))values[i]=typeof initial==='function'?initial():initial;return [values[i],v=>values[i]=typeof v==='function'?v(values[i]):v];},useRef(initial){const i=cursor++;if(!(i in values))values[i]={current:initial};return values[i];},useEffect(cb){effects.push(cb);}};
- const jsx=(type,props)=>({type,props:props??{}});const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link'},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'@/lib/merchantGenerator':g,'@/lib/merchantPersistence':p,'./merchant-generator.css':{}};
+ const jsx=(type,props)=>({type,props:props??{}});const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link',useSearch:()=>''},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'@/lib/merchantGenerator':g,'@/lib/merchantPersistence':p,'@/lib/sectorTracker':sectorTracker,'./merchant-generator.css':{}};
  const code=ts.transpileModule(readFileSync(join(root,'client/src/pages/MerchantGeneratorPage.tsx'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  const pageModule={exports:{}};new Function('require','module','exports','window','navigator',code)(id=>{assert.ok(id in imports,id);return imports[id];},pageModule,pageModule.exports,{localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},confirm:()=>true},{clipboard:{writeText:async v=>{copied=v;}}});
  const nodes=t=>Array.isArray(t)?t.flatMap(nodes):t&&typeof t==='object'?[t,...nodes(t.props?.children)]:[];
@@ -254,6 +308,30 @@ try{
  await find(n=>n.type==='button'&&text(n)==='Copy for VTT').props.onClick();render();assert.match(copied,/SELLING TO PLAYERS/);
  const file=find(n=>n.type==='input'&&n.props.type==='file');file.props.onChange({target:{files:[{size:20,text:async()=>'{bad'}],value:'x'}});await Promise.resolve();await Promise.resolve();render();assert.equal(libNow().merchants.length,2);
  file.props.onChange({target:{files:[{size:100,text:async()=>JSON.stringify(libNow())}],value:'x'}});await Promise.resolve();await Promise.resolve();render();assert.equal(libNow().merchants.length,4);
+ // The merchant's sector selector applies only defaults, not inventory.
+ const contextComponent=find(n=>typeof n.type==='function'&&n.type.name==='SectorContext'),contextCursor=cursor;
+ let contextTree=contextComponent.type(contextComponent.props);
+ const sectorSelect=nodes(contextTree).find(n=>n.type==='select');
+ assert.ok(sectorSelect);sectorSelect.props.onChange({target:{value:'core-worlds'}});cursor=contextCursor;
+ contextTree=contextComponent.type(contextComponent.props);
+ const oldLines=JSON.stringify([active().selling,active().buying,active().orders]);
+ nodes(contextTree).find(n=>n.type==='button'&&text(n)==='Apply / refresh sector').props.onClick();render();
+ assert.equal(active().config.regionalMarket.sectorId,'core-worlds');assert.equal(JSON.stringify([active().selling,active().buying,active().orders]),oldLines);
+ // Exercise the sector overview and save/export controls with the same hook mocks.
+ values.length=0;cursor=0;effects=[];
+ const sectorModule={exports:{}},sectorImports={...imports,'./sector-tracker.css':{}};
+ const sectorCode=ts.transpileModule(readFileSync(join(root,'client/src/pages/GalacticSectorTrackerPage.tsx'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+ new Function('require','module','exports','window','navigator',sectorCode)(id=>{assert.ok(id in sectorImports,id);return sectorImports[id];},sectorModule,sectorModule.exports,{localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},confirm:()=>true},{clipboard:{writeText:async v=>{copied=v;}}});
+ function renderSectors(){cursor=0;effects=[];tree=sectorModule.exports.default();effects.forEach(f=>f());}
+ const clickSector=label=>{find(n=>n.type==='button'&&text(n)===label).props.onClick();renderSectors();};
+ const savedSectors=()=>sectorTracker.parseTracker(JSON.parse(store.get(sectorTracker.SECTOR_STORAGE_KEY)));
+ renderSectors();assert.equal(savedSectors().sectors.length,15);
+ clickSector('Add region');assert.equal(savedSectors().sectors.length,16);
+ clickSector('Split region');assert.equal(savedSectors().sectors.length,17);
+ clickSector('Delete region');assert.equal(savedSectors().sectors.length,16);
+ clickSector('Add event');assert.equal(savedSectors().sectors.find(s=>s.id===savedSectors().activeId).events.length,1);
+ await find(n=>n.type==='button'&&text(n)==='Copy player briefing').props.onClick();renderSectors();assert.match(copied,/PLAYER INFORMATION/);assert.doesNotMatch(copied,/New event/);
+ console.log('PASS: mocked sector tracker creation, split, deletion, event creation, player copy and merchant sector application.');
  console.log('PASS: mocked merchant page generation, context editing, lock, duplication, deletion, clipboard and valid/invalid JSON import.');
  console.log(`PASS: ${catalogue.length} canonical sale entries, ${count} context combinations, ${exceptionalOrders} exceptional special orders, ${exceptionalStock} exceptional stock entries; ${empty} valid empty-stock contexts.`);
  console.log(`PASS: ${opportunities}/500 matched ore trade routes, mean gross profit ${Math.round(net/opportunities)} cr when matched. Locked stock, independent regeneration, anti-buyback, backup validation, route wiring and TSX syntax passed.`);

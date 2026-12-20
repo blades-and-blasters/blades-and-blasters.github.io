@@ -40,6 +40,7 @@ import PlayerGuidePage from "./pages/PlayerGuidePage";
 import CombinedQuickReferencePage from "./pages/QuickReferencePage";
 import EquipmentToolsPage from "./pages/EquipmentToolsPage";
 import MerchantGeneratorPage from "./pages/MerchantGeneratorPage";
+import GalacticSectorTrackerPage from "./pages/GalacticSectorTrackerPage";
 import EnvironmentalHazardsPage from "./pages/EnvironmentalHazardsPage";
 import { glossary, glossaryHref } from "./lib/glossary";
 function LegacyRoute({path, params = {}, hash}: {path:string; params?:Record<string,string>; hash?:string}) {
@@ -79,6 +80,7 @@ function Router() {
         <Route path="/enemies" component={EnemiesPage} />
         <Route path="/configuration-calculator" component={EquipmentToolsPage} />
         <Route path="/merchant-generator" component={MerchantGeneratorPage} />
+        <Route path="/galactic-sector-tracker" component={GalacticSectorTrackerPage} />
         <Route path="/operation-planner" component={OperationPlannerPage} />
         <Route path="/encounter-calculator" component={EncounterCalculatorPage} />
         <Route path="/character-workshop" component={CharacterWorkshopPage} />

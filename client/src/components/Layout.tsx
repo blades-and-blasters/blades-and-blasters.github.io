@@ -50,6 +50,7 @@ const navItems: NavItem[] = [
   { label: "Talent Trees", href: "/talent-trees", icon: <GitBranch size={18} /> },
   { label: "Enemies", href: "/enemies", icon: <Skull size={18} /> },
   { label: "Merchant Generator", href: "/merchant-generator", icon: <Package size={18} /> },
+  { label: "Galactic Sector Tracker", href: "/galactic-sector-tracker", icon: <Compass size={18} /> },
   { label: "Operation Planner", href: "/operation-planner", icon: <GitBranch size={18} /> },
   { label: "Encounter Calculator", href: "/encounter-calculator", icon: <Crosshair size={18} /> },
   { label: "Character Workshop", href: "/character-workshop", icon: <UserPlus size={18} /> },
