@@ -1,4 +1,4 @@
-import { byKey, tradeIds, locations, specialties, circumstances, qualities, newId, newMerchant, generateMerchant, withoutRoutineStock, type Config, type RegionalMarket, type DemandLine, type Line, type Merchant, type ProcurementOpportunity } from './merchantGenerator';
+import { byKey, tradeIds, locations, specialties, circumstances, qualities, newId, newMerchant, generateMerchant, withoutRoutineStock, type Config, type RegionalMarket, type PlanetMarket, type DemandLine, type Line, type Merchant, type ProcurementOpportunity } from './merchantGenerator';
 export const STORAGE_KEY='bb.merchants.v1';
 export interface Library {version:1; activeId:string; merchants:Merchant[]}
 const object=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
@@ -7,7 +7,8 @@ const text=(x:unknown,max:number):x is string=>typeof x==='string'&&x.length<=ma
 const oneOf=(x:unknown,values:readonly string[])=>typeof x==='string'&&values.includes(x);
 function tradeList(x:unknown):x is string[]{return Array.isArray(x)&&x.length<=tradeIds.size&&x.every(id=>typeof id==='string'&&tradeIds.has(id))&&new Set(x).size===x.length;}
 export function isRegionalMarket(x:unknown):x is RegionalMarket {return object(x)&&text(x.sectorId,200)&&!!x.sectorId&&text(x.sectorName,200)&&tradeList(x.imports)&&tradeList(x.exports)&&tradeList(x.restrictedGoods)&&!x.imports.some(id=>(x.exports as string[]).includes(id));}
-export function isConfig(x:unknown):x is Config {return object(x)&&oneOf(x.location,locations)&&oneOf(x.specialty,specialties)&&oneOf(x.circumstance,circumstances)&&oneOf(x.quality,qualities)&&int(x.stockSize,0,40)&&int(x.demandSize,0,40)&&int(x.pricePercent,25,300)&&(x.regionalMarket===undefined||isRegionalMarket(x.regionalMarket));}
+export function isPlanetMarket(x:unknown):x is PlanetMarket {return object(x)&&text(x.planetId,200)&&!!x.planetId&&text(x.planetName,200)&&text(x.sectorId,200)&&tradeList(x.imports)&&tradeList(x.exports)&&tradeList(x.restrictedGoods)&&!x.imports.some(id=>(x.exports as string[]).includes(id));}
+export function isConfig(x:unknown):x is Config {return object(x)&&oneOf(x.location,locations)&&oneOf(x.specialty,specialties)&&oneOf(x.circumstance,circumstances)&&oneOf(x.quality,qualities)&&int(x.stockSize,0,40)&&int(x.demandSize,0,40)&&int(x.pricePercent,25,300)&&(x.regionalMarket===undefined||isRegionalMarket(x.regionalMarket))&&(x.planetMarket===undefined||isPlanetMarket(x.planetMarket));}
 // A legacy demand row may contain a quantity; normalize it on load/save.
 export function isDemandLine(x:unknown):x is DemandLine {return object(x)&&typeof x.key==='string'&&byKey.has(x.key)&&int(x.price,1,1000000000)&&typeof x.locked==='boolean'&&(!('quantity' in x)||int(x.quantity,0,10000));}
 export function isLine(x:unknown):x is Line {return isDemandLine(x)&&'quantity' in x&&int(x.quantity,0,10000);}

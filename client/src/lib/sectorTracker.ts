@@ -83,7 +83,9 @@ export function regionalMarket(sector:Sector):RegionalMarket{
  return {sectorId:sector.id,sectorName:sector.name,imports:[...imports],exports:[...exports],restrictedGoods:[...sector.restrictedGoods]};
 }
 export function applySector(config:Config,sector:Sector):Config{
- return {...config,circumstance:sector.economy,regionalMarket:regionalMarket(sector)};
+ const {planetMarket,...rest}=config;
+ const same=planetMarket?.sectorId===sector.id;
+ return {...rest,...(same?{planetMarket}:{}),circumstance:same?config.circumstance:sector.economy,regionalMarket:regionalMarket(sector)};
 }
 export function detachSector(config:Config):Config{
  const {regionalMarket:_,...rest}=config;return rest;

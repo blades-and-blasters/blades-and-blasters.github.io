@@ -8,7 +8,8 @@ export const circumstances = ['Stable','Prosperous','Impoverished','At war','Blo
 export const qualities = ['Small-time','Ordinary','Established','Exclusive'] as const;
 // Sector settings are a snapshot: applying or refreshing them never regenerates stock.
 export interface RegionalMarket { sectorId:string; sectorName:string; imports:string[]; exports:string[]; restrictedGoods:string[]; }
-export type Config = { location:typeof locations[number]; specialty:typeof specialties[number]; circumstance:typeof circumstances[number]; quality:typeof qualities[number]; stockSize:number; demandSize:number; pricePercent:number; regionalMarket?:RegionalMarket };
+export interface PlanetMarket { planetId:string; planetName:string; sectorId:string; imports:string[]; exports:string[]; restrictedGoods:string[]; }
+export type Config = { location:typeof locations[number]; specialty:typeof specialties[number]; circumstance:typeof circumstances[number]; quality:typeof qualities[number]; stockSize:number; demandSize:number; pricePercent:number; regionalMarket?:RegionalMarket; planetMarket?:PlanetMarket };
 export const defaults:Config = {location:'Remote outpost',specialty:'General goods',circumstance:'Stable',quality:'Ordinary',stockSize:0,demandSize:0,pricePercent:100};
 export type Kind = 'item'|'weapon'|'armor'|'weapon-mod'|'armor-mod'|'speeder'|'speeder-module'|'ship'|'ship-module';
 export interface Merchandise { key:string; id:string; name:string; kind:Kind; category:string; basePrice:number; rarity:Rarity; restricted:boolean; contraband:boolean; trade:boolean; consumable:boolean; href:string; }
@@ -70,11 +71,19 @@ export const profiles:Record<Config['location'],Profile>={
  'Military installation':profile(trade('machine-components','restricted-technology','fuel-cells'),trade('medical-cargo','processed-foodstuffs','refined-alloys','tibanna-gas'),3),
  'Criminal stronghold':profile([...trade('restricted-technology','luxury-spirits','historical-artifacts','death-sticks','stolen-droid-cores','forged-identities'),'spice'],trade('exotic-spices','precious-metals','microelectronics','glitterstim','ryll','stolen-intelligence','smuggled-kyber'),3),
 };
-// Local production and requirements take precedence over broad regional trends.
+// Planetary conditions override the selected location, which overrides broad regional trends.
 export function tradeProfile(c:Config):Profile {
- const local=profiles[c.location], regional=c.regionalMarket;
- if(!regional)return local;
- return {cap:local.cap,exports:[...new Set([...local.exports,...regional.exports.filter(id=>!local.imports.includes(id))])],imports:[...new Set([...local.imports,...regional.imports.filter(id=>!local.exports.includes(id))])]};
+ const local=profiles[c.location], regional=c.regionalMarket, planet=c.planetMarket;
+ const imports=new Set(regional?.imports??[]),exports=new Set(regional?.exports??[]);
+ for(const layer of [local,planet]){
+  if(!layer)continue;
+  for(const id of layer.imports){exports.delete(id);imports.add(id);}
+  for(const id of layer.exports){imports.delete(id);exports.add(id);}
+ }
+ return {cap:local.cap,exports:[...exports],imports:[...imports]};
+}
+function locallyProduced(id:string,c:Config):boolean{
+ return !c.planetMarket?.imports.includes(id)&&(!!c.planetMarket?.exports.includes(id)||profiles[c.location].exports.includes(id));
 }
 export type Market = 'Surplus'|'Abundant'|'Normal'|'Scarce'|'Critical shortage';
 export function marketFor(e:Merchandise,c:Config):Market {
@@ -84,7 +93,7 @@ export function marketFor(e:Merchandise,c:Config):Market {
  if(c.circumstance==='At war'&&war||c.circumstance==='Recovering from disaster'&&relief||c.circumstance==='Blockaded'&&!local&&e.trade)return 'Critical shortage';
  // An impoverished market does not generate demand for non-local luxuries,
  // even when those goods would normally be local imports.
- if(c.circumstance==='Impoverished'&&luxuryGoods.has(e.id)&&!local)return 'Normal';
+ if(c.circumstance==='Impoverished'&&luxuryGoods.has(e.id)&&!locallyProduced(e.id,c))return 'Normal';
  if(c.circumstance==='Impoverished'&&essentialGoods.has(e.id)&&!local)return 'Scarce';
  if(need||c.circumstance==='Blockaded'&&!local||c.circumstance==='At war'&&e.trade&&!local)return 'Scarce';
  if(local)return 'Surplus';
@@ -148,12 +157,12 @@ export function exceptionalStockChance(c:Config):number {
 }
 export function eligible(e:Merchandise,c:Config,side:Side):boolean {
  if(isRoutineStock(e)||!access(e,c)||!(side==='buying'?demandFits(e,c):fits(e,c)))return false;
- if(e.trade&&c.regionalMarket?.restrictedGoods.includes(e.id))return false;
+ if(e.trade&&(c.regionalMarket?.restrictedGoods.includes(e.id)||c.planetMarket?.restrictedGoods.includes(e.id)))return false;
  // Bulk trade lots are distinct from unwanted low-value personal equipment.
  if(c.circumstance==='Prosperous'&&side==='buying'&&!e.trade&&e.rarity==='Common')return false;
  // Impoverished markets can sell locally produced luxuries, but neither buy
  // them nor source new imported luxury stock/special orders.
- if(c.circumstance==='Impoverished'&&luxuryGoods.has(e.id)&&(side==='buying'||!profiles[c.location].exports.includes(e.id)))return false;
+ if(c.circumstance==='Impoverished'&&luxuryGoods.has(e.id)&&(side==='buying'||!locallyProduced(e.id,c)))return false;
  const r=rarities.indexOf(e.rarity);const cap=rarityCap(c);
  if(side==='orders')return r>=2&&r<=Math.min(4,cap+1)&&(r!==4||exceptionalAccess(c));
  // Exceptional stock is eligible only through the separate merchant-level chance.

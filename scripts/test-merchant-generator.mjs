@@ -7,9 +7,9 @@ import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url),ts=require('typescript');
 const root=fileURLToPath(new URL('../',import.meta.url)),temp=mkdtempSync(join(tmpdir(),'bb-merchant-'));
 try{
- const program=ts.createProgram(['merchantGenerator.ts','merchantPersistence.ts','sectorTracker.ts','operationPlanner.ts'].map(f=>join(root,'client/src/lib',f)),{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,strict:true,skipLibCheck:true,noEmitOnError:true,lib:['lib.es2022.d.ts','lib.dom.d.ts'],types:[],outDir:temp});
+ const program=ts.createProgram(['merchantGenerator.ts','merchantPersistence.ts','sectorTracker.ts','operationPlanner.ts','planetGenerator.ts'].map(f=>join(root,'client/src/lib',f)),{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,strict:true,skipLibCheck:true,noEmitOnError:true,lib:['lib.es2022.d.ts','lib.dom.d.ts'],types:[],outDir:temp});
  const result=program.emit(),errors=[...ts.getPreEmitDiagnostics(program),...result.diagnostics];assert.equal(errors.length,0,ts.formatDiagnosticsWithColorAndContext(errors,{getCanonicalFileName:n=>n,getCurrentDirectory:()=>root,getNewLine:()=> '\n'}));
- const g=require(join(temp,'merchantGenerator.js')),p=require(join(temp,'merchantPersistence.js')),data=require(join(temp,'gameData.js')),sectorTracker=require(join(temp,'sectorTracker.js')),op=require(join(temp,'operationPlanner.js'));
+ const g=require(join(temp,'merchantGenerator.js')),p=require(join(temp,'merchantPersistence.js')),data=require(join(temp,'gameData.js')),sectorTracker=require(join(temp,'sectorTracker.js')),op=require(join(temp,'operationPlanner.js')),planet=require(join(temp,'planetGenerator.js'));
  const {catalogue,byKey,defaults,rarities,locations,specialties,circumstances,qualities,seededRandom,generateMerchant,generateSide,newMerchant,eligible,marketFor,merchantWarnings}=g;
  assert.equal(data.items.filter(i=>i.category==='Trade Goods').length,23);
  assert.ok(data.items.filter(i=>i.category==='Trade Goods').every(i=>i.description.includes('no direct mechanical benefit')));
@@ -272,13 +272,46 @@ try{
  for(const t of st.eventTemplates){const event=st.eventFromTemplate(t.name,'Day 1');assert.ok(!event.public);assert.equal(event.date,'Day 1');assert.ok(event.imports.concat(event.exports).every(id=>g.tradeIds.has(id)));}
  assert.match(economy,/Galactic Sector Tracker/);
  console.log(`PASS: 15 sector defaults, ${linkedCount} sector-linked merchant contexts, event resolution, local precedence, restricted trade, privacy, operation snapshots, split/merge/delete, validated backups and event templates.`);
+ // Planet generator: names, contextual hazards, market snapshots, public/GM separation, backup validation.
+ assert.ok(planet.planetNames.length>5000);assert.equal(new Set(planet.planetNames.map(n=>n.toLowerCase())).size,planet.planetNames.length);
+ const taken=planet.planetNames.slice(0,planet.planetNames.length-1);
+ assert.equal(planet.planetName(taken,()=>0),planet.planetNames.at(-1));
+ let worlds=0;
+ for(const archetype of planet.archetypes)for(let seed=0;seed<100;seed++){
+   const w=planet.generatePlanet({archetype,sector:campaign.sectors[seed%15]},seededRandom(seed+837));
+   assert.equal(w.archetype,archetype);assert.ok(w.pois.length>=4&&w.pois.length<=5);assert.ok(w.events.length>=1&&w.events.length<=3);
+   assert.ok(w.hazards.every(id=>planet.hazardFor(id)),w.hazards.join(','));
+   assert.ok(w.hazards.some(id=>planet.hazardFor(id).layer==='Tactical'));
+   if(archetype==='Barren'){assert.ok(w.hazards.includes('vacuum'));assert.equal(w.atmosphere,'Airless');}
+   assert.deepEqual(planet.parsePlanets({version:1,activeId:w.id,planets:[w]}).planets,[w]);
+   const c=planet.applyPlanet({...defaults,specialty:'Commodities',quality:'Exclusive'},w,campaign.sectors[seed%15]);assert.ok(p.isConfig(c));assert.equal(c.location,w.location);assert.equal(c.circumstance,w.economy);
+   const m=generateMerchant(newMerchant(c),seededRandom(seed+100));assert.ok(p.isMerchant(m));
+   assert.deepEqual(p.parseLibrary({version:1,activeId:m.id,merchants:[m]}).merchants,[m]);
+   for(const side of ['selling','buying','orders'])for(const l of m[side])assert.ok(eligible(byKey.get(l.key),c,side));
+   worlds++;
+ }
+ const raw=planet.generatePlanet({archetype:'Industrial',sector:publicRegion},seededRandom(190));
+ const world={...raw,name:'Example world',location:'Industrial center',economy:'Stable',imports:['trade-raw-ore'],exports:[],restrictedGoods:['trade-tibanna-gas'],notes:'SECRET WORLD NOTES',pois:[{...planet.newPOI(),name:'SECRET POI',description:'SECRET LOCATION DESCRIPTION'},{...planet.newPOI(),name:'Known POI',public:true,description:'Public description',notes:'SECRET POI NOTES'}],events:[{...planet.newPlanetEvent(),name:'SECRET PLANET EVENT',imports:[],exports:['trade-raw-ore']}]};
+ const pc=planet.applyPlanet({...defaults,specialty:'Commodities',quality:'Exclusive'},world,publicRegion);
+ assert.equal(marketFor(ore,pc),'Surplus');assert.ok(!eligible(gas,pc,'selling'));
+ const resolvedWorld={...world,events:world.events.map(e=>({...e,status:'Resolved'}))};
+ assert.equal(marketFor(ore,planet.applyPlanet(pc,resolvedWorld,publicRegion)),'Scarce');assert.equal(marketFor(ore,pc),'Surplus');
+ assert.equal(st.applySector(pc,publicRegion).planetMarket.planetId,world.id);assert.equal(st.applySector(pc,hiddenRegion).planetMarket,undefined);assert.equal(planet.detachPlanet(pc).planetMarket,undefined);
+ const player=planet.planetText(world,true,publicRegion),gm=planet.planetText(world,false,publicRegion);
+ assert.doesNotMatch(player,/SECRET/);assert.match(player,/Known POI/);assert.match(gm,/SECRET PLANET EVENT/);
+ const mission=planet.operationOnPlanet(world,state);assert.equal(mission.records.locations.length,2);assert.equal(mission.records.events.length,1);assert.doesNotMatch(op.playerExport(mission),/SECRET/);assert.match(op.playerExport(mission),/Known POI/);assert.match(op.gmExport(mission),/SECRET PLANET EVENT/);
+ assert.equal(planet.operationOnPlanet(resolvedWorld,state).records.events.length,0);
+ const planetLib={version:1,activeId:world.id,planets:[world]};let storedPlanets='';
+ assert.ok(planet.savePlanets({setItem:(_,v)=>storedPlanets=v},planetLib));assert.deepEqual(planet.loadPlanets({getItem:()=>storedPlanets}).library,planetLib);
+ assert.throws(()=>planet.parsePlanets({...planetLib,planets:[world,world]}));assert.throws(()=>planet.parsePlanets({...planetLib,planets:[{...world,exports:['not-a-good']}]}));assert.ok(planet.loadPlanets({getItem:()=>'{bad'}).warning);
+ console.log(`PASS: ${planet.planetNames.length} unique planet names, ${worlds} generated worlds and linked merchants, hazard references, event resolution, private exports, independent snapshots, validated persistence.`);
  // Route integration and TSX syntax (does not substitute for a real browser or production build).
- for(const [path,needle] of [['client/src/App.tsx','path="/galactic-sector-tracker"'],['client/src/components/Layout.tsx','href: "/galactic-sector-tracker"'],['client/src/pages/Home.tsx','href: "/galactic-sector-tracker"'],['client/src/lib/navigation.ts','"/galactic-sector-tracker"'],['client/src/lib/siteSearch.ts',"'/galactic-sector-tracker'"],['client/src/App.tsx','path="/merchant-generator"'],['client/src/components/Layout.tsx','href: "/merchant-generator"'],['client/src/pages/Home.tsx','href: "/merchant-generator"'],['client/src/lib/navigation.ts','"/merchant-generator"'],['client/src/lib/siteSearch.ts',"'/merchant-generator'"]])assert.ok(readFileSync(join(root,path),'utf8').includes(needle));
- for(const path of ['client/src/pages/MerchantGeneratorPage.tsx','client/src/pages/GalacticSectorTrackerPage.tsx','client/src/pages/OperationPlannerPage.tsx','client/src/pages/ItemsPage.tsx','client/src/App.tsx']){const code=readFileSync(join(root,path),'utf8');const res=ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},reportDiagnostics:true,fileName:path});assert.equal(res.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);}
+ for(const [path,needle] of [['client/src/App.tsx','path="/planet-generator"'],['client/src/components/Layout.tsx','href: "/planet-generator"'],['client/src/pages/Home.tsx','href: "/planet-generator"'],['client/src/lib/navigation.ts','"/planet-generator"'],['client/src/lib/siteSearch.ts',"'/planet-generator'"],['client/src/App.tsx','path="/galactic-sector-tracker"'],['client/src/components/Layout.tsx','href: "/galactic-sector-tracker"'],['client/src/pages/Home.tsx','href: "/galactic-sector-tracker"'],['client/src/lib/navigation.ts','"/galactic-sector-tracker"'],['client/src/lib/siteSearch.ts',"'/galactic-sector-tracker'"],['client/src/App.tsx','path="/merchant-generator"'],['client/src/components/Layout.tsx','href: "/merchant-generator"'],['client/src/pages/Home.tsx','href: "/merchant-generator"'],['client/src/lib/navigation.ts','"/merchant-generator"'],['client/src/lib/siteSearch.ts',"'/merchant-generator'"]])assert.ok(readFileSync(join(root,path),'utf8').includes(needle));
+ for(const path of ['client/src/pages/PlanetGeneratorPage.tsx','client/src/pages/MerchantGeneratorPage.tsx','client/src/pages/GalacticSectorTrackerPage.tsx','client/src/pages/OperationPlannerPage.tsx','client/src/pages/ItemsPage.tsx','client/src/App.tsx']){const code=readFileSync(join(root,path),'utf8');const res=ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},reportDiagnostics:true,fileName:path});assert.equal(res.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);}
  // Exercise actual page and row controls with hook mocks, not a real browser.
  const values=[];let cursor=0,effects=[];const store=new Map();let copied='';
  const react={useState(initial){const i=cursor++;if(!(i in values))values[i]=typeof initial==='function'?initial():initial;return [values[i],v=>values[i]=typeof v==='function'?v(values[i]):v];},useRef(initial){const i=cursor++;if(!(i in values))values[i]={current:initial};return values[i];},useEffect(cb){effects.push(cb);}};
- const jsx=(type,props)=>({type,props:props??{}});const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link',useSearch:()=>''},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'@/lib/merchantGenerator':g,'@/lib/merchantPersistence':p,'@/lib/sectorTracker':sectorTracker,'./merchant-generator.css':{}};
+ const jsx=(type,props)=>({type,props:props??{}});const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link',useSearch:()=>''},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'@/lib/merchantGenerator':g,'@/lib/merchantPersistence':p,'@/lib/sectorTracker':sectorTracker,'@/lib/planetGenerator':planet,'@/lib/environmentalHazards':require(join(temp,'environmentalHazards.js')),'./merchant-generator.css':{}};
  const code=ts.transpileModule(readFileSync(join(root,'client/src/pages/MerchantGeneratorPage.tsx'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  const pageModule={exports:{}};new Function('require','module','exports','window','navigator',code)(id=>{assert.ok(id in imports,id);return imports[id];},pageModule,pageModule.exports,{localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},confirm:()=>true},{clipboard:{writeText:async v=>{copied=v;}}});
  const nodes=t=>Array.isArray(t)?t.flatMap(nodes):t&&typeof t==='object'?[t,...nodes(t.props?.children)]:[];
@@ -331,6 +364,21 @@ try{
  clickSector('Delete region');assert.equal(savedSectors().sectors.length,16);
  clickSector('Add event');assert.equal(savedSectors().sectors.find(s=>s.id===savedSectors().activeId).events.length,1);
  await find(n=>n.type==='button'&&text(n)==='Copy player briefing').props.onClick();renderSectors();assert.match(copied,/PLAYER INFORMATION/);assert.doesNotMatch(copied,/New event/);
+ values.length=0;cursor=0;effects=[];
+ const planetModule={exports:{}};
+ const planetCode=ts.transpileModule(readFileSync(join(root,'client/src/pages/PlanetGeneratorPage.tsx'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+ new Function('require','module','exports','window','navigator',planetCode)(id=>{assert.ok(id in sectorImports,id);return sectorImports[id];},planetModule,planetModule.exports,{localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},confirm:()=>true},{clipboard:{writeText:async v=>{copied=v;}}});
+ function renderPlanets(){cursor=0;effects=[];tree=planetModule.exports.default();effects.forEach(f=>f());}
+ const clickPlanet=label=>{find(n=>n.type==='button'&&text(n)===label).props.onClick();renderPlanets();};
+ const savedPlanets=()=>planet.parsePlanets(JSON.parse(store.get(planet.PLANET_STORAGE_KEY)));
+ renderPlanets();assert.equal(savedPlanets().planets.length,0);
+ clickPlanet('Generate new planet');assert.equal(savedPlanets().planets.length,1);
+ const firstName=savedPlanets().planets[0].name;clickPlanet('Reroll name only');assert.notEqual(savedPlanets().planets[0].name,firstName);
+ clickPlanet('Add location');assert.ok(savedPlanets().planets[0].pois.some(x=>x.name==='New location'));
+ clickPlanet('Add event');assert.ok(savedPlanets().planets[0].events.some(x=>x.name==='New event'));
+ await find(n=>n.type==='button'&&text(n)==='Copy player briefing').props.onClick();renderPlanets();assert.doesNotMatch(copied,/New event|New location/);
+ clickPlanet('Delete planet');assert.equal(savedPlanets().planets.length,0);
+ console.log('PASS: mocked planet page generation, name reroll, editable locations and events, public copy and deletion.');
  console.log('PASS: mocked sector tracker creation, split, deletion, event creation, player copy and merchant sector application.');
  console.log('PASS: mocked merchant page generation, context editing, lock, duplication, deletion, clipboard and valid/invalid JSON import.');
  console.log(`PASS: ${catalogue.length} canonical sale entries, ${count} context combinations, ${exceptionalOrders} exceptional special orders, ${exceptionalStock} exceptional stock entries; ${empty} valid empty-stock contexts.`);

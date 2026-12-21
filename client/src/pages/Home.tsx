@@ -135,6 +135,7 @@ const sections = [
     bg: "bg-red-400/5",
   },
   { label: "Merchant Generator", href: "/merchant-generator", icon: <Package size={22} />, count: null, description: "Generate finite stock, local demand and commercial opportunities.", accent: "text-amber-400", border: "border-amber-400/30", bg: "bg-amber-400/5" },
+  { label: "Planet Generator", href: "/planet-generator", icon: <Compass size={22} />, count: null, description: "Generate persistent worlds with environments, local events, trade markets and points of interest.", accent: "text-violet-400", border: "border-violet-400/30", bg: "bg-violet-400/5" },
   { label: "Galactic Sector Tracker", href: "/galactic-sector-tracker", icon: <Compass size={22} />, count: null, description: "Track faction control, regional markets, security, and evolving campaign events.", accent: "text-violet-400", border: "border-violet-400/30", bg: "bg-violet-400/5" },
   { label: "Operation Planner", href: "/operation-planner", icon: <GitBranch size={22} />, count: null, description: "Prepare open-ended operations, opportunities, objectives, locations and clocks.", accent: "text-red-400", border: "border-red-400/30", bg: "bg-red-400/5" },
   {
