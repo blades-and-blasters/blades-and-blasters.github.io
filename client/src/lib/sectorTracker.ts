@@ -1,3 +1,4 @@
+import { contextualFactionText, type FactionLibrary } from './factionTracker';
 import { circumstances, tradeCatalogue, tradeIds, newId, type Config, type RegionalMarket } from './merchantGenerator';
 
 export const SECTOR_STORAGE_KEY='bb.galactic-sectors.v1';
@@ -165,7 +166,7 @@ export function saveTracker(storage:Pick<Storage,'setItem'>,tracker:SectorTracke
 }
 const names=(ids:string[])=>ids.map(id=>tradeNames.get(id)??id).join(', ')||'None specified';
 // Explicit allowlist: never serialize sector objects or hidden event effects to a player handout.
-export function trackerText(tracker:SectorTracker,player=false):string{
+export function trackerText(tracker:SectorTracker,player=false,factions?:FactionLibrary):string{
  const sectors=player?tracker.sectors.filter(s=>s.public):tracker.sectors;
  const visibleIds=new Set(sectors.map(s=>s.id));
  const connectionNames=(s:Sector)=>s.connections.filter(id=>visibleIds.has(id)).map(id=>sectors.find(other=>other.id===id)?.name).filter(Boolean).join(', ')||'None specified';
@@ -175,6 +176,7 @@ export function trackerText(tracker:SectorTracker,player=false):string{
   if(!player||s.controllerKnown)lines.push('Controlling faction: '+(s.controller||'Unspecified'));
   if(!player||s.statusKnown)lines.push('Status: '+s.political+' · '+s.economy+' · '+s.security);
   if(s.factions)lines.push('Known factions: '+s.factions);
+  if(factions){const linked=contextualFactionText(factions,{sectorId:s.id,sectorKnown:s.public},player);if(linked)lines.push(linked);}
   if(s.locations)lines.push('Notable locations: '+s.locations);
   lines.push('Connections: '+connectionNames(s));
   if(!player||s.tradeKnown){

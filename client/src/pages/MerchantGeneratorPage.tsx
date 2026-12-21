@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useSearch } from 'wouter';
+import { Link, useSearch, useLocation } from 'wouter';
 import { PageHeader } from '@/components/SitePrimitives';
 import { byKey, rollableCatalogue, routineStockNote, locations, specialties, circumstances, qualities, rarities, rarityCap, exceptionalStockChance, dealerAccess, tradeProfile, eligible, marketFor, newMerchant, newId, generateMerchant, generateSide, generateProcurement, removeProcurement, procurementChance, quote, merchantWarnings, merchantText, type Config, type Merchant, type Side, type DemandLine, type Line, type ProcurementOpportunity } from '@/lib/merchantGenerator';
 import { loadLibrary, saveLibrary, importMerchants, newLibrary } from '@/lib/merchantPersistence';
 import { loadTracker, applySector, detachSector } from '@/lib/sectorTracker';
-import { loadPlanets,applyPlanet,detachPlanet } from '@/lib/planetGenerator';
+import { loadPlanets,applyPlanet,detachPlanet,merchantOnPlanet } from '@/lib/planetGenerator';
 import './merchant-generator.css';
 const credits=(n:number)=>`${n.toLocaleString('en-US')} cr`;
 const bounded=(v:string,lo:number,hi:number)=>Math.max(lo,Math.min(hi,Math.floor(Number(v)||0)));
@@ -71,6 +71,28 @@ export default function MerchantGeneratorPage(){
  const [initial]=useState(readInitial);const [library,setLibrary]=useState(initial.library);const [paused,setPaused]=useState(!!initial.warning);const [message,setMessage]=useState(initial.warning);const [copyFallback,setCopyFallback]=useState('');const file=useRef<HTMLInputElement>(null);
  const m=library.merchants.find(x=>x.id===library.activeId)!;const latestLibrary=useRef(library);latestLibrary.current=library;
  useEffect(()=>{if(!paused){try{if(saveLibrary(window.localStorage,library))return;}catch{}setMessage('Local saving failed. Export a JSON backup to retain your merchants.');setPaused(true);}},[library,paused]);
+ const [,navigate]=useLocation();
+ const consumedPlanet=useRef('');
+ useEffect(()=>{
+  if(!requestedPlanet){consumedPlanet.current='';return;}
+  if(paused||consumedPlanet.current===requestedPlanet)return;
+  consumedPlanet.current=requestedPlanet;
+  try{
+   const loaded=loadPlanets(window.localStorage);
+   const planet=loaded.warning?undefined:loaded.library.planets.find(p=>p.id===requestedPlanet);
+   if(!planet){setMessage('The linked planet is unavailable. No merchant was generated.');return;}
+   if(latestLibrary.current.merchants.length>=200){setMessage('Library limit: 200 merchants. Delete a merchant before generating another.');return;}
+   const loadedSectors=loadTracker(window.localStorage);
+   const sector=loadedSectors.warning?undefined:loadedSectors.tracker.sectors.find(s=>s.id===planet.sectorId);
+   const next=merchantOnPlanet(planet,sector);
+   const result={...latestLibrary.current,merchants:[...latestLibrary.current.merchants,next],activeId:next.id};
+   if(!saveLibrary(window.localStorage,result)){setMessage('Local saving failed; the new merchant is available in this session. Export a backup.');setPaused(true);}
+   else setMessage('Generated a new merchant on '+planet.name+'.');
+   setLibrary(result);
+   // Consume the creation request: refreshing the page must not duplicate this merchant.
+   navigate('/merchant-generator',{replace:true});
+  }catch{setMessage('The linked merchant could not be generated. Existing merchants were not changed.');}
+ },[requestedPlanet,paused,navigate]);
  const update=(next:Merchant)=>setLibrary(old=>({...old,merchants:old.merchants.map(x=>x.id===next.id?next:x)}));
  const config=(patch:Partial<Config>)=>update({...m,config:{...m.config,...patch}});
  const append=(next:Merchant)=>{if(library.merchants.length>=200){setMessage('Library limit: 200 merchants.');return;}setLibrary(old=>({...old,merchants:[...old.merchants,next],activeId:next.id}));};

@@ -7,9 +7,9 @@ import {fileURLToPath} from 'node:url';
 const require=createRequire(import.meta.url),ts=require('typescript');
 const root=fileURLToPath(new URL('../',import.meta.url)),temp=mkdtempSync(join(tmpdir(),'bb-merchant-'));
 try{
- const program=ts.createProgram(['merchantGenerator.ts','merchantPersistence.ts','sectorTracker.ts','operationPlanner.ts','planetGenerator.ts'].map(f=>join(root,'client/src/lib',f)),{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,strict:true,skipLibCheck:true,noEmitOnError:true,lib:['lib.es2022.d.ts','lib.dom.d.ts'],types:[],outDir:temp});
+ const program=ts.createProgram(['merchantGenerator.ts','merchantPersistence.ts','sectorTracker.ts','operationPlanner.ts','planetGenerator.ts','factionTracker.ts'].map(f=>join(root,'client/src/lib',f)),{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,strict:true,skipLibCheck:true,noEmitOnError:true,lib:['lib.es2022.d.ts','lib.dom.d.ts'],types:[],outDir:temp});
  const result=program.emit(),errors=[...ts.getPreEmitDiagnostics(program),...result.diagnostics];assert.equal(errors.length,0,ts.formatDiagnosticsWithColorAndContext(errors,{getCanonicalFileName:n=>n,getCurrentDirectory:()=>root,getNewLine:()=> '\n'}));
- const g=require(join(temp,'merchantGenerator.js')),p=require(join(temp,'merchantPersistence.js')),data=require(join(temp,'gameData.js')),sectorTracker=require(join(temp,'sectorTracker.js')),op=require(join(temp,'operationPlanner.js')),planet=require(join(temp,'planetGenerator.js'));
+ const g=require(join(temp,'merchantGenerator.js')),p=require(join(temp,'merchantPersistence.js')),data=require(join(temp,'gameData.js')),sectorTracker=require(join(temp,'sectorTracker.js')),op=require(join(temp,'operationPlanner.js')),planet=require(join(temp,'planetGenerator.js')),factions=require(join(temp,'factionTracker.js'));
  const {catalogue,byKey,defaults,rarities,locations,specialties,circumstances,qualities,seededRandom,generateMerchant,generateSide,newMerchant,eligible,marketFor,merchantWarnings}=g;
  assert.equal(data.items.filter(i=>i.category==='Trade Goods').length,23);
  assert.ok(data.items.filter(i=>i.category==='Trade Goods').every(i=>i.description.includes('no direct mechanical benefit')));
@@ -305,13 +305,75 @@ try{
  assert.ok(planet.savePlanets({setItem:(_,v)=>storedPlanets=v},planetLib));assert.deepEqual(planet.loadPlanets({getItem:()=>storedPlanets}).library,planetLib);
  assert.throws(()=>planet.parsePlanets({...planetLib,planets:[world,world]}));assert.throws(()=>planet.parsePlanets({...planetLib,planets:[{...world,exports:['not-a-good']}]}));assert.ok(planet.loadPlanets({getItem:()=>'{bad'}).warning);
  console.log(`PASS: ${planet.planetNames.length} unique planet names, ${worlds} generated worlds and linked merchants, hazard references, event resolution, private exports, independent snapshots, validated persistence.`);
+ // Planet link must create a NEW merchant with the actual planet's defaults.
+ const industrialPlanet=planet.generatePlanet({archetype:'Industrial',sector:publicRegion},seededRandom(203));
+ const linkedIndustrial=planet.merchantOnPlanet(industrialPlanet,publicRegion,seededRandom(204));
+ assert.equal(linkedIndustrial.config.location,industrialPlanet.location);
+ assert.equal(linkedIndustrial.config.circumstance,industrialPlanet.economy);
+ assert.equal(linkedIndustrial.config.planetMarket.planetId,industrialPlanet.id);
+ assert.equal(linkedIndustrial.config.regionalMarket.sectorId,publicRegion.id);
+ assert.equal(linkedIndustrial.config.specialty,defaults.specialty);
+ assert.equal(linkedIndustrial.config.quality,defaults.quality);
+ assert.ok(p.isMerchant(linkedIndustrial));
+ assert.notEqual(linkedIndustrial.id,linked.id);
+ for(const side of ['selling','buying','orders'])for(const line of linkedIndustrial[side])assert.ok(eligible(byKey.get(line.key),linkedIndustrial.config,side));
+ // Faction tracker: shared assignments, independent presence and disposition, validated persistence, privacy and operation snapshots.
+ const planetPlace={kind:'planet',id:industrialPlanet.id,name:industrialPlanet.name,known:true};
+ const sectorPlace={kind:'sector',id:publicRegion.id,name:publicRegion.name,known:true};
+ const otherPlace={kind:'sector',id:hiddenRegion.id,name:hiddenRegion.name,known:false};
+ let guild={...factions.newFaction('Known guild'),type:'Guild',power:'Galactic',known:true,publicInfo:'Public guild description',partyDisposition:'Friendly',partyKnown:true,partyNotes:'SECRET OBLIGATION',methods:'SECRET METHODS',secrets:'SECRET PLANS'};
+ guild=factions.assignPresence(factions.assignPresence(factions.assignPresence(guild,planetPlace,'Minor'),sectorPlace,'Influential'),otherPlace,'Covert');
+ guild={...guild,presences:guild.presences.map(x=>({...x,known:x.kind==='planet'||x.placeId===otherPlace.id,notes:'SECRET LOCAL OPERATIONS'}))};
+ let cell={...factions.newFaction('SECRET CELL'),partyDisposition:'Hostile',partyKnown:true};
+ cell=factions.assignPresence(cell,planetPlace,'Controlling');
+ cell.presences[0].known=true;
+ let rival={...factions.newFaction('Known rival'),known:true,partyKnown:false,partyDisposition:'Distrustful'};
+ rival=factions.assignPresence(rival,sectorPlace,'Covert');rival.presences[0].known=true;
+ guild.relationships=[{factionId:cell.id,type:'Rival',notes:'SECRET RIVALRY'}];
+ const factionLib={version:1,activeId:guild.id,factions:[guild,cell,rival]};
+ assert.deepEqual(factions.parseFactions(factionLib),factionLib);
+ assert.deepEqual(factions.assignPresence(guild,planetPlace),guild);
+ assert.equal(factions.factionsInContext(factionLib,{planetId:industrialPlanet.id,sectorId:publicRegion.id}).length,3);
+ assert.equal(factions.factionsInContext(factionLib,{sectorId:publicRegion.id}).length,2);
+ assert.equal(factions.factionsInContext(factionLib,{planetId:industrialPlanet.id,sectorId:publicRegion.id})[0].presences.length,2);
+ assert.equal(guild.power,'Galactic');assert.equal(guild.presences[0].level,'Minor');
+ const places=[planetPlace,sectorPlace,otherPlace];
+ let serializedFactions='';assert.ok(factions.saveFactions({setItem:(_,v)=>serializedFactions=v},factionLib));
+ assert.deepEqual(factions.loadFactions({getItem:()=>serializedFactions}).library,factionLib);
+ assert.ok(factions.loadFactions({getItem:()=>'{bad'}).warning);
+ assert.throws(()=>factions.parseFactions({...factionLib,factions:[guild,guild]}));
+ assert.throws(()=>factions.parseFactions({...factionLib,factions:[{...guild,presences:[guild.presences[0],guild.presences[0]]},cell,rival]}));
+ assert.throws(()=>factions.parseFactions({...factionLib,factions:[{...guild,partyDisposition:'Unknown'},cell,rival]}));
+ assert.throws(()=>factions.parseFactions({...factionLib,factions:[guild,rival]})); // dangling faction relationship
+ const deleted=factions.removeFaction(factionLib,cell.id);assert.equal(deleted.factions[0].relationships.length,0);assert.equal(deleted.factions.length,2);
+ assert.doesNotMatch(factions.factionText(factionLib,places,true),/SECRET|Distrustful|Influential/);
+ assert.match(factions.factionText(factionLib,places,true),/Friendly/);
+ const context={planetId:industrialPlanet.id,sectorId:publicRegion.id,sectorKnown:true};
+ assert.doesNotMatch(factions.contextualFactionText(factionLib,context,true),/SECRET|Distrustful|Influential/);
+ assert.match(factions.contextualFactionText(factionLib,context,true),/Known guild/);
+ assert.match(factions.contextualFactionText(factionLib,context,false),/SECRET CELL/);
+ assert.doesNotMatch(factions.contextualFactionText(factionLib,{...context,sectorKnown:false},true),/Known rival/);
+ assert.doesNotMatch(planet.planetText(industrialPlanet,true,publicRegion,factionLib),/SECRET|Distrustful/);
+ assert.match(planet.planetText(industrialPlanet,true,publicRegion,factionLib),/Known guild/);
+ assert.match(sectorTracker.trackerText(state,true,factionLib),/Known rival/);
+ assert.doesNotMatch(sectorTracker.trackerText(state,true,factionLib),/SECRET|Distrustful/);
+ const factionMission=planet.operationOnPlanet(industrialPlanet,state,factionLib);
+ assert.equal(factionMission.records.factions.length,3);
+ const guildRecord=factionMission.records.factions.find(r=>r.sourceFactionId===guild.id);
+ assert.equal(guildRecord.data.partyRelationship,'Friendly');
+ assert.match(guildRecord.description,/regional presence/);
+ assert.equal(op.normalizeOperation(factionMission).records.factions.find(r=>r.sourceFactionId===guild.id).data.partyRelationship,'Friendly');
+ assert.doesNotMatch(op.playerExport(factionMission),/SECRET|Distrustful|Influential/);assert.match(op.playerExport(factionMission),/Friendly/);
+ assert.match(op.gmExport(factionMission),/SECRET OBLIGATION/);
+ const modifiedGuild={...guild,partyDisposition:'Hostile'};assert.equal(factions.factionRecord(modifiedGuild,factionLib).data.partyRelationship,'Hostile');assert.equal(guildRecord.data.partyRelationship,'Friendly');
+ console.log('PASS: automatic planetary merchant defaults; faction presence, party disposition, relationships, validation, visibility-safe exports and independent operation snapshots.');
  // Route integration and TSX syntax (does not substitute for a real browser or production build).
- for(const [path,needle] of [['client/src/App.tsx','path="/planet-generator"'],['client/src/components/Layout.tsx','href: "/planet-generator"'],['client/src/pages/Home.tsx','href: "/planet-generator"'],['client/src/lib/navigation.ts','"/planet-generator"'],['client/src/lib/siteSearch.ts',"'/planet-generator'"],['client/src/App.tsx','path="/galactic-sector-tracker"'],['client/src/components/Layout.tsx','href: "/galactic-sector-tracker"'],['client/src/pages/Home.tsx','href: "/galactic-sector-tracker"'],['client/src/lib/navigation.ts','"/galactic-sector-tracker"'],['client/src/lib/siteSearch.ts',"'/galactic-sector-tracker'"],['client/src/App.tsx','path="/merchant-generator"'],['client/src/components/Layout.tsx','href: "/merchant-generator"'],['client/src/pages/Home.tsx','href: "/merchant-generator"'],['client/src/lib/navigation.ts','"/merchant-generator"'],['client/src/lib/siteSearch.ts',"'/merchant-generator'"]])assert.ok(readFileSync(join(root,path),'utf8').includes(needle));
- for(const path of ['client/src/pages/PlanetGeneratorPage.tsx','client/src/pages/MerchantGeneratorPage.tsx','client/src/pages/GalacticSectorTrackerPage.tsx','client/src/pages/OperationPlannerPage.tsx','client/src/pages/ItemsPage.tsx','client/src/App.tsx']){const code=readFileSync(join(root,path),'utf8');const res=ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},reportDiagnostics:true,fileName:path});assert.equal(res.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);}
+ for(const [path,needle] of [['client/src/App.tsx','path="/faction-tracker"'],['client/src/components/Layout.tsx','href: "/faction-tracker"'],['client/src/pages/Home.tsx','href: "/faction-tracker"'],['client/src/lib/navigation.ts','"/faction-tracker"'],['client/src/lib/siteSearch.ts',"'/faction-tracker'"],['client/src/App.tsx','path="/planet-generator"'],['client/src/components/Layout.tsx','href: "/planet-generator"'],['client/src/pages/Home.tsx','href: "/planet-generator"'],['client/src/lib/navigation.ts','"/planet-generator"'],['client/src/lib/siteSearch.ts',"'/planet-generator'"],['client/src/App.tsx','path="/galactic-sector-tracker"'],['client/src/components/Layout.tsx','href: "/galactic-sector-tracker"'],['client/src/pages/Home.tsx','href: "/galactic-sector-tracker"'],['client/src/lib/navigation.ts','"/galactic-sector-tracker"'],['client/src/lib/siteSearch.ts',"'/galactic-sector-tracker'"],['client/src/App.tsx','path="/merchant-generator"'],['client/src/components/Layout.tsx','href: "/merchant-generator"'],['client/src/pages/Home.tsx','href: "/merchant-generator"'],['client/src/lib/navigation.ts','"/merchant-generator"'],['client/src/lib/siteSearch.ts',"'/merchant-generator'"]])assert.ok(readFileSync(join(root,path),'utf8').includes(needle));
+ for(const path of ['client/src/pages/FactionTrackerPage.tsx','client/src/components/operation-planner/records.tsx','client/src/components/FactionPresencePanel.tsx','client/src/pages/PlanetGeneratorPage.tsx','client/src/pages/MerchantGeneratorPage.tsx','client/src/pages/GalacticSectorTrackerPage.tsx','client/src/pages/OperationPlannerPage.tsx','client/src/pages/ItemsPage.tsx','client/src/App.tsx']){const code=readFileSync(join(root,path),'utf8');const res=ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},reportDiagnostics:true,fileName:path});assert.equal(res.diagnostics.filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);}
  // Exercise actual page and row controls with hook mocks, not a real browser.
- const values=[];let cursor=0,effects=[];const store=new Map();let copied='';
+ const values=[];let cursor=0,effects=[];const store=new Map();let copied='',searchString='',lastNavigation='';
  const react={useState(initial){const i=cursor++;if(!(i in values))values[i]=typeof initial==='function'?initial():initial;return [values[i],v=>values[i]=typeof v==='function'?v(values[i]):v];},useRef(initial){const i=cursor++;if(!(i in values))values[i]={current:initial};return values[i];},useEffect(cb){effects.push(cb);}};
- const jsx=(type,props)=>({type,props:props??{}});const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link',useSearch:()=>''},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'@/lib/merchantGenerator':g,'@/lib/merchantPersistence':p,'@/lib/sectorTracker':sectorTracker,'@/lib/planetGenerator':planet,'@/lib/environmentalHazards':require(join(temp,'environmentalHazards.js')),'./merchant-generator.css':{}};
+ const jsx=(type,props)=>({type,props:props??{}});const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link',useSearch:()=>searchString,useLocation:()=>['/merchant-generator',(path,opts)=>{lastNavigation=path;assert.equal(opts.replace,true);searchString='';}]},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'@/lib/merchantGenerator':g,'@/lib/merchantPersistence':p,'@/lib/sectorTracker':sectorTracker,'@/lib/planetGenerator':planet,'@/lib/factionTracker':{...factions,readFactions:()=>factions.loadFactions({getItem:k=>store.get(k)??null})},'@/components/FactionPresencePanel':{FactionPresencePanel:'FactionPresencePanel'},'@/components/ui/tooltip':{Tooltip:'Tooltip',TooltipTrigger:'TooltipTrigger',TooltipContent:'TooltipContent'},'@/lib/environmentalHazards':require(join(temp,'environmentalHazards.js')),'./merchant-generator.css':{}};
  const code=ts.transpileModule(readFileSync(join(root,'client/src/pages/MerchantGeneratorPage.tsx'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  const pageModule={exports:{}};new Function('require','module','exports','window','navigator',code)(id=>{assert.ok(id in imports,id);return imports[id];},pageModule,pageModule.exports,{localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},confirm:()=>true},{clipboard:{writeText:async v=>{copied=v;}}});
  const nodes=t=>Array.isArray(t)?t.flatMap(nodes):t&&typeof t==='object'?[t,...nodes(t.props?.children)]:[];
@@ -350,6 +412,17 @@ try{
  const oldLines=JSON.stringify([active().selling,active().buying,active().orders]);
  nodes(contextTree).find(n=>n.type==='button'&&text(n)==='Apply / refresh sector').props.onClick();render();
  assert.equal(active().config.regionalMarket.sectorId,'core-worlds');assert.equal(JSON.stringify([active().selling,active().buying,active().orders]),oldLines);
+ // Opening a planet link auto-creates exactly one new merchant and consumes the query.
+ const beforeLink=libNow();store.set(planet.PLANET_STORAGE_KEY,JSON.stringify({version:1,activeId:industrialPlanet.id,planets:[industrialPlanet]}));
+ store.set(sectorTracker.SECTOR_STORAGE_KEY,JSON.stringify(state));
+ searchString='?planet='+encodeURIComponent(industrialPlanet.id);render();render();
+ assert.equal(libNow().merchants.length,beforeLink.merchants.length+1);
+ assert.equal(active().config.location,industrialPlanet.location);assert.equal(active().config.planetMarket.planetId,industrialPlanet.id);
+ assert.equal(active().config.circumstance,industrialPlanet.economy);assert.equal(lastNavigation,'/merchant-generator');assert.equal(searchString,'');
+ assert.deepEqual(libNow().merchants.slice(0,beforeLink.merchants.length),beforeLink.merchants);
+ render();assert.equal(libNow().merchants.length,beforeLink.merchants.length+1);
+ values.length=0;render();assert.equal(libNow().merchants.length,beforeLink.merchants.length+1);
+ store.delete(planet.PLANET_STORAGE_KEY);store.delete(sectorTracker.SECTOR_STORAGE_KEY);
  // Exercise the sector overview and save/export controls with the same hook mocks.
  values.length=0;cursor=0;effects=[];
  const sectorModule={exports:{}},sectorImports={...imports,'./sector-tracker.css':{}};
@@ -377,7 +450,28 @@ try{
  clickPlanet('Add location');assert.ok(savedPlanets().planets[0].pois.some(x=>x.name==='New location'));
  clickPlanet('Add event');assert.ok(savedPlanets().planets[0].events.some(x=>x.name==='New event'));
  await find(n=>n.type==='button'&&text(n)==='Copy player briefing').props.onClick();renderPlanets();assert.doesNotMatch(copied,/New event|New location/);
+ const hazardNode=find(n=>typeof n.type==='function'&&n.type.name==='HazardPreview');
+ const renderedHazard=hazardNode.type(hazardNode.props),hazard=planet.hazardFor(hazardNode.props.id);
+ assert.ok(text(renderedHazard).includes(hazard.effect));assert.ok(text(renderedHazard).includes(hazard.protection));
  clickPlanet('Delete planet');assert.equal(savedPlanets().planets.length,0);
+ // Exercise faction creation, assignment, disposition and player exports via page controls.
+ values.length=0;cursor=0;effects=[];
+ const factionModule={exports:{}};
+ const factionCode=ts.transpileModule(readFileSync(join(root,'client/src/pages/FactionTrackerPage.tsx'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+ new Function('require','module','exports','window','navigator',factionCode)(id=>{assert.ok(id in sectorImports,id);return sectorImports[id];},factionModule,factionModule.exports,{localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},confirm:()=>true},{clipboard:{writeText:async v=>{copied=v;}}});
+ store.set(planet.PLANET_STORAGE_KEY,JSON.stringify({version:1,activeId:industrialPlanet.id,planets:[industrialPlanet]}));
+ searchString='?planet='+industrialPlanet.id;
+ function renderFactions(){cursor=0;effects=[];tree=factionModule.exports.default();effects.forEach(f=>f());}
+ const savedFactions=()=>factions.parseFactions(JSON.parse(store.get(factions.FACTION_STORAGE_KEY)));
+ renderFactions();find(n=>n.type==='button'&&text(n)==='New faction in '+industrialPlanet.name).props.onClick();renderFactions();
+ assert.equal(savedFactions().factions.length,1);assert.equal(savedFactions().factions[0].presences[0].placeId,industrialPlanet.id);
+ find(n=>n.props.label==='Current disposition').props.onChange('Allied');renderFactions();assert.equal(savedFactions().factions[0].partyDisposition,'Allied');
+ await find(n=>n.type==='button'&&text(n)==='Copy player briefing').props.onClick();renderFactions();assert.doesNotMatch(copied,/New faction|Allied/);
+ find(n=>n.props.label==='Faction known to players').props.onChange(true);renderFactions();
+ find(n=>n.props.label==='Party knows the faction\'s true disposition').props.onChange(true);renderFactions();
+ await find(n=>n.type==='button'&&text(n)==='Copy player briefing').props.onClick();renderFactions();assert.match(copied,/Allied/);
+ find(n=>n.type==='button'&&text(n)==='Delete faction').props.onClick();renderFactions();assert.equal(savedFactions().factions.length,0);
+ console.log('PASS: mocked faction page creation, assignment, disposition, visibility, exports and deletion.');
  console.log('PASS: mocked planet page generation, name reroll, editable locations and events, public copy and deletion.');
  console.log('PASS: mocked sector tracker creation, split, deletion, event creation, player copy and merchant sector application.');
  console.log('PASS: mocked merchant page generation, context editing, lock, duplication, deletion, clipboard and valid/invalid JSON import.');

@@ -1,6 +1,7 @@
-import { circumstances, locations, newId, tradeIds, type Config, type PlanetMarket } from './merchantGenerator';
+import { circumstances, locations, newId, tradeIds, defaults, generateMerchant, newMerchant, type Config, type PlanetMarket } from './merchantGenerator';
 import { environmentalHazards } from './environmentalHazards';
 import { regionalMarket, operationSectorContext, securityStatuses, type Sector, type SectorTracker } from './sectorTracker';
+import { contextualFactionRecords, contextualFactionText, type FactionLibrary } from './factionTracker';
 import { makeOperation, makeRecord, type Operation } from './operationPlanner';
 
 export const PLANET_STORAGE_KEY='bb.planets.v1';
@@ -108,16 +109,20 @@ export function applyPlanet(config:Config,planet:Planet,sector?:Sector):Config{
  const {regionalMarket:_,...rest}=config;
  return {...rest,location:planet.location,circumstance:planet.economy,planetMarket:planetMarket(planet),...(sector&&sector.id===planet.sectorId?{regionalMarket:regionalMarket(sector)}:{})};
 }
+/** A planet link makes a fresh merchant, never inherits an unrelated merchant's settings or inventory. */
+export function merchantOnPlanet(planet:Planet,sector?:Sector,r:()=>number=Math.random){
+ return generateMerchant({...newMerchant(applyPlanet(defaults,planet,sector)),name:(planet.name+' merchant').slice(0,200)},r);
+}
 export function detachPlanet(config:Config):Config{const {planetMarket:_,...rest}=config;return rest;}
 const goods=(ids:string[])=>ids.map(id=>id.replace(/^trade-/,'').replaceAll('-',' ')).join(', ')||'None specified';
-export function planetText(p:Planet,player=false,sector?:Sector):string{
+export function planetText(p:Planet,player=false,sector?:Sector,factions?:FactionLibrary):string{
  const region=sector?.name??p.sectorName;
- return [p.name,...(region&&(!player||(p.regionKnown&&(!sector||sector.public)))?['Region: '+region]:[]),`${p.archetype} · ${p.population} · ${p.atmosphere} atmosphere · ${p.gravity} gravity`,p.terrain,p.climate,p.description,...(!player||p.statusKnown?[`Economy: ${p.economy} · Security: ${p.security}`]:[]),...(!player||p.controllerKnown&&(!sector||sector.controllerKnown&&sector.public)?[p.controller?'Control: '+p.controller:'']:[]),'Environmental considerations: '+p.hazards.map(id=>hazardFor(id)?.name??id).join(', '),...(!player?['Market: '+p.location,'Imports: '+goods(planetMarket(p).imports),'Exports: '+goods(planetMarket(p).exports),'Restricted: '+goods(p.restrictedGoods),p.notes]:[]),'POINTS OF INTEREST',...p.pois.filter(x=>!player||x.public).map(x=>x.name+' — '+x.description+(!player&&x.notes?'\n'+x.notes:'')),'LOCAL EVENTS',...p.events.filter(x=>!player||x.public).map(x=>x.name+' ('+x.status+') — '+x.description+(!player&&x.notes?'\n'+x.notes:''))].filter(Boolean).join('\n\n');
+ return [p.name,...(region&&(!player||(p.regionKnown&&(!sector||sector.public)))?['Region: '+region]:[]),`${p.archetype} · ${p.population} · ${p.atmosphere} atmosphere · ${p.gravity} gravity`,p.terrain,p.climate,p.description,...(!player||p.statusKnown?[`Economy: ${p.economy} · Security: ${p.security}`]:[]),...(!player||p.controllerKnown&&(!sector||sector.controllerKnown&&sector.public)?[p.controller?'Control: '+p.controller:'']:[]),'Environmental considerations: '+p.hazards.map(id=>hazardFor(id)?.name??id).join(', '),...(!player?['Market: '+p.location,'Imports: '+goods(planetMarket(p).imports),'Exports: '+goods(planetMarket(p).exports),'Restricted: '+goods(p.restrictedGoods),p.notes]:[]),...(factions?[contextualFactionText(factions,{planetId:p.id,sectorId:p.sectorId,sectorKnown:p.regionKnown&&!!sector?.public},player)]:[]),'POINTS OF INTEREST',...p.pois.filter(x=>!player||x.public).map(x=>x.name+' — '+x.description+(!player&&x.notes?'\n'+x.notes:'')),'LOCAL EVENTS',...p.events.filter(x=>!player||x.public).map(x=>x.name+' ('+x.status+') — '+x.description+(!player&&x.notes?'\n'+x.notes:''))].filter(Boolean).join('\n\n');
 }
-export function operationOnPlanet(p:Planet,tracker?:SectorTracker):Operation{
+export function operationOnPlanet(p:Planet,tracker?:SectorTracker,factions?:FactionLibrary):Operation{
  const sector=tracker?.sectors.find(s=>s.id===p.sectorId),region=sector?.name??p.sectorName;
  const op=makeOperation();
- return {...op,name:'Operation on '+p.name,setting:p.name+(region?' · '+region:''),circumstances:[p.archetype,p.economy,p.security,p.terrain,p.climate,p.atmosphere+' atmosphere',p.gravity+' gravity'].join(' · '),logistics:'Environmental considerations: '+p.hazards.map(id=>hazardFor(id)?.name??id).join(', '),notes:'Planet snapshot (GM-only; review for this operation)\n'+planetText(p,false,sector)+(sector&&tracker?'\n\n'+operationSectorContext(tracker,sector).notes:''),records:{...op.records,locations:p.pois.map(x=>({...makeRecord('locations'),name:x.name,description:x.description,notes:x.notes,playerText:x.public?x.name+' — '+x.description:''})),events:p.events.filter(x=>x.status==='Active').map(x=>({...makeRecord('events'),name:x.name,description:x.description,notes:x.notes,playerText:x.public?x.name+' — '+x.description:'',data:{status:'Occurred'}}))}};
+ return {...op,name:'Operation on '+p.name,setting:p.name+(region?' · '+region:''),circumstances:[p.archetype,p.economy,p.security,p.terrain,p.climate,p.atmosphere+' atmosphere',p.gravity+' gravity'].join(' · '),logistics:'Environmental considerations: '+p.hazards.map(id=>hazardFor(id)?.name??id).join(', '),notes:'Planet snapshot (GM-only; review for this operation)\n'+planetText(p,false,sector)+(sector&&tracker?'\n\n'+operationSectorContext(tracker,sector).notes:''),records:{...op.records,factions:factions?contextualFactionRecords(factions,{planetId:p.id,sectorId:p.sectorId,sectorKnown:p.regionKnown&&!!sector?.public}):[],locations:p.pois.map(x=>({...makeRecord('locations'),name:x.name,description:x.description,notes:x.notes,playerText:x.public?x.name+' — '+x.description:''})),events:p.events.filter(x=>x.status==='Active').map(x=>({...makeRecord('events'),name:x.name,description:x.description,notes:x.notes,playerText:x.public?x.name+' — '+x.description:'',data:{status:'Occurred'}}))}};
 }
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const str=(x:unknown,max=200):x is string=>typeof x==='string'&&x.length<=max;
