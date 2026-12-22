@@ -23,7 +23,7 @@ export const skills: Skill[] = [
   },
   {
     name: "Intimidation",
-    ability: "Charisma",
+    ability: "Strength",
     description: "Covers influencing others through threats, hostile actions, or displays of force.",
   },
   {

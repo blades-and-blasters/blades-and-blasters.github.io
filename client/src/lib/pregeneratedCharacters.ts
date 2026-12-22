@@ -1122,7 +1122,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "details": [
       "Starting array: 16, 12, 15, 10, 13, 14 (STR/DEX/CON/INT/WIS/CHA). ASI: STR +2.",
       "**Saving throws:** STR +7; DEX +1; CON +5; INT +0; WIS +1; CHA +2",
-      "**Skills:** Athletics +7; Intimidation +5",
+      "**Skills:** Athletics +7; Intimidation +7",
       "**Resources:** FP 5/5; Rage 0/120; Channel Hatred 2/Long Rest",
       "**Ability resolution:** Force attack +7; DC 15 (STR)",
       "**Starting gear:** Crossguard Saber, Plastoid Armor (armor imposes Stealth Disadvantage); Field Kit.",
@@ -1219,7 +1219,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "details": [
       "Starting array: 16, 12, 15, 10, 13, 14 (STR/DEX/CON/INT/WIS/CHA). ASI: STR +2.",
       "**Saving throws:** STR +7; DEX +1; CON +5; INT +0; WIS +1; CHA +2",
-      "**Skills:** Athletics +7; Intimidation +5",
+      "**Skills:** Athletics +7; Intimidation +7",
       "**Resources:** FP 5/5; Rage 0/120; Channel Hatred 2/Long Rest; Soresu AC 17 after moving <=10ft on turn",
       "**Ability resolution:** Force attack +7; DC 15 (STR)",
       "**Starting gear:** Crossguard Saber, Plastoid Armor (armor imposes Stealth Disadvantage); Field Kit.",
@@ -1414,7 +1414,7 @@ export const pregeneratedCharacters: PregeneratedCharacter[] = [
     "details": [
       "Starting array: 10, 14, 13, 12, 15, 16 (STR/DEX/CON/INT/WIS/CHA). ASI: CHA +2.",
       "**Saving throws:** STR +3; DEX +5; CON +1; INT +1; WIS +2; CHA +4",
-      "**Skills:** Intimidation +7; Lore +4",
+      "**Skills:** Intimidation +3; Lore +4",
       "**Resources:** FP 10/10; Recklessness 0 stacks; Passion 0 stacks",
       "**Ability resolution:** Force attack +7; DC 15 (CHA)",
       "**Starting gear:** Lightsaber, Combat Suit, Portable Holoprojector (armor imposes Stealth Disadvantage); Field Kit.",

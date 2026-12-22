@@ -459,12 +459,39 @@ try{
  const factionModule={exports:{}};
  const factionCode=ts.transpileModule(readFileSync(join(root,'client/src/pages/FactionTrackerPage.tsx'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  new Function('require','module','exports','window','navigator',factionCode)(id=>{assert.ok(id in sectorImports,id);return sectorImports[id];},factionModule,factionModule.exports,{localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},confirm:()=>true},{clipboard:{writeText:async v=>{copied=v;}}});
- store.set(planet.PLANET_STORAGE_KEY,JSON.stringify({version:1,activeId:industrialPlanet.id,planets:[industrialPlanet]}));
+ const linkSector=savedSectors().sectors.find(s=>s.id===industrialPlanet.sectorId);
+ const otherSector=savedSectors().sectors.find(s=>s.id!==industrialPlanet.sectorId);
+ assert.ok(linkSector&&otherSector);
+ const sameSectorPlanet=planet.generatePlanet({archetype:'Frozen',sector:linkSector});
+ const otherSectorPlanet=planet.generatePlanet({archetype:'Temperate',sector:otherSector});
+ const unassignedPlanet=planet.generatePlanet({archetype:'Desert'});
+ store.set(planet.PLANET_STORAGE_KEY,JSON.stringify({version:1,activeId:industrialPlanet.id,planets:[industrialPlanet,sameSectorPlanet,otherSectorPlanet,unassignedPlanet]}));
  searchString='?planet='+industrialPlanet.id;
  function renderFactions(){cursor=0;effects=[];tree=factionModule.exports.default();effects.forEach(f=>f());}
  const savedFactions=()=>factions.parseFactions(JSON.parse(store.get(factions.FACTION_STORAGE_KEY)));
  renderFactions();find(n=>n.type==='button'&&text(n)==='New faction in '+industrialPlanet.name).props.onClick();renderFactions();
  assert.equal(savedFactions().factions.length,1);assert.equal(savedFactions().factions[0].presences[0].placeId,industrialPlanet.id);
+ const sectorControl=()=>find(n=>n.props['aria-label']==='Assignment sector');
+ const planetControl=()=>find(n=>n.props['aria-label']==='Assignment planet');
+ const planetOptions=()=>nodes(planetControl()).filter(n=>n.type==='option').map(n=>n.props.value);
+ assert.equal(sectorControl().props.value,'sector:'+linkSector.id);assert.equal(planetControl().props.value,industrialPlanet.id);
+ assert.deepEqual(planetOptions(),['',industrialPlanet.id,sameSectorPlanet.id]);
+ // Clearing the link allows manual selection without the test mock rerunning its query effect.
+ searchString='';renderFactions();
+ sectorControl().props.onChange({target:{value:'sector:'+otherSector.id}});renderFactions();
+ assert.equal(planetControl().props.value,'');assert.deepEqual(planetOptions(),['',otherSectorPlanet.id]);
+ planetControl().props.onChange({target:{value:otherSectorPlanet.id}});renderFactions();
+ find(n=>n.type==='button'&&text(n)==='Assign presence').props.onClick();renderFactions();
+ assert.ok(savedFactions().factions[0].presences.some(p=>p.kind==='planet'&&p.placeId===otherSectorPlanet.id));
+ sectorControl().props.onChange({target:{value:'sector:'+linkSector.id}});renderFactions();
+ assert.equal(planetControl().props.value,'');
+ find(n=>n.type==='button'&&text(n)==='Assign presence').props.onClick();renderFactions();
+ assert.ok(savedFactions().factions[0].presences.some(p=>p.kind==='sector'&&p.placeId===linkSector.id));
+ sectorControl().props.onChange({target:{value:'unassigned-planets'}});renderFactions();
+ assert.deepEqual(planetOptions(),['',unassignedPlanet.id]);assert.ok(find(n=>n.type==='button'&&text(n)==='Assign presence').props.disabled);
+ sectorControl().props.onChange({target:{value:''}});renderFactions();
+ assert.ok(!nodes(tree).some(n=>n.props['aria-label']==='Assignment planet'));
+
  find(n=>n.props.label==='Current disposition').props.onChange('Allied');renderFactions();assert.equal(savedFactions().factions[0].partyDisposition,'Allied');
  await find(n=>n.type==='button'&&text(n)==='Copy player briefing').props.onClick();renderFactions();assert.doesNotMatch(copied,/New faction|Allied/);
  find(n=>n.props.label==='Faction known to players').props.onChange(true);renderFactions();

@@ -154,12 +154,12 @@ export default function CharacterCreationPage() {
         <p className="text-muted-foreground mb-4">Every character has six Ability Scores:</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-5">
           {[
-            { name: "Strength", desc: "Physical power and brute force." },
+            { name: "Strength", desc: "Physical power, brute force, and intimidation." },
             { name: "Dexterity", desc: "Speed, reflexes, coordination, and precision." },
             { name: "Constitution", desc: "Toughness, endurance, and physical resilience." },
             { name: "Intelligence", desc: "Reasoning, technical knowledge, investigation, and awareness." },
             { name: "Wisdom", desc: "Intuition, discipline, medical knowledge, and insight." },
-            { name: "Charisma", desc: "Confidence, deception, persuasion, intimidation, and force of personality." },
+            { name: "Charisma", desc: "Confidence, deception, persuasion, and force of personality." },
           ].map(({ name, desc }) => (
             <div key={name} className="glass-card rounded-lg p-3 border border-border/50">
               <div className="font-semibold text-foreground text-sm">{name}</div>

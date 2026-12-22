@@ -15,26 +15,42 @@ function Choice<T extends string>({label,options,value,onChange}:{label:string;o
 function Check({label,checked,onChange}:{label:string;checked:boolean;onChange:(v:boolean)=>void}){
  return <label className="sector-check"><input type="checkbox" checked={checked} onChange={e=>onChange(e.target.checked)}/>{label}</label>;
 }
-function readPlaces():{places:FactionPlace[];warning:string}{
+type LocatedPlace=FactionPlace & {sectorId?:string};
+function readPlaces():{places:LocatedPlace[];warning:string}{
  try{
   const s=loadTracker(window.localStorage),p=loadPlanets(window.localStorage);
-  return {places:[...(s.warning?[]:s.tracker.sectors.map(q=>({kind:'sector' as const,id:q.id,name:q.name,known:q.public}))),...(p.warning?[]:p.library.planets.map(q=>({kind:'planet' as const,id:q.id,name:q.name,known:true})))],warning:[s.warning?'Sector tracker unavailable.':'',p.warning?'Planet library unavailable.':''].filter(Boolean).join(' ')};
+  return {places:[...(s.warning?[]:s.tracker.sectors.map(q=>({kind:'sector' as const,id:q.id,name:q.name,known:q.public}))),...(p.warning?[]:p.library.planets.map(q=>({kind:'planet' as const,id:q.id,name:q.name,known:true,sectorId:q.sectorId})))],warning:[s.warning?'Sector tracker unavailable.':'',p.warning?'Planet library unavailable.':''].filter(Boolean).join(' ')};
  }catch{return {places:[],warning:'Planet and sector libraries are unavailable.'};}
 }
 const placeKey=(p:FactionPlace)=>p.kind+':'+p.id;
+const UNASSIGNED='unassigned-planets';
+function territoryGroup(place:LocatedPlace,sectors:readonly LocatedPlace[]):string{
+ if(place.kind==='sector')return placeKey(place);
+ return sectors.some(s=>s.id===place.sectorId)?'sector:'+place.sectorId:UNASSIGNED;
+}
+function territorySelection(place:LocatedPlace|undefined,sectors:readonly LocatedPlace[]){
+ return {sector:place?territoryGroup(place,sectors):'',planet:place?.kind==='planet'?place.id:''};
+}
+function planetsInGroup(places:readonly LocatedPlace[],sectors:readonly LocatedPlace[],group:string){
+ return group?places.filter(p=>p.kind==='planet'&&territoryGroup(p,sectors)===group):[];
+}
+
 function download(name:string,content:string,type:string){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 export default function FactionTrackerPage(){
  const search=new URLSearchParams(useSearch()),requested=search.get('faction')??'',requestedPlace=search.get('planet')?'planet:'+search.get('planet'):search.get('sector')?'sector:'+search.get('sector'):'';
  const [initial]=useState(readFactions),[placesInfo]=useState(readPlaces);
- const places=placesInfo.places;
+ const places=placesInfo.places,sectors=places.filter(p=>p.kind==='sector');
+ const contextPlace=places.find(p=>placeKey(p)===requestedPlace);
  const [lib,setLib]=useState<FactionLibrary>(()=>({...initial.library,activeId:initial.library.factions.some(f=>f.id===requested)?requested:initial.library.activeId}));
  const [paused,setPaused]=useState(!!initial.warning),[message,setMessage]=useState(initial.warning),[filter,setFilter]=useState(''),[copyText,setCopyText]=useState('');
- const [placeId,setPlaceId]=useState(requestedPlace),[level,setLevel]=useState<FactionPresence['level']>('Established'),[relationId,setRelationId]=useState('');
+ const [selection,setSelection]=useState(()=>territorySelection(contextPlace,sectors)),[level,setLevel]=useState<FactionPresence['level']>('Established'),[relationId,setRelationId]=useState('');
  const file=useRef<HTMLInputElement>(null),latest=useRef(lib);latest.current=lib;
  const f=lib.factions.find(x=>x.id===lib.activeId);
- const contextPlace=places.find(p=>placeKey(p)===requestedPlace),selectedPlace=places.find(p=>placeKey(p)===placeId);
+ const availablePlanets=planetsInGroup(places,sectors,selection.sector);
+ const hasUnassigned=planetsInGroup(places,sectors,UNASSIGNED).length>0;
+ const selectedPlace=selection.planet?availablePlanets.find(p=>p.id===selection.planet):sectors.find(p=>placeKey(p)===selection.sector);
  useEffect(()=>{if(requested&&latest.current.factions.some(q=>q.id===requested))setLib(old=>({...old,activeId:requested}));},[requested]);
- useEffect(()=>{if(requestedPlace)setPlaceId(requestedPlace);},[requestedPlace]);
+ useEffect(()=>{if(requestedPlace)setSelection(territorySelection(contextPlace,sectors));},[requestedPlace]);
  useEffect(()=>{if(paused)return;try{if(saveFactions(window.localStorage,lib))return;}catch{}setPaused(true);setMessage('Local saving failed. Export a GM backup before leaving.');},[lib,paused]);
  const edit=(patch:Partial<Faction>)=>{if(f)setLib(old=>({...old,factions:old.factions.map(q=>q.id===f.id?{...q,...patch}:q)}));};
  const add=()=>{if(lib.factions.length>=200){setMessage('Library limit: 200 factions.');return;}let next=newFaction();if(contextPlace)next=assignPresence(next,contextPlace,level);setLib(old=>({...old,factions:[...old.factions,next],activeId:next.id}));setFilter('');setRelationId('');setCopyText('');};
@@ -71,7 +87,10 @@ export default function FactionTrackerPage(){
  <section className="bb-panel"><div className="sector-heading"><h2>Territorial presence</h2></div>
  {placesInfo.warning&&<p className="sector-notice">{placesInfo.warning} Existing assignments are preserved.</p>}
  <p className="sector-meta">A faction's overall power is separate from its level of influence at each location. Covert means secret activity; Controlling means effectively governing. Other levels range from limited presence to permanent infrastructure and significant local influence. Deleted or merged locations retain their old assignments until explicitly removed or reassigned.</p>
- <div className="sector-form"><label className="sector-field">Sector or planet<select className="bb-input" value={placeId} onChange={e=>setPlaceId(e.target.value)}><option value="">Select location…</option>{placeId&&!selectedPlace&&<option value={placeId}>Unavailable location</option>}{places.map(p=><option key={placeKey(p)} value={placeKey(p)}>{p.kind==='sector'?'Sector':'Planet'} — {p.name}</option>)}</select></label><Choice label="Presence level" options={presenceLevels} value={level} onChange={setLevel}/></div>
+ <div className="sector-form">
+ <label className="sector-field">Sector<select aria-label="Assignment sector" className="bb-input" value={selection.sector} onChange={e=>setSelection({sector:e.target.value,planet:''})}><option value="">Select sector…</option>{sectors.map(p=><option key={placeKey(p)} value={placeKey(p)}>{p.name}</option>)}{hasUnassigned&&<option value={UNASSIGNED}>Unassigned planets / unavailable sector</option>}</select></label>
+ {selection.sector&&<label className="sector-field">{selection.sector===UNASSIGNED?'Planet':'Planet (optional)'}<select aria-label="Assignment planet" className="bb-input" value={selection.planet} onChange={e=>setSelection(old=>({...old,planet:e.target.value}))}><option value="">{selection.sector===UNASSIGNED?'Select planet…':'Entire sector (no specific planet)'}</option>{availablePlanets.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select>{!availablePlanets.length&&<span className="sector-meta">No saved planets in this sector.</span>}</label>}
+ <Choice label="Presence level" options={presenceLevels} value={level} onChange={setLevel}/></div>
  <button className="sector-btn sector-primary" disabled={!selectedPlace||alreadyPresent||f.presences.length>=300} onClick={assign}>{alreadyPresent?'Already assigned':'Assign presence'}</button>
  {f.presences.map(p=>{const found=places.find(x=>placeKey(x)===presenceKey(p));return <details className="sector-event" key={presenceKey(p)} open={p.kind+':'+p.placeId===requestedPlace||undefined}><summary>{found?.name??p.placeName+' (unavailable)'} <span className="sector-tag">{p.kind} · {p.level}</span><span className="sector-meta">{p.known?'Player-known':'GM-only'}</span></summary><div className="sector-event-body"><div className="sector-form"><Choice label="Local influence" options={presenceLevels} value={p.level} onChange={level=>changePresence(p,{level})}/><Field label="Local activities and assets (GM-only)" value={p.notes} onChange={notes=>changePresence(p,{notes})} long/></div><div className="sector-actions"><Check label="Presence known to players" checked={p.known} onChange={known=>changePresence(p,{known})}/>{found&&<Link className="sector-btn" href={p.kind==='planet'?'/planet-generator?planet='+encodeURIComponent(p.placeId):'/galactic-sector-tracker?sector='+encodeURIComponent(p.placeId)}>Open {p.kind}</Link>}<button className="sector-btn" onClick={()=>edit({presences:f.presences.filter(q=>presenceKey(q)!==presenceKey(p))})}>Remove assignment</button></div></div></details>;})}
  {!f.presences.length&&<p className="sector-meta mt-2">No assigned territories.</p>}
