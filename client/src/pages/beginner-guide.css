@@ -1,0 +1,122 @@
+/* Scoped to the beginner onboarding guide. Reuse the site's existing theme. */
+.beginner-page { --beginner-lesson-bg: color-mix(in srgb, var(--background) 65%, var(--card)); }
+.beginner-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.beginner-content { display: grid; gap: .9rem; min-width: 0; }
+.beginner-topic { scroll-margin-top: 6rem; display: grid; gap: .7rem; min-width: 0; }
+.beginner-topic > .bb-section-title { line-height: 1.22; }
+.beginner-prose { font-size: .96rem; line-height: 1.68; min-width: 0; overflow-wrap: anywhere; overflow-x: auto; }
+.beginner-prose p { margin: .6rem 0; }
+.beginner-prose p:first-child { margin-top: 0; }
+.beginner-prose p:last-child { margin-bottom: 0; }
+.beginner-prose h3 { margin: 1.25rem 0 .35rem; font-size: 1.14rem; font-weight: 650; color: var(--foreground); }
+.beginner-prose ul, .beginner-prose ol { padding-inline-start: 1.4rem; margin: .55rem 0; }
+.beginner-prose ul { list-style: disc; }
+.beginner-prose ol { list-style: decimal; }
+.beginner-prose li { margin-block: .28rem; }
+.beginner-prose table { width: 100%; border-collapse: collapse; font-size: .87rem; margin-block: .75rem; }
+.beginner-prose th { background: var(--muted); color: var(--foreground); text-align: left; vertical-align: top; }
+.beginner-prose td { border-top: 1px solid var(--border); vertical-align: top; }
+.beginner-prose blockquote { border-inline-start: 2px solid var(--primary); padding: .15rem .8rem; margin-block: .6rem; color: var(--muted-foreground); }
+.beginner-desktop-nav { display: none; }
+.beginner-mobile-nav summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-weight: 600; color: var(--foreground); }
+.beginner-mobile-nav[open] summary { margin-bottom: .7rem; }
+.beginner-mobile-nav[open] summary svg { transform: rotate(90deg); }
+.beginner-layout nav h2 { font-size: .77rem; text-transform: uppercase; color: var(--muted-foreground); letter-spacing: .06em; font-weight: 650; margin: 0 0 .6rem; }
+.beginner-layout nav ol { padding: 0; list-style: none; display: grid; gap: .12rem; }
+.beginner-layout nav a { display: block; font-size: .81rem; line-height: 1.35; padding: .42rem .35rem; color: var(--muted-foreground); border-radius: .3rem; }
+.beginner-layout nav a:hover, .beginner-layout nav a:focus-visible { color: var(--primary); background: var(--accent); }
+.beginner-topic-number { color: var(--primary); font-variant-numeric: tabular-nums; }
+.beginner-demo { border: 1px solid var(--border); padding: clamp(.65rem, 2vw, 1.1rem); border-radius: .6rem; background: var(--beginner-lesson-bg); display: grid; gap: .75rem; min-width: 0; }
+.beginner-demo h3 { font-size: 1.12rem; font-weight: 650; color: var(--foreground); line-height: 1.25; }
+.beginner-demo-heading { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.beginner-demo-heading > svg { color: var(--primary); flex: none; }
+.beginner-demo-heading > h3, .beginner-demo-heading > p { flex: 1; }
+.beginner-dice { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
+.beginner-die { display: flex !important; flex-direction: column; align-items: center; gap: .45rem; justify-content: center; min-width: 0; padding: .5rem .25rem !important; }
+.beginner-die > span:last-child { font-size: .75rem; color: var(--muted-foreground); }
+.beginner-die-face { display: grid; place-items: center; height: 3.3rem; width: 3.3rem; max-width: 100%; color: var(--background); background: var(--primary); font-family: Rajdhani, sans-serif; font-size: 1.17rem; font-weight: 700; }
+.beginner-die-4 { clip-path: polygon(50% 0, 100% 100%, 0 100%); padding-top: .8rem; }
+.beginner-die-6 { border-radius: .45rem; }
+.beginner-die-8 { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.beginner-die-10 { clip-path: polygon(50% 0, 92% 35%, 79% 83%, 50% 100%, 21% 83%, 8% 35%); }
+.beginner-die-12 { clip-path: polygon(30% 0, 70% 0, 95% 23%, 100% 60%, 75% 93%, 50% 100%, 25% 93%, 0 60%, 5% 23%); }
+.beginner-die-20 { clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); }
+.beginner-dice-result { min-height: 3rem; border-top: 1px solid var(--border); display: flex; align-items: center; gap: .55rem; justify-content: center; padding-top: .5rem; }
+.beginner-number { font: 700 1.85rem/1.1 Rajdhani, sans-serif; color: var(--primary); font-variant-numeric: tabular-nums; }
+.beginner-check-controls { display: grid; gap: .65rem; }
+.beginner-range { display: grid; gap: .25rem; font-size: .86rem; }
+.beginner-range > span { display: flex; align-items: center; justify-content: space-between; gap: .35rem; color: var(--muted-foreground); }
+.beginner-range strong { color: var(--foreground); font-variant-numeric: tabular-nums; }
+.beginner-range input { width: 100%; min-height: 1.5rem; accent-color: var(--primary); cursor: pointer; }
+.beginner-roll { justify-self: start; }
+.beginner-equation { display: flex; align-items: center; justify-content: space-evenly; gap: .3rem; border: 1px solid var(--border); border-radius: .35rem; padding: .65rem .25rem; }
+.beginner-equation > div { display: grid; justify-items: center; min-width: 0; gap: .1rem; }
+.beginner-equation span, .beginner-attack span, .beginner-attack-damage > span { font-size: .74rem; color: var(--muted-foreground); }
+.beginner-equation strong { font: 700 clamp(1.35rem, 4vw, 1.85rem)/1.1 Rajdhani, sans-serif; font-variant-numeric: tabular-nums; }
+.beginner-equation b { color: var(--muted-foreground); font-size: .85rem; }
+.beginner-outcome { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; padding: .6rem; border-radius: .35rem; font-size: .85rem; border: 1px solid currentColor; }
+.beginner-success { color: #8bc8a4; background: color-mix(in srgb, #2f8150 18%, var(--background)); }
+.beginner-failure { color: #f0a6a1; background: color-mix(in srgb, #a94841 18%, var(--background)); }
+.beginner-outcome span { color: var(--foreground); }
+.beginner-advantage { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+.beginner-adv-choice { border: 1px solid var(--border); border-radius: .4rem; padding: .65rem; display: grid; justify-items: center; gap: .5rem; font-size: .82rem; text-align: center; min-width: 0; }
+.beginner-pair { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .45rem; }
+.beginner-face { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--border); border-radius: .35rem; font: 700 1.3rem/1 Rajdhani,sans-serif; font-variant-numeric: tabular-nums; }
+.beginner-discarded { opacity: .46; }
+.beginner-attack { display: grid; gap: .5rem; grid-template-columns: 1fr auto; align-items: center; }
+.beginner-attack > div:not(.beginner-outcome) { display: grid; gap: .1rem; }
+.beginner-attack > div:not(.beginner-outcome) strong { font: 700 1.4rem/1.2 Rajdhani,sans-serif; }
+.beginner-attack .beginner-outcome { grid-column: 1 / -1; }
+.beginner-attack-damage { border-top: 1px solid var(--border); padding-top: .65rem; display: grid; gap: .45rem; }
+.beginner-map-scroll { overflow-x: auto; max-width: 100%; }
+.beginner-map { display: grid; grid-template-columns: 1.3rem repeat(8,minmax(0,1fr)); grid-template-rows: 1.25rem repeat(6, minmax(0,1fr)); gap: 2px; min-width: 285px; max-width: 510px; margin: 0 auto; }
+.beginner-map-label { display: grid; place-items: center; color: var(--muted-foreground); font-size: .72rem; }
+.beginner-map-cell { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-width: 0; border: 1px solid color-mix(in srgb, var(--muted-foreground) 25%, var(--border)); background: color-mix(in srgb, var(--background) 80%, var(--muted)); }
+.beginner-map-area { background: color-mix(in srgb, #dc9f39 24%, var(--background)); border-color: #bb8e40; }
+.beginner-map-origin { color: #e1b785; font-size: 1.3rem; font-weight: 700; }
+.beginner-map-token { display: grid; place-items: center; width: 90%; height: 90%; font-size: clamp(.52rem, 1.2vw, .68rem); line-height: 1; text-align: center; font-weight: 750; color: #fff; }
+.beginner-map-player { border-radius: 50%; background: #2077a8; border: 1px solid #75d3f5; }
+.beginner-map-ally { border-radius: 50%; background: #367b58; border: 1px solid #8de1b2; }
+.beginner-map-enemy { border-radius: 50%; background: #9f4141; border: 1px solid #ff9893; }
+.beginner-map-cover { background: #795d45; border: 2px dashed #c4ac8d; border-radius: .12rem; }
+.beginner-map-wall { background: #535e6e; border: 2px solid #9caab7; border-radius: .1rem; }
+.beginner-map-rough { border: 1px dotted #b7b4a1; background: repeating-linear-gradient(45deg,#484b46 0 5px,#61645c 5px 7px); }
+.beginner-map-legend { display: flex; flex-wrap: wrap; list-style: none; gap: .45rem .85rem; padding: 0; margin: 0 0 .65rem; }
+.beginner-map-legend li { display: flex; align-items: center; gap: .35rem; font-size: .75rem; }
+.beginner-map-swatch { display: block; width: .95rem; height: .95rem; flex: none; }
+.beginner-map-examples { margin: 0; padding-left: 1.15rem; list-style: disc; font-size: .83rem; line-height: 1.5; }
+.beginner-map-examples li { margin-block: .35rem; }
+.beginner-progress { display: block; width: 100%; height: .55rem; accent-color: var(--primary); border: 0; border-radius: .3rem; overflow: hidden; }
+.beginner-progress::-webkit-progress-bar { background: var(--muted); }
+.beginner-progress::-webkit-progress-value { background: var(--primary); }
+.beginner-progress::-moz-progress-bar { background: var(--primary); }
+.beginner-check-status { font-variant-numeric: tabular-nums; font-size: .88rem; color: var(--primary); font-weight: 650; }
+.beginner-ready { display: flex; align-items: center; gap: .5rem; color: #8bc8a4; font-size: .88rem; }
+.beginner-checklist { display: grid; gap: .65rem; }
+.beginner-checklist fieldset { min-width: 0; border: 1px solid var(--border); border-radius: .4rem; padding: .45rem .65rem .65rem; }
+.beginner-checklist legend { color: var(--foreground); font-weight: 650; padding: 0 .25rem; font-size: .88rem; }
+.beginner-checklist label { display: flex; align-items: flex-start; gap: .45rem; font-size: .86rem; line-height: 1.4; padding: .32rem 0; cursor: pointer; }
+.beginner-checklist input { flex: none; width: 1rem; height: 1rem; accent-color: var(--primary); margin-top: .12rem; }
+.beginner-checked { text-decoration: line-through; color: var(--muted-foreground); }
+.beginner-next { display: grid; gap: .45rem; }
+.beginner-next .bb-portal { padding: .65rem; }
+.beginner-demo button:disabled { opacity: .5; cursor: not-allowed; }
+@media(min-width: 680px) {
+  .beginner-dice { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .beginner-check-controls { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .beginner-checklist, .beginner-next { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .beginner-attack { grid-template-columns: 1fr auto minmax(0,1fr); }
+  .beginner-attack .beginner-outcome { grid-column: auto; }
+}
+@media(min-width: 1280px) {
+  .beginner-layout { grid-template-columns: 205px minmax(0,1fr); }
+  .beginner-desktop-nav { display: block; position: sticky; top: 5.2rem; max-height: calc(100dvh - 6.3rem); overflow-y: auto; padding: .75rem; }
+  .beginner-mobile-nav { display: none; }
+}
+@media(max-width: 420px) {
+  .beginner-adv-choice { padding: .4rem .25rem; }
+  .beginner-advantage .beginner-pair { gap: .25rem; }
+  .beginner-advantage .beginner-face { width: 2.1rem; height: 2.1rem; }
+  .beginner-equation { gap: .2rem; }
+  .beginner-equation span { font-size: .67rem; }
+}

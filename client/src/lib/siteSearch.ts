@@ -1,4 +1,5 @@
 import * as data from './gameData';
+import { beginnerGuideHref, beginnerGuideTitle, beginnerGuideIntro, beginnerTopics, beginnerChecklist } from './game-data/beginner-guide';
 import { environmentalHazards, environmentalRules, vehicleHazardRows, vehicleHazardRules } from './environmentalHazards';
 import { glossary, glossaryHref } from './glossary';
 import { playerQuickReference, gmQuickReference } from './quickReference';
@@ -34,6 +35,11 @@ const canonicalPage: Record<string,string> = {
   "/coming-from-5e":"/getting-started?guide=5e", "/gm-quick-reference":"/quick-reference?audience=gm", "/skills":"/rules#skills",
 };
 for (const [label, href] of pageDirectory) add('Pages', href, label, canonicalPage[href]??href, href==='/faction-tracker'?'Track faction power, territorial influence, leadership, modus operandi, motivations, relationships and party disposition.':href==='/planet-generator'?'Generate worlds, names, planetary conditions, environmental hazards, local trade, points of interest, and events linked to merchants and operations.':href==='/galactic-sector-tracker'?'Manage campaign regions, political control, factions, trade, security, market events and merchant defaults.':`Open ${label}.`);
+add('Pages','beginner-guide',beginnerGuideTitle,beginnerGuideHref,beginnerGuideIntro,'new player beginner first session tabletop RPG TTRPG dice character sheet onboarding');
+for (const topic of beginnerTopics) {
+  const body = topic.supplement === 'checklist' ? topic.body + '\n\n' + beginnerChecklist.flatMap(group=>group.items.map(item=>item.label)).join('\n') : topic.body;
+  add('Beginner guide',topic.id,topic.title,`${beginnerGuideHref}#beginner-${topic.id}`,body,'new player onboarding');
+}
 add('Pages','intelligence-dossier','Intelligence Dossier','/operation-planner?tab=dossier','Track leads, clues, rumors and evidence; award information from encounters and export a player-facing dossier or Roll20 handout.','intelligence information reward clue dossier handout');
 for (const c of data.classes) {
   const href = `/classes/${c.id}`;
