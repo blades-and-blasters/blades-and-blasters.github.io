@@ -60,7 +60,7 @@ export function walkthroughOperation(): Operation {
   const faction = add('factions', 'How to describe a faction',
     'Factions are organizations or groups with goals of their own. They can be allies, enemies or neutral parties, and may respond to the operation independently.', {
       allegiance: 'Affiliation or insignia; use a faction button when applicable.', goals: 'What the faction is trying to accomplish.', assets: 'Personnel, equipment, information or money.',
-      influence: 'Where and over whom it has power.', relationships: 'Allies, rivals and connections.', reactions: 'How it responds to player actions or changes in circumstances.',
+      influence: 'Where and over whom it has power.', partyRelationship: 'How the faction currently regards the party.', relationships: 'Allies, rivals and connections.', reactions: 'How it responds to player actions or changes in circumstances.',
     });
   const event = add('events', 'How to prepare events and complications',
     'Events are conditional changes to the situation, not a mandatory sequence of scenes. Update Status to Occurred or Averted when appropriate.', {
@@ -72,6 +72,16 @@ export function walkthroughOperation(): Operation {
       category: 'Both', trigger: 'Which outcome or objective causes this reward or consequence?', benefits: 'What the party gains.',
       costs: 'What the party loses or must deal with afterward.', partial: 'What happens if the party only partly succeeds?',
     });
+  const intel = add('dossier', 'How to record intelligence',
+    'Prepare the truth and GM assessment separately from what the party learns. Undiscovered entries are withheld even if player-facing text is already written.', {
+      visibility: 'Undiscovered', intelType: 'Lead', source: 'The example encounter',
+      reliability: 'GM-only explanation of how reliable or misleading the information is.',
+      publicTitle: 'Example lead', publicSource: 'An informant', publicAssessment: 'Unverified',
+    });
+  intel.playerText = 'Example: a contact reports that an alternative entrance may exist. The party must decide whether to investigate.';
+  intel.links = [location.id,npc.id,faction.id];
+  intel.notes = 'Use Reveal to party after the party discovers this information. Encounters can create or link entries and award them individually. Preview / share dossier exports only discovered player-facing information across the selected operations. Copy into a Roll20 handout, download Markdown or text, or print to PDF.';
+  opportunity.informationRewards = [intel.id];
   const global = { ...makeClock(), name: 'Practice: operation-wide clock', type: 'Threat', segments: 6, start: 1, progress: 1,
     visibility: 'Public' as const, publicName: 'Example public progress', repeatable: true,
     advance: 'Advance when a stated trigger occurs. Use +1 or a linked adjustment; the GM decides when.',
