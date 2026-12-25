@@ -209,3 +209,51 @@
 .bb-quick-scan { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:.75rem; align-items:start; }
 .bb-quick-scan summary { cursor:pointer; font-weight:600; color:var(--primary); }
 .bb-quick-scan > section:has(details[open]), .bb-quick-scan > .bb-quick-wide { grid-column:1/-1; }
+
+
+/* Compact homepage dashboard. Other pages and shared portal components keep
+   their existing sizes. Track width follows the actual space beside the sidebar. */
+.bb-site .bb-home { padding: clamp(.8rem, 1.8vw, 1.5rem); }
+.bb-site .bb-home .bb-home-hero {
+  margin-bottom: .875rem;
+  padding: clamp(.9rem, 2.2vw, 1.6rem);
+}
+.bb-site .bb-home .bb-home-hero .bb-hero-title {
+  font-size: clamp(2rem, 4.8vw, 3.35rem);
+  margin-bottom: .45rem;
+}
+.bb-home-intro { font-size: .95rem; line-height: 1.45; }
+.bb-home-metrics .bb-metric { padding: .4rem .5rem; }
+.bb-home-metrics .bb-number { font-size: 1.55rem; }
+.bb-home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: .5rem;
+}
+.bb-home-shortcuts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); margin-bottom: .65rem; }
+.bb-site .bb-home .bb-portal { padding: .55rem .65rem; gap: .5rem; border-radius: .5rem; }
+.bb-site .bb-home .bb-portal-icon { width: 1.9rem; height: 1.9rem; }
+.bb-home .bb-portal .font-semibold { font-size: .875rem; line-height: 1.25; overflow-wrap: anywhere; }
+.bb-home .bb-portal .text-sm { font-size: .75rem; line-height: 1.3; margin-top: .15rem; }
+.bb-home-reference-links { margin-bottom: 1rem; font-size: .8rem; }
+.bb-home-directory-heading { margin-bottom: .65rem; }
+.bb-home-section { margin-bottom: 1rem; }
+.bb-home-section-title { font-size: 1.08rem; line-height: 1.3; margin-bottom: .4rem; }
+.bb-home-tile-link { min-width: 0; display: block; height: 100%; border-radius: .375rem; }
+.bb-home-tile { height: 100%; padding: .6rem .65rem; min-width: 0; }
+.bb-site .bb-home .bb-directory-card:hover { border-color: var(--primary); }
+.bb-home-tile-heading { display: flex; align-items: center; justify-content: center; gap: .4rem; }
+.bb-home-tile-icon { width: 1.75rem; height: 1.75rem; border-radius: .3rem; display: grid; place-items: center; flex: none; }
+.bb-home-tile-title { font-size: .95rem; line-height: 1.15; overflow-wrap: anywhere; }
+.bb-home-tile-count { display: block; font-size: .68rem; line-height: 1.15; margin-top: .15rem; }
+.bb-home-tile-description { margin-top: .35rem; font-size: .75rem; line-height: 1.35; overflow-wrap: anywhere; }
+.bb-home-class-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); }
+.bb-home-class-tile { height: 100%; padding: .55rem .6rem; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .bb-home-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.2rem), 1fr)); gap: .4rem; }
+  .bb-home-shortcuts { grid-template-columns: 1fr; }
+  .bb-home-tile { padding: .5rem; }
+  .bb-home-tile-heading { flex-wrap: wrap; gap: .25rem; }
+  .bb-home-tile-heading > .min-w-0 { flex: 1; }
+  .bb-home-tile-description { font-size: .75rem; }
+}
