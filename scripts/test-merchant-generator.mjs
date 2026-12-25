@@ -299,7 +299,7 @@ try{
  assert.equal(st.applySector(pc,publicRegion).planetMarket.planetId,world.id);assert.equal(st.applySector(pc,hiddenRegion).planetMarket,undefined);assert.equal(planet.detachPlanet(pc).planetMarket,undefined);
  const player=planet.planetText(world,true,publicRegion),gm=planet.planetText(world,false,publicRegion);
  assert.doesNotMatch(player,/SECRET/);assert.match(player,/Known POI/);assert.match(gm,/SECRET PLANET EVENT/);
- const mission=planet.operationOnPlanet(world,state);assert.equal(mission.records.locations.length,2);assert.equal(mission.records.events.length,1);assert.doesNotMatch(op.playerExport(mission),/SECRET/);assert.match(op.playerExport(mission),/Known POI/);assert.match(op.gmExport(mission),/SECRET PLANET EVENT/);
+ const mission=planet.operationOnPlanet(world,state);assert.equal(mission.records.locations.length,world.pois.length+1+world.facilities.length);assert.equal(mission.records.events.length,1);assert.doesNotMatch(op.playerExport(mission),/SECRET/);assert.match(op.playerExport(mission),/Known POI/);assert.match(op.gmExport(mission),/SECRET PLANET EVENT/);
  assert.equal(planet.operationOnPlanet(resolvedWorld,state).records.events.length,0);
  const planetLib={version:1,activeId:world.id,planets:[world]};let storedPlanets='';
  assert.ok(planet.savePlanets({setItem:(_,v)=>storedPlanets=v},planetLib));assert.deepEqual(planet.loadPlanets({getItem:()=>storedPlanets}).library,planetLib);
@@ -373,7 +373,7 @@ try{
  // Exercise actual page and row controls with hook mocks, not a real browser.
  const values=[];let cursor=0,effects=[];const store=new Map();let copied='',searchString='',lastNavigation='';
  const react={useState(initial){const i=cursor++;if(!(i in values))values[i]=typeof initial==='function'?initial():initial;return [values[i],v=>values[i]=typeof v==='function'?v(values[i]):v];},useRef(initial){const i=cursor++;if(!(i in values))values[i]={current:initial};return values[i];},useEffect(cb){effects.push(cb);}};
- const jsx=(type,props)=>({type,props:props??{}});const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link',useSearch:()=>searchString,useLocation:()=>['/merchant-generator',(path,opts)=>{lastNavigation=path;assert.equal(opts.replace,true);searchString='';}]},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'@/lib/merchantGenerator':g,'@/lib/merchantPersistence':p,'@/lib/sectorTracker':sectorTracker,'@/lib/planetGenerator':planet,'@/lib/factionTracker':{...factions,readFactions:()=>factions.loadFactions({getItem:k=>store.get(k)??null})},'@/components/FactionPresencePanel':{FactionPresencePanel:'FactionPresencePanel'},'@/components/ui/tooltip':{Tooltip:'Tooltip',TooltipTrigger:'TooltipTrigger',TooltipContent:'TooltipContent'},'@/lib/environmentalHazards':require(join(temp,'environmentalHazards.js')),'./merchant-generator.css':{}};
+ const jsx=(type,props)=>({type,props:props??{}});const imports={'react':react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:Symbol('fragment')},'wouter':{Link:'Link',useSearch:()=>searchString,useLocation:()=>['/merchant-generator',(path,opts)=>{lastNavigation=path;assert.equal(opts.replace,true);searchString='';}]},'@/components/SitePrimitives':{PageHeader:'PageHeader'},'@/lib/merchantGenerator':g,'@/lib/merchantPersistence':p,'@/lib/sectorTracker':sectorTracker,'@/lib/planetGenerator':planet,'@/lib/planetLawsServices':require(join(temp,'planetLawsServices.js')),'@/components/PlanetLawsServicesPanel':{PlanetLawsServicesPanel:'PlanetLawsServicesPanel'},'@/lib/factionTracker':{...factions,readFactions:()=>factions.loadFactions({getItem:k=>store.get(k)??null})},'@/components/FactionPresencePanel':{FactionPresencePanel:'FactionPresencePanel'},'@/components/ui/tooltip':{Tooltip:'Tooltip',TooltipTrigger:'TooltipTrigger',TooltipContent:'TooltipContent'},'@/lib/environmentalHazards':require(join(temp,'environmentalHazards.js')),'./merchant-generator.css':{}};
  const code=ts.transpileModule(readFileSync(join(root,'client/src/pages/MerchantGeneratorPage.tsx'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  const pageModule={exports:{}};new Function('require','module','exports','window','navigator',code)(id=>{assert.ok(id in imports,id);return imports[id];},pageModule,pageModule.exports,{localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},confirm:()=>true},{clipboard:{writeText:async v=>{copied=v;}}});
  const nodes=t=>Array.isArray(t)?t.flatMap(nodes):t&&typeof t==='object'?[t,...nodes(t.props?.children)]:[];
@@ -453,6 +453,17 @@ try{
  const hazardNode=find(n=>typeof n.type==='function'&&n.type.name==='HazardPreview');
  const renderedHazard=hazardNode.type(hazardNode.props),hazard=planet.hazardFor(hazardNode.props.id);
  assert.ok(text(renderedHazard).includes(hazard.effect));assert.ok(text(renderedHazard).includes(hazard.protection));
+ clickPlanet('Laws & Services');
+ const panelModule={exports:{}};
+ const panelCode=ts.transpileModule(readFileSync(join(root,'client/src/components/PlanetLawsServicesPanel.tsx'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+ new Function('require','module','exports','window',panelCode)(id=>{assert.ok(id in sectorImports,id);return sectorImports[id];},panelModule,panelModule.exports,{confirm:()=>true});
+ const renderPanel=()=>{const node=find(n=>n.type==='PlanetLawsServicesPanel');return panelModule.exports.PlanetLawsServicesPanel(node.props);};
+ const addFacility=()=>nodes(renderPanel()).find(n=>n.type==='button'&&text(n)==='Add facility').props.onClick();
+ const beforeFacility=savedPlanets().planets[0].facilities.length;
+ addFacility();renderPlanets();assert.equal(savedPlanets().planets[0].facilities.length,beforeFacility+1);
+ const beforeLaws=JSON.stringify(savedPlanets().planets[0].laws);
+ nodes(renderPanel()).find(n=>n.type==='button'&&text(n)==='Regenerate services').props.onClick();renderPlanets();assert.equal(JSON.stringify(savedPlanets().planets[0].laws),beforeLaws);
+ clickPlanet('Overview');
  clickPlanet('Delete planet');assert.equal(savedPlanets().planets.length,0);
  // Exercise faction creation, assignment, disposition and player exports via page controls.
  values.length=0;cursor=0;effects=[];

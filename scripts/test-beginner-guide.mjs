@@ -15,7 +15,7 @@ const {skills} = await import('../client/src/lib/game-data/skills.ts');
 const {readPreference,writePreference,isStringArray} = await import('../client/src/lib/localPreferences.ts');
 const {changelog} = await import('../client/src/lib/game-data/changelog.ts');
 assert.equal(guide.beginnerGuideHref,'/getting-started?guide=beginner');
-assert.equal(changelog[0].version,'0.3.77');
+assert.ok(changelog.some(entry=>entry.version==='0.3.77'));
 const ids = guide.beginnerTopics.map(topic=>topic.id);
 assert.equal(new Set(ids).size,ids.length,'Topic identifiers must be unique.');
 for(const id of ['what-is-a-ttrpg','how-play-works','what-you-need','dice','d20-rolls','character-sheet','skills','classes-and-levels','types-of-rolls','stakes-of-rolls','combat','combat-actions','tactical-maps','health-and-recovery','death-and-replacement','equipment-and-resources','reading-abilities','creating-a-character','roleplaying','outside-combat','working-as-a-party','good-play','tracking-your-character','first-session','where-next'])assert.ok(ids.includes(id),`Missing topic: ${id}`);

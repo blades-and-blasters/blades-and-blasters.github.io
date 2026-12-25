@@ -5,6 +5,7 @@ import { byKey, rollableCatalogue, routineStockNote, locations, specialties, cir
 import { loadLibrary, saveLibrary, importMerchants, newLibrary } from '@/lib/merchantPersistence';
 import { loadTracker, applySector, detachSector } from '@/lib/sectorTracker';
 import { loadPlanets,applyPlanet,detachPlanet,merchantOnPlanet } from '@/lib/planetGenerator';
+import { planetTradeAdvisory } from '@/lib/planetLawsServices';
 import './merchant-generator.css';
 const credits=(n:number)=>`${n.toLocaleString('en-US')} cr`;
 const bounded=(v:string,lo:number,hi:number)=>Math.max(lo,Math.min(hi,Math.floor(Number(v)||0)));
@@ -58,11 +59,14 @@ function PlanetContext({m,requested,update,append}:{m:Merchant;requested:string;
  const planets=loaded?.warning?[]:loaded?.library.planets??[];
  const planet=planets.find(p=>p.id===selected);
  const tracker=(()=>{try{const result=loadTracker(window.localStorage);return result.warning?undefined:result.tracker;}catch{return undefined;}})();
+ const applied=planets.find(p=>p.id===snapshot?.planetId);
+ const advisory=applied?planetTradeAdvisory(applied):'';
  const config=planet?applyPlanet(m.config,planet,tracker?.sectors.find(s=>s.id===planet.sectorId)):undefined;
  return <div className="mg-sector"><div className="mg-heading"><div><h3 className="font-semibold">Planet context</h3><p className="mg-meta">{snapshot?'Applied planet: '+snapshot.planetName:'No planet applied'}</p></div><Link className="text-sm text-primary hover:underline" href="/planet-generator">Planet Generator →</Link></div>
  <div className="mg-sector-controls"><label className="mg-field">Saved planet<select className="bb-input" value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Select a planet…</option>{selected&&!planet&&<option value={selected}>Unavailable planet</option>}{planets.map(p=><option key={p.id} value={p.id}>{p.name} · {p.economy}</option>)}</select></label>
  <button className="mg-btn" disabled={!config} onClick={()=>{if(config)update({...m,config});}}>Apply / refresh planet</button><button className="mg-btn mg-primary" disabled={!config||!planet} onClick={()=>{if(config&&planet)append(generateMerchant({...newMerchant(config),name:planet.name+' merchant'}));}}>New merchant on planet</button>{snapshot&&<button className="mg-btn" onClick={()=>{update({...m,config:detachPlanet(m.config)});setSelected('');}}>Detach planet</button>}</div>
  {snapshot?.restrictedGoods.length? <p className="mg-meta">Planet-restricted trade lots: {snapshot.restrictedGoods.map(id=>byKey.get('item:'+id)?.name??id).join(', ')}</p>:null}
+ {advisory&&<div className="mg-sector"><strong className="text-sm">Local laws &amp; services (GM-only, current planet data)</strong><p className="mg-meta">{advisory}</p><p className="mg-meta">Use this information to adjudicate local legality and contacts. It does not change stock, prices or merchant specialty.</p><Link className="text-sm text-primary hover:underline" href={'/planet-generator?planet='+encodeURIComponent(applied!.id)+'&tab=laws-services'}>Review laws &amp; services →</Link></div>}
  <p className="mg-meta">Applying a planet sets the local economy, typical merchant location, sector and active-event trade trends. Adjust location, quality or specialty for individual shops. Existing inventory and prices remain unchanged until regenerated.</p>{loaded?.warning&&<p className="mg-meta">Saved planets could not be read. Open the Planet Generator to recover them.</p>}</div>;
 }
 function readInitial(){try{return loadLibrary(window.localStorage)}catch{return {library:newLibrary(),warning:'Local storage is unavailable. Export a JSON backup to retain your merchants.'}}}

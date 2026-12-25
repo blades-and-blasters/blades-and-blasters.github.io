@@ -39,3 +39,4 @@
 .sector-event-body{padding:.6rem}
 .sector-connections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem;margin:.75rem 0}
 .sector-merge{border-top:1px solid var(--border);padding-top:.65rem}
+.sector-tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding:.6rem 0;border-bottom:1px solid var(--border);margin-bottom:.7rem}
