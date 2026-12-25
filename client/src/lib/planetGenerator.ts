@@ -75,16 +75,129 @@ export function hazardFor(id:string){
 }
 export const newPOI=():PlanetPOI=>({id:newId(),name:'New location',kind:'Other',description:'',notes:'',public:false});
 export const newPlanetEvent=():PlanetEvent=>({id:newId(),name:'New event',description:'',notes:'',public:false,status:'Active',imports:[],exports:[]});
-export function generatePlanet({sector,archetype,existingNames=[]}:{sector?:Sector;archetype?:Archetype;existingNames?:readonly string[]}={},r:()=>number=Math.random):Planet{
- const developed=sector&&['core-worlds','colonies','inner-rim','corporate-sector'].includes(sector.id);
- const frontier=sector&&(sector.id.endsWith('outer-rim')||['wild-space','unknown-regions','deep-core'].includes(sector.id));
- const world=archetype??pick(developed?[...archetypes,'Urban','Urban','Industrial','Industrial','Temperate'] as Archetype[]:frontier?[...archetypes,'Desert','Frozen','Forest','Barren'] as Archetype[]:archetypes,r);
- const p:WorldProfile=profiles[world],name=planetName(existingNames,r);
- const location=pick(p.locations,r),terrain=pick(p.terrain,r),climate=pick(p.climate,r),population=pick(p.populations,r);
- const gravity=pick(['Standard','Standard','Standard','Standard','Low','High'] as const,r);
- const economy=sector&&r()<.75?sector.economy:pick(['Stable','Stable','Stable','Prosperous','Impoverished','Recovering from disaster'] as const,r);
- const security=sector&&sector.security!=='Unspecified'&&r()<.75?sector.security:economy==='At war'?'Active combat':pick(['Secure','Patrolled','Patrolled','Dangerous','Lawless'] as const,r);
+/** Preserve an unconditional chance of drawing any compatible option. */
+export const sectorOutlierChance=.25;
+const weightedPick=<T>(options:readonly T[],weight:(value:T)=>number,r:()=>number):T=>{
+ if(r()<sectorOutlierChance)return pick(options,r);
+ const weights=options.map(weight),total=weights.reduce((a,b)=>a+b,0);
+ let roll=r()*total;
+ for(let i=0;i<options.length;i++){roll-=weights[i]!;if(roll<0)return options[i]!;}
+ return options[options.length-1]!;
+};
+const developedSector=(sector:Sector)=>['core-worlds','colonies','inner-rim','corporate-sector'].includes(sector.id);
+const frontierSector=(sector:Sector)=>sector.id.endsWith('outer-rim')||['wild-space','unknown-regions','deep-core'].includes(sector.id);
+type IndustryAffinity={worlds:readonly Archetype[];locations:readonly Location[]};
+const industry=(worlds:readonly Archetype[],locations:readonly Location[]):IndustryAffinity=>({worlds,locations});
+// Additional plausible industries supplement the canonical archetype trade lists.
+// Only long-term regional import/export records are used; temporary events affect
+// the current merchant market, not a world's terrain or permanent population.
+const industries:Record<string,IndustryAffinity>={
+ 'trade-agricultural-produce':industry(['Temperate','Forest','Wetlands'],['Agricultural world','Rural settlement']),
+ 'trade-processed-foodstuffs':industry(['Temperate','Oceanic','Forest','Wetlands'],['Agricultural world','Rural settlement','Industrial center']),
+ 'trade-water-reserves':industry(['Frozen','Oceanic','Wetlands'],['Rural settlement','Trade hub']),
+ 'trade-raw-ore':industry(['Desert','Frozen','Volcanic','Barren'],['Mining colony']),
+ 'trade-refined-alloys':industry(['Industrial','Volcanic'],['Industrial center','Mining colony']),
+ 'trade-industrial-chemicals':industry(['Industrial','Volcanic'],['Industrial center','Fuel refinery']),
+ 'trade-construction-materials':industry(['Industrial','Volcanic'],['Industrial center']),
+ 'trade-fuel-cells':industry(['Industrial','Desert','Volcanic'],['Fuel refinery','Industrial center']),
+ 'trade-machine-components':industry(['Industrial','Urban'],['Industrial center','Technology center']),
+ 'trade-droid-components':industry(['Industrial','Urban'],['Industrial center','Technology center']),
+ 'trade-microelectronics':industry(['Industrial','Urban'],['Technology center','Industrial center']),
+ 'trade-medical-cargo':industry(['Industrial','Urban'],['Technology center','Major city']),
+ 'trade-pharmaceutical-compounds':industry(['Forest','Wetlands','Oceanic','Industrial'],['Research colony','Technology center']),
+ 'trade-scientific-instruments':industry(['Industrial','Urban','Frozen'],['Research colony','Technology center']),
+ 'trade-fine-textiles':industry(['Urban','Temperate','Forest'],['Industrial center','Agricultural world']),
+ 'trade-luxury-spirits':industry(['Temperate','Urban'],['Agricultural world','Trade hub']),
+ 'trade-luxury-goods':industry(['Urban','Industrial'],['Trade hub','Major city']),
+ 'trade-precious-metals':industry(['Desert','Volcanic','Barren'],['Mining colony']),
+ 'trade-exotic-spices':industry(['Temperate','Desert','Forest','Wetlands'],['Agricultural world','Rural settlement']),
+ 'trade-rare-crystals':industry(['Desert','Volcanic','Barren'],['Mining colony','Research colony']),
+ 'trade-historical-artifacts':industry(['Barren','Desert','Forest'],['Research colony','Trade hub'])
+};
+const advancedLocations:readonly Location[]=['Major city','Trade hub','Technology center','Industrial center'];
+const remoteLocations:readonly Location[]=['Remote outpost','Rural settlement'];
+const luxuryExports=new Set(['trade-luxury-spirits','trade-luxury-goods','trade-historical-artifacts','trade-exotic-spices','trade-fine-textiles']);
+/** Relative weights for randomly generated worlds, independent of the sector ID
+ * for custom regions. Every type remains possible, even with a strong industry. */
+export function sectorArchetypeWeights(sector:Sector):Record<Archetype,number>{
+ return Object.fromEntries(archetypes.map(world=>{
+  const profile:WorldProfile=profiles[world];
+  let prior=1;
+  if(developedSector(sector))prior+=world==='Urban'||world==='Industrial'?2:world==='Temperate'?1:0;
+  if(frontierSector(sector)&&(['Desert','Frozen','Forest','Barren'] as Archetype[]).includes(world))prior+=1;
+  if(sector.economy==='Prosperous'&&(world==='Urban'||world==='Industrial'))prior+=1;
+  const output=sector.exports.reduce((sum,id)=>sum+(profile.exports.includes(id)?3:industries[id]?.worlds.includes(world)?1.75:0),0);
+  const input=sector.imports.reduce((sum,id)=>sum+(profile.imports.includes(id) ? .6 : 0),0);
+  return [world,prior+Math.min(10,output+input)];
+ })) as Record<Archetype,number>;
+}
+export function chooseSectorArchetype(sector:Sector,r:()=>number=Math.random):Archetype{
+ const weights=sectorArchetypeWeights(sector);
+ return weightedPick(archetypes,world=>weights[world],r);
+}
+// Economics can change development within believable archetype limits, without
+// treating prosperity as a different climate or eliminating remote communities.
+function development(sector:Sector,economy:Circumstance):number{
+ const regional=developedSector(sector)?1:frontierSector(sector)?-1:0;
+ const advancedGoods=new Set(['trade-droid-components','trade-microelectronics','trade-scientific-instruments','trade-machine-components','trade-medical-cargo','trade-construction-materials','trade-refined-alloys']);
+ const advanced=sector.exports.filter(id=>advancedGoods.has(id)).length;
+ const industryDevelopment=advanced>=2&&advanced>=sector.exports.length/2 ? .75 : 0;
+ const local=economy==='Prosperous'?2:economy==='Impoverished'?-2:economy==='Recovering from disaster'?-1:0;
+ return Math.max(-3,Math.min(3,regional+industryDevelopment+local));
+}
+export function chooseSectorPopulation(world:Archetype,sector:Sector,economy:Circumstance,r:()=>number=Math.random):Population{
+ const candidates:readonly Population[]=profiles[world].populations;
+ const d=development(sector,economy);
+ return weightedPick(candidates,p=>{
+  const position=candidates.length===1?0:2*candidates.indexOf(p)/(candidates.length-1)-1;
+  return Math.max(.5,2+d*position);
+ },r);
+}
+export function chooseSectorLocation(world:Archetype,sector:Sector,economy:Circumstance,r:()=>number=Math.random):Location{
+ const d=development(sector,economy);
+ return weightedPick<Location>(profiles[world].locations,location=>{
+  const industryWeight=sector.exports.reduce((sum,id)=>sum+(industries[id]?.worlds.includes(world)&&industries[id]?.locations.includes(location)?2:0),0);
+  const city=advancedLocations.includes(location)?1:remoteLocations.includes(location)?-1:0;
+  return Math.max(.5,2+d*city)+Math.min(8,industryWeight);
+ },r);
+}
+function addRegionalTrade(p:WorldProfile,world:Archetype,location:Location,economy:Circumstance,sector:Sector|undefined,r:()=>number){
  const imports=[...p.imports],exports=[...p.exports].filter(id=>!imports.includes(id));
+ if(!sector)return {imports,exports};
+ // At most one additional compatible export and import: regional abundance
+ // does not mean every planet produces every good, especially contraband.
+ const extraExports=sector.exports.filter(id=>tradeIds.has(id)&&!imports.includes(id)&&!exports.includes(id)&&industries[id]?.worlds.includes(world)&&industries[id]?.locations.includes(location)&&!(economy==='Impoverished'&&luxuryExports.has(id)));
+ if(extraExports.length&&r()<.50)exports.push(pick(extraExports,r));
+ const compatibleInputs:Partial<Record<Location,readonly string[]>>={
+  'Agricultural world':trade('machine-components','industrial-chemicals','water-reserves'),
+  'Rural settlement':trade('medical-cargo','processed-foodstuffs','water-reserves'),
+  'Mining colony':trade('machine-components','industrial-chemicals','construction-materials','fuel-cells'),
+  'Industrial center':trade('raw-ore','refined-alloys','machine-components','microelectronics','industrial-chemicals','construction-materials','fuel-cells'),
+  'Fuel refinery':trade('machine-components','raw-ore','industrial-chemicals'),
+  'Technology center':trade('microelectronics','scientific-instruments','machine-components','droid-components'),
+  'Research colony':trade('scientific-instruments','medical-cargo','microelectronics'),
+  'Trade hub':trade('fuel-cells','construction-materials','processed-foodstuffs'),
+  'Major city':trade('water-reserves','processed-foodstuffs','medical-cargo','construction-materials'),
+  'Remote outpost':trade('fuel-cells','water-reserves','medical-cargo','processed-foodstuffs'),
+  'Military installation':trade('fuel-cells','medical-cargo','refined-alloys','machine-components'),
+  'Criminal stronghold':trade('processed-foodstuffs','fuel-cells','medical-cargo')
+ };
+ const extraImports=sector.imports.filter(id=>!imports.includes(id)&&!exports.includes(id)&&compatibleInputs[location]?.includes(id));
+ if(extraImports.length&&r()<.50)imports.push(pick(extraImports,r));
+ return {imports,exports};
+}
+export function generatePlanet({sector,archetype,existingNames=[]}:{sector?:Sector;archetype?:Archetype;existingNames?:readonly string[]}={},r:()=>number=Math.random):Planet{
+ const world=archetype??(sector?chooseSectorArchetype(sector,r):pick(archetypes,r));
+ const p:WorldProfile=profiles[world],name=planetName(existingNames,r);
+ const economy=sector&&r()<.75?sector.economy:pick(['Stable','Stable','Stable','Prosperous','Impoverished','Recovering from disaster'] as const,r);
+ const location=sector?chooseSectorLocation(world,sector,economy,r):pick(p.locations,r),terrain=pick(p.terrain,r),climate=pick(p.climate,r);
+ const population=sector?chooseSectorPopulation(world,sector,economy,r):pick(p.populations,r);
+ const gravity=pick(['Standard','Standard','Standard','Standard','Low','High'] as const,r);
+ // Explicit sector security retains its original 75% inheritance chance.
+ // Otherwise local conditions and sector politics inform the fallback.
+ const fallbackSecurity:readonly Planet['security'][]=economy==='At war'?['Active combat']:sector?.political==='At war'?['Active combat','Active combat','Dangerous','Patrolled','Lawless']:sector?.political==='Occupied'||sector?.political==='Contested'?['Patrolled','Patrolled','Dangerous','Active combat','Secure']:sector?.political==='Fragmented'?['Lawless','Lawless','Dangerous','Patrolled','Secure']:['Secure','Patrolled','Patrolled','Dangerous','Lawless'];
+ const security=sector&&sector.security!=='Unspecified'&&r()<.75?sector.security:pick(fallbackSecurity,r);
+ const {imports,exports}=addRegionalTrade(p,world,location,economy,sector,r);
  const hazards=unique([p.hazards[0]!,...sample(p.hazards.slice(1),1+(r()<.45?1:0),r),...(gravity==='Low'?['low-gravity']:gravity==='High'?['high-gravity']:[]),...sample(tactical[world],1+(r()<.3?1:0),r)]);
  const pois=[...sample(p.pois,3,r),...sample(sharedPOIs,1+(r()<.35?1:0),r)].map(([kind,place,description,hidden])=>({...newPOI(),kind,name:r()<.55?place:pick(roots,r)+ ' '+place,description,public:!hidden}));
  // Local hardship has a concrete event; these do not automatically impose mechanical changes.
