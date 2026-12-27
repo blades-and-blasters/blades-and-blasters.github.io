@@ -1,4 +1,4 @@
-import { environmentalHazards } from "@/lib/environmentalHazards";
+import { environmentalHazards, starshipHazards } from "@/lib/environmentalHazards";
 import { pregeneratedCharacters } from "@/lib/pregeneratedCharacters";
 // =============================================================================
 // Home.tsx — Blades & Blasters landing / dashboard
@@ -213,9 +213,9 @@ const sections = [
     label: "Environmental Hazards",
     href: "/environmental-hazards",
     icon: <BookOpen size={18} />,
-    count: environmentalHazards.length,
+    count: environmentalHazards.length + starshipHazards.length,
     countLabel: "hazards",
-    description: "Strategic exposure, weather, tactical hazards and protective equipment.",
+    description: "Strategic exposure, weather, tactical hazards, spaceflight and protective equipment.",
     accent: "text-rose-400",
     border: "border-rose-400/30",
     bg: "bg-rose-400/5",
