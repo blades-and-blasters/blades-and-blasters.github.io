@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  {
+    version: "0.3.86",
+    date: "2026-12-31",
+    summary: "Added Sith Empire and Old Republic enemies.",
+    changes: [
+      { category: "Enemies", description: "Added 11 Sith Empire enemies, from Sith Troopers and Interdictors to Sith Lords. Their doctrine emphasizes aggressive breakthroughs, breaching charges, mobile shield projectors, Commissar executions and offensive Force abilities. The Sith Empire trait grants 10ft of additional movement on the next turn for each allied death within 30ft." },
+      { category: "Enemies", description: "Added 13 Old Republic enemies, including fixing infantry, deployed heavy weapons and three Jedi support units. Their doctrine emphasizes movement denial followed by concentrated firepower. The Old Republic trait rewards stationary weapon attacks; the Fragmentation Team has Extra Attack and Blast 10 within a fixed firing arc. Added both faction trait definitions and provisional EP costs, bringing the catalogue to 94 enemies across ten factions." },
+      { category: "Enemies", description: "Adjusted Droid Forces encounter costs: B1 Battle Droid from 8 to 10 EP, B2 Super Battle Droid from 22 to 25 EP, and BX Commando Droid from 45 to 50 EP. Their combat statistics and abilities are unchanged." },
+    ],
+  },
   {version:"0.3.85", date:"2026-12-27", summary:"Unique equipment and intentional modification exceptions.", changes:[{category:"GM Guide",description:"Added Knowing When to Break the Rules, guidance for rare unique equipment with preselected or built-in configurations, unusual slot capacity, exceptional compatibility and inherent abilities outside the ordinary Modification and Module rules. Covers item-specific exceptions, transferability and memorable rewards."}]},
   {version:"0.3.84", date:"2026-12-27", summary:"Encouraging creative design guidance.", changes:[{category:"GM Guide",description:"Softened two passages in the enemy and modification design chapters to acknowledge mechanical inspiration while encouraging purpose-driven design."}]},
   {version:"0.3.83", date:"2026-12-27", summary:"Purpose-driven enemy and modification design.", changes:[{category:"GM Guide",description:"Expanded Creating New Enemies to put a creature’s task, circumstances, resources and objectives first, with examples of aggressive pirates, defensive guards, maintenance droids and predators. Added Creating Modifications & Modules, a problem-first guide to designing specialized and general weapon and armor Modifications and speeder and starship Modules, with guidance on scope, slots, pricing, compatibility and interactions."}]},

@@ -2872,6 +2872,1073 @@ tactics: "Run the Jedi Knight as a vanguard protecting its allies or an objectiv
     "tactics": "Marshals maintain defensive perimeters, deny rapid escapes and reposition allies. They use Emergency Shields under pressure and choose between Overwatch and Counterattack."
   },
 
+
+  // ── SITH EMPIRE ──────────────────────────────────────────────────────
+  {
+    id: "sith-trooper",
+    encounterPoints: 18,
+    name: "Sith Trooper",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 14,
+    hp: 20,
+    speed: "30ft",
+    str: 12,
+    dex: 14,
+    con: 12,
+    int: 10,
+    wis: 10,
+    cha: 10,
+    traits: [
+      "Sith Empire"
+    ],
+    actions: [
+      {
+        name: "Shard Cannon",
+        type: "action",
+        description: "Ranged Weapon Attack. +4 to hit, range 20/50ft. Hit: 1d10+2 damage."
+      },
+      {
+        name: "Breaching Charge",
+        type: "action",
+        description: "Once per combat. Place a charge on an adjacent destructible obstacle. At the start of this creature's next turn, the charge detonates, dealing 8d6 damage to the obstacle. Creatures within 5ft of the charge make a DC 12 Dexterity saving throw, taking 2d6 damage on failure or half as much on success. Once placed, the charge detonates at the same time even if the Trooper dies."
+      }
+    ],
+    tactics: "Advance directly towards a breach or the intended objective, using Interdictors to protect the approach. Place Breaching Charges when solid obstacles or cover prevent the assault from continuing; otherwise close to Shard Cannon range. Exploit openings and additional movement from allied deaths rather than maintaining a firing line."
+  },
+  {
+    id: "sith-interdictor",
+    encounterPoints: 40,
+    name: "Sith Interdictor",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 14,
+    hp: 30,
+    speed: "30ft",
+    str: 12,
+    dex: 12,
+    con: 14,
+    int: 14,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Sith Empire"
+    ],
+    actions: [
+      {
+        name: "Blaster Pistol",
+        type: "action",
+        description: "Ranged Weapon Attack. +3 to hit, range 30/60ft. Hit: 1d4+1 damage."
+      },
+      {
+        name: "Directional Shield Projector",
+        type: "action",
+        description: "Once per combat. Deploy a 15ft-wide, 10ft-high directional barrier with 30 HP immediately in front of the Interdictor. The barrier moves with the Interdictor. Enemy projectiles whose line crosses the front of the barrier hit the barrier instead of their intended targets and deal their damage to it; excess damage from a projectile that destroys the barrier is not carried through. Allied outgoing fire passes through normally. The Interdictor may reorient the barrier at the start of each of its turns. It does not block movement, melee attacks, or non-projectile Force abilities, and collapses at 0 HP or when the Interdictor dies. The barrier does not regenerate."
+      }
+    ],
+    tactics: "Deploy the projector early and lead the advance, positioning the barrier between friendly assault troops and hostile ranged fire. Keep moving toward the breakthrough while shielding as many allies as practical. Avoid being flanked; use the pistol when the shield is deployed or destroyed."
+  },
+  {
+    id: "sith-commissar",
+    encounterPoints: 40,
+    name: "Sith Commissar",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 15,
+    hp: 35,
+    speed: "30ft",
+    str: 14,
+    dex: 14,
+    con: 14,
+    int: 14,
+    wis: 12,
+    cha: 16,
+    traits: [
+      "Sith Empire",
+      "Commander"
+    ],
+    actions: [
+      {
+        name: "Blaster Pistol",
+        type: "action",
+        description: "Ranged Weapon Attack. +5 to hit, range 30/60ft. Hit: 1d4+3 damage."
+      },
+      {
+        name: "Vibrosword",
+        type: "action",
+        description: "Melee Weapon Attack. +5 to hit, reach 5ft. Hit: 1d8+3 damage. Vibrocutter."
+      },
+      {
+        name: "Summary Execution",
+        type: "action",
+        description: "Once per combat. Execute one living allied Sith Trooper within 5ft, immediately killing it. All other living allies with the Sith Empire trait within 30ft, including the Commissar, gain +2 to weapon attack rolls and may make one additional weapon attack when taking the Attack action on each of their next two turns. Multiple instances of Summary Execution do not stack; a new instance refreshes the duration. The death triggers Sith Empire normally."
+      }
+    ],
+    tactics: "Advance behind the foremost assault units. Use Summary Execution just before a decisive assault when several allied troops are close enough to attack; prefer sacrificing a wounded Trooper. Press the breach with the empowered survivors rather than staying behind."
+  },
+  {
+    id: "sith-shock-trooper",
+    encounterPoints: 60,
+    name: "Sith Shock Trooper",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 17,
+    hp: 50,
+    speed: "35ft",
+    str: 18,
+    dex: 16,
+    con: 16,
+    int: 12,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Sith Empire",
+      "Commando"
+    ],
+    actions: [
+      {
+        name: "Extra Attack",
+        type: "passive",
+        description: "This creature may attack twice per Action."
+      },
+      {
+        name: "Sonic Cannon",
+        type: "action",
+        description: "Ranged Weapon Attack. +7 to hit, range 20/20ft. Hit: 1d12+4 damage. High Recoil, Spread Shot (20ft)."
+      },
+      {
+        name: "Assault Armor",
+        type: "passive",
+        description: "This creature takes half damage from Opportunity Attacks."
+      },
+      {
+        name: "Storm the Breach",
+        type: "reaction",
+        description: "Once per round, when an allied creature destroys an obstacle within 30ft, this creature may immediately move up to 15ft towards the opening without provoking Opportunity Attacks. This movement is in addition to normal movement."
+      }
+    ],
+    tactics: "Follow assault leaders and breaching Troopers, use Storm the Breach as soon as a route opens, and use the Sonic Cannon to strike enemies in close quarters. Push through contested space rather than stopping to hold it."
+  },
+  {
+    id: "sith-acolyte",
+    encounterPoints: 40,
+    name: "Sith Acolyte",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 15,
+    hp: 32,
+    speed: "35ft",
+    str: 12,
+    dex: 16,
+    con: 12,
+    int: 12,
+    wis: 12,
+    cha: 12,
+    traits: [
+      "Sith Empire",
+      "Sith"
+    ],
+    actions: [
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +6 to hit, reach 5ft. Hit: 1d8+3 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Force Leap",
+        type: "bonus",
+        description: "Leap up to 20ft without consuming movement."
+      },
+      {
+        name: "Force Pull",
+        type: "action",
+        description: "Two uses per combat. One creature within 30ft must succeed on a DC 13 Strength saving throw or be pulled up to 15ft towards the Acolyte."
+      }
+    ],
+    tactics: "Stay close to the Troopers as they advance. Use Force Pull when it brings an enemy out of cover and into allied Shard Cannon range. Leap past obstacles to establish close-quarters pressure."
+  },
+  {
+    id: "sith-apprentice",
+    encounterPoints: 45,
+    name: "Sith Apprentice",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 16,
+    hp: 36,
+    speed: "35ft",
+    str: 12,
+    dex: 16,
+    con: 14,
+    int: 12,
+    wis: 12,
+    cha: 14,
+    traits: [
+      "Sith Empire",
+      "Sith"
+    ],
+    actions: [
+      {
+        name: "Ambition",
+        type: "passive",
+        description: "When an allied higher-ranking Force-wielding Sith (Marauder, Juggernaut, Inquisitor, Warcaster, or Lord) dies within 30ft, gain +2 to weapon attack rolls and damage for the remainder of combat. This bonus does not stack."
+      },
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +6 to hit, reach 5ft. Hit: 1d8+3 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Force Lightning",
+        type: "action",
+        description: "Two uses per combat. Make a Force attack against a creature within 60ft, +5 to hit. On a hit, deal 3d10 lightning damage, and the target must succeed on a DC 13 Dexterity saving throw or be unable to take Reactions until the start of its next turn."
+      },
+      {
+        name: "Force Leap",
+        type: "bonus",
+        description: "Leap up to 20ft without consuming movement."
+      }
+    ],
+    tactics: "Follow a senior Sith or accompany the infantry into the breach. Use Force Lightning to remove enemy Reactions when it would enable allied advance. Become more reckless after a superior dies and Ambition triggers."
+  },
+  {
+    id: "sith-marauder",
+    encounterPoints: 75,
+    name: "Sith Marauder",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 17,
+    hp: 56,
+    speed: "40ft",
+    str: 16,
+    dex: 18,
+    con: 14,
+    int: 12,
+    wis: 12,
+    cha: 14,
+    traits: [
+      "Sith Empire",
+      "Sith"
+    ],
+    actions: [
+      {
+        name: "Extra Attack",
+        type: "passive",
+        description: "This creature may attack twice per Action."
+      },
+      {
+        name: "Bloodlust",
+        type: "passive",
+        description: "Once per round, immediately after reducing an enemy to 0 HP, move up to 15ft without consuming normal movement and make one additional Lightsaber attack. This movement provokes Opportunity Attacks normally."
+      },
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +7 to hit, reach 5ft. Hit: 1d8+4 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Force Scream",
+        type: "action",
+        description: "Two uses per combat. Creatures in a 15ft cone take 3d8 psychic damage and must succeed on a DC 14 Constitution saving throw or become Frightened until the end of their next turn."
+      },
+      {
+        name: "Relentless Pursuit",
+        type: "bonus",
+        description: "Take the Dash action. Any movement gained must be used to approach a hostile creature."
+      }
+    ],
+    tactics: "Exploit successful breaches and pursue isolated or wounded opponents. Use Force Scream against clustered defenders before pressing melee combat, and use Bloodlust to keep momentum when an enemy falls."
+  },
+  {
+    id: "sith-juggernaut",
+    encounterPoints: 90,
+    name: "Sith Juggernaut",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 18,
+    hp: 76,
+    speed: "35ft",
+    str: 18,
+    dex: 14,
+    con: 18,
+    int: 12,
+    wis: 14,
+    cha: 14,
+    traits: [
+      "Sith Empire",
+      "Sith"
+    ],
+    actions: [
+      {
+        name: "Extra Attack",
+        type: "passive",
+        description: "This creature may attack twice per Action."
+      },
+      {
+        name: "Unstoppable Advance",
+        type: "passive",
+        description: "Ignores difficult terrain and penalties that reduce its movement speed. Conditions or effects that set speed to 0 or prevent movement still apply."
+      },
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +8 to hit, reach 5ft. Hit: 1d8+4 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Force Repulse",
+        type: "action",
+        description: "Two uses per combat. Hostile creatures within 10ft make a DC 15 Strength saving throw. On failure, take 3d6 force damage, be pushed up to 15ft away and fall Prone. On success, take half damage and are neither moved nor knocked Prone."
+      },
+      {
+        name: "Shatter",
+        type: "action",
+        description: "Target an adjacent destructible obstacle; deal 4d10 damage to it, applying the Lightsaber's Melting terrain damage multiplier. Cannot target creatures."
+      }
+    ],
+    tactics: "Lead the assault and destroy obstacles that block the advance. Use Force Repulse to break a defensive melee line or clear a path for allied troops, then attack enemies in the opened position."
+  },
+  {
+    id: "sith-inquisitor",
+    encounterPoints: 80,
+    name: "Sith Inquisitor",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 16,
+    hp: 50,
+    speed: "35ft",
+    str: 10,
+    dex: 14,
+    con: 14,
+    int: 14,
+    wis: 16,
+    cha: 16,
+    traits: [
+      "Sith Empire",
+      "Sith"
+    ],
+    actions: [
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +6 to hit, reach 5ft. Hit: 1d8+2 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Force Lightning",
+        type: "action",
+        description: "Three uses per combat. Make a Force attack against a creature within 60ft, +7 to hit. On a hit, deal 3d10 lightning damage, and the target must succeed on a DC 15 Dexterity saving throw or be unable to take Reactions until the start of its next turn."
+      },
+      {
+        name: "Force Choke",
+        type: "action",
+        description: "Two uses per combat. Choose a creature within 30ft. It makes a DC 15 Constitution saving throw. On failure it becomes Restrained for up to one minute while the Inquisitor maintains Concentration, takes 3d8 force damage at the start of each of its turns and cannot speak. It repeats the saving throw before taking recurring damage at the start of each of its turns, ending the effect without that damage on success. While maintaining this effect, the Inquisitor may use a Bonus Action to deal an additional 1d8 force damage to the target."
+      },
+      {
+        name: "Terror",
+        type: "bonus",
+        description: "Two uses per combat. Hostile creatures within 10ft must succeed on a DC 15 Wisdom saving throw or become Frightened until the end of their next turn."
+      },
+      {
+        name: "Exploit Weakness",
+        type: "passive",
+        description: "When the Inquisitor deals damage to a Frightened or Restrained enemy, it deals an additional 1d6 damage to that enemy, once per turn."
+      }
+    ],
+    tactics: "Advance behind the first wave and disrupt enemies who threaten to halt the offensive. Deny Reactions with Force Lightning, restrain key defenders with Force Choke, and use Terror when the enemy attempts a close-quarters stand."
+  },
+  {
+    id: "sith-warcaster",
+    encounterPoints: 105,
+    name: "Sith Warcaster",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 16,
+    hp: 62,
+    speed: "30ft",
+    str: 10,
+    dex: 14,
+    con: 16,
+    int: 14,
+    wis: 18,
+    cha: 18,
+    traits: [
+      "Sith Empire",
+      "Sith"
+    ],
+    actions: [
+      {
+        name: "Force Reserve",
+        type: "passive",
+        description: "Begins combat with 8 Force Points. Force Storm and Telekinetic Rupture spend these points; they do not regenerate during combat except through Feed on Suffering."
+      },
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +6 to hit, reach 5ft. Hit: 1d8+2 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Force Storm",
+        type: "action",
+        description: "Spend 4 Force Points. Choose a point within 60ft and Concentrate until the start of the Warcaster's next turn. If Concentration is maintained, all creatures in a 15ft-radius sphere centered on the point make a DC 16 Dexterity saving throw, taking 6d10 lightning damage on a failure or half on success."
+      },
+      {
+        name: "Telekinetic Rupture",
+        type: "action",
+        description: "Spend 2 Force Points. Target a destructible obstacle within 60ft. Deal 5d8 force damage to it. Creatures within 5ft of the obstacle make a DC 16 Strength saving throw; on failure they take 2d6 force damage and are pushed up to 10ft away from it, or take half damage and are not moved on success."
+      },
+      {
+        name: "Feed on Suffering",
+        type: "passive",
+        description: "Once per round, when an allied creature within 30ft dies, regain 2 Force Points, up to the starting maximum of 8."
+      }
+    ],
+    tactics: "Use Force Storm to threaten clustered defenders and Telekinetic Rupture to open routes through cover. Stay behind advancing infantry while Concentrating, but continue moving with the assault. Take advantage of allied deaths to replenish Force Points."
+  },
+  {
+    id: "sith-lord",
+    encounterPoints: 175,
+    name: "Sith Lord",
+    faction: "Sith Empire",
+    size: "Medium",
+    ac: 19,
+    hp: 115,
+    speed: "40ft",
+    str: 16,
+    dex: 18,
+    con: 16,
+    int: 16,
+    wis: 18,
+    cha: 18,
+    traits: [
+      "Sith Empire",
+      "Sith",
+      "Boss",
+      "Fast",
+      "Commander"
+    ],
+    actions: [
+      {
+        name: "Extra Attack",
+        type: "passive",
+        description: "This creature may attack twice per Action."
+      },
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +9 to hit, reach 5ft. Hit: 1d8+5 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Dark Battle Meditation",
+        type: "action",
+        description: "Once per combat. Concentrate for up to one minute. Other allies with the Sith Empire trait within 30ft deal +2 damage on successful weapon attacks while within range."
+      },
+      {
+        name: "Sacrifice",
+        type: "action",
+        description: "Once per combat. Choose an allied Sith Empire creature within 30ft. Drain up to 20 of its remaining HP directly, ignoring Shields; the Sith Lord regains HP equal to the HP drained. The target can die from this effect, triggering Sith Empire normally."
+      },
+      {
+        name: "Force Crush",
+        type: "action",
+        description: "Two uses per combat. Choose a creature within 30ft and Concentrate until the start of the Sith Lord's next turn. If Concentration is maintained, the target makes a DC 17 Strength saving throw, taking 8d6 force damage on a failure or half damage on success."
+      },
+      {
+        name: "Saber Deflection",
+        type: "reaction",
+        description: "When targeted by a Blaster attack, roll 1d20+9. If the result equals or exceeds the attack roll, the Sith Lord takes no damage from the attack."
+      },
+      {
+        name: "Command the Advance",
+        type: "bonus",
+        description: "Two uses per combat; no more than once per round. Choose up to three other allies with the Sith Empire trait within 30ft. Each may immediately move up to half its speed towards a hostile creature or an indicated breakthrough objective without spending normal movement. This movement provokes Opportunity Attacks normally."
+      }
+    ],
+    tactics: "Lead a decisive offensive from the front using two Fast turns to pressure the objective. Use Dark Battle Meditation with large formations and Command the Advance to exploit a successful breach. Use Force Crush when concentrated damage against a priority target is more valuable than maintaining Battle Meditation. Sacrifice wounded subordinates when recovery is valuable. Avoid wasting the assault against irrelevant targets."
+  },
+
+  // ── OLD REPUBLIC ─────────────────────────────────────────────────────
+  {
+    id: "republic-trooper",
+    encounterPoints: 20,
+    name: "Republic Trooper",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 15,
+    hp: 22,
+    speed: "30ft",
+    str: 14,
+    dex: 14,
+    con: 14,
+    int: 12,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Old Republic"
+    ],
+    actions: [
+      {
+        name: "Blaster Rifle",
+        type: "action",
+        description: "Ranged Weapon Attack. +4 to hit, range 150/600ft. Hit: 1d8+2 damage."
+      },
+      {
+        name: "Suppressive Fire",
+        type: "action",
+        description: "Designate a visible point within 150ft. Until the start of the Trooper's next turn, when an enemy voluntarily moves out of the 10ft radius around that point, the Trooper may use its Reaction to make a Blaster Rifle attack against it before it leaves."
+      }
+    ],
+    tactics: "Establish suppression zones around defended positions and prevent enemies leaving allied heavy weapon arcs. Use the rifle normally when there is no effective escape route to suppress."
+  },
+  {
+    id: "republic-suppressor",
+    encounterPoints: 35,
+    name: "Republic Suppressor",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 15,
+    hp: 32,
+    speed: "30ft",
+    str: 16,
+    dex: 14,
+    con: 14,
+    int: 12,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Old Republic"
+    ],
+    actions: [
+      {
+        name: "Blaster Cannon",
+        type: "action",
+        description: "Ranged Weapon Attack. +5 to hit, range 150/600ft. Hit: 1d10+3 damage. High Recoil."
+      },
+      {
+        name: "Pinning Fire",
+        type: "passive",
+        description: "Enemies hit by the Blaster Cannon lose 10ft of movement on their next turn. Multiple applications of Pinning Fire do not stack."
+      },
+      {
+        name: "Suppressive Fire",
+        type: "action",
+        description: "Designate a visible point within 150ft. Until the start of this creature's next turn, when an enemy voluntarily moves out of the 15ft radius around that point, the Suppressor may use a Reaction to make a Blaster Cannon attack against it before it leaves."
+      },
+      {
+        name: "Sustained Suppression",
+        type: "passive",
+        description: "May make up to two Suppressive Fire Reaction attacks between its turns, one per triggering creature. The additional Reaction may only be used for this purpose."
+      }
+    ],
+    tactics: "Maintain control over escape routes and punish enemies attempting to reposition. Use Pinning Fire on mobile enemies in allied firing arcs."
+  },
+  {
+    id: "republic-trapper",
+    encounterPoints: 30,
+    name: "Republic Trapper",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 14,
+    hp: 28,
+    speed: "30ft",
+    str: 12,
+    dex: 16,
+    con: 14,
+    int: 12,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Old Republic"
+    ],
+    actions: [
+      {
+        name: "Blaster Pistol",
+        type: "action",
+        description: "Ranged Weapon Attack. +5 to hit, range 30/60ft. Hit: 1d4+3 damage."
+      },
+      {
+        name: "Electro-Net Launcher",
+        type: "action",
+        description: "Ranged Weapon Attack. +5 to hit, range 30/60ft. On a hit, deal no damage; the target becomes Restrained until the end of its second turn following the attack. The target or an adjacent ally may use an Action to remove the net."
+      },
+      {
+        name: "Net Control",
+        type: "passive",
+        description: "Each Trapper may maintain only one active net. Deploying another releases the previous target."
+      }
+    ],
+    tactics: "Prioritize mobile opponents and those already in heavy weapon firing arcs. Avoid replacing a net if the currently restrained enemy is a more valuable target."
+  },
+  {
+    id: "republic-concussion-trooper",
+    encounterPoints: 40,
+    name: "Republic Concussion Trooper",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 14,
+    hp: 32,
+    speed: "30ft",
+    str: 14,
+    dex: 14,
+    con: 14,
+    int: 12,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Old Republic"
+    ],
+    actions: [
+      {
+        name: "Micro-Grenade Launcher",
+        type: "action",
+        description: "Ranged Weapon Attack. +5 to hit, range 50/80ft. Hit: 1d6+2 damage. Blast 5."
+      },
+      {
+        name: "Concussive Rounds",
+        type: "action",
+        description: "Choose a point within 60ft. All creatures within 10ft make a DC 13 Constitution saving throw. On failure, take 2d6 damage, lose 15ft of movement and cannot Dash on their next turn. On success, take half damage with no additional effects. Multiple applications of Concussive Rounds do not stack."
+      },
+      {
+        name: "Vibroknife",
+        type: "action",
+        description: "Melee Weapon Attack. +4 to hit, reach 5ft. Hit: 1d6+2 damage. Vibrocutter."
+      }
+    ],
+    tactics: "Target clusters of enemies and make disengaging from allied firing arcs difficult. Use the grenade launcher against groups when preventing Dash is not required."
+  },
+  {
+    id: "republic-combat-engineer",
+    encounterPoints: 35,
+    name: "Republic Combat Engineer",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 14,
+    hp: 30,
+    speed: "30ft",
+    str: 12,
+    dex: 14,
+    con: 14,
+    int: 16,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Old Republic"
+    ],
+    actions: [
+      {
+        name: "Blaster Carbine",
+        type: "action",
+        description: "Ranged Weapon Attack. +4 to hit, range 80/320ft. Hit: 1d8+2 damage."
+      },
+      {
+        name: "Deploy Barricade",
+        type: "action",
+        description: "Place a 10ft-wide destructible barricade in unoccupied space within 5ft. It provides Heavy Cover and has a structural damage threshold of 20. Resolve damage using Environmental Destruction, not accumulated HP."
+      },
+      {
+        name: "Gravitic Mine",
+        type: "action",
+        description: "Deploy a mine in unoccupied space within 5ft. The first enemy entering within 5ft of it must make a DC 14 Strength saving throw. On failure, its speed becomes 0 for the remainder of its turn. The mine is destroyed after triggering, regardless of the save."
+      },
+      {
+        name: "Rapid Deployment",
+        type: "bonus",
+        description: "Once per combat, use either Deploy Barricade or Gravitic Mine."
+      },
+      {
+        name: "Equipment Management",
+        type: "passive",
+        description: "May maintain two barricades and two active mines simultaneously."
+      }
+    ],
+    tactics: "Restrict available routes and funnel enemies towards established firing positions. Use Rapid Deployment to quickly prepare a useful control point."
+  },
+  {
+    id: "republic-fire-controller",
+    encounterPoints: 40,
+    name: "Republic Fire Controller",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 15,
+    hp: 34,
+    speed: "30ft",
+    str: 12,
+    dex: 14,
+    con: 14,
+    int: 16,
+    wis: 14,
+    cha: 16,
+    traits: [
+      "Old Republic",
+      "Commander"
+    ],
+    actions: [
+      {
+        name: "Blaster Pistol",
+        type: "action",
+        description: "Ranged Weapon Attack. +4 to hit, range 30/60ft. Hit: 1d4+2 damage."
+      },
+      {
+        name: "Target Designation",
+        type: "action",
+        description: "Mark one visible enemy within 120ft. Until the start of the Controller's next turn, the target suffers -2 to saving throws against allied weapon attacks."
+      },
+      {
+        name: "Adjust Fire",
+        type: "bonus",
+        description: "One allied Old Republic unit within 60ft may use its Reaction to immediately change the facing of its deployed weapon."
+      },
+      {
+        name: "Coordinate Suppression",
+        type: "bonus",
+        description: "Once per combat, restore the spent normal Reactions of up to two allied Old Republic creatures within 60ft. Does not reset additional specialized Reactions."
+      }
+    ],
+    tactics: "Stay near heavy weapons, designate targets trapped inside firing arcs, and redirect fire if opponents attempt to flank. Restore fixing units' normal Reactions when enemies are approaching an escape route."
+  },
+  {
+    id: "republic-repeater-team",
+    encounterPoints: 55,
+    name: "Republic Repeater Team",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 15,
+    hp: 40,
+    speed: "25ft",
+    str: 16,
+    dex: 12,
+    con: 16,
+    int: 12,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Old Republic"
+    ],
+    actions: [
+      {
+        name: "Firing Position",
+        type: "passive",
+        description: "Cannot fire a weapon requiring Firing Position during a turn in which it has voluntarily moved, nor voluntarily move after firing that weapon that turn."
+      },
+      {
+        name: "Repeating Blaster",
+        type: "action",
+        description: "All creatures in a 60ft cone make a DC 14 Dexterity saving throw, taking 4d6 damage on failure or half on success. High Recoil, Firing Position. Fire Discipline applies to this weapon's saving throw DC."
+      },
+      {
+        name: "Blaster Pistol",
+        type: "action",
+        description: "Ranged Weapon Attack. +4 to hit, range 30/60ft. Hit: 1d4+2 damage."
+      },
+      {
+        name: "Braced Position",
+        type: "passive",
+        description: "Advantage on saving throws against forced movement while stationary."
+      }
+    ],
+    tactics: "Establish long firing corridors behind fixing infantry. Choose the cone that best exploits fixed targets while avoiding friendly fire. Relocate if enemies escape the team's effective firing area."
+  },
+  {
+    id: "republic-sonic-gunner",
+    encounterPoints: 60,
+    name: "Republic Sonic Gunner",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 16,
+    hp: 45,
+    speed: "25ft",
+    str: 16,
+    dex: 12,
+    con: 16,
+    int: 12,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Old Republic"
+    ],
+    actions: [
+      {
+        name: "Firing Position",
+        type: "passive",
+        description: "Cannot fire a weapon requiring Firing Position during a turn in which it has voluntarily moved, nor voluntarily move after firing that weapon that turn."
+      },
+      {
+        name: "Heavy Sonic Cannon",
+        type: "action",
+        description: "All creatures in a 20ft cone make a DC 14 Constitution saving throw. On failure, take 4d8 damage and become Prone. On success, take half damage and remain standing. High Recoil, Firing Position. Fire Discipline applies to this weapon's saving throw DC."
+      },
+      {
+        name: "Blaster Pistol",
+        type: "action",
+        description: "Ranged Weapon Attack. +4 to hit, range 30/60ft. Hit: 1d4+2 damage."
+      },
+      {
+        name: "Braced Position",
+        type: "passive",
+        description: "Advantage on saving throws against forced movement while stationary."
+      }
+    ],
+    tactics: "Guard narrow approaches and punish enemies that attempt to close with Republic emplacements. Fire when useful targets are inside the cone and avoid catching allied infantry."
+  },
+  {
+    id: "republic-fragmentation-team",
+    encounterPoints: 100,
+    name: "Republic Fragmentation Team",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 16,
+    hp: 55,
+    speed: "20ft",
+    str: 18,
+    dex: 14,
+    con: 18,
+    int: 14,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Old Republic"
+    ],
+    actions: [
+      {
+        name: "Extra Attack",
+        type: "passive",
+        description: "This creature may attack twice per Attack action."
+      },
+      {
+        name: "Firing Position",
+        type: "passive",
+        description: "Cannot fire a weapon requiring Firing Position during a turn in which it has voluntarily moved, nor voluntarily move after firing that weapon that turn."
+      },
+      {
+        name: "Deployed Weapon",
+        type: "passive",
+        description: "The Fragmentation Cannon requires an Action to deploy or pack up. This creature cannot move while it is deployed; its firing facing remains fixed until adjusted by Traverse or Adjust Fire."
+      },
+      {
+        name: "Fragmentation Cannon",
+        type: "action",
+        description: "Ranged Weapon Attack. +7 to hit, range 60/60ft. Hit: 3d8+4 damage. Blast 10. High Recoil, Deployed Weapon, Firing Position. Select a target within the weapon's fixed 60ft firing cone; use normal Blast rules on each successful attack."
+      },
+      {
+        name: "Blaster Pistol",
+        type: "action",
+        description: "Ranged Weapon Attack. +5 to hit, range 30/60ft. Hit: 1d4+3 damage."
+      },
+      {
+        name: "Heavy Mount",
+        type: "passive",
+        description: "While the Fragmentation Cannon is deployed, this creature is immune to forced movement."
+      },
+      {
+        name: "Traverse",
+        type: "bonus",
+        description: "Change the facing of the deployed Fragmentation Cannon."
+      }
+    ],
+    tactics: "Establish a firing position covering the area in which fixing units are operating. Prioritize targets surrounded by other enemies and use both Fragmentation Cannon attacks wherever overlapping Blast damage will be greatest, while accounting for friendly fire. Pack up and redeploy if the position becomes unusable."
+  },
+  {
+    id: "republic-siege-walker",
+    encounterPoints: 130,
+    name: "Republic Siege Walker",
+    faction: "Old Republic",
+    size: "Large",
+    ac: 18,
+    hp: 110,
+    speed: "30ft",
+    str: 22,
+    dex: 10,
+    con: 20,
+    int: 12,
+    wis: 12,
+    cha: 10,
+    traits: [
+      "Old Republic",
+      "Vehicle"
+    ],
+    actions: [
+      {
+        name: "Firing Position",
+        type: "passive",
+        description: "Cannot fire a weapon requiring Firing Position during a turn in which it has voluntarily moved, nor voluntarily move after firing that weapon that turn."
+      },
+      {
+        name: "Heavy Repeating Cannon",
+        type: "action",
+        description: "All creatures in a 60ft cone make a DC 16 Dexterity saving throw, taking 6d8 damage on failure or half on success. High Recoil, Firing Position. Requires deployed Stabilizers. Fire Discipline applies to this weapon's saving throw DC."
+      },
+      {
+        name: "Concussion Projector",
+        type: "action",
+        description: "Choose a point within 90ft. Creatures within 15ft make a DC 15 Constitution saving throw. On failure, take 3d6 damage, lose 15ft of movement and cannot Dash on their next turn. On success, take half damage with no additional effects. Multiple applications of Concussion Projector do not stack. Fire Discipline applies to this weapon's saving throw DC."
+      },
+      {
+        name: "Auxiliary Blaster",
+        type: "bonus",
+        description: "Ranged Weapon Attack. +6 to hit, range 60/240ft. Hit: 1d8+3 damage."
+      },
+      {
+        name: "Stabilizers",
+        type: "bonus",
+        description: "Deploy or retract the Walker's stabilizers. The Heavy Repeating Cannon requires deployed stabilizers to fire. The Walker cannot voluntarily move while they are deployed."
+      },
+      {
+        name: "Stomp",
+        type: "action",
+        description: "Melee Weapon Attack. +8 to hit, reach 5ft. Hit: 2d8+6 damage. The target must pass a DC 16 Strength saving throw or fall Prone."
+      }
+    ],
+    tactics: "Establish an advanced firing position, using the Concussion Projector to restrict enemy mobility while repositioning. Once stabilized, use the Heavy Repeating Cannon against concentrated enemies, keeping allied infantry clear of its cone."
+  },
+  {
+    id: "republic-jedi-padawan",
+    encounterPoints: 45,
+    name: "Jedi Padawan",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 16,
+    hp: 34,
+    speed: "35ft",
+    str: 12,
+    dex: 16,
+    con: 14,
+    int: 12,
+    wis: 14,
+    cha: 12,
+    traits: [
+      "Old Republic",
+      "Jedi"
+    ],
+    actions: [
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +6 to hit, reach 5ft. Hit: 1d8+3 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Force Leap",
+        type: "bonus",
+        description: "Leap up to 20ft without consuming movement."
+      },
+      {
+        name: "Force Pull",
+        type: "action",
+        description: "Two uses per combat. One creature within 30ft makes a DC 13 Strength saving throw or is pulled up to 15ft towards the Padawan."
+      },
+      {
+        name: "Protective Deflection",
+        type: "reaction",
+        description: "When the Padawan or an adjacent ally is targeted by a Blaster attack, roll 1d20+5. If the result equals or exceeds the attack roll, negate the damage."
+      }
+    ],
+    tactics: "Protect fixing infantry and heavy weapon crews. Use Force Pull to bring enemies into allied firing arcs, and use Protective Deflection to protect allies from dangerous attacks."
+  },
+  {
+    id: "republic-jedi-consular",
+    encounterPoints: 85,
+    name: "Jedi Consular",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 17,
+    hp: 60,
+    speed: "35ft",
+    str: 12,
+    dex: 14,
+    con: 14,
+    int: 16,
+    wis: 18,
+    cha: 14,
+    traits: [
+      "Old Republic",
+      "Jedi"
+    ],
+    actions: [
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +6 to hit, reach 5ft. Hit: 1d8+2 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Force Shove",
+        type: "action",
+        description: "Three uses per combat. A creature within 30ft makes a DC 15 Strength saving throw. On failure, take 4d6 damage and be pushed or pulled 15ft. On success, take half damage and remain in place."
+      },
+      {
+        name: "Force Barrier",
+        type: "action",
+        description: "Once per combat. Project a Force barrier along the outer edge of a 15ft cone, with 30 HP. Requires Concentration and lasts up to one minute or until destroyed. Blocks enemy movement and incoming damage while allowing allied movement and attacks through."
+      },
+      {
+        name: "Force Anchor",
+        type: "action",
+        description: "Choose a creature within 60ft. It must succeed on a DC 15 Strength saving throw or lose 20ft of movement while the Consular maintains Concentration, for up to one minute. The creature repeats the save at the end of each of its turns, ending the effect on success. Multiple applications of Force Anchor do not stack."
+      },
+      {
+        name: "Battle Meditation",
+        type: "action",
+        description: "Once per combat. While Concentrating for up to one minute, allies within 30ft gain +2 AC and +2 to attack rolls."
+      }
+    ],
+    tactics: "Protect critical emplacements or anchor an enemy inside a firing arc. Choose carefully between competing Concentration abilities and use Force Shove to reposition enemies."
+  },
+  {
+    id: "republic-jedi-battle-master",
+    encounterPoints: 150,
+    name: "Jedi Battle Master",
+    faction: "Old Republic",
+    size: "Medium",
+    ac: 18,
+    hp: 105,
+    speed: "40ft",
+    str: 16,
+    dex: 18,
+    con: 16,
+    int: 14,
+    wis: 18,
+    cha: 16,
+    traits: [
+      "Old Republic",
+      "Jedi",
+      "Boss",
+      "Fast"
+    ],
+    actions: [
+      {
+        name: "Extra Attack",
+        type: "passive",
+        description: "This creature may attack twice per Attack action."
+      },
+      {
+        name: "Lightsaber",
+        type: "action",
+        description: "Melee Weapon Attack. +9 to hit, reach 5ft. Hit: 1d8+5 damage. Melting. The listed attack bonus includes Melting."
+      },
+      {
+        name: "Force Leap",
+        type: "bonus",
+        description: "Leap up to 20ft without consuming movement."
+      },
+      {
+        name: "Mass Stasis",
+        type: "action",
+        description: "Two uses per combat. Choose up to three creatures within 30ft. Each must succeed on a DC 16 Strength saving throw or become Frozen until the end of its next turn."
+      },
+      {
+        name: "Telekinetic Sweep",
+        type: "action",
+        description: "Two uses per combat. Creatures within a 20ft cone must make a DC 16 Strength saving throw. On failure, take 3d6 force damage and be moved up to 15ft in a direction chosen by the Battle Master. On success, take half damage and are not moved."
+      },
+      {
+        name: "Saber Deflection",
+        type: "reaction",
+        description: "When targeted by a Blaster attack, roll 1d20+8. If the result equals or exceeds the attack roll, negate the damage."
+      },
+      {
+        name: "Protective Interception",
+        type: "reaction",
+        description: "When an ally within 15ft is targeted by a Blaster attack, move up to 15ft to intercept it, becoming its target instead, provided the attacker can legally target the Battle Master. This movement does not provoke Opportunity Attacks."
+      }
+    ],
+    tactics: "Use the two Fast turns to control movement, protect vulnerable heavy weapon units and intercept enemies who penetrate the Republic formation. Choose between Saber Deflection and Protective Interception based on the immediate threat."
+  },
+
 ];
 
 export interface EnemyTrait {
@@ -2929,5 +3996,15 @@ export const enemyTraits: EnemyTrait[] = [
     id: "commander",
     name: "Commander",
     description: "This creature commands and buffs others of its kind, increasing their combat effectiveness.",
+  },
+  {
+    id: "sith-empire",
+    name: "Sith Empire",
+    description: "Whenever an allied creature within 30ft dies, this creature gains 10ft of additional movement on its next turn. Multiple qualifying deaths stack. Unspent additional movement expires at the end of that turn."
+  },
+  {
+    id: "old-republic",
+    name: "Old Republic",
+    description: "If this creature has not moved during its turn, it may gain +1 to weapon attack rolls and +1 to the saving throw DC of its weapon attacks for the remainder of that turn. If it does so, it cannot voluntarily move until the end of that turn."
   },
 ];
