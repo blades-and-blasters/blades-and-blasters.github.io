@@ -14,6 +14,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.89",
+    date: "2026-12-31",
+    summary: "Smoother Old Republic and Sith Empire faction icons.",
+    changes: [
+      { category: "Website", description: "Changed the new faction insignias to create antialiased alpha masks at native image resolution, cache them once per session, and render them through the same CSS mask styling as the other faction icons. The supplied artwork and faction colors are unchanged." },
+    ],
+  },
+  {
     version: "0.3.88",
     date: "2026-12-31",
     summary: "Refined Old Republic and Sith Empire insignias.",

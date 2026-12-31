@@ -158,7 +158,6 @@
 .bb-site [data-faction="Sith Empire"]{--bb-faction:#ff8f88;--bb-faction-deep:#4d2528;}
 .bb-site .bb-faction-insignia {display:inline-block;flex:none;width:1.6rem;height:1.6rem;background-color:var(--bb-faction,currentColor);mask-size:contain;mask-repeat:no-repeat;mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;}
 .bb-site .bb-faction-insignia--large {width:2.4rem;height:2.4rem;}
-.bb-site .bb-faction-insignia--raster {background-color:transparent;}
 .bb-site .bb-faction-insignia + .bb-faction-fallback {display:none;}
 .bb-site .bb-faction-tab {display:inline-flex;align-items:center;gap:.6rem;min-height:3.2rem;text-align:left;white-space:normal;border-radius:.45rem;background:linear-gradient(130deg,var(--bb-faction-deep,var(--card)),var(--card));}
 .bb-site .bb-faction-tab[aria-pressed="true"] {border-color:var(--bb-faction,var(--primary));color:var(--bb-faction,var(--primary));box-shadow:inset 0 -2px 0 var(--bb-faction,var(--primary));}
@@ -170,7 +169,6 @@
 @media print {
   .bb-site:has(.bb-print-page) .bb-main,.bb-site:has(.bb-print-page) .bb-dossier,.bb-site:has(.bb-print-page) .bb-doctrine {background:#fff!important;box-shadow:none!important;border-color:#bbb!important;}
   .bb-site .bb-print-page .bb-faction-insignia {background-color:#222!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
-  .bb-site .bb-print-page .bb-faction-insignia--raster {background-color:transparent!important;--bb-faction:#222;}
 }
 
 /* Site-wide centered page presentation. Scoped to the main reading/work area
