@@ -14,6 +14,14 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: "0.3.88",
+    date: "2026-12-31",
+    summary: "Refined Old Republic and Sith Empire insignias.",
+    changes: [
+      { category: "Website", description: "Replaced the Old Republic and Sith Empire faction insignias with the supplied cleaner, higher-resolution artwork. Existing faction colors and background masking remain unchanged." },
+    ],
+  },
+  {
     version: "0.3.87",
     date: "2026-12-31",
     summary: "Old Republic and Sith Empire faction insignias.",
