@@ -50,7 +50,7 @@ export const enemies: Enemy[] = [
   // ── DROID FORCES ────────────────────────────────────────────────────────────
   {
     id: "b1-battle-droid",
-    encounterPoints: 8,
+    encounterPoints: 10,
     name: "B1 Battle Droid",
     faction: "Droid Forces",
     size: "Medium",
@@ -70,7 +70,7 @@ export const enemies: Enemy[] = [
   },
   {
     id: "b2-super-battle-droid",
-    encounterPoints: 22,
+    encounterPoints: 25,
     name: "B2 Super Battle Droid",
     faction: "Droid Forces",
     size: "Medium",
@@ -130,7 +130,7 @@ export const enemies: Enemy[] = [
   },
   {
     id: "bx-commando-droid",
-    encounterPoints: 45,
+    encounterPoints: 50,
     name: "BX Commando Droid",
     faction: "Droid Forces",
     size: "Medium",
